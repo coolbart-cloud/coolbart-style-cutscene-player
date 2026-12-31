@@ -4,17 +4,24 @@
 
 [简体中文](README.zh-CN.md) · [License: MIT](LICENSE)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Node >= 18](https://img.shields.io/badge/Node-%E2%89%A518-339933.svg)](https://nodejs.org)
+[![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#quick-start)
+[![Discussions: open](https://img.shields.io/badge/Discussions-open-blue.svg)](https://github.com/coolbart-cloud/coolbart-style-cutscene-player/discussions)
+
 ## Screenshots
 
-**Story → Storyboard → Macro** — the three-stage text workspace (`/`): write a story, convert it to a storyboard and then to macro language, or go backwards; each step stays editable text.
+All screenshots are captured from the English UI at a full-screen **2880×1620** viewport so that every panel of the workbench is visible at once. The sample story shown is the built-in *Cliff Trial* preset.
+
+**Story → Storyboard → Macro** — the three-stage text workspace (`/`): write a story, convert it to a storyboard and then to macro language, or go backwards (6 directions × 2 engines = 12 paths). Each stage stays editable text; below the three windows are 12 one-click presets (6 quick-fill, 6 cinematic) and the entries to the cut player.
 
 ![Story, storyboard and macro workspace](docs/readme/01-story-storyboard-macro.png)
 
-**Cut player** — the 3D cut player playing the built-in two-person shot/reverse-shot demo: the 3D viewport, camera tools on the left, the action library on the right, the timeline with A/B dialogue tracks and a converge group at the bottom, and live subtitles.
+**Cut player** — the 42-shot *Cliff Trial* preset loaded in the cut player (playhead at 2.0 s): 3D viewport with live subtitle in the middle, camera tools on the left (shot size, camera blocking, anchor, focal length, look, launch angle), the action library on the right (80 character actions in families), and the timeline at the bottom — 42 colour-coded cut blocks on the camera track plus the two character action tracks.
 
-![Cut player playing the built-in shot/reverse demo](docs/readme/02-cut-player.png)
+![Cut player with the 42-shot Cliff Trial preset loaded at 2.0 seconds](docs/readme/02-cut-player.png)
 
-**Scene minimap** — edit character blocking on the top-down map: drag dots, set facing rings, place the camera, while two picture-in-picture views (live main camera and third-person orbit) follow along.
+**Scene minimap** — the same preset on the top-down blocking map (zoomed to 3.9×): motion paths with time labels, facing rings and camera coverage markers in the middle, live main view and third-person orbit camera in two picture-in-picture views on the left.
 
 ![Scene minimap editor](docs/readme/03-scene-minimap.png)
 
@@ -124,6 +131,7 @@ DEPLOY_RUN_PORT=5010 node server.mjs
 - `盒子剪辑台/` and `蓝图资产库/` **must stay siblings with these exact names** (the code hard-codes the Chinese directory names).
 - `node server.mjs 5010` does not work — the port comes from the `DEPLOY_RUN_PORT` environment variable.
 - Static fallback only covers `/` and trailing-slash paths: `/studio/` works, `/studio` is 404.
+- **Display**: the workbench is laid out for a wide, full-screen window. The cut player's top toolbar is a single row of ~20 controls and needs roughly 2800 px of width — at 1920 px some of it is clipped. Use a full-screen window (the screenshots above are 2880×1620) or zoom the page out (Ctrl/⌘ −). The home page and mini-map work fine from 1440 px up.
 
 Self-test (starts its own server, does not occupy port 5010):
 
@@ -179,7 +187,7 @@ The UI ships with a Chinese/English toggle (English screenshots are used in this
 ## Status & roadmap
 
 - **Status**: active personal research project, early public release. The workbench runs, the acceptance suite is green on the current baseline, but APIs, macro grammar details and page layouts may still change.
-- **Near-term**: fill in README screenshots, publish the English documentation index, and continue the human-in-the-loop shot design workflow (film-reference → executable shot list, pose-based motion entry, coverage tools).
+- **Near-term**: publish the English documentation index, add more shot-by-shot film-reference breakdowns, and continue the human-in-the-loop shot design workflow (film-reference → executable shot list, pose-based motion entry, coverage tools).
 - **Not included**: the DWPose ONNX weights, large sample assets and local scratch folders are kept out of Git (see `.gitignore`).
 
 ## Contributing
