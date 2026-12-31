@@ -8,8 +8,9 @@ api-config.json
 logs/
 *.log
 
-# 依赖目录
-node_modules/
+# 依赖目录（保留本地 three 解析垫片）
+node_modules/*
+!node_modules/three/
 
 # 过程归档（仅本地保留，不随仓库上传）
 过期/

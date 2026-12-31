@@ -8,7 +8,9 @@
 盒子剪辑台/.workbuddy-real5010.json
 
 # 依赖与大块资料（不随仓库上传）
-盒子剪辑台/node_modules/
+# 仅保留本地 three 解析垫片 node_modules/three（Node 端裸 'three' 解析需要它）
+盒子剪辑台/node_modules/*
+!盒子剪辑台/node_modules/three/
 盒子剪辑台/dwpose_models/
 沙箱/
 

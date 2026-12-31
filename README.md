@@ -1,149 +1,177 @@
-# 方块世界 · 工作台
+# Coolbart-style Cutscene Player
 
-> 唯一主工具是 `盒子剪辑台/`。唯一端口是 **5010**。
-> 这份文件只做一件事：**告诉你该读哪本、去哪找**。它不复述内容。
+**A human-in-the-loop 3D cutscene workbench.** Turn a story — or a shot-by-shot reference to a classic film scene — into a readable, editable **macro language**, then play it back as voxel-style 3D cuts in the browser.
 
----
+[简体中文](README.zh-CN.md) · [License: MIT](LICENSE)
 
-## 一、这是什么
+<!-- SCREENSHOTS -->
 
-一套体素风格的三维镜头剪辑工作台。
+## What is this?
 
-- 输入：一棵 Node 树（8 种节点，见 `CLI手册/01-Node字典.md`）。
-- 输出：three.js 渲染的 3D 画面。
-- 界面上每个操作，最终都在改这棵树。
-- 入口：`http://localhost:5010/cut-player.html`。
+Coolbart-style Cutscene Player (internally 盒子剪辑台 / "Box Cutting Desk") is a browser-based 3D staging, cutting and playback workbench for creators who care about *how a shot is framed and cut*, not only about the final pixels.
 
----
+The whole pipeline stays as text you can read, diff and version with Git:
 
-## 二、先读哪本
-
-四套文档，各有守的范围。**同一件事只在一处说理**。
-
-| 你要回答的问题 | 读哪本 | 谁说了算 |
-|---|---|---|
-| 界面怎么用、字段是什么、CLI 怎么调、宏怎么写 | `CLI手册/`（16 个分册 + 1 份独立全表 `03a`） | 操作面唯一权威 |
-| 为什么这么设计、边界在哪、什么明确不做 | `封装相关事项/`（`30`~`35` 契约，`39` 遗留账） | 设计面唯一权威 |
-| 某段代码在哪个函数、机制怎么串 | `多镜头汇流图-权威手册.md` | 工程索引，不作裁决 |
-| 哪条断言守住了哪个现象 | `盒子剪辑台/判据/manifest.json` | 机器权威 |
-
-`CLI手册/` 的分层：
-
-| 分册 | 讲什么 |
-|---|---|
-| `00`~`11` | 界面怎么用、字段是什么 |
-| `12`~`15` | 文本怎么进、怎么出、走哪条路 |
-| `16` | 怎么跑起来、怎么证明它没坏 |
-
-**历史文档在 `封装相关事项/过期/`。** 六个分档，各带「已归档」标记与现行依据。
-入口：`封装相关事项/过期/00-归档索引.md`。归档件不描述现行系统，不要按它执行。
-
----
-
-## 三、跑起来
-
-```bash
-# 前台（调试用，Ctrl+C 结束）
-cd D:/workbuddy/方块世界tailorrig/盒子剪辑台
-DEPLOY_RUN_PORT=5010 node server.mjs
-
-# 后台常驻
-node start-server-daemon.mjs 5010
+```
+Story  ──►  Storyboard  ──►  Macro language (plain text)  ──►  3D cut player (three.js, in the browser)
+   ▲              ▲                  ▲                               │
+   └──────────────┴──────────────────┴── 6 conversion directions, 2 engines each = 12 paths
 ```
 
-自检（自己拉 server，跑完自杀，不占 5010）：
+- **Input**: a story text, a storyboard, or a reference image (pose detection → motion → macro).
+- **Middle**: the **macro language** — a line-based DSL describing scenes, shots, character actions, subtitles, effects and dependencies. It is the editable contract between the director/editor and the player.
+- **Output**: a playable voxel-style 3D cutscene rendered with three.js, plus the macro text you can hand to Git, a colleague, or an LLM for another revision.
+
+### The macro language
+
+```text
+[场景]
+type=plains
+fog=0.3
+
+[镜头]
+0: cut shot=wide subject=center az=45 dist=8
+
+[人物A]
+0: walk path=-8,15,0;-1,15,0 speed=1.5
+```
+
+Every UI action in the workbench ultimately edits this node tree (8 node types, one node = one shot / one action / one subtitle / one dependency / one effect). Nothing is hidden in a binary project file: `exportMacroLanguage()` is the single serialization exit, so the macro text *is* the project.
+
+## Why this exists
+
+In late 2026, general LLMs such as **GPT‑6.3 Astra** began writing code to drive Blender / Three.js and rendering complete short films from a single prompt — "one prompt in, finished video out". That route is impressive at producing a clip. What it does not give you is a place for a **professional editor or cinematographer to stand**: the shot list is buried in generated code, and the only steering wheel is another prompt.
+
+This project takes the complementary position:
+
+- **The model drafts; the human decides.** Script → storyboard → macro can be drafted by an LLM (or by a deterministic local algorithm), but every intermediate step is a text window a human can read, correct and re-run.
+- **The craft stays explicit.** Shot size, lens, camera azimuth/distance/elevation, the 180° axis, over-the-shoulder coverage, handheld vs. locked-off support, hit-stop timing and cut points are all written in the macro — not averaged away inside a model.
+- **Film references become an executable shot list.** A classic scene can be broken down shot by shot (cut points, framing, action beats) and reproduced as macro lines, so "imitate this film language" ends in an editable timeline instead of a single opaque clip.
+- **Nothing is a black box.** The workbench ships its own acceptance suite (559 registered judgments in `盒子剪辑台/判据/manifest.json`) and a 16-volume operating manual; behaviours are asserted, not assumed.
+
+Put simply: **it is a workbench for the part where a director, editor or cinematographer is still making decisions** — human-in-the-loop shot design, cutting and playback.
+
+## Who it is for
+
+- Directors, editors, storyboard and previz artists who want shot-level control over AI-assisted filmmaking.
+- AI-video creators who want to *edit* a sequence's language, not only re-roll a prompt.
+- Game / machinima makers producing cutscenes in a voxel or stylized block world.
+- Researchers exploring human–AI collaboration in film pre-production and editing.
+
+## What's inside
+
+### Pages
+
+| Path | Page | Purpose |
+|---|---|---|
+| `/` | Home | Story → Storyboard → Macro, three text windows with 12 conversion paths |
+| `/cut-player.html` | Cut player | The main tool: 6+1 panels — sidebar, splice view, 3D viewport, two minimap picture-in-pictures, top-down map, converge (node) graph |
+| `/pose-studio.html` | Pose studio · single image | Image → keypoints → joint angles → macro |
+| `/pose-studio-dual.html` | Pose studio · two images | Start/end images → motion sequence → macro |
+| `/shot-reference.html` | Shot reference | 69-item shot-granularity reference table |
+| `/studio/` | Studio | Voxel building / set production paths |
+
+### Film-language vocabulary carried by the macro
+
+| Dimension | Count | Examples |
+|---|---|---|
+| Shot sizes | 18 | `EXTREME_WIDE`, `MEDIUM`, `CLOSE_UP`, `OVER_SHOULDER`, `OTS_CLOSE`, `HIGH_ANGLE`, `BIRD_EYE`, `POV`, `INSERT` … |
+| Camera rigs / moves | 20 | `dolly_in`, `whip_pan`, `orbit`, `dutch_tilt` … |
+| Framing anchors | 30 | `head`, `chestplate`, `right_hand`, `leftProp`, `rightProp`, `hip` … |
+| Lens presets | 5 | `wide_spatial`, `natural_35mm`, `portrait_compression`, `macro_detail`, `telephoto` |
+| Support | 3 | `locked_off`, `handheld`, `gimbal` |
+| Character actions | 80 | walk / run, `draw_sword`, `sheathe_sword`, `roll_out`, `pant_on_knee`, `talk` … |
+| Scene presets | 12 | `cliff-duel-25`, `rain-duel-40`, `snow-platform-35`, `arena-finale-30` … |
+
+### Two engines, 12 conversion paths
+
+Every conversion between Story / Storyboard / Macro has a **deterministic local algorithm** and an optional **LLM-assisted pipeline**; LLM failures degrade to the local algorithm instead of failing silently. The workbench runs fully offline in local mode — an LLM API key is only needed for the API conversion mode.
+
+### 6+1 panels of the cut player
+
+1. Left sidebar (shot properties, forms)
+2. Right splice view (character tabs + modelling cards, action library, macro text)
+3. Main 3D viewport
+4. Minimap PIP A — live main camera (wheel = time)
+5. Minimap PIP B — third-person orbit (drag = orbit)
+6. Top-down map (edit character dots)
++1. **Converge graph** — the full node graph; two or three characters meeting at the same time and place form a *converge group*, from which a 4-camera over-the-shoulder coverage (F1–F4) can derive.
+
+## Quick start
+
+Requirements: **Node.js ≥ 18** (ESM). No `npm install` — the repo has zero npm dependencies; Three.js r160 and MediaPipe are vendored in `盒子剪辑台/vendor/`.
+
+```bash
+cd 盒子剪辑台
+DEPLOY_RUN_PORT=5010 node server.mjs
+# open http://localhost:5010/          (story → storyboard → macro)
+#      http://localhost:5010/cut-player.html   (3D cut player)
+```
+
+- The server **must be started inside `盒子剪辑台/`** (`ROOT` defaults to `process.cwd()`).
+- `盒子剪辑台/` and `蓝图资产库/` **must stay siblings with these exact names** (the code hard-codes the Chinese directory names).
+- `node server.mjs 5010` does not work — the port comes from the `DEPLOY_RUN_PORT` environment variable.
+- Static fallback only covers `/` and trailing-slash paths: `/studio/` works, `/studio` is 404.
+
+Self-test (starts its own server, does not occupy port 5010):
 
 ```bash
 node 盒子剪辑台/判据/selftest-5010.mjs
 # → === 自检通过：7 页面 / 18 模块 / 3 API / 1 转换链路 ===
 ```
 
-**`node server.mjs 5010` 无效。** 位置参数被忽略，服务落到 5000。
-必须用环境变量 `DEPLOY_RUN_PORT`。
+Optional extras:
 
-依赖、Python 解释器落点、四条验收口径、后端接口一览，全部在
-`CLI手册/16-运行与验证.md`。**换机器前先读它。**
+- **Pose detection (DWPose)**: needs Python with `numpy`, `Pillow`, `onnxruntime`, `cv2` (`盒子剪辑台/requirements.txt`) plus the ONNX weights `dwpose_models/dw-ll_ucoco_384.onnx` (≈128 MB, not tracked in Git). Without them, the two pose endpoints are unavailable; everything else works.
+- **LLM conversion mode**: needs an LLM API key configured through the workbench's model settings page (or its config file, excluded from Git). Local deterministic mode needs nothing.
 
----
-
-## 四、页面地图
-
-| 路径 | 页面 | 是什么 |
-|---|---|---|
-| `/` | 主页面 | 故事 → 分镜 → 宏语言三级界面（12 条转换路径） |
-| `/cut-player.html` | 播放页 | 六方板块 + 多人物泳道 + 汇流图。主工具 |
-| `/studio/` | 影棚 | 体素建筑五条生产路径。**末尾斜杠不能少** |
-| `/pose-studio.html` | 图片识别·单图 | 图片 → 关键点 → 关节角 → 宏语言 |
-| `/pose-studio-dual.html` | 图片识别·双图 | 起止双图 → 动作序列 |
-| `/shot-reference.html` | 镜头参考表 | 69 项镜头颗粒对照 |
-
----
-
-## 五、目录地图
+## Repository layout
 
 ```
-方块世界/
-├── README.md                        ← 本文件（导航，不复述）
-├── CLI手册/                          ← ★ 唯一的操作说明书（16 个分册 + 1 份独立全表 03a）
-├── 封装相关事项/                      ← ★ 设计契约与风险账本
-│   └── 过期/                        ←   历史文档，六分档，带归档索引
-├── 多镜头汇流图-权威手册.md            ← 工程索引（机制、函数、判据口径）
-├── 00-权威认知/                      ← 认知库：对照表 / Node 手册 / 程序文件卡 / 参考实现
-├── 蓝图资产库/                       ← ★ 执行必须。与 盒子剪辑台/ 同级同名
-└── 盒子剪辑台/                       ← ★ 唯一主工具
-    ├── server.mjs                   ← 唯一后端 + 静态服务
-    ├── cli.mjs                      ← CLI 入口
-    ├── cut-player.html              ← 播放页（单文件壳，六方板块全在里面）
-    ├── js/                          ← 引擎 / 转换器 / 动作库 / 知识库
-    ├── studio/                      ← 影棚
-    ├── lib/                         ← cli.mjs 的核心实现
-    ├── docs/cli-contract.json       ← 字段契约。**运行时被加载，不是文档**
-    ├── vendor/                      ← three + MediaPipe
-    ├── dwpose_models/               ← 姿态权重（体积主体，运行时资产）
-    └── 判据/                        ← 判据层。manifest.json 是唯一权威
+Coolbart-style Cutscene Player/
+├── README.md                        ← you are here (English)
+├── README.zh-CN.md                  ← 中文说明
+├── LICENSE                          ← MIT
+├── CLI手册/                          ← the operating manual (16 volumes + one bubble-text table)
+├── 封装相关事项/                      ← design contracts and risk ledger
+├── 多镜头汇流图-权威手册.md            ← engineering index (mechanisms, functions, assertions)
+├── 00-权威认知/                      ← knowledge base (comparison tables, Node manual, file cards)
+├── 蓝图资产库/                       ← execution assets (must sit next to 盒子剪辑台/)
+└── 盒子剪辑台/                       ← the workbench itself
+    ├── server.mjs                   ← single backend + static server
+    ├── cli.mjs                      ← CLI entry (macros, validation, combat align, recipes …)
+    ├── cut-player.html              ← cut player shell (6+1 panels)
+    ├── index.html                   ← story / storyboard / macro page
+    ├── js/                          ← engine, converters, action library, presets
+    ├── studio/                      ← voxel studio
+    ├── lib/                         ← cli.mjs core and headless player
+    ├── docs/                        ← contracts, guides, evidence
+    ├── vendor/                      ← Three.js r160, MediaPipe (vendored)
+    ├── dwpose_models/               ← pose weights (not tracked; bring your own)
+    └── 判据/                         ← acceptance assertions (manifest.json is the registry)
 ```
 
----
+## Documentation
 
-## 六、三条路径约束（改名或挪位即坏）
+The detailed documentation is written in Chinese (the code comments and manuals use it as the primary language). Entry points:
 
-1. **必须在 `盒子剪辑台/` 内启动。** `ROOT` 默认取 `process.cwd()`。
-2. **`盒子剪辑台/` 与 `蓝图资产库/` 必须同级，名字一个字都不能改。** 代码硬编码了中文目录名。
-3. **静态兜底只补 `/` 与 `/` 结尾。** `/studio` 404，`/studio/` 才对。
+- `CLI手册/00-总览.md` — terminology, node tree, 6+1 modules, how to read the manual set.
+- `CLI手册/12-宏语言语法.md` — full macro-language grammar.
+- `CLI手册/16-运行与验证.md` — how to run, depend on, and verify the workbench.
+- `盒子剪辑台/docs/macro-author-guide.html` / `macro-author-guide-en.html` — a guided macro authoring tour.
+- `盒子剪辑台/docs/WP34-电影复刻宏语言与播放态自动协同指导说明-20261227.md` — how to reproduce a film scene shot-by-shot in macro language.
+- `多镜头汇流图-权威手册.md` — where every mechanism lives in code.
 
-三条的源码依据与失效现象：`CLI手册/16-运行与验证.md` §3。
+The UI ships with a Chinese/English toggle (English screenshots are used in this README); set `workbench-ui-lang=en` in `localStorage` or use the language switch in the page.
 
----
+## Status & roadmap
 
-## 七、数字怎么现算
+- **Status**: active personal research project, early public release. The workbench runs, the acceptance suite is green on the current baseline, but APIs, macro grammar details and page layouts may still change.
+- **Near-term**: fill in README screenshots, publish the English documentation index, and continue the human-in-the-loop shot design workflow (film-reference → executable shot list, pose-based motion entry, coverage tools).
+- **Not included**: the DWPose ONNX weights, large sample assets and local scratch folders are kept out of Git (see `.gitignore`).
 
-本文不写死任何会漂的数字。要数字就跑命令。
+## License & credits
 
-```bash
-cd D:/workbuddy/方块世界tailorrig/盒子剪辑台
-
-# 四个核心文件的行数
-grep -ac "" cut-player.html js/cut-player.js js/cinematic.js js/macro-system.js
-
-# 后端端点个数
-grep -o "/api/[a-z0-9/-]*" server.mjs | sort -u | wc -l
-
-# 文档份数（顶层 + 归档）
-node 判据/P-doc-index.mjs
-
-# 判据条数与基线
-node 判据/run.mjs --list | tail -3
-```
-
----
-
-## 八、纪律
-
-1. **端口固定 5010。** 5011 / 5012 只在验证时临时用，用完即停。
-2. **判据是唯一权威。** 红了不许改判据迁就；`判据/manifest.json` 是登记处。
-3. **`docs/cli-contract.json` 是字段契约的唯一事实源。** 改字段先改契约，再改 `js/cam-param-guard.js` 的守卫表。
-4. **只在 `js/converters/` 里加转换路径。** 不要在 HTML 里写分支。
-5. **改六方或汇流相关代码前**，先读 `00-权威认知/08-工作台层次总图.md` 的 L3/L5，再读对应分册。
-6. **过程产物不进仓库。** 备份、一次性脚本、生成物、实证截图一律落仓库外的 `D:/workbuddy/_方块世界-过程归集/`。
-   判据目录只放「可执行断言 + 它读的基准」。
-7. **改文档前先备份。** 备份走绝对路径。
+- Code and documentation: **MIT** (see [LICENSE](LICENSE)).
+- Vendored third-party: [Three.js r160](https://threejs.org/) (MIT), MediaPipe (Apache-2.0) — see `盒子剪辑台/vendor/README.md`.
+- DWPose weights are not distributed in this repository; obtain them under their own license if you enable pose detection.
