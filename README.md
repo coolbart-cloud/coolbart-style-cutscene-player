@@ -4,7 +4,19 @@
 
 [简体中文](README.zh-CN.md) · [License: MIT](LICENSE)
 
-<!-- SCREENSHOTS -->
+## Screenshots
+
+**Story → Storyboard → Macro** — the three-stage text workspace (`/`): write a story, convert it to a storyboard and then to macro language, or go backwards; each step stays editable text.
+
+![Story, storyboard and macro workspace](docs/readme/01-story-storyboard-macro.png)
+
+**Cut player** — the 3D cut player playing the built-in two-person shot/reverse-shot demo: the 3D viewport, camera tools on the left, the action library on the right, the timeline with A/B dialogue tracks and a converge group at the bottom, and live subtitles.
+
+![Cut player playing the built-in shot/reverse demo](docs/readme/02-cut-player.png)
+
+**Scene minimap** — edit character blocking on the top-down map: drag dots, set facing rings, place the camera, while two picture-in-picture views (live main camera and third-person orbit) follow along.
+
+![Scene minimap editor](docs/readme/03-scene-minimap.png)
 
 ## What is this?
 
