@@ -1,0 +1,77 @@
+{
+  "schema": "voxel.project/v1",
+  "version": 1,
+  "name": "方块世界剪辑工程",
+  "createdAt": "2026-12-19T06:14:29.884Z",
+  "macroText": "[场景]\ntype=plains\ntime=day\n\n[镜头]\n4: group group=A,B,C subjects=A,B,C radius=12 dur=4\n4: group group=A,B side=left radius=12 dur=1.3333333333333333 convergeId=cmxu0lyrt_3byxe\n4: cut shot=MEDIUM subject=A az=-1.57 dur=1.33 anchor=upper copyOf=nmxu0lyrt_0e0hk lane=1 recipe=three_way convergeId=cmxu0lyrt_3byxe fx=0.15 fov=39.6\n4.33: cut shot=MEDIUM subject=B az=1.57 dur=1 anchor=upper copyOf=nmxu0lyrt_1hqla lane=2 recipe=three_way convergeId=cmxu0lyrt_3byxe fx=-0.15 fov=39.6\n4.67: cut shot=CLOSE_UP subject=A az=-1.57 dur=0.66 anchor=upper copyOf=nmxu0lyrt_0e0hk lane=3 recipe=three_way convergeId=cmxu0lyrt_3byxe fx=0.25 fov=57.62\n5: cut shot=CLOSE_UP subject=B az=1.57 dur=0.33 anchor=upper copyOf=nmxu0lyrt_1hqla lane=4 recipe=three_way convergeId=cmxu0lyrt_3byxe fx=-0.25 fov=57.62\n5.33: cut shot=MEDIUM subject=B az=-1.57 dur=1.34 anchor=upper copyOf=nmxu0lyrt_1hqla lane=1 recipe=three_way convergeId=cmxu0lyrt_3byxe fx=0.15 fov=39.6\n5.333333333333333: group group=B,C side=left radius=12 dur=1.3333333333333333 convergeId=cmxu0lyrt_3byxe\n5.67: cut shot=MEDIUM subject=C az=1.57 dur=1 anchor=upper copyOf=nmxu0lyrt_2ogbh lane=2 recipe=three_way convergeId=cmxu0lyrt_3byxe fx=-0.15 fov=39.6\n6: cut shot=CLOSE_UP subject=B az=-1.57 dur=0.67 anchor=upper copyOf=nmxu0lyrt_1hqla lane=3 recipe=three_way convergeId=cmxu0lyrt_3byxe fx=0.25 fov=57.62\n6.33: cut shot=CLOSE_UP subject=C az=1.57 dur=0.34 anchor=upper copyOf=nmxu0lyrt_2ogbh lane=4 recipe=three_way convergeId=cmxu0lyrt_3byxe fx=-0.25 fov=57.62\n6.666666666666666: group group=C,A side=left radius=12 dur=1.3333333333333333 convergeId=cmxu0lyrt_3byxe\n6.67: cut shot=MEDIUM subject=C az=1.57 dur=1.33 anchor=upper copyOf=nmxu0lyrt_2ogbh lane=1 recipe=three_way convergeId=cmxu0lyrt_3byxe fx=0.15 fov=39.6\n7: cut shot=MEDIUM subject=A az=-1.57 dur=1 anchor=upper copyOf=nmxu0lyrt_0e0hk lane=2 recipe=three_way convergeId=cmxu0lyrt_3byxe fx=-0.15 fov=39.6\n7.33: cut shot=CLOSE_UP subject=C az=1.57 dur=0.67 anchor=upper copyOf=nmxu0lyrt_2ogbh lane=3 recipe=three_way convergeId=cmxu0lyrt_3byxe fx=0.25 fov=57.62\n7.67: cut shot=CLOSE_UP subject=A az=-1.57 dur=0.33 anchor=upper copyOf=nmxu0lyrt_0e0hk lane=4 recipe=three_way convergeId=cmxu0lyrt_3byxe fx=-0.25 fov=57.62\n\n[人物A]\nskin=hero pos=-4,0,0\n4: face nid=nmxu0lyrt_0e0hk dur=4 target=B\n\n[人物B]\nskin=villager pos=0,0,0\n4: reaction nid=nmxu0lyrt_1hqla dur=4\n\n[人物C]\nskin=wizard pos=4,0,0\n4: talk nid=nmxu0lyrt_2ogbh dur=4\n",
+  "format": {
+    "schema": "voxel.format/v1",
+    "filmAspect": 1.45,
+    "exchangeFps": 30,
+    "pixelAspectH": 1,
+    "pixelAspectV": 1,
+    "timeOrigin": 0,
+    "exportWidth": null,
+    "exportHeight": null
+  },
+  "state": {
+    "speakerMaps": {
+      "schema": "voxel.w8-speaker-map/v1",
+      "global": {},
+      "byConvergence": {
+        "*": {}
+      }
+    }
+  },
+  "sidecar": {
+    "schema": "voxel.project-sidecar/v1",
+    "version": 1,
+    "nodes": [],
+    "cameraNodes": [
+      {
+        "id": "cmxu0uvhe_1j9w4",
+        "fp": {
+          "convergeId": "cmxu0lyrt_3byxe",
+          "group": "A,B",
+          "lane": null,
+          "over": null,
+          "recipe": null,
+          "subject": null,
+          "time": 4,
+          "type": "group"
+        },
+        "seqStepKey": "seq:cmxu0lyrt_3byxe:0:A-B"
+      },
+      {
+        "id": "cmxu0uvhe_7u6xf",
+        "fp": {
+          "convergeId": "cmxu0lyrt_3byxe",
+          "group": "B,C",
+          "lane": null,
+          "over": null,
+          "recipe": null,
+          "subject": null,
+          "time": 5.333,
+          "type": "group"
+        },
+        "seqStepKey": "seq:cmxu0lyrt_3byxe:1:B-C"
+      },
+      {
+        "id": "cmxu0uvhe_bmher",
+        "fp": {
+          "convergeId": "cmxu0lyrt_3byxe",
+          "group": "C,A",
+          "lane": null,
+          "over": null,
+          "recipe": null,
+          "subject": null,
+          "time": 6.667,
+          "type": "group"
+        },
+        "seqStepKey": "seq:cmxu0lyrt_3byxe:2:C-A"
+      }
+    ],
+    "captions": []
+  },
+  "artifacts": {}
+}

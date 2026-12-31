@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-22",
+  "round": "wp06-e5-e6-e8",
+  "url": "http://127.0.0.1:5010/cut-player.html",
+  "nodeId": "n1797899124705abah",
+  "edgeId": "w10-edge:n1797899124705abah:n1797898956447rski",
+  "E5": {
+    "baseline": {"time": 0, "duration": 5, "attackContactAt": 3.2, "defenseContactAt": 2.0, "uiDrift": "1.20"},
+    "duration2Transaction": {
+      "previewCount": 1,
+      "commit": "timeline-edit-committed",
+      "time": 0,
+      "duration": 2,
+      "attackContactAt": 1.28,
+      "defenseContactAt": 2.0,
+      "derivedDrift": -0.72,
+      "uiDrift": "-0.72",
+      "envelopeAt1_28": 1,
+      "offsetAtA": {"x": 1.4, "z": 0, "edges": ["w10-edge:n1797899124705abah:n1797898956447rski"]}
+    },
+    "timePlus1Transaction": {
+      "time": 1,
+      "duration": 2,
+      "attackContactAt": 2.28,
+      "defenseContactAt": 2.0,
+      "derivedDrift": 0.28,
+      "uiDrift": "0.28"
+    },
+    "undoTime": {"time": 0, "duration": 2, "attackContactAt": 1.28, "uiDrift": "-0.72", "undoStatus": "undone"},
+    "undoDuration": {"time": 0, "duration": 5, "attackContactAt": 3.2, "uiDrift": "1.20", "undoStatus": "undone"},
+    "verdict": "攻击侧派生/包络/偏移/平移/撤销 PASS；工单字面要求的改时长后攻防 drift=0 未发生，因为防守节点未被自动移动。该行为与 W10『漂移只警告、不擅自移动节点』一致；若要 drift=0 需另走显式对齐接触帧命令。"
+  },
+  "E6": {
+    "policy": {"mode": "fill", "rate": 1, "hitstopSeconds": 0.1, "tail": "hold-last"},
+    "derived": {"contactAt": 3.2, "freezeStart": 3.2, "freezeEnd": 3.3000000000000003},
+    "envelope": [
+      {"t": 3.2, "v": 1},
+      {"t": 3.25, "v": 1},
+      {"t": 3.3, "v": 1},
+      {"t": 3.75, "v": 0},
+      {"t": 5, "v": 0}
+    ],
+    "bake": {"ok": true, "curveKeyCount": 30, "sampleKeys": ["3.2:1.4", "3.217:1.4", "3.25:1.4", "3.283:1.4", "3.3:1.4"]},
+    "bakeCurrentAtDuration5": true,
+    "afterDuration2": {"attackContactAt": 1.28, "bakeCurrent": false},
+    "verdict": "PASS"
+  },
+  "E8": {
+    "uiSelectLabel": "自然时长·定格",
+    "savedFile": "C:\\Users\\zbrush\\Downloads\\voxel-project-20261222095605.voxel.json",
+    "savedBytes": 13200,
+    "savedFileContains": "\"mode\": \"hold-tail\"",
+    "reopen": {
+      "duration": 5,
+      "time": 0,
+      "playback": {"mode": "hold-tail", "rate": 1, "hitstopSeconds": 0.1, "tail": "hold-last"},
+      "macroLength": 445,
+      "macroFnv1a32": "12a8d672",
+      "macroHasPlaybackText": false
+    },
+    "verdict": "保存→刷新→重新上传 PASS；页面 undo/redo 时间事务在 E5 已实测，playback 命令 undo/redo 由 P-w11-edit-persist 覆盖。"
+  },
+  "cleanup": "E5/E6 内存变更通过撤销/刷新清除；E8 保存文件为用户下载目录新增产物，未覆盖原始工程。"
+}

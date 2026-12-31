@@ -1,0 +1,21 @@
+{
+  "actionName": "nod",
+  "actionType": "nod",
+  "kind": "尾帧",
+  "seq": 1,
+  "nodeId": "n019",
+  "scriptChunkId": "n019",
+  "characterId": "B",
+  "playbackTime": 1.5,
+  "capturedAt": "2026-11-08T12:08:51.732Z",
+  "duration": 1.5,
+  "coverage": {
+    "camLane": "自由",
+    "charLane": "人物B"
+  },
+  "sourcePage": "cut-player-batch",
+  "labelOriginal": "nod",
+  "autoReverse": "ok",
+  "subjectKind": "action",
+  "copyId": ""
+}

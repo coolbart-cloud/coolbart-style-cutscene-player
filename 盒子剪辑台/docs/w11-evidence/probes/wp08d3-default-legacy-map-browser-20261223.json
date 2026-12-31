@@ -1,0 +1,134 @@
+{
+  "id": "wp08d3-default-legacy-map-browser",
+  "date": "2026-12-23",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5010/cut-player.html",
+    "query": "?wp08d3browser=20261223a",
+    "buildText": "v162-wave5-ui-dongtong",
+    "browser": "built-in browser (bib)",
+    "controlPath": "real #macroEditor input + #macroApplyBtn click; real #stopBtn/#playBtn/#pauseBtn clicks; page main-world state via injected <script> + dataset readback"
+  },
+  "isolatedMacro": "[场景]\ntype=plains\ntime=day\n\n[镜头]\n\n[人物A]\nskin=hero pos=-3,0,0\n0: ground_skimmer nid=n1797899124705abah dur=5 target=C pos=-3,16,0\n\n[人物C]\nskin=wizard pos=3,0,0\n",
+  "applyStatus": "已应用 · 时间线已重建",
+  "defaultLegacyRun": {
+    "explicitNodePlayback": null,
+    "beforePause": {
+      "timelineCurrentTime": 1.7385999999940367,
+      "isPlaying": true,
+      "isPaused": false,
+      "timelinePlaying": true,
+      "state": "ground_skimmer",
+      "actElapsed": 1.7385999999940367,
+      "actDuration": 5,
+      "finishFired": false,
+      "hasMap": true,
+      "map": {
+        "ok": true,
+        "mode": "legacy",
+        "windowDuration": 5,
+        "clipDuration": 2,
+        "contactWindow": 3.15,
+        "freezeWindow": {
+          "start": 3.15,
+          "end": 3.3
+        },
+        "hitstopSeconds": 0.06
+      },
+      "playbackPolicy": null,
+      "position": {
+        "x": -3,
+        "y": 16,
+        "z": 0
+      }
+    },
+    "pausePlus350Ms": {
+      "timelineCurrentTime": 1.7719999999999971,
+      "isPlaying": true,
+      "isPaused": true,
+      "timelinePlaying": false,
+      "state": "ground_skimmer",
+      "actElapsed": 1.7719999999999971,
+      "actDuration": 5,
+      "finishFired": false,
+      "hasMap": true,
+      "map": {
+        "ok": true,
+        "mode": "legacy",
+        "windowDuration": 5,
+        "clipDuration": 2,
+        "contactWindow": 3.15,
+        "freezeWindow": {
+          "start": 3.15,
+          "end": 3.3
+        },
+        "hitstopSeconds": 0.06
+      },
+      "playbackPolicy": null,
+      "position": {
+        "x": -3,
+        "y": 16,
+        "z": 0
+      }
+    },
+    "pausePlus1050Ms": {
+      "timelineCurrentTime": 1.7719999999999971,
+      "isPlaying": true,
+      "isPaused": true,
+      "timelinePlaying": false,
+      "state": "ground_skimmer",
+      "actElapsed": 1.7719999999999971,
+      "actDuration": 5,
+      "finishFired": false,
+      "hasMap": true,
+      "map": {
+        "ok": true,
+        "mode": "legacy",
+        "windowDuration": 5,
+        "clipDuration": 2,
+        "contactWindow": 3.15,
+        "freezeWindow": {
+          "start": 3.15,
+          "end": 3.3
+        },
+        "hitstopSeconds": 0.06
+      },
+      "playbackPolicy": null,
+      "position": {
+        "x": -3,
+        "y": 16,
+        "z": 0
+      }
+    },
+    "jointFrozenCheck": {
+      "pauseNow": {
+        "currentTime": 1.7719999999999971,
+        "actElapsed": 1.7719999999999971,
+        "position": {
+          "x": -3,
+          "y": 16,
+          "z": 0
+        },
+        "rightArmPivotRotationX": -0.35583888727905033,
+        "mapMode": "legacy"
+      },
+      "pausePlus700Ms": {
+        "currentTime": 1.7719999999999971,
+        "actElapsed": 1.7719999999999971,
+        "position": {
+          "x": -3,
+          "y": 16,
+          "z": 0
+        },
+        "rightArmPivotRotationX": -0.35583888727905033,
+        "mapMode": "legacy"
+      }
+    }
+  },
+  "conclusion": [
+    "WP08-D3 后，无显式 node.playback 的 generic ground_skimmer 节点在真实播放时也挂载 playback-time-map 编译结果。",
+    "运行时 playbackPolicy 为 null：缺省策略只在内核编译参数中归一为 legacy，不向工程 sidecar 写入伪造策略。",
+    "legacy map 的接触窗为 3.15s；C=2s、H4 hitstop=0.06s 按 legacy 归一化冻结，freezeWindow 为 3.15..3.30s。",
+    "真实暂停按钮后 timelinePlaying=false；700ms 后 currentTime、actElapsed、root position 与 rightArmPivot.rotation.x 完全不变。",
+    "本证据只覆盖干净同轨 ground_skimmer solo；多动作同轨、seek 后重建和更多角色动作仍由 Node 判据与既有 WP06/WP08 证据共同覆盖。"
+  ]
+}

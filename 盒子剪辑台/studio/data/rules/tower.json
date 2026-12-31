@@ -1,0 +1,445 @@
+{
+  "version": "1.0",
+  "type": "tower",
+  "description": "Box-Split Grammars 塔楼建筑规则表：多层收缩塔身 + 尖顶 + 每层有窗",
+  "maxDepth": 20,
+  "terminals": [
+    "wall",
+    "floor",
+    "ceiling",
+    "door",
+    "window",
+    "stairs",
+    "roof_flat",
+    "roof_gabled",
+    "roof_hip",
+    "pillar",
+    "fill",
+    "air",
+    "roof_gable_advanced",
+    "roof_hip_advanced",
+    "roof_flat_advanced",
+    "roof_pyramid_advanced",
+    "roof_tower_advanced"
+  ],
+  "rules": {
+    "tower": [
+      {
+        "name": "高塔：基座+塔身+尖顶三层",
+        "constraint": { "dy>=10": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [2, -1, 3],
+        "children": ["foundation", "tower_body", "spire"]
+      },
+      {
+        "name": "中塔：基座+塔身+短尖顶",
+        "constraint": {
+          "all": [{ "dy>=6": true }, { "dy<10": true }]
+        },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 2],
+        "children": ["foundation", "tower_body", "spire"]
+      },
+      {
+        "name": "矮塔：基座+塔身平顶",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["foundation", "tower_body"]
+      }
+    ],
+    "foundation": [
+      {
+        "name": "圆石基座",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 18
+      },
+      {
+        "name": "石头基座变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.4,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 3
+      }
+    ],
+    "tower_body": [
+      {
+        "name": "三层塔身等分repeat",
+        "constraint": { "dy>=9": true },
+        "weight": 0.5,
+        "action": "repeat",
+        "axis": "y",
+        "count": 3,
+        "child": "tower_floor"
+      },
+      {
+        "name": "三层塔身split",
+        "constraint": { "dy>=9": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1, -1, -1],
+        "children": ["tower_floor", "tower_floor", "tower_floor"]
+      },
+      {
+        "name": "两层塔身",
+        "constraint": {
+          "all": [{ "dy>=6": true }, { "dy<9": true }]
+        },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1, -1],
+        "children": ["tower_floor", "tower_floor"]
+      },
+      {
+        "name": "单层塔身",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "tower_floor"
+      }
+    ],
+    "tower_floor": [
+      {
+        "name": "楼层：楼板+内部空间",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["floor_slab", "floor_interior"]
+      },
+      {
+        "name": "带外墙收缩的楼层",
+        "constraint": { "dx>=6": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["west_wall", "floor_core", "east_wall"]
+      }
+    ],
+    "floor_core": [
+      {
+        "name": "核心沿z切出南北墙",
+        "constraint": { "dz>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -1, 1],
+        "children": ["north_wall", "interior_air", "south_wall"]
+      },
+      {
+        "name": "小核心直接空气",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "terminal",
+        "terminal": "air"
+      },
+      {
+        "name": "核心区作为房间(家具支持)",
+        "constraint": { "dy>=2": true },
+        "weight": 1.5,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1],
+        "children": ["room"]
+      }
+    ],
+    "floor_slab": [
+      {
+        "name": "石楼板",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 3
+      },
+      {
+        "name": "石砖楼板变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 19
+      }
+    ],
+    "floor_interior": [
+      {
+        "name": "沿x切出东西墙",
+        "constraint": { "dx>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["west_wall", "interior", "east_wall"]
+      },
+      {
+        "name": "窄面实心墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 18
+      },
+      {
+        "name": "楼层内部作为房间(家具支持)",
+        "constraint": { "dy>=2": true },
+        "weight": 2.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1],
+        "children": ["room"]
+      }
+    ],
+    "interior": [
+      {
+        "name": "沿z切出南北墙和房间",
+        "constraint": { "dz>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -1, 1],
+        "children": ["north_wall", "room_air", "south_wall"]
+      },
+      {
+        "name": "小空间直接空气",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "terminal",
+        "terminal": "air"
+      }
+    ],
+    "room_air": [
+      {
+        "name": "塔楼房间空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      },
+      {
+        "name": "房间带照明变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.2,
+        "action": "terminal",
+        "terminal": "air",
+        "params": { "lit": true }
+      }
+    ],
+    "interior_air": [
+      {
+        "name": "收缩层内部空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      },
+      {
+        "name": "收缩层内部带照明",
+        "constraint": { "ELSE": true },
+        "weight": 0.2,
+        "action": "terminal",
+        "terminal": "air",
+        "params": { "lit": true }
+      },
+      {
+        "name": "收缩层内部作为房间(家具支持)",
+        "constraint": { "ELSE": true },
+        "weight": 2.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1],
+        "children": ["room"]
+      }
+    ],
+    "west_wall": [
+      {
+        "name": "西墙开窗",
+        "constraint": { "dz>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, 2, 1],
+        "children": ["wall_pier", "window", "wall_pier"]
+      },
+      {
+        "name": "西墙实墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 18
+      }
+    ],
+    "east_wall": [
+      {
+        "name": "东墙开窗",
+        "constraint": { "dz>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, 2, 1],
+        "children": ["wall_pier", "window", "wall_pier"]
+      },
+      {
+        "name": "东墙实墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 18
+      }
+    ],
+    "north_wall": [
+      {
+        "name": "北墙开窗",
+        "constraint": { "dx>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, 2, 1],
+        "children": ["wall_pier", "window", "wall_pier"]
+      },
+      {
+        "name": "北墙实墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 18
+      }
+    ],
+    "south_wall": [
+      {
+        "name": "南墙开窗",
+        "constraint": { "dx>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, 2, 1],
+        "children": ["wall_pier", "window", "wall_pier"]
+      },
+      {
+        "name": "南墙实墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 18
+      }
+    ],
+    "wall_pier": [
+      {
+        "name": "圆石墙垛",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 18
+      },
+      {
+        "name": "石砖墙垛变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "window": [
+      {
+        "name": "塔楼窗户",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "window"
+      },
+      {
+        "name": "塔楼窗变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.2,
+        "action": "terminal",
+        "terminal": "window",
+        "params": { "lit": true }
+      }
+    ],
+    "spire": [
+      {
+        "name": "双坡尖顶",
+        "constraint": { "dy>=2": true },
+        "weight": 0.5,
+        "action": "terminal",
+        "terminal": "roof_gabled"
+      },
+      {
+        "name": "四坡尖顶",
+        "constraint": {
+          "all": [{ "dy>=2": true }, { "dx>=4": true }, { "dz>=4": true }]
+        },
+        "weight": 0.5,
+        "action": "terminal",
+        "terminal": "roof_hip"
+      },
+      {
+        "name": "平顶塔楼",
+        "constraint": { "ELSE": true },
+        "weight": 0.2,
+        "action": "terminal",
+        "terminal": "roof_flat"
+      },
+      {
+        "name": "塔楼尖顶(advanced)",
+        "constraint": { "dy>=2": true },
+        "weight": 3.0,
+        "action": "terminal",
+        "terminal": "roof_tower_advanced"
+      },
+      {
+        "name": "金字塔尖顶(advanced)",
+        "constraint": { "dy>=2": true },
+        "weight": 2.0,
+        "action": "terminal",
+        "terminal": "roof_pyramid_advanced"
+      },
+      {
+        "name": "双坡尖顶(advanced)",
+        "constraint": { "dy>=2": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "roof_gable_advanced"
+      }
+    ],
+    "room": [
+      {
+        "name": "房间楼板加空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["floor_slab", "room_void"]
+      }
+    ],
+    "room_void": [
+      {
+        "name": "房间内部空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+【动作】人物：英雄[A] lean_forward[lean_forward]（强度1.2/持续2秒） ▲001 ●001 ■
+【台词】：「Mark.……Mark？」

@@ -1,0 +1,19 @@
+[场景]
+type=plains
+time=day
+duration=20
+
+[镜头]
+4: group group=A,B subjects=A,B dur=12 convergeId=g1 cid=c1798180419811htll
+4: cut shot=OTS_CLOSE subject=A dur=12 anchor=upper copyOf=n1798180419810dowe lane=1 convergeId=g1 cid=c1798190000445e802
+
+[人物A]
+skin=A pos=-3,0,0
+2: walk nid=nmy2rwcarm4ng path=-3,0,0;0.5,0,0 speed=2 dur=1.75 face_end=1.5708
+4: thrust_step nid=n1798180419810dowe dur=5.2 target=B pos=0.5,0,0
+
+[人物B]
+skin=B pos=3,0,0
+
+[字幕]
+4: A "长台词" dur=5.2 sid=s1

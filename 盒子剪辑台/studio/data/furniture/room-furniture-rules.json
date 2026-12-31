@@ -1,0 +1,93 @@
+{
+  "version": "1.0",
+  "rooms": {
+    "living_room": {
+      "name": "客厅",
+      "furniture": [
+        {"id": "sofa", "count": 1, "placement": "wall", "priority": "high"},
+        {"id": "coffee_table", "count": 1, "placement": "center", "priority": "high"},
+        {"id": "tv_stand", "count": 1, "placement": "wall_opposite", "priority": "high"},
+        {"id": "bookshelf", "count": 2, "placement": "wall", "priority": "medium"},
+        {"id": "rug", "count": 1, "placement": "center", "priority": "low"},
+        {"id": "lamp", "count": 2, "placement": "corner", "priority": "low"},
+        {"id": "fireplace", "count": 1, "placement": "wall", "priority": "medium", "min_size": {"w": 5, "d": 5}, "requires": "chimney"}
+      ]
+    },
+    "kitchen": {
+      "name": "厨房",
+      "furniture": [
+        {"id": "kitchen_counter", "count": 2, "placement": "wall", "priority": "high"},
+        {"id": "chest", "count": 2, "placement": "wall", "priority": "medium"},
+        {"id": "table", "count": 1, "placement": "center", "priority": "low"},
+        {"id": "chair", "count": 2, "placement": "center", "priority": "low"}
+      ]
+    },
+    "dining_room": {
+      "name": "餐厅",
+      "furniture": [
+        {"id": "dining_table", "count": 1, "placement": "center", "priority": "high"},
+        {"id": "chair", "count": 4, "placement": "center", "priority": "high"},
+        {"id": "chandelier", "count": 1, "placement": "center", "priority": "medium"},
+        {"id": "rug", "count": 1, "placement": "center", "priority": "low"}
+      ]
+    },
+    "bedroom": {
+      "name": "卧室",
+      "furniture": [
+        {"id": "bed", "count": 1, "placement": "corner", "priority": "high"},
+        {"id": "nightstand", "count": 2, "placement": "wall", "priority": "medium"},
+        {"id": "wardrobe", "count": 1, "placement": "wall", "priority": "medium"},
+        {"id": "lamp", "count": 2, "placement": "corner", "priority": "low"},
+        {"id": "rug", "count": 1, "placement": "center", "priority": "low"}
+      ]
+    },
+    "bathroom": {
+      "name": "浴室",
+      "furniture": [
+        {"id": "toilet", "count": 1, "placement": "corner", "priority": "high"},
+        {"id": "sink", "count": 1, "placement": "wall", "priority": "high"},
+        {"id": "bathtub", "count": 1, "placement": "wall", "priority": "medium", "min_size": {"w": 3, "d": 3}}
+      ]
+    },
+    "hallway": {
+      "name": "走廊",
+      "furniture": [
+        {"id": "lamp", "count": 1, "placement": "wall", "priority": "medium"},
+        {"id": "rug", "count": 1, "placement": "center", "priority": "low"}
+      ]
+    },
+    "study": {
+      "name": "书房",
+      "furniture": [
+        {"id": "desk", "count": 1, "placement": "wall", "priority": "high"},
+        {"id": "chair_desk", "count": 1, "placement": "center", "priority": "high"},
+        {"id": "bookshelf", "count": 3, "placement": "wall", "priority": "high"},
+        {"id": "lamp", "count": 1, "placement": "corner", "priority": "medium"}
+      ]
+    },
+    "storage": {
+      "name": "储藏室",
+      "furniture": [
+        {"id": "chest", "count": 4, "placement": "wall", "priority": "high"},
+        {"id": "wardrobe", "count": 1, "placement": "wall", "priority": "medium"}
+      ]
+    },
+    "great_hall": {
+      "name": "大厅",
+      "furniture": [
+        {"id": "dining_table", "count": 1, "placement": "center", "priority": "high"},
+        {"id": "chair", "count": 6, "placement": "center", "priority": "high"},
+        {"id": "chandelier", "count": 2, "placement": "center", "priority": "medium"},
+        {"id": "rug", "count": 1, "placement": "center", "priority": "low"}
+      ]
+    },
+    "throne_room": {
+      "name": "王座室",
+      "furniture": [
+        {"id": "chair", "count": 1, "placement": "center", "priority": "high"},
+        {"id": "chandelier", "count": 1, "placement": "center", "priority": "medium"},
+        {"id": "rug", "count": 1, "placement": "center", "priority": "low"}
+      ]
+    }
+  }
+}

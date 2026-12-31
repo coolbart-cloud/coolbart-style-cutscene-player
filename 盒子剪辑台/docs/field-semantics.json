@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "source": "07-Node手册 01-63篇(含63-lane补写篇) + cam-param-guard.js 白名单 + 01-对照表 node字段×12算法",
+  "generatedAt": "2026-10-30",
+  "notes": "semantic 为主动语态短句；values 带单位；required_with 列出该字段有执行层消费者的节点类型（来自 cam-param-guard.js 表E TYPE_DEAD_LISTS 反推活键集）。act 段对应 07-Node手册 动作侧行1-26；派生/内部/拒绝表死字段在 values 中标注「拒绝表禁写」，引擎专属无消费字段（poseKeyframes/poseMoves/previewStart/previewEnd/transitionEasing/characterId）不补语义，清单见 rejectedDerivedKeys。",
+  "shot": {
+    "time": {
+      "semantic": "镜头节点起始时间",
+      "values": "非负浮点秒，缺省0；time+duration 不得超过尾帧",
+      "required_with": ["cut", "shot", "move", "follow", "orbit", "rig", "group", "converge"]
+    },
+    "type": {
+      "semantic": "镜头节点类型标识符",
+      "values": "枚举8种：move/follow/orbit/shot/cut/rig/group/converge",
+      "required_with": ["cut", "shot", "move", "follow", "orbit", "rig", "group", "converge"]
+    },
+    "shotType": {
+      "semantic": "景别规范键，决定默认距离与高度",
+      "values": "15枚举：EXTREME_WIDE/WIDE/MEDIUM_WIDE/MEDIUM/MEDIUM_CLOSE_UP/CLOSE_UP/EXTREME_CLOSE_UP/OVER_SHOULDER/LOW_ANGLE/HIGH_ANGLE/BIRD_EYE/POV/MACRO/PROFILE/INSERT；缺省MEDIUM",
+      "required_with": ["cut", "shot"]
+    },
+    "subject": {
+      "semantic": "cut/shot/rig 唯一主体键",
+      "values": "角色id字符串(A/B/C)或 group；缺省center",
+      "required_with": ["cut", "shot", "rig"]
+    },
+    "center": {
+      "semantic": "orbit 镜头环绕中心世界坐标",
+      "values": "[x,y,z] 浮点世界坐标；缺省 cam.to 再兜底 [0,15,0]",
+      "required_with": ["orbit"]
+    },
+    "height": {
+      "semantic": "orbit 相机绝对世界Y坐标",
+      "values": "浮点格数，绝对Y非相对；编译缺省20，执行缺省15；0合法贴地",
+      "required_with": ["orbit"]
+    },
+    "radius": {
+      "semantic": "orbit 环绕半径或汇流判定半径",
+      "values": "浮点格数；orbit缺省20，converge缺省8；0合法贴环心",
+      "required_with": ["orbit", "group", "converge"]
+    },
+    "startAngle": {
+      "semantic": "orbit 环绕起点方位角",
+      "values": "浮点弧度，缺省0；宏键名为 angle= 非 startAngle=",
+      "required_with": ["orbit"]
+    },
+    "view": {
+      "semantic": "垂直视角三值键，换算高度偏置",
+      "values": "枚举3值：low(仰视)/high(俯视)/level(平视)；缺省level偏移0",
+      "required_with": ["cut", "shot"]
+    },
+    "over": {
+      "semantic": "过肩对象角色id",
+      "values": "角色id字符串(A/B/C)；仅OVER_SHOULDER景别生效",
+      "required_with": ["cut", "shot"]
+    },
+    "anchor": {
+      "semantic": "部位锚点id，把取景/运镜中心绑到指定关节（不写=整身中心）；orbit/move 必须同时写 subject=具体角色，缺主语执行层忽略锚点",
+      "values": "30枚举：full/upper/lower/head/neck/shoulder/left_hand/right_hand/left_arm/right_arm/left_leg/right_leg/hip/hands/feet/leftBigToe/rightBigToe/leftIndexTip/rightIndexTip/chestplate/belt/leftSleeve/rightSleeve/skirtFront/skirtBack/skirtLeft/skirtRight/cape/leftProp/rightProp；建议只写在特写族（close_up/extreme_close）与 rig/move/orbit/follow 上",
+      "required_with": ["cut", "shot", "rig", "follow", "orbit", "move", "converge", "group"]
+    },
+    "anchorEnd": {
+      "semantic": "同一静态 cut/shot 内 lookAt 迁移终点锚点；仅用于明确的镜内视线或对准部位变化，不表示机位移动，也不用于多人反打/同刻多机覆盖",
+      "values": "与 anchor 相同的30枚举；分镜 IR 字段为 anchorEnd，自由文本/宏键为 anchor_end=；缺省不输出，follow/rig/orbit/move 的动态终点语义不在本字段承诺范围",
+      "macroKey": "anchor_end",
+      "apiAliases": ["anchor_end"],
+      "required_with": ["cut", "shot"]
+    },
+    "lens": {
+      "semantic": "焦段质感键，换算FOV度数",
+      "values": "5枚举：wide_spatial(78°)/natural_35mm(55°)/portrait_compression(34°)/macro_detail(22°)/telephoto(28°)；缺省55°",
+      "required_with": ["cut", "shot", "move", "follow", "orbit", "rig", "group", "converge"]
+    },
+    "support": {
+      "semantic": "拍摄器械抖动质感键",
+      "values": "3枚举：locked_off(静止)/handheld(手持0.18,6)/gimbal(稳定器0.03,3)",
+      "required_with": ["cut", "shot", "move", "follow", "orbit", "rig", "group", "converge"]
+    },
+    "relation": {
+      "semantic": "摄影机调度策略键",
+      "values": "6枚举：follows(跟随)/leads(引导)/discovers(发现)/holds(守候)/observes(旁观)/blocks(遮挡)",
+      "required_with": ["cut", "shot"]
+    },
+    "rig": {
+      "semantic": "函数镜头id，声明运镜轨迹",
+      "values": "20枚举：arc/spiral_up/pan_left/pan_right/whip_pan/tilt_up/tilt_down/dolly_in/dolly_out/pedestal_up/pedestal_down/crane_up/truck_left/truck_right/reveal/zoom_in/zoom_out/rack_focus/dolly_zoom/dutch_tilt",
+      "required_with": ["rig", "cut", "shot"]
+    },
+    "rigParams": {
+      "semantic": "运镜幅度覆盖JSON对象",
+      "values": "对象{total,amp,easing}或分量{pos,orient,fov,roll}；缺省null；非法JSON安静降级",
+      "required_with": ["rig", "cut", "shot"]
+    },
+    "azimuth": {
+      "semantic": "机位绕主体水平方位角",
+      "values": "浮点弧度，0=正对前侧+Z，正=顺时针；1.57=侧面，3.14=背面；归一化在下游完成",
+      "required_with": ["cut", "shot"]
+    },
+    "distance": {
+      "semantic": "机位到主体水平距离",
+      "values": "浮点格数；显式值覆盖景别默认SHOT_DISTANCE；0合法走??口径",
+      "required_with": ["cut", "shot"]
+    },
+    "elevation": {
+      "semantic": "机位垂直俯仰角",
+      "values": "浮点弧度，0=水平，正值抬高py；缺省0",
+      "required_with": ["cut", "shot"]
+    },
+    "azimuthEnd": {
+      "semantic": "移动终点机位水平方位角",
+      "values": "浮点弧度；宏键名 az_end=；与azimuth配对触发orbital门",
+      "required_with": ["cut", "shot"]
+    },
+    "distanceEnd": {
+      "semantic": "移动终点机位到主体水平距离",
+      "values": "浮点格数；宏键名 dist_end=",
+      "required_with": ["cut", "shot"]
+    },
+    "elevationEnd": {
+      "semantic": "移动终点机位垂直俯仰角",
+      "values": "浮点弧度；宏键名 elev_end=",
+      "required_with": ["cut", "shot"]
+    },
+    "launchAz": {
+      "semantic": "相对人物朝向的发射角",
+      "values": "浮点弧度；正函数 az=-launchAz-facing；与azimuth互斥仅告警不互清；自由镜头facing恒0退化为-azimuth",
+      "required_with": ["cut", "shot"]
+    },
+    "group": {
+      "semantic": "汇流镜头参与主体id列表",
+      "values": "逗号分隔id字符串如 A,B；特殊值 all或空串=全部角色；与subjects互为别名",
+      "required_with": ["group", "converge"]
+    },
+    "subjects": {
+      "semantic": "汇流镜头参与主体id列表",
+      "values": "逗号分隔id字符串；缺省回退all；与group互为别名，执行层取 group||subjects||all",
+      "required_with": ["group", "converge"]
+    },
+    "offset": {
+      "semantic": "第三人称相对偏移[ x , y , z ]",
+      "values": "[x,y,z]浮点；follow缺省[12,10,12]；orbit仅radius缺省时反算环参数，显式radius优先",
+      "required_with": ["follow", "orbit"]
+    },
+    "to": {
+      "semantic": "move镜头终点世界坐标",
+      "values": "[x,y,z]浮点世界坐标；无缺省兜底，缺失致TypeError被吞镜头不动",
+      "required_with": ["move"]
+    },
+    "lookAt": {
+      "semantic": "move镜头注视点世界坐标",
+      "values": "[x,y,z]浮点世界坐标；执行缺省[0,17,0]角色中部",
+      "required_with": ["move"]
+    },
+    "heightBias": {
+      "semantic": "converge群体包围盒中心之上Y偏移",
+      "values": "浮点格数可正可负；缺省0；公式 h=c.y+4+heightBias",
+      "required_with": ["group", "converge"]
+    },
+    "easing": {
+      "semantic": "镜头过渡缓动函数名",
+      "values": "8枚举：linear/easeInQuad/easeOutQuad/easeInOutQuad/easeInCubic/easeOutCubic/easeInOutCubic/easeInOutSine；未知名兜底easeInOutCubic；node无落点",
+      "required_with": ["group", "converge"]
+    },
+    "trajectory": {
+      "semantic": "中文运镜轨迹词，仅分镜展示非执行参数",
+      "values": "中/英文词串如 拉镜/推镜/环绕；不在白名单，setCameraParam拒写；执行层认rig键",
+      "required_with": []
+    },
+    "lane": {
+      "semantic": "组合机位轨位编号",
+      "values": "整数0-4；0与无lane等价；宏仅接受1-4；越界自动夹取；仅自由cut镜头消费",
+      "required_with": ["cut"]
+    }
+  },
+  "act": {
+    "type": {
+      "semantic": "动作节点类型标识符",
+      "values": "31种去重：移动6(walk/run/fly/leap_fwd/leap_back/slide)+标准16(idle/wave/bow/nod/shake_head/point/look_around/shrug/stretch/sit/stand/jump/face/stop/look_at/remove)+夸张10+pose1",
+      "required_with": []
+    },
+    "time": {
+      "semantic": "动作节点起始时间",
+      "values": "非负浮点秒，缺省0",
+      "required_with": []
+    },
+    "duration": {
+      "semantic": "动作节点持续时间",
+      "values": "非负浮点秒；动作缺省2；各镜头分支独立缺省move2/follow3/orbit5/shot1.2/cut1.2/rig2/group1.5",
+      "required_with": []
+    },
+    "intensity": {
+      "semantic": "动作幅度系数",
+      "values": "浮点，缺省1.0；>1为夸张；walk/run在characters.js钳到0.3-1.5",
+      "required_with": []
+    },
+    "blend": {
+      "semantic": "手动覆盖动作过渡时长",
+      "values": "浮点秒；undefined=交还TransitionConfig自动规则",
+      "required_with": []
+    },
+    "blend2d": {
+      "semantic": "walk/run的2D移动混合坐标",
+      "values": "对象{x,y}；宏文本 blend2d=x,y；node无落点，白名单有但写了必丢",
+      "required_with": []
+    },
+    "joints": {
+      "semantic": "pose静态姿态18关节角度对象",
+      "values": "对象，键为18关节名，每值{x,y,z}弧度；仅type=pose有效",
+      "required_with": ["pose"]
+    },
+    "transition": {
+      "semantic": "pose进入退出平滑过渡时长",
+      "values": "非负浮点秒，缺省0.35；仅type=pose有效；事件链不搬运执行层恒兜底",
+      "required_with": ["pose"]
+    },
+    "facing": {
+      "semantic": "固定动作预设朝向",
+      "values": "弧度浮点；UI固定动作12向(30°间隔)；仅吃数字，英文方向词north/south静默丢失",
+      "required_with": []
+    },
+    "startFacing": {
+      "semantic": "移动动作起点朝向",
+      "values": "弧度浮点；仅移动类walk/run/fly/leap_fwd/leap_back/slide；UI 4向(90°间隔)",
+      "required_with": ["walk", "run", "fly", "leap_fwd", "leap_back", "slide"]
+    },
+    "endFacing": {
+      "semantic": "移动动作终点朝向",
+      "values": "弧度浮点；仅移动类；与startFacing配对按进度插值",
+      "required_with": ["walk", "run", "fly", "leap_fwd", "leap_back", "slide"]
+    },
+    "path": {
+      "semantic": "移动动作折线航点数组",
+      "values": "[[x,y,z],...]三维点数组；宏文本 path=x,y,z;x,y,z；仅移动类",
+      "required_with": ["walk", "run", "fly", "leap_fwd", "leap_back", "slide"]
+    },
+    "position": {
+      "semantic": "固定动作发生点",
+      "values": "[x,y,z]浮点数组；仅固定动作；移动类用path",
+      "required_with": []
+    },
+    "target": {
+      "semantic": "face/look_at面向目标或follow跟随目标",
+      "values": "角色track id字符串(A/B/C)；双语境：动作侧face/look_at，镜头侧follow；cut/shot不读",
+      "required_with": ["face", "look_at", "follow"]
+    },
+    "handProps": {
+      "semantic": "动作级左右手手持物声明",
+      "values": "对象{left,right}；每侧三态undefined=继承/null=空手/武器名字符串；合法sword/staff/bow/hammer/shield/torch/dagger",
+      "required_with": []
+    },
+    "variant": {
+      "semantic": "一次性移动动作肢体变体",
+      "values": "枚举left/right/neutral，缺省neutral；仅fly/leap_fwd/leap_back/slide",
+      "required_with": ["fly", "leap_fwd", "leap_back", "slide"]
+    },
+    "category": {
+      "semantic": "由type唯一确定的派生分类",
+      "values": "枚举movement/standard/exaggerated/pose；CLI写它被重算覆盖，拒绝表禁写",
+      "required_with": []
+    },
+    "oneshot": {
+      "semantic": "一次性移动动作派生布尔标记",
+      "values": "true/undefined；由type唯一确定fly/leap_fwd/leap_back/slide；执行层不读，拒绝表禁写",
+      "required_with": []
+    },
+    "animState": {
+      "semantic": "一次性移动动作派生动画状态名",
+      "values": "枚举flying/leap_forward/leap_backward/slide_landing；执行层按type重算，拒绝表禁写",
+      "required_with": []
+    },
+    "label": {
+      "semantic": "节点派生显示名",
+      "values": "字符串；导入强制回退type；不进宏语言不进事件链，拒绝表禁写",
+      "required_with": []
+    },
+    "speed": {
+      "semantic": "节点级无存储点的派生速度",
+      "values": "浮点格/秒；宏层有speed=，node零赋值；buildMacro按折线长/duration反推；拒绝表禁写",
+      "required_with": []
+    },
+    "id": {
+      "semantic": "节点主键运行时生成",
+      "values": "字符串格式 n<timestamp><rand4>；不可CLI手写，拒绝表禁写",
+      "required_with": []
+    },
+    "nodeId": {
+      "semantic": "宏层稳定标识等于node.id镜像",
+      "values": "字符串；宏键 nid=；供attachTo与依赖边往返重映射；拒绝表禁写",
+      "required_with": []
+    },
+    "seqGroup": {
+      "semantic": "pose序列展开的序列代表节点标记",
+      "values": "字符串值为原节点id；宏键 seq=；不在白名单，setCameraParam拒写",
+      "required_with": []
+    },
+    "triggers": {
+      "semantic": "dependencies的镜像数组",
+      "values": "数组元素{to,on,delay}；真相源是player.dependencies；单独写triggers不产生触发，拒绝表禁写",
+      "required_with": []
+    },
+    "attachTo": {
+      "semantic": "镜头到动作节点的挂载指针",
+      "values": "字符串动作节点id；缺省null=自由镜头；带attachTo的镜头不进cameraTrack而铺平到目标动作节点",
+      "required_with": []
+    }
+  },
+  "missingFields": [],
+  "rejectedDerivedKeys": ["id", "nodeId", "triggers", "category", "speed", "oneshot", "animState", "label", "transitionEasing", "characterId", "copyOf"]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "voxel.w8-evidence/v1",
+  "id": "w8-115-seq-batch-deploy-202612191251",
+  "date": "2026-12-19",
+  "version": "202612191251",
+  "scope": [
+    "W8-7b-seq-ui-A mutation batch kernel",
+    "W8-7b-seq-ui-B HTML sequence branch wiring",
+    "W8-8d-2 SRT mapping convergence scope",
+    "W8-8 sidecar camera seqStepKey channel"
+  ],
+  "automated": {
+    "offlineRunner": "node 判据/run.mjs --offline",
+    "result": "255 green / 0 red / 0 suspicious / 0 skipped",
+    "targets": [
+      { "id": "P-w8-sequence-batch-transaction", "result": "30/0" },
+      { "id": "P-w8-sequence-ui-batch-wiring", "result": "18/0" },
+      { "id": "P-w8-project-persistence", "result": "42/0" },
+      { "id": "P-w8-srt-dialogue-import", "result": "30/0" },
+      { "id": "P-w8-page-adapter", "result": "34/0" },
+      { "id": "P-w8-recipe-flow", "result": "13/0" },
+      { "id": "P-w8-recipe-button-wiring", "result": "31/0" },
+      { "id": "P-w8-timeline-transaction", "result": "79/0" },
+      { "id": "P265-manual-completeness", "result": "36/0" },
+      { "id": "Q161-verify-symbols", "result": "41/0" },
+      { "id": "Q162-verify-snapshot", "result": "V1-V5 pass" },
+      { "id": "check", "result": "24 green / 0 red / 0 gap" }
+    ]
+  },
+  "http5010": {
+    "assetVersion": "202612191251",
+    "checks": [
+      { "path": "/cut-player.html", "status": 200 },
+      { "path": "/js/schedule-batch-transaction.mjs", "status": 200 },
+      { "path": "/js/interchange/project-document.mjs", "status": 200 },
+      { "path": "/js/w8-recipe-button-controller.mjs", "status": 200 }
+    ],
+    "servedHtmlContains": {
+      "batchCall": true,
+      "seqStepKey": true,
+      "srtConvergenceScope": true
+    }
+  },
+  "browserSmoke": {
+    "tool": "built-in browser / browser-operator",
+    "url": "http://localhost:5010/cut-player.html?v=202612191251",
+    "title": "剪映式过场动画播放器 — 像素方块世界",
+    "dom": {
+      "recipeEntry": true,
+      "undoScheduleButton": true,
+      "redoScheduleButton": true,
+      "srtImportButton": true
+    },
+    "devLogs": { "levels": ["error", "warn"], "count": 0 }
+  },
+  "notClaimed": [
+    "未在浏览器中真实构造三人动作卡并点击 three_way 配方；当前证据是内核、静态接线、工程持久化判据、5010 发布与无控制台错误。",
+    "未完成真实 OS 文件选择器/SRT prompt 人工映射的自动化验收。",
+    "未完成保存→刷新→通过文件选择器重开的浏览器矩阵；Node 工程往返已覆盖 walk/caption/speakerMap/camera seqStepKey，但浏览器文件句柄与宏重建后相机 id/nid 匹配仍属 W8-9c 矩阵。",
+    "浏览器旧标签中的字幕 DOM 与宏 textarea/player 状态出现不一致；本次未把该旧会话状态当作保存重开通过证据。"
+  ]
+}

@@ -1,0 +1,1001 @@
+{
+  "$schema": "cli-contract/v1",
+  "generatedBy": "r210-extract-contract.mjs",
+  "purpose": "分镜脚本→宏语言 的机器可读契约（AI 转换知识源）。所有值从代码实读提取，带 source 可反查。",
+  "sources": {
+    "enums": "js/node-registry.js + js/cinematic-grammar.js (anchor)",
+    "lintRules": "lib/cli-core.mjs",
+    "macroGrammar": "js/macro-system.js",
+    "storyboardContract": "js/translation-agent.js (_parseStructuredStoryboard)"
+  },
+  "enums": {
+    "actions": [
+      "walk",
+      "run",
+      "fly",
+      "leap_fwd",
+      "leap_back",
+      "slide",
+      "idle",
+      "wave",
+      "bow",
+      "nod",
+      "shake_head",
+      "point",
+      "look_around",
+      "shrug",
+      "stretch",
+      "sit",
+      "stand",
+      "jump",
+      "face",
+      "stop",
+      "look_at",
+      "remove",
+      "cheer",
+      "attack",
+      "kick",
+      "uppercut",
+      "cast",
+      "dodge",
+      "backstep",
+      "hit",
+      "throw_light",
+      "throw_heavy",
+      "parry_kick",
+      "dodge_weapon",
+      "thrust_step",
+      "overhead_swing",
+      "rising_swing",
+      "sweep_cut",
+      "wrist_flick",
+      "cloud_hew",
+      "flower_thrust",
+      "spin_parry_thrust",
+      "feint_lash",
+      "boomerang_throw",
+      "lob_dive",
+      "ground_skimmer",
+      "hover_threat",
+      "throw_reclaim",
+      "overhead_block",
+      "deflect_side",
+      "low_stop",
+      "retreat_dodge",
+      "roll_out",
+      "sweep_block",
+      "spiral_unload",
+      "catch_return",
+      "pin_press",
+      "near_miss_wrap",
+      "brush_up",
+      "turn_deflect",
+      "hover_parley",
+      "cast_counter",
+      "pose",
+      "stagger",
+      "kneel_cough",
+      "talk",
+      "pant_on_knee",
+      "fall_back_stiff",
+      "lie_down",
+      "hang_off_edge",
+      "draw_sword",
+      "sheathe_sword",
+      "sword_parry",
+      "blade_shatter",
+      "plant_staff",
+      "whip_lash",
+      "slam_desk",
+      "raise_fist_half",
+      "pump_fist",
+      "throw_head_back_yell",
+      "combo"
+    ],
+    "cameraTypes": [
+      "cut",
+      "shot",
+      "move",
+      "orbit",
+      "follow",
+      "rig",
+      "group",
+      "converge"
+    ],
+    "rigMoves": [
+      "pan_left",
+      "pan_right",
+      "tilt_up",
+      "tilt_down",
+      "pedestal_up",
+      "pedestal_down",
+      "truck_left",
+      "truck_right",
+      "dolly_in",
+      "dolly_out",
+      "zoom_in",
+      "zoom_out",
+      "arc",
+      "spiral_up",
+      "dolly_zoom",
+      "whip_pan",
+      "rack_focus",
+      "crane_up",
+      "reveal",
+      "dutch_tilt"
+    ],
+    "shotTypes": [
+      "EXTREME_WIDE",
+      "WIDE",
+      "MEDIUM_WIDE",
+      "MEDIUM",
+      "MEDIUM_CLOSE_UP",
+      "CLOSE_UP",
+      "CHEST_CLOSE",
+      "EXTREME_CLOSE_UP",
+      "OVER_SHOULDER",
+      "OTS_CLOSE",
+      "OTS_WIDE",
+      "LOW_ANGLE",
+      "HIGH_ANGLE",
+      "BIRD_EYE",
+      "POV",
+      "MACRO",
+      "PROFILE",
+      "INSERT"
+    ],
+    "lens": [
+      "wide_spatial",
+      "natural_35mm",
+      "portrait_compression",
+      "macro_detail",
+      "telephoto"
+    ],
+    "support": [
+      "locked_off",
+      "handheld",
+      "gimbal"
+    ],
+    "relation": [
+      "follows",
+      "leads",
+      "discovers",
+      "holds",
+      "observes",
+      "blocks"
+    ],
+    "view": [
+      "low",
+      "high",
+      "level"
+    ],
+    "anchor": [
+      "full",
+      "upper",
+      "lower",
+      "head",
+      "neck",
+      "shoulder",
+      "left_hand",
+      "right_hand",
+      "left_arm",
+      "right_arm",
+      "left_leg",
+      "right_leg",
+      "hip",
+      "hands",
+      "feet",
+      "leftBigToe",
+      "rightBigToe",
+      "leftIndexTip",
+      "rightIndexTip",
+      "chestplate",
+      "belt",
+      "leftSleeve",
+      "rightSleeve",
+      "skirtFront",
+      "skirtBack",
+      "skirtLeft",
+      "skirtRight",
+      "cape",
+      "leftProp",
+      "rightProp"
+    ]
+  },
+  "actionStances": {
+    "throw_light": "attack",
+    "throw_heavy": "attack",
+    "parry_kick": "defense",
+    "dodge_weapon": "defense",
+    "thrust_step": "attack",
+    "overhead_swing": "attack",
+    "rising_swing": "attack",
+    "sweep_cut": "attack",
+    "wrist_flick": "attack",
+    "cloud_hew": "attack",
+    "flower_thrust": "attack",
+    "spin_parry_thrust": "attack",
+    "feint_lash": "attack",
+    "boomerang_throw": "attack",
+    "lob_dive": "attack",
+    "ground_skimmer": "attack",
+    "hover_threat": "attack",
+    "throw_reclaim": "attack",
+    "overhead_block": "defense",
+    "deflect_side": "defense",
+    "low_stop": "defense",
+    "retreat_dodge": "defense",
+    "roll_out": "defense",
+    "sweep_block": "defense",
+    "spiral_unload": "defense",
+    "catch_return": "defense",
+    "pin_press": "defense",
+    "near_miss_wrap": "defense",
+    "brush_up": "defense",
+    "turn_deflect": "defense",
+    "hover_parley": "defense",
+    "cast_counter": "defense",
+    "draw_sword": "attack",
+    "sheathe_sword": "attack",
+    "sword_parry": "defense",
+    "blade_shatter": "defense",
+    "plant_staff": "attack",
+    "whip_lash": "attack"
+  },
+  "lintRules": {
+    "source": "lib/cli-core.mjs:lintMacro",
+    "note": "lint 只做硬门禁；shotType/lens/support/relation/anchor 的枚举归一化在执行层词典（lexicons），不属 lint。",
+    "checks": [
+      {
+        "id": "empty_input",
+        "rule": "输入为空/全空白 → 失败",
+        "code": "cli-core.mjs:46-49"
+      },
+      {
+        "id": "parse_error",
+        "rule": "parseMacroLanguage 抛异常 → 失败",
+        "code": "cli-core.mjs:51-57"
+      },
+      {
+        "id": "unknown_action",
+        "rule": "isActionType(act.type) 失败 → 失败（合法 81 个）",
+        "code": "cli-core.mjs:63-66"
+      },
+      {
+        "id": "path_min_points",
+        "rule": "needsPath 动作 path 点数 < 2 → 失败（needsPath 共 11 个：walk/run/fly/leap_fwd/leap_back/slide/dodge/backstep/dodge_weapon/retreat_dodge/roll_out）",
+        "code": "cli-core.mjs:67-73"
+      },
+      {
+        "id": "fade_exempt",
+        "rule": "镜头 type 为 fade_in/fade_out → 豁免（独立 timeline 事件）",
+        "code": "cli-core.mjs:82"
+      },
+      {
+        "id": "unknown_camera",
+        "rule": "isCameraType(cam.type) 失败 → 失败（合法 8 个）",
+        "code": "cli-core.mjs:83-85"
+      },
+      {
+        "id": "unknown_rig",
+        "rule": "cam.rig 存在且 !isRigMove → 失败（合法 20 个）",
+        "code": "cli-core.mjs:86-88"
+      }
+    ],
+    "notChecked": [
+      "shotType 枚举合法性（在生产侧 shot-key.js 归一化；执行层 resolveShotKey 兜底）",
+      "anchor 枚举合法性（在生产侧 anchor-key.js 归一化；执行层 resolveAnchorWorldPosition 兜底）",
+      "lens/support/relation 枚举合法性（在生产侧 IR 层校验）",
+      "skin 合法性（validateMacroText 附加检查，非硬门禁）",
+      "区块完整性 / 时间单调性（未检查）"
+    ]
+  },
+  "macroGrammar": {
+    "source": "js/macro-system.js",
+    "blocks": [
+      {
+        "name": "[场景]",
+        "fields": [
+          "type",
+          "time",
+          "weather",
+          "fog",
+          "particles",
+          "duration",
+          "rate"
+        ],
+        "code": "macro-system.js:66,97-114"
+      },
+      {
+        "name": "[镜头]",
+        "format": "时间: 类型 参数…",
+        "code": "macro-system.js:69,250-370"
+      },
+      {
+        "name": "[人物X]",
+        "parts": [
+          "属性行 skin=/pos=/visible=",
+          "动作行 时间: 动作 参数…"
+        ],
+        "code": "macro-system.js:72-80,120-128,372-452"
+      },
+      {
+        "name": "[字幕]",
+        "format": "3: 英雄 \"你好！\" dur=2",
+        "code": "macro-system.js:81,513-536"
+      },
+      {
+        "name": "[依赖]",
+        "format": "from=A@6 to=B@6.5 on=onComplete delay=0.5",
+        "code": "macro-system.js:84,461-472"
+      },
+      {
+        "name": "[特效]/[粒子]",
+        "format": "0.5: fire pos=3,15,0 dur=2",
+        "code": "macro-system.js:87,481-511"
+      }
+    ],
+    "cameraParams": [
+      "anchor",
+      "anchor_end",
+      "angle",
+      "az",
+      "az_end",
+      "center",
+      "convergeId",
+      "dist",
+      "dist_end",
+      "dur",
+      "easing",
+      "elev",
+      "elev_end",
+      "endAngle",
+      "fov",
+      "fx",
+      "group",
+      "height",
+      "heightBias",
+      "lane",
+      "launchAz",
+      "launchAzEnd",
+      "lens",
+      "lookAt",
+      "offset",
+      "over",
+      "radius",
+      "recipe",
+      "relation",
+      "revolutions",
+      "rig",
+      "rigParams",
+      "shake_amp",
+      "shake_freq",
+      "shot",
+      "side",
+      "subject",
+      "subjects",
+      "support",
+      "target",
+      "to",
+      "trajectory",
+      "view"
+    ],
+    "identityFields": {
+      "copyOf": {
+        "type": "string",
+        "meaning": "副本来源动作节点 id（tracks[] 内，非相机轨节点）",
+        "authorFace": false,
+        "cliWritable": false,
+        "cliRejectReason": "REJECTED_KEYS 外，但 setCameraParam 明确拒改（N-04）：换来源必须走 removeCopy + createCopy",
+        "enforcement": "createCopy 六步校验 + 导入侧 ≤4 强制（第292轮）"
+      },
+      "attachTo": {
+        "type": "string",
+        "meaning": "挂载目标动作节点 id（非轨 id）",
+        "authorFace": false,
+        "cliWritable": true,
+        "enforcement": "值域 [\\w-]+（D-26）；悬空回落默认 rank（第292轮）"
+      },
+      "cid": {
+        "type": "string",
+        "meaning": "自由镜头节点稳定身份（cameraTrack 节点 id）；宏文本 cid= ↔ cam.nodeId，导入 claimId 认领",
+        "authorFace": false,
+        "cliWritable": false,
+        "cliRejectReason": "机器分配的节点 id（与 nid= 同先例）；改 id 会让 convergeId/copyOf/sidecar/closure 引用悬空",
+        "enforcement": "W11 WP12-A：buildMacro 写 entry.nodeId → macroToLanguage 写 cid= → parseCameraLine 读 cam.nodeId → importMacroLanguage claimId 认领（重复 cid 保数据改名 oldId-dN）"
+      }
+    },
+    "parserParams": {
+      "parseMacroLanguage": [
+        "body",
+        "duration",
+        "fog",
+        "garment",
+        "particles",
+        "pos",
+        "rate",
+        "skin",
+        "time",
+        "type",
+        "visible",
+        "weather"
+      ],
+      "parseCameraLine": [
+        "anchor",
+        "anchor_end",
+        "angle",
+        "attachTo",
+        "az",
+        "az_end",
+        "center",
+        "cid",
+        "convergeId",
+        "copyOf",
+        "dist",
+        "dist_end",
+        "dur",
+        "easing",
+        "elev",
+        "elev_end",
+        "endAngle",
+        "fov",
+        "fx",
+        "group",
+        "height",
+        "heightBias",
+        "lane",
+        "launchAz",
+        "launchAzEnd",
+        "lens",
+        "lookAt",
+        "moves",
+        "offset",
+        "over",
+        "radius",
+        "recipe",
+        "relation",
+        "revolutions",
+        "rig",
+        "rigParams",
+        "shake_amp",
+        "shake_freq",
+        "shot",
+        "side",
+        "subject",
+        "subjects",
+        "support",
+        "target",
+        "to",
+        "trajectory",
+        "view"
+      ],
+      "parseActionLine": [
+        "blend",
+        "blend2d",
+        "dur",
+        "face",
+        "face_end",
+        "face_start",
+        "hand_left",
+        "hand_right",
+        "intensity",
+        "joints",
+        "nid",
+        "path",
+        "pos",
+        "prop_drop",
+        "prop_extra",
+        "prop_fly",
+        "prop_focus",
+        "prop_pickup",
+        "prop_spawn",
+        "seq",
+        "speed",
+        "target",
+        "transition",
+        "variant"
+      ],
+      "parseDependencyLine": [
+        "delay",
+        "from",
+        "on",
+        "to"
+      ],
+      "parseEffectLine": [
+        "burst",
+        "count",
+        "dur",
+        "gravity",
+        "id",
+        "pos",
+        "size",
+        "speed",
+        "spread"
+      ],
+      "parseSubtitleLine": [
+        "dur",
+        "sid",
+        "speakerId"
+      ]
+    },
+    "authorFaceExcluded": {
+      "attachTo": "内部挂载指针，值=机器分配的节点 id（非轨 id）。LLM 无法预知 id，拼写必悬空。",
+      "copyOf": "副本来源动作节点 id，归属引用（D-02）。换来源必须走 removeCopy + createCopy。",
+      "moves": "isMovement 的派生标记（moves=1），真值由相机 type 决定，写了会被重算覆盖。",
+      "cid": "自由镜头节点稳定身份（W11 WP12-A）：机器分配的节点 id，供 convergeId/copyOf 引用与 sidecar/W9 closure 在宏往返后仍指向同一节点。LLM/作者无需也无法预知，由 buildMacro 导出、导入 claimId 认领。"
+    },
+    "actionParams": [
+      "blend",
+      "blend2d",
+      "dur",
+      "face",
+      "face_end",
+      "face_start",
+      "hand_left",
+      "hand_right",
+      "intensity",
+      "joints",
+      "nid",
+      "path",
+      "pos",
+      "prop_drop",
+      "prop_extra",
+      "prop_fly",
+      "prop_focus",
+      "prop_pickup",
+      "prop_spawn",
+      "seq",
+      "speed",
+      "target",
+      "transition",
+      "variant"
+    ],
+    "comment": "// 开头为注释",
+    "totalDurationRule": "总时长 = 最大动作结束时间 + 2 秒"
+  },
+  "storyboardContract": {
+    "source": "js/translation-agent.js:_parseStructuredStoryboard",
+    "blocks": [
+      "[场景]",
+      "[人物A]",
+      "[人物B]",
+      "[镜头]",
+      "[字幕]"
+    ],
+    "defaults": [
+      {
+        "field": "type",
+        "default": "plains"
+      },
+      {
+        "field": "skin",
+        "default": "A=hero, B=guard"
+      },
+      {
+        "field": "pos",
+        "default": "A=-4,15,0 / B=4,15,0"
+      },
+      {
+        "field": "walk/run",
+        "default": "speed=3/5 + intensity=1.0"
+      },
+      {
+        "field": "其他动作",
+        "default": "dur=2.0 + intensity=1.0"
+      },
+      {
+        "field": "镜头",
+        "default": "头部 fade_in dur=1.0 + 末尾 fade_out dur=1.5"
+      }
+    ],
+    "cameraNumericSlots": [
+      {
+        "field": "dist",
+        "ir": "distance",
+        "unit": "格(正数)",
+        "note": "到主体距离，故事/分镜显式给出才填，省略=景别默认"
+      },
+      {
+        "field": "az",
+        "ir": "azimuth",
+        "unit": "弧度",
+        "note": "水平方位角：0=正对(必须显式写az=0，不得省略) / 1.57=侧面 / π=背面"
+      },
+      {
+        "field": "elev",
+        "ir": "elevation",
+        "unit": "弧度",
+        "note": "俯仰角：正=抬高机位向下俯 / 负=压低向上仰 / 0=平视"
+      },
+      {
+        "field": "az_end",
+        "ir": "azEnd",
+        "unit": "弧度",
+        "note": "终点水平方位；move/首尾机位渐变且故事给终点位置才填"
+      },
+      {
+        "field": "dist_end",
+        "ir": "distEnd",
+        "unit": "格(正数)",
+        "note": "终点到主体距离；与 dist 成对"
+      },
+      {
+        "field": "elev_end",
+        "ir": "elevEnd",
+        "unit": "弧度",
+        "note": "终点俯仰角；与 elev 成对"
+      }
+    ],
+    "actionNumericSlots": [
+      {
+        "field": "dur",
+        "ir": "dur(actionDuration)",
+        "unit": "秒",
+        "note": "动作持续时长；「持续N秒/长达N秒」→dur=N，故事显式给才填"
+      },
+      {
+        "field": "intensity",
+        "ir": "intensity(actionIntensity)",
+        "unit": "0~1",
+        "note": "动作力度；「用力地」≈0.8 /「轻柔地」≈0.4 / 正常省略，钳制0~1"
+      }
+    ],
+    "code": "translation-agent.js:1231,1264-1390; storyboard-ir.js shots[].distance/azimuth/elevation/azEnd/distEnd/elevEnd, actions[].dur/intensity"
+  },
+  "nodeLanguage": {
+    "purpose": "动作行必须用标准 Node 用语书写，使下游 storyboardToMacro 可直接识别，无需关键词反推",
+    "forms": [
+      {
+        "id": "bilingual",
+        "syntax": "动作英文key 中文名",
+        "example": "wave 挥手",
+        "note": "推荐：中英双向可识别"
+      },
+      {
+        "id": "en",
+        "syntax": "动作英文key",
+        "example": "wave",
+        "note": "纯英文 key"
+      },
+      {
+        "id": "cn",
+        "syntax": "中文名",
+        "example": "挥手",
+        "note": "纯中文（依赖词典反推，不推荐）"
+      }
+    ],
+    "defaultForm": "bilingual",
+    "actionBilingual": {
+      "walk": {
+        "en": "walk",
+        "cn": "行走"
+      },
+      "run": {
+        "en": "run",
+        "cn": "奔跑"
+      },
+      "fly": {
+        "en": "fly",
+        "cn": "飞行"
+      },
+      "leap_fwd": {
+        "en": "leap_fwd",
+        "cn": "前跃"
+      },
+      "leap_back": {
+        "en": "leap_back",
+        "cn": "后跃"
+      },
+      "slide": {
+        "en": "slide",
+        "cn": "滑行"
+      },
+      "idle": {
+        "en": "idle",
+        "cn": "待机"
+      },
+      "wave": {
+        "en": "wave",
+        "cn": "挥手"
+      },
+      "bow": {
+        "en": "bow",
+        "cn": "鞠躬"
+      },
+      "nod": {
+        "en": "nod",
+        "cn": "点头"
+      },
+      "shake_head": {
+        "en": "shake_head",
+        "cn": "摇头"
+      },
+      "point": {
+        "en": "point",
+        "cn": "指向"
+      },
+      "look_around": {
+        "en": "look_around",
+        "cn": "环顾"
+      },
+      "shrug": {
+        "en": "shrug",
+        "cn": "耸肩"
+      },
+      "stretch": {
+        "en": "stretch",
+        "cn": "伸展"
+      },
+      "sit": {
+        "en": "sit",
+        "cn": "坐下"
+      },
+      "stand": {
+        "en": "stand",
+        "cn": "站起"
+      },
+      "jump": {
+        "en": "jump",
+        "cn": "跳跃"
+      },
+      "face": {
+        "en": "face",
+        "cn": "面向"
+      },
+      "stop": {
+        "en": "stop",
+        "cn": "停步"
+      },
+      "look_at": {
+        "en": "look_at",
+        "cn": "注视"
+      },
+      "remove": {
+        "en": "remove",
+        "cn": "移除"
+      },
+      "cheer": {
+        "en": "cheer",
+        "cn": "欢呼"
+      },
+      "attack": {
+        "en": "attack",
+        "cn": "攻击"
+      },
+      "kick": {
+        "en": "kick",
+        "cn": "踢腿"
+      },
+      "uppercut": {
+        "en": "uppercut",
+        "cn": "上勾拳"
+      },
+      "cast": {
+        "en": "cast",
+        "cn": "施法"
+      },
+      "dodge": {
+        "en": "dodge",
+        "cn": "闪避"
+      },
+      "backstep": {
+        "en": "backstep",
+        "cn": "后撤步"
+      },
+      "hit": {
+        "en": "hit",
+        "cn": "受击"
+      },
+      "throw_light": {
+        "en": "throw_light",
+        "cn": "掷剑"
+      },
+      "throw_heavy": {
+        "en": "throw_heavy",
+        "cn": "重掷"
+      },
+      "parry_kick": {
+        "en": "parry_kick",
+        "cn": "踢挡"
+      },
+      "dodge_weapon": {
+        "en": "dodge_weapon",
+        "cn": "闪避武器"
+      },
+      "thrust_step": {
+        "en": "thrust_step",
+        "cn": "踏步刺"
+      },
+      "overhead_swing": {
+        "en": "overhead_swing",
+        "cn": "抡劈"
+      },
+      "rising_swing": {
+        "en": "rising_swing",
+        "cn": "反撩"
+      },
+      "sweep_cut": {
+        "en": "sweep_cut",
+        "cn": "横斩"
+      },
+      "wrist_flick": {
+        "en": "wrist_flick",
+        "cn": "点腕"
+      },
+      "cloud_hew": {
+        "en": "cloud_hew",
+        "cn": "云劈"
+      },
+      "flower_thrust": {
+        "en": "flower_thrust",
+        "cn": "腕花连刺"
+      },
+      "spin_parry_thrust": {
+        "en": "spin_parry_thrust",
+        "cn": "转身挂刺"
+      },
+      "feint_lash": {
+        "en": "feint_lash",
+        "cn": "虚点变撩"
+      },
+      "boomerang_throw": {
+        "en": "boomerang_throw",
+        "cn": "回旋掷"
+      },
+      "lob_dive": {
+        "en": "lob_dive",
+        "cn": "高抛坠刺"
+      },
+      "ground_skimmer": {
+        "en": "ground_skimmer",
+        "cn": "贴地掠"
+      },
+      "hover_threat": {
+        "en": "hover_threat",
+        "cn": "悬停威慑"
+      },
+      "throw_reclaim": {
+        "en": "throw_reclaim",
+        "cn": "掷而复夺"
+      },
+      "overhead_block": {
+        "en": "overhead_block",
+        "cn": "头顶格挡"
+      },
+      "deflect_side": {
+        "en": "deflect_side",
+        "cn": "侧挂"
+      },
+      "low_stop": {
+        "en": "low_stop",
+        "cn": "下截"
+      },
+      "retreat_dodge": {
+        "en": "retreat_dodge",
+        "cn": "撤步闪"
+      },
+      "roll_out": {
+        "en": "roll_out",
+        "cn": "滚地脱出"
+      },
+      "sweep_block": {
+        "en": "sweep_block",
+        "cn": "扫格"
+      },
+      "spiral_unload": {
+        "en": "spiral_unload",
+        "cn": "绞卸"
+      },
+      "catch_return": {
+        "en": "catch_return",
+        "cn": "接剑还掷"
+      },
+      "pin_press": {
+        "en": "pin_press",
+        "cn": "扣压"
+      },
+      "near_miss_wrap": {
+        "en": "near_miss_wrap",
+        "cn": "贴险缠臂"
+      },
+      "brush_up": {
+        "en": "brush_up",
+        "cn": "拂撩上挑"
+      },
+      "turn_deflect": {
+        "en": "turn_deflect",
+        "cn": "转身卸掷"
+      },
+      "hover_parley": {
+        "en": "hover_parley",
+        "cn": "悬停对峙"
+      },
+      "cast_counter": {
+        "en": "cast_counter",
+        "cn": "弃械迎击"
+      },
+      "pose": {
+        "en": "pose",
+        "cn": "摆姿势"
+      },
+      "stagger": {
+        "en": "stagger",
+        "cn": "受击踉跄"
+      },
+      "kneel_cough": {
+        "en": "kneel_cough",
+        "cn": "跪撑咳嗽"
+      },
+      "talk": {
+        "en": "talk",
+        "cn": "对话"
+      },
+      "pant_on_knee": {
+        "en": "pant_on_knee",
+        "cn": "撑膝喘气"
+      },
+      "fall_back_stiff": {
+        "en": "fall_back_stiff",
+        "cn": "僵直向后倒地"
+      },
+      "lie_down": {
+        "en": "lie_down",
+        "cn": "躺下"
+      },
+      "hang_off_edge": {
+        "en": "hang_off_edge",
+        "cn": "扒沿悬垂"
+      },
+      "draw_sword": {
+        "en": "draw_sword",
+        "cn": "拔剑"
+      },
+      "sheathe_sword": {
+        "en": "sheathe_sword",
+        "cn": "收刀"
+      },
+      "sword_parry": {
+        "en": "sword_parry",
+        "cn": "剑格挡"
+      },
+      "blade_shatter": {
+        "en": "blade_shatter",
+        "cn": "剑碎裂"
+      },
+      "plant_staff": {
+        "en": "plant_staff",
+        "cn": "拄杖"
+      },
+      "whip_lash": {
+        "en": "whip_lash",
+        "cn": "挥鞭"
+      },
+      "slam_desk": {
+        "en": "slam_desk",
+        "cn": "摔桌"
+      },
+      "raise_fist_half": {
+        "en": "raise_fist_half",
+        "cn": "举拳停半空"
+      },
+      "pump_fist": {
+        "en": "pump_fist",
+        "cn": "握拳振臂"
+      },
+      "throw_head_back_yell": {
+        "en": "throw_head_back_yell",
+        "cn": "仰头长啸"
+      },
+      "combo": {
+        "en": "combo",
+        "cn": "连击"
+      }
+    },
+    "rules": [
+      "动作行格式：`时间: 动作[中英用语] 参数=值`，如 `1: wave 挥手 dur=2.0 intensity=1.0`",
+      "景别 shotType 必须用 15 个合法 key（大写或小写），如 `shot=MEDIUM` 或 `shot=medium`",
+      "运镜 rig 必须用 20 个合法 key，如 `rig=dolly_in`",
+      "禁止自造动作名/景别名/运镜名；表中没有的用语一律不允许出现"
+    ]
+  }
+}

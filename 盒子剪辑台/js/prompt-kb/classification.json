@@ -1,0 +1,80 @@
+{
+  "_meta": {
+    "_fileStatus": "准孤岛/加载但零消费",
+    "_statusDate": "2026-09-17",
+    "_statusNote": "被output-validator.js加载，但KB.classification全项目从未被读取；动作分类阈值已硬编码在translation-agent.js的CATEGORY_ACTIONS和dynamic-prompt-engine.js的HIGH_WEIGHT_KEYWORDS中，修改本JSON不生效。如需启用应在output-validator.js或dynamic-prompt-engine.js中添加读取逻辑。",
+    "totalCategories": 6,
+    "totalActions": 24,
+    "source": "沙箱-projects/js/translation-agent.js CATEGORY_ACTIONS(L386-L476) + 已对齐characters.js裁定(jump→combat, shrug→social)",
+    "note": "分类决定intensity上限、duration范围、是否支持speed、过渡时长。actions.json为准，translation-agent旧注释为历史参考。"
+  },
+
+  "_modificationLog": [
+    {"field": "全部", "old": "不存在", "new": "新建", "reason": "[M2-D1] 从_extracted_examples.json classification(6类+5歧义规则)结构化接入动作分类决策框架", "risk": "translation-agent.js把jump归locomotion、shrug归emotion，与本文件(combat/social)矛盾；本文件以characters.js/actions.json裁定为准", "blindspot": "场景优先级(fight>celebration>...)属server.mjs剧情检测，不在本文件；分类与实际生成动作不一致时仅日志告警不改判", "date": "2026-09-15"}
+  ],
+
+  "categories": [
+    {
+      "name": "locomotion",
+      "criteria": "涉及位置移动/入场离场/位移的动作。关键词：走/步/行/移动/靠近/离开/跑/冲/入场/走来/跳跃",
+      "actions": ["walk", "idle", "run"],
+      "paramConstraints": {"intensityRange": "[0.3,1.5]", "speedSupported": true, "speedGears": [1.2, 2.0, 2.5, 3.5, 5.0, 6.0], "blend2dRequiredWhenSpeedGt3": true},
+      "priority": 1
+    },
+    {
+      "name": "pose",
+      "criteria": "身体姿态切换类动作。关键词：坐/站/蹲/跪/躺/倒下/起身/姿态",
+      "actions": ["sit", "stand"],
+      "paramConstraints": {"intensityRange": "[0.5,1.0]", "poseExitRule": "sit后接非pose动作前必须先stand", "crossCategoryTransition": 0.40},
+      "priority": 2
+    },
+    {
+      "name": "social",
+      "criteria": "双人互动/交流/致意类动作。关键词：挥手/点头/摇头/鞠躬/指向/交谈/打招呼/环顾/看",
+      "actions": ["wave", "nod", "shake_head", "look_around", "point", "bow", "shrug"],
+      "paramConstraints": {"intensityMax": 1.0, "speakerRule": "说话人用point/shrug/look_around；听话人用nod/shake_head/look_around"},
+      "priority": 3
+    },
+    {
+      "name": "emotion",
+      "criteria": "情绪表达/舒展类动作。关键词：欢呼/庆祝/兴奋/伸展/放松/无奈",
+      "actions": ["cheer", "stretch"],
+      "paramConstraints": {"cheerIntensityRange": "[0.3,1.0]", "stretchIntensityRange": "[0.3,1.5]"},
+      "priority": 4
+    },
+    {
+      "name": "combat",
+      "criteria": "战斗/攻防/施法类动作。关键词：攻击/打斗/踢/上勾/连击/闪避/受击/施法/后撤",
+      "actions": ["attack", "kick", "uppercut", "cast", "jump", "hit", "dodge", "backstep"],
+      "paramConstraints": {"attackIntensityRange": "[0.5,1.3]", "recoveryRule": "uppercut/jump/cast后必须接idle或backstep恢复拍", "turnPairs": "kick→hit受击配对"},
+      "priority": 5
+    },
+    {
+      "name": "auxiliary",
+      "criteria": "辅助命令，不参与分类打分：face(面向目标)/stop(停步)",
+      "actions": ["face", "stop"],
+      "paramConstraints": {"faceNoParam": true, "stopDurationRange": "0.3-0.5s"},
+      "priority": 0
+    }
+  ],
+
+  "ambiguityRules": [
+    {
+      "action": "jump",
+      "possibleCategories": ["locomotion", "combat"],
+      "resolution": "当前以characters.js/actions.json为准归combat（内部状态jumping）；纯'跳'字面易误判locomotion，需结合上下文"
+    },
+    {
+      "action": "shrug",
+      "possibleCategories": ["social", "emotion"],
+      "resolution": "当前以characters.js/actions.json为准归social（内部状态shrugging）"
+    },
+    {
+      "action": "walk",
+      "possibleCategories": ["locomotion", "combat(边缘)"],
+      "resolution": "'冲/跑/飞奔'仍走walk宏或升级run宏，均属locomotion，不因战斗语境误切combat"
+    }
+  ],
+
+  "classificationImpact": "分类决定：(1)intensity上限——social/pose≤1.0，cheer≤1.0，attack≤1.3，其余≤1.5；(2)是否支持speed——仅locomotion；(3)duration默认值；(4)过渡时长——pose跨类0.40s。"
+}

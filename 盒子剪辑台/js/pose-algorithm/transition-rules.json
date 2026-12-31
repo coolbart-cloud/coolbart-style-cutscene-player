@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "jump_to_kick_crouch",
+      "signal": {"avgKneeStart": ">0.8", "kneeDelta": ">1.2", "legAsym": ">0.6"},
+      "action": "crouch",
+      "position": "before",
+      "origin": "api_advisor",
+      "confidence": 0.85,
+      "note": "跳跃→踢击过渡应前置crouch蓄力"
+    },
+    {
+      "id": "airborne_must_land",
+      "signal": {"startKneeFlex": ">0.6", "kneeDelta": ">1.0"},
+      "action": "land",
+      "position": "before",
+      "origin": "gravity_rule",
+      "confidence": 0.90,
+      "note": "腾空态必须先落地缓冲"
+    }
+  ],
+  "gravityRules": [
+    "airborneMustLand",
+    "groundedMustCrouchBeforeExplosive"
+  ]
+}

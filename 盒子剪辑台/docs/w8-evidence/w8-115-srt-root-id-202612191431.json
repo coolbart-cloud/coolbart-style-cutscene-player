@@ -1,0 +1,110 @@
+{
+  "round": 115,
+  "version": "202612191431",
+  "date": "2026-12-19",
+  "scope": [
+    "#55 browser save/refresh/reopen automated matrix",
+    "#57 disk-file browser upload channel",
+    "#58 SRT current convergence scope browser matrix",
+    "#59 stable root convergence identity across macro rebuild"
+  ],
+  "automatedTests": {
+    "fullOffline": {
+      "command": "node 判据/run.mjs --offline",
+      "green": 255,
+      "red": 0,
+      "suspicious": 0,
+      "skipped": 0
+    },
+    "check": {
+      "command": "node 判据/check.mjs",
+      "green": 24,
+      "red": 0,
+      "gaps": 0
+    },
+    "targeted": [
+      {"id": "P-w8-project-persistence", "pass": 51, "fail": 0},
+      {"id": "P-w8-sequence-batch-transaction", "pass": 30, "fail": 0},
+      {"id": "P-w8-sequence-ui-batch-wiring", "pass": 20, "fail": 0},
+      {"id": "P-w8-srt-dialogue-import", "pass": 30, "fail": 0},
+      {"id": "P-w8-page-adapter", "pass": 38, "fail": 0},
+      {"id": "P-w8-recipe-button-wiring", "pass": 31, "fail": 0}
+    ],
+    "governance": {
+      "P265": "36/0 after authoritative manual cut-player.html line count updated to 20062",
+      "Q161": "41/0 after symbol re-anchor",
+      "Q162": "snapshot rebuilt and verify passed"
+    }
+  },
+  "browserEvidence": {
+    "srtStableIdentity": {
+      "fixtureProject": "docs/w8-evidence/fixtures/w8-browser/w8-seq-three-way-202612191413.voxel.json",
+      "fixtureSrt": "docs/w8-evidence/fixtures/w8-browser/w8-three-speakers-202612191413.srt",
+      "firstImport": {
+        "selectedRootRuntimeId": "cmxu1hzzv_0vj8l",
+        "macroRootConvergeId": "cmxu1hzzv_0vj8l",
+        "result": "新增 3",
+        "speakerMap": {
+          "scope": "byConvergence.cmxu1hzzv_0vj8l",
+          "A": "lead",
+          "B": "support",
+          "C": "narrator"
+        },
+        "captions": 3,
+        "savedBytes": 5320
+      },
+      "reopenAndReimport": {
+        "runtimeNodeIdChanged": true,
+        "macroConvergeIdPreserved": "cmxu1hzzv_0vj8l",
+        "result": "新增 0，更新 3",
+        "promptCalls": 0,
+        "captionDomCount": 3,
+        "savedBytes": 5323,
+        "cameraNodes": 3,
+        "sequenceKeysPreserved": [
+          "seq:cmxu0lyrt_3byxe:0:A-B",
+          "seq:cmxu0lyrt_3byxe:1:B-C",
+          "seq:cmxu0lyrt_3byxe:2:C-A"
+        ]
+      }
+    },
+    "cleanTabReopenAfterFixtureMove": {
+      "url": "http://localhost:5010/cut-player.html?v=202612191431&cleanVerify=1",
+      "note": "The direct upload automation call timed out without loading the project. A fresh tab then fetched the same local static fixture and injected a File through #openProjectFile, exercising the page file-input change handler. This is not an OS file-picker test.",
+      "httpStatus": 200,
+      "fixtureBytes": 4174,
+      "macroLines": 29,
+      "groupLines": 4,
+      "threeWayCutLines": 12,
+      "saveIntercept": {
+        "bytes": 4173,
+        "groupLines": 4,
+        "threeWayCutLines": 12,
+        "sequenceKeys": [
+          "seq:cmxu0lyrt_3byxe:0:A-B",
+          "seq:cmxu0lyrt_3byxe:1:B-C",
+          "seq:cmxu0lyrt_3byxe:2:C-A"
+        ]
+      },
+      "undoDisabledAfterOpen": true,
+      "redoDisabledAfterOpen": true,
+      "browserErrorWarnLogs": []
+    },
+    "earlierDiskPathUpload": {
+      "version": "202612191431",
+      "result": "Playwright file input accepted the absolute Windows fixture path and restored group=4/cut=12; intercepted save was 4173 bytes with 3 camera sidecars and unchanged sequence keys. Recorded in task #57 before fixture relocation."
+    }
+  },
+  "fixtureHygiene": {
+    "movedFrom": "盒子剪辑台/判据/fixtures/w8-browser/",
+    "movedTo": "盒子剪辑台/docs/w8-evidence/fixtures/w8-browser/",
+    "reason": "check.mjs C3 only permits 基准/ as a directory directly under 判据/; browser evidence fixtures are not executable criteria baselines."
+  },
+  "boundaries": [
+    "Native OS save/open dialogs and manual Downloads-folder selection were not automated.",
+    "Automatic recovery from localStorage after refresh was not tested; explicit file open was tested.",
+    "The fallback to speakerMap.byConvergence['*'] when multiple groups exist and playhead/selection cannot resolve a scope remains unit-test covered, not browser-matrix covered.",
+    "Legacy projects saved before #59 may have root runtime ids without convergeId and old byConvergence keys. No reverse inheritance/migration from child convergeId or seqStepKey root segment has been implemented; the 1431 browser verification used a clean sequence fixture and newly promoted the root id.",
+    "Re-clicking three_way on a legacy root after runtime id rebuild was not retested after #59; step-group time-window fallback may reuse old groups, but stable root-key continuity needs a dedicated compatibility ticket."
+  ]
+}

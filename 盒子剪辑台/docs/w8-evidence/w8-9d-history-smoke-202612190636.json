@@ -1,0 +1,26 @@
+{
+  "ticket": "W8-9d",
+  "version": "202612190636",
+  "url": "http://localhost:5010/cut-player.html?probe=w8-9d-history&v=202612190636",
+  "checkedAt": "2026-12-19T06:40:00+08:00",
+  "dom": {
+    "undoButton": {
+      "id": "undoScheduleBtn",
+      "text": "↩ 撤销调度",
+      "disabled": true,
+      "title": "暂无可撤销的 W8 调度事务"
+    },
+    "redoButton": {
+      "id": "redoScheduleBtn",
+      "text": "↪ 重做调度",
+      "disabled": true,
+      "title": "暂无可重做的 W8 调度事务"
+    },
+    "aspectOptions": 4
+  },
+  "console": {
+    "errors": [],
+    "warnings": []
+  },
+  "scopeNote": "页面尚无真实配方调度事务生产者；本证据只覆盖 W8-9d 空栈 UI、版本加载与无控制台错误。产生事务后的按钮点击/撤销闭环归 W8-9a/W8-9c。"
+}

@@ -1,0 +1,138 @@
+WP40 · 演练 #02（B《角斗士》终局决斗 1v1）与 #03（C《幽灵的威胁》激光门 2v1）证据原始记录
+日期：2026-12-28　版本真源：202612280639　服务：http://127.0.0.1:5010/（PID 25508，仅 IPv4）
+说明：本文件是离线无头 final report 与真实浏览器播放器内实测 3D 坐标距离的原始读数汇总，正文分析见
+      docs/WP40-多预设创作演练与底座验证-20261228.md 与 docs/macro-author-guide.html 第 4.8 节 / 第 5 节 / 第 6 节。
+
+======================================================================
+一、治理与回归（2026-12-28）
+======================================================================
+- node 判据\P-w40-combat-presets.mjs        → 138 / 0（B 68 条 + C 68 条 + [K] 首片回归 3 条；已登记 判据\manifest.json，baseline 138/0，judgments 509）
+- node 判据\check.mjs                        → 27 绿 / 0 红 / 0 缺口
+- node 判据\run.mjs --offline                 → 合计 351：绿 351 / 红 0 / 可疑 0 / 跳过 0
+- node 工具\升版.mjs --bump                   → asset-version.json v=202612280639（583 文件 / 1919 处引用）
+- 维护重锚（macro-system.js 因 WP40 预设登记 +4 行，2794→2798；step.at 行 1639→1643）：
+  · docs/w11-evidence/wp09a-时间消费面审计.json 两处 evidence line 1639→1643（P-w09-audit-matrix 复跑 227/227）
+  · 外部《多镜头汇流图-权威手册.md》基准快照 js/macro-system.js 2794→2798（P265-manual-completeness 复跑 36/0）
+  · Q161-symbols（41 符号 OK）、Q162-snapshot、r210 重锚已按既有流程执行
+- 首跑全量曾出现 2 红（P265 35/1、P-w09-audit-matrix 225/2），原因均为上述行号锚点随登记 +4 行漂移；重锚后 351/351 全绿。
+  备份：backup/wp40-20261228/（扁平原件）与 backup/wp40-20261228/maintenance/（审计 JSON、权威手册、macro-author-guide 等）
+
+======================================================================
+二、B《角斗士》终局决斗（fight_gladiator_30，34s，plains/dusk，A/B 双轨）
+======================================================================
+[预设结构] 40 镜（18 真过肩 / 20 手持 / 最小间隔 0.37s / 机位最小距 3.30m）；6 条字幕（speakerId A/B）；
+           7 处火花（3.6@(0.02,0) / 6.5@(-0.02,0) / 12.9@(-0.18,0.6) / 15.6@(-0.21,0.6) / 21.9@(0.18,0.3) / 24.4@(0.22,0.3) / 30.3@(-0.16,0.53)）；
+           依赖 B@31.0→B@31.95 onComplete delay 0.1；5 段 walk；10 条 combatRelations（7 melee + 3 evade）。
+[配对表] rel01 B.thrust_step→A.deflect_side  share.66  接触3.6s
+         rel02 A.rising_swing→B.brush_up  share.72  接触6.5s
+         rel03 B.thrust_step→A.dodge_weapon (evade) 接触9.4s  path 2.232→[-1.45,2.15]
+         rel04 A.sweep_cut→B.low_stop  share.70  接触12.9s
+         rel05 B.overhead_swing→A.sword_parry  share.64  接触15.6s
+         rel06 A.spin_parry_thrust→B.retreat_dodge (evade) 接触18.5s  path 2.100→[2.645,0.41]
+         rel07 B.wrist_flick→A.near_miss_wrap  share.68  接触21.9s
+         rel08 A.flower_thrust→B.deflect_side  share.70  接触24.4s
+         rel09 B.sweep_cut→A.roll_out (evade) 接触27.3s  path 2.539→[-1.9,2.5]
+         rel10 A.spin_parry_thrust→B.pin_press  share.75  接触30.3s
+         收尾：B.stagger@31.0 / A.sheathe_sword@31.3 / B.pant_on_knee@31.95
+[离线 final report · 每对 maxOffD/maxOffA/minEff/maxEff]（单位 m；maxOffD=防守方偏移峰值，maxOffA=攻方偏移峰值）
+         rel01 .589/.304/1.616/2.593
+         rel02 .864/.336/1.600/2.900
+         rel03(evade) 0/.685/1.600/3.148（maxBase 3.148 / contactBase 2.271）
+         rel04 .943/.404/1.621/2.850
+         rel05 .830/.467/1.600/2.800
+         rel06(evade) 0/1.458/1.600/3.020（minBase 1.923 / maxBase 3.603 / contactBase 2.973）
+         rel07 .630/.296/1.503/2.429
+         rel08 .978/.419/1.600/2.900
+         rel09(evade) 0/1.325/1.600/2.690（maxBase 3.631 / contactBase 2.925）
+         rel10 .666/.222/1.619/2.950
+         均比 0.693；守方均 maxOffD 0.79m、攻方均 maxOffA 0.35m；越界(oor) 0。
+[真实浏览器（主页 http://127.0.0.1:5010/?rev=wp40verify0639 → 点「角斗士·终局决斗」→「把宏语言一键传到剪映式播放器播放」）]
+         故事框 476 字 / 分镜框 1202 字 / 宏框 5846 字（含 nid=g03a）；iframe #cutPlayerFrame 内 _cutPlayer 实际状态：
+         edges.length=10；_lastCombatRelationApply={applied:10, skipped:0}；macroWarnings.length=0；getTotalDuration()=34；
+         tracks A:14 节点 / B:14 节点；mode 7 melee + 3 evade；share 与 contact 全对。
+         用 cp.pause(); cp.seek(t) 读 cp.characterMgr.get('A'/'B').group.position 实测：
+         · 10 对接触帧实际间距全部 = 1.600 m
+         · 7 对 melee：pre 2.15–2.46，post 2.23–2.75，maxEff 2.6 / 2.9 / 2.85 / 2.8 / 2.398 / 2.9 / 2.95
+           各对相对接触位置的峰值位移（攻 vs 守）：P1 A0.666 > B0.334；P2 B0.965 > A0.378；P4 B0.816 > A0.434；
+           P5 A0.683 > B0.548；P7 A0.524 > B0.302；P8 B0.878 > A0.521；P10 B1.021 > A0.380 → 守方峰值位移均大于攻方
+         · 3 对 evade：P3 pre1.48 / contact1.60 / post2.407 / max3.148 / maxA1.116 / maxB0.671
+                        P6 pre1.70 / max2.82 / maxA0.835 / maxB0.735
+                        P9 max2.992 / maxA0.762 / maxB1.325
+[截图] wp40-B-30.32s-压地接触-火花-1v1.png / wp40-B-15.62s-过顶劈硬架接触.png / wp40-B-10.05s-侧闪滑开后-两人拉开.png / wp40-B-重播字幕帧.png
+
+======================================================================
+三、C《幽灵的威胁》激光门 2v1（fight_phantom_35，38s，interior/night，A/B/C 三轨）
+======================================================================
+[角色] A 奎刚(hero,-1.65,0.35) / B 欧比旺(villager,1.65,-0.35) / C 达斯·摩尔(wizard,0,0)
+[预设结构] 51 镜（22 真过肩 / 24 手持 / 最小间隔 0.35s / 机位最小距 3.40m）；5 条字幕（0.55 A“别散开，一起上。” / 9.7 B“奎刚——门落下来了！” / 17.7 C“两个一起上，也好。” / 24.6 B“换我！” / 36.9 A“到此为止。”）；
+           8 处火花（2.6@(-0.84,0.18) / 5.4@(0.84,-0.18) / 8@(-0.83,0.18) / 11.3@(-0.84,0.18) / 19.4@(-0.58,0.46) / 25.9@(0.48,0.61) / 29.2@(-0.61,0.42) / 34.8@(-0.61,0.41)）；
+           依赖 C@35.9→C@36.85 onComplete delay 0.1；5 段 walk；12 条 combatRelations（9 组 melee 其中 1 组同刻夹击 2 边共用 p06d + 3 evade）。
+[配对表] 01 A.overhead_swing→C.overhead_block  share.66  2.6s
+         02 B.thrust_step→C.sweep_block  share.68  5.4s
+         03 A.rising_swing→C.deflect_side  share.60  8.0s
+         04 A.sweep_cut→C.spiral_unload  share.70  11.3s
+         05 C.thrust_step→A.dodge_weapon (evade) 14.3s  path 2.214→[-2.6,2.35]
+         06 A.overhead_swing→C.sword_parry  share.55  19.4s  nodeId p06d（nid 锚定，夹击共享防守节点）
+         07 B.thrust_step→同 p06d.sword_parry  share.55  19.4s
+         08 C.spin_parry_thrust→A.retreat_dodge (evade) 22.9s  path 2.210→[-3.35,0.74]
+         09 C.whip_lash→B.sweep_block  share.68  25.9s
+         10 A.flower_thrust→C.near_miss_wrap  share.68  29.2s
+         11 C.sweep_cut→B.roll_out (evade) 32.0s  path 2.404→[3.35,1.06]
+         12 A.cloud_hew→C.pin_press  share.74  34.8s
+         收尾：C.stagger@35.9 / A.sheathe_sword@35.95 / C.pant_on_knee@36.85（dur 1.15）
+[离线 final report · 每对 maxOffD/maxOffA/minEff/maxEff]
+         01 .768/.396/1.616/2.850
+         02 .710/.334/1.618/2.730
+         03 .728/.485/1.600/2.900
+         04 .849/.364/1.620/2.900
+         05(evade) 0/.996/1.600/3.505（contactBase 2.518 / maxBase 3.505）
+         06 .747/.611/1.606/2.694（contact eff 1.591）
+         07 .747/.594/1.611/2.703（contact eff 1.595）
+         08(evade) 0/1.285/1.600/3.020（contactBase 2.807 / maxBase 3.431 / minBase 1.831）
+         09 .931/.438/1.619/2.900
+         10 .944/.444/1.600/2.900
+         11(evade) 0/1.252/1.600/3.514（contactBase 2.852 / maxBase 3.514）
+         12 1.064/.374/1.619/2.950
+         均比 0.650；守方均 maxOffD 0.83m、攻方均 maxOffA 0.45m；oor 0；walk 速度 1.83–2.14。
+         夹击窗（P06/P07 同刻 19.4s）守方 C 轨始终 2 边、E1 合成峰值 0.747m ≤ 单边上限 1.064m。
+[真实浏览器（主页 http://127.0.0.1:5010/?rev=wp40verify0639c → 点「幽灵的威胁·激光门 2v1」→「把宏语言一键传到剪映式播放器播放」）]
+         故事框 481 字 / 分镜框 1344 字（“51镜”）/ 宏框 6928 字（含 nid=p06d）；iframe 内 _cutPlayer 实际状态：
+         edgeCount=12；applied=12；skipped=0；getTotalDuration()=38；tracks A:11 / B:7 / C:13 节点；characterMgr.characters.size=3；
+         edges 列表（rel / mode / share / contact / defNid）：phan_rel_01 melee .66 2.6 p01d；02 .68 5.4 p02d；03 .60 8 p03d；04 .70 11.3 p04d；
+         05 evade 14.3 p05d；06 melee .55 19.4 p06d；07 melee .55 19.4 p06d；08 evade 22.9 p08d；09 melee .68 25.9 p09d；
+         10 melee .68 29.2 p10d；11 evade 32.0 p11d；12 melee .74 34.8 p12d。
+         用 cp.pause(); cp.seek(t) 读三角色真实 3D 位置（atk/def 为该边攻守轨道，dist 为两者水平距离，单位 m）：
+         rel01 A→C melee .66  contact 2.6 : pre 2.320 / contactEff 1.600 / post 2.662 / minEff 1.600 / maxEff 2.850 / maxOffA 0.555 / maxOffD 0.717
+         rel02 B→C melee .68  contact 5.4 : pre 2.226 / contactEff 1.600 / post 2.663 / minEff 1.600 / maxEff 2.736 / maxOffA 0.364 / maxOffD 0.773
+         rel03 A→C melee .60  contact 8.0 : pre 2.336 / contactEff 1.600 / post 2.705 / minEff 1.600 / maxEff 2.900 / maxOffA 0.528 / maxOffD 0.804
+         rel04 A→C melee .70  contact 11.3: pre 2.500 / contactEff 1.600 / post 2.705 / minEff 1.600 / maxEff 2.900 / maxOffA 0.421 / maxOffD 0.879
+         rel05 C→A evade      contact 14.3: pre 1.502 / contactEff 1.600 / post 2.450 / minEff 1.600 / maxEff 3.505 / maxOffA 0.918 / maxOffD 1.107
+         rel06 A→C melee .55  contact 19.4: pre 2.296 / contactEff 1.596 / post 2.529 / minEff 1.596 / maxEff 2.696 / maxOffA 0.665 / maxOffD 0.640
+         rel07 B→C melee .55  contact 19.4: pre 2.131 / contactEff 1.608 / post 2.549 / minEff 1.608 / maxEff 2.712 / maxOffA 0.552 / maxOffD 0.640
+         rel08 C→A evade      contact 22.9: pre 1.700 / contactEff 1.600 / post 2.450 / minEff 1.600 / maxEff 2.820 / maxOffA 0.792 / maxOffD 0.774
+         rel09 C→B melee .68  contact 25.9: pre 2.422 / contactEff 1.600 / post 2.705 / minEff 1.600 / maxEff 2.900 / maxOffA 0.443 / maxOffD 0.865
+         rel10 A→C melee .68  contact 29.2: pre 2.418 / contactEff 1.600 / post 2.705 / minEff 1.600 / maxEff 2.900 / maxOffA 0.565 / maxOffD 0.833
+         rel11 C→B evade      contact 32.0: pre 1.700 / contactEff 1.600 / post 2.492 / minEff 1.600 / maxEff 3.485 / maxOffA 1.223 / maxOffD 0.721
+         rel12 A→C melee .74  contact 34.8: pre 2.455 / contactEff 1.600 / post 2.748 / minEff 1.600 / maxEff 2.950 / maxOffA 0.351 / maxOffD 0.999
+         夹击窗三角色真实间距（A-C / B-C / A-B）：
+           19.30s → 1.736 / 1.753 / 2.184
+           19.40s → 1.596 / 1.608 / 2.111（两攻同时接触 C）
+           19.70s → 2.197 / 2.230 / 2.570
+           20.30s → 2.694 / 2.703 / 2.958（被弹开后 C 与两人各自拉开到约 2.7m）
+           20.48s → 2.694 / 2.703 / 2.958
+         可读结论：9 组 melee 全部接触帧有效距离 1.600（夹击两边缘 1.596 / 1.608，为 E1 等比压缩的 ±0.01 级偏差），峰值拉开 2.736–2.950m；
+         守方（C 或 A/B）峰值位移 0.717–0.999m 均大于同边攻方 0.351–0.665m；3 对 evade 守方闪开位移 0.721–1.107m、攻方追击 0.792–1.223m，有效距离最大拉到 3.485–3.505m。
+[截图] wp40-C-19.42s-同刻夹击接触帧-2v1.png / wp40-C-23.55s-后跃脱开后-三人拉开.png / wp40-C-播放中-激光门前.png
+
+======================================================================
+四、本轮照出的数据缺陷与修正（均属预设数据层 / 判据口径；底座与播放器求解器源码零改动）
+======================================================================
+- B P3 不合法配对：cloud_hew → dodge_weapon 不在 W10 88 对合法表（cloud_hew 允许 defenses 仅 overhead_block/pin_press/sweep_block/sword_parry/spiral_unload/roll_out；
+  dodge_weapon 只接 thrust_step/throw_light/lob_dive/ground_skimmer/hover_threat）。改 build-B.mjs P3 为 B.thrust_step → A.dodge_weapon（起点 7.788→8.504），
+  并重写 story 第三段使叙事与动作一致；重建后 B：10 关系合法、20 武器节点、7 melee + 3 evade、接触全 1.6、宏 5847 字符往返一致、7 火花位置不变。
+- C P8 / P11 两处 preflight w10-out-of-range 警告（evade 接触帧 base 3.03m / 3.21m > 3.0m）：把 build-C.mjs P8 evadeTo [-3.35,0.74]（侧后约 45°，pathLen 2.210）、
+  P11 evadeTo [3.35,1.06]（侧滚约 55°，pathLen 2.404；修正后 walkB3 len 2.136 spd 2.14）；重建 C 后 12 关系全 applied、preflight 12/12 ok 0 warn，
+  接触帧 base P8 2.807 / P11 2.852、末帧 base 3.431 / 3.514、macro 6929（文本 6928 字符）往返一致。
+- 判据 P-w40-combat-presets 自身口径修正：keySpan 取 max−min key 距离；evade 改为 maxBase−minBase ≥ 1.2；evade 攻方追击上限 2.0、守方 W10 偏 ≤ 0.05；
+  melee 守方 ≤ 1.2 / 攻方 ≤ 0.9；依赖判定用 on==='onComplete'；分镜行数按正则；C 武器节点 23 = 12 攻 + 11 守（夹击共享 p06d）；
+  共用防守节点 share 允许 ≥ 0.55；夹击改测整窗峰值（dt −0.5..1.15，edges=2 持续、峰值 ≥ 0.55 且 ≤ 单边上限）；walk 时长上限放宽 < 2.0。

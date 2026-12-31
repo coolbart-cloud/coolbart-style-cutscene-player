@@ -1,0 +1,21 @@
+[场景]
+type=plains
+time=day
+duration=28
+
+[镜头]
+3: cut shot=WIDE subject=A dur=3.2
+4: group group=A,B subjects=A,B dur=10 convergeId=g1
+6.2: cut shot=CLOSE_UP subject=B dur=8
+
+[人物A]
+skin=A pos=-3,0,0
+4: talk dur=2 convergeId=g1
+6.2: nod dur=1 convergeId=g1
+
+[人物B]
+skin=B pos=3,0,0
+4.5: nod dur=1 convergeId=g1
+
+[字幕]
+4: A "长台词" dur=5.2

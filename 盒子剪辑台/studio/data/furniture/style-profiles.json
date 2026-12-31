@@ -1,0 +1,94 @@
+{
+  "version": "1.0",
+  "description": "风格协调系统。每种风格定义材质偏好、偏好家具、墙/地/顶材质，以及 palette 映射：放置时把家具中的原始方块 type 替换为该风格对应 type。palette 的 key 为原始 type，value 为风格 type。",
+  "styles": [
+    {
+      "id": "rustic",
+      "name": "乡村木风",
+      "materials": {
+        "primary": 31,
+        "secondary": 32,
+        "accent": 18,
+        "fabric": 65,
+        "metal": 55,
+        "glass": 42
+      },
+      "wallMaterial": 18,
+      "floorMaterial": 31,
+      "ceilingMaterial": 31,
+      "furniturePreference": [
+        "sofa", "coffee_table", "armchair", "loveseat", "bed", "nightstand",
+        "wardrobe", "bookshelf", "fireplace", "dining_table", "bench",
+        "plant_pot", "candle", "chandelier", "lamp", "picnic_table", "hay_bale", "garden_lamp"
+      ],
+      "palette": {
+        "31": 31,
+        "32": 32,
+        "33": 31,
+        "34": 31,
+        "35": 31,
+        "36": 32,
+        "37": 31,
+        "38": 31,
+        "5": 5
+      }
+    },
+    {
+      "id": "modern",
+      "name": "现代简约",
+      "materials": {
+        "primary": 49,
+        "secondary": 42,
+        "accent": 55,
+        "fabric": 65,
+        "metal": 55,
+        "glass": 42
+      },
+      "wallMaterial": 49,
+      "floorMaterial": 49,
+      "ceilingMaterial": 49,
+      "furniturePreference": [
+        "sofa", "loveseat", "armchair", "coffee_table", "tv_stand", "desk",
+        "computer", "fridge", "stove", "microwave", "dishwasher", "bathtub",
+        "toilet", "shower", "mirror", "ceiling_light", "rug_small", "side_table"
+      ],
+      "palette": {
+        "31": 49,
+        "32": 49,
+        "33": 49,
+        "34": 49,
+        "35": 49,
+        "36": 49,
+        "5": 49
+      }
+    },
+    {
+      "id": "medieval",
+      "name": "中世纪石木",
+      "materials": {
+        "primary": 19,
+        "secondary": 18,
+        "accent": 36,
+        "fabric": 66,
+        "metal": 55,
+        "glass": 42
+      },
+      "wallMaterial": 19,
+      "floorMaterial": 19,
+      "ceilingMaterial": 19,
+      "furniturePreference": [
+        "bed", "wardrobe", "bookshelf", "fireplace", "chest", "pew", "altar",
+        "bench", "dining_table", "candle", "chandelier", "shelf_unit", "wall_sconce"
+      ],
+      "palette": {
+        "31": 36,
+        "32": 36,
+        "33": 36,
+        "34": 36,
+        "35": 36,
+        "36": 36,
+        "5": 36
+      }
+    }
+  ]
+}

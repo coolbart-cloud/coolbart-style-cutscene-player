@@ -1,0 +1,47 @@
+{
+  "feedbacks": [
+    {
+      "id": "fb_mu2o7ioe_mb2p89",
+      "timestamp": "2026-09-15T12:51:14.126Z",
+      "originalOutput": "[场景]\ntype=greeting\n[人物A]\n0.0: wave dur=2 intensity=0.3",
+      "correctedOutput": "[场景]\ntype=greeting\n[人物A]\n0.0: wave dur=2 intensity=0.7",
+      "correctionType": "parameter_adjustment",
+      "correctionReason": "wave intensity=0.3低于视觉阈值，自动修正到0.7",
+      "sceneType": "greeting",
+      "inputSnippet": "角色A挥手打招呼"
+    },
+    {
+      "id": "fb_mu2rtyjq_drq11z",
+      "timestamp": "2026-09-15T14:32:39.974Z",
+      "originalOutput": "test",
+      "correctedOutput": "test2",
+      "correctionType": "other",
+      "correctionReason": "",
+      "sceneType": "unknown",
+      "inputSnippet": ""
+    }
+  ],
+  "stats": {
+    "total": 2,
+    "byType": {
+      "parameter_adjustment": 1,
+      "other": 1
+    },
+    "byScene": {
+      "greeting": 1,
+      "unknown": 1
+    }
+  },
+  "topCorrections": [
+    {
+      "type": "parameter_adjustment",
+      "count": 1,
+      "example": "wave intensity=0.3低于视觉阈值，自动修正到0.7"
+    },
+    {
+      "type": "other",
+      "count": 1,
+      "example": null
+    }
+  ]
+}

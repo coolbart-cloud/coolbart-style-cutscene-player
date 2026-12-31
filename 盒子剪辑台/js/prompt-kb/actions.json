@@ -1,0 +1,1728 @@
+{
+    "_meta":  {
+                  "version":  "1.2.0",
+                  "totalActions":  80,
+                  "note":  "26个动作 + 2个辅助命令(face/stop)。分类以characters.js ACTION_CATEGORY_MAP为准（最高权威）。数值已对齐SINGLE_SOURCE_OF_TRUTH.md v1.0。M2: visualThreshold/blendSpace升级为结构化对象。第61轮+4武器动作(stance=attack/defense)。第87轮+7（一次性移动4：fly/leap_fwd/leap_back/slide + look_at/remove/pose），动作键对齐注册表63。trigger取自node-registry cn数组，duration取自translation-rules ACTION_VOCABULARY，未发明词与数值。 Wave1B: +4 体态/倒地动作(stagger/kneel_cough/fall_back_stiff/hang_off_edge)"
+              },
+    "_modificationLog":  [
+                             {
+                                 "field":  "actions.jump.category",
+                                 "old":  "locomotion",
+                                 "new":  "combat",
+                                 "reason":  "对齐characters.js分类（SOT §1.2：jump归combat，内部状态jumping）",
+                                 "risk":  "可能影响按分类过滤动作的逻辑（scenes.json allowedActions列表已含jump，无需改）",
+                                 "blindspot":  "translation-agent.js注释FIX-P2-22有意将jump移到locomotion，与本次裁定相反；若后续改归locomotion需同步characters.js ACTION_CATEGORY_MAP与过渡矩阵"
+                             },
+                             {
+                                 "field":  "actions.shrug.category",
+                                 "old":  "emotion",
+                                 "new":  "social",
+                                 "reason":  "对齐characters.js分类（SOT §1.2：shrug归social，内部状态shrugging）",
+                                 "risk":  "emotion类动作从3个减为2个(cheer/stretch)；scenes.json forbiddenActions中shrug原按emotion过滤仍生效",
+                                 "blindspot":  "translation-agent.js把shrug归emotion，与本次裁定相反"
+                             },
+                             {
+                                 "field":  "actions.run.category",
+                                 "old":  "locomotion",
+                                 "new":  "locomotion",
+                                 "reason":  "确认无需修改（SOT §1.2：run属locomotion）",
+                                 "risk":  "无",
+                                 "blindspot":  "translation-agent.js CATEGORY_ACTIONS缺失run，但server.mjs VALID_ACTIONS含run，以server为准"
+                             },
+                             {
+                                 "field":  "actions.wave.duration",
+                                 "old":  "1.8-3.0",
+                                 "new":  "2.0",
+                                 "reason":  "对齐SOT §1.1 wave duration默认=2.0",
+                                 "risk":  "缩短了模板中wave的可用时长区间，可能影响greeting/conversation模板节奏",
+                                 "blindspot":  "SOT §8.3指出原KB wave=1.8与characters.js=2.0不一致"
+                             },
+                             {
+                                 "field":  "actions.look_around.duration",
+                                 "old":  "2.0-3.0",
+                                 "new":  "3.0",
+                                 "reason":  "对齐SOT §1.1 look_around duration默认=3.0",
+                                 "risk":  "拉长look_around时长",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.bow.duration",
+                                 "old":  "2.0-3.0",
+                                 "new":  "1.5",
+                                 "reason":  "对齐SOT §1.1 bow duration默认=1.5",
+                                 "risk":  "缩短鞠躬时长，greeting模板B回应节奏需回归",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.point.duration",
+                                 "old":  "1.5-2.5",
+                                 "new":  "2.0",
+                                 "reason":  "对齐SOT §1.1 point duration默认=2.0",
+                                 "risk":  "无显著",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.cast.duration",
+                                 "old":  "2.5",
+                                 "new":  "2.0",
+                                 "reason":  "对齐SOT §1.1 cast duration默认=2.0",
+                                 "risk":  "缩短施法蓄力时长",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.hit.duration",
+                                 "old":  "1.0",
+                                 "new":  "0.5",
+                                 "reason":  "对齐SOT §1.1 hit duration默认=0.5",
+                                 "risk":  "受击反应时长缩短一半，fight模板受击节拍需回归",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.dodge.duration",
+                                 "old":  "1.0",
+                                 "new":  "0.6",
+                                 "reason":  "对齐SOT §1.1 dodge duration默认=0.6",
+                                 "risk":  "闪避时长缩短",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.kick.duration",
+                                 "old":  "1.5",
+                                 "new":  "0.8",
+                                 "reason":  "对齐SOT §1.1 kick duration默认=0.8",
+                                 "risk":  "踢腿动作大幅缩短",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.nod.duration",
+                                 "old":  "1.0-2.0",
+                                 "new":  "1.0",
+                                 "reason":  "对齐SOT §1.1 nod duration默认=1.0",
+                                 "risk":  "无显著",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.shake_head.duration",
+                                 "old":  "1.2-2.5",
+                                 "new":  "1.0",
+                                 "reason":  "对齐SOT §1.1 shake_head duration默认=1.0",
+                                 "risk":  "摇头时长缩短",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.shrug.duration",
+                                 "old":  "1.5-2.0",
+                                 "new":  "1.0",
+                                 "reason":  "对齐SOT §1.1 shrug duration默认=1.0",
+                                 "risk":  "耸肩时长缩短",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.attack.duration",
+                                 "old":  "1.0-1.5",
+                                 "new":  "1.0",
+                                 "reason":  "对齐SOT §1.1 attack duration默认=1.0",
+                                 "risk":  "缩短攻击动作时长",
+                                 "blindspot":  "SOT §8.3指出原KB attack=1.5与characters.js=1.0不一致"
+                             },
+                             {
+                                 "field":  "actions.uppercut.duration",
+                                 "old":  "1.2",
+                                 "new":  "1.0",
+                                 "reason":  "对齐SOT §1.1 uppercut duration默认=1.0",
+                                 "risk":  "上勾拳时长缩短",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.backstep.duration",
+                                 "old":  "1.0",
+                                 "new":  "0.7",
+                                 "reason":  "对齐SOT §1.1 backstep duration默认=0.7",
+                                 "risk":  "后撤步时长缩短",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.cheer.duration",
+                                 "old":  "1.8-2.5",
+                                 "new":  "2.0",
+                                 "reason":  "对齐SOT §1.1 cheer duration默认=2.0",
+                                 "risk":  "无显著",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.stretch.duration",
+                                 "old":  "2.0-3.0",
+                                 "new":  "2.0",
+                                 "reason":  "对齐SOT §1.1 stretch duration默认=2.0",
+                                 "risk":  "无显著",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.jump.duration",
+                                 "old":  "1.2",
+                                 "new":  "1.0",
+                                 "reason":  "对齐SOT §1.1 jump duration默认=1.0",
+                                 "risk":  "跳跃时长缩短",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "actions.sit.duration",
+                                 "old":  "1.5",
+                                 "new":  "2.5",
+                                 "reason":  "对齐SOT §1.1 sit duration默认=2.5（借用自translation-agent.js CATEGORY_ACTIONS）",
+                                 "risk":  "坐立动作时长拉长，conversation模板坐姿节拍需回归",
+                                 "blindspot":  "SOT §8.3.1：sit=2.5为借用值，characters.js无duration形参"
+                             },
+                             {
+                                 "field":  "actions.stand.duration",
+                                 "old":  "1.5",
+                                 "new":  "2.0",
+                                 "reason":  "对齐SOT §1.1 stand duration默认=2.0（借用自translation-agent.js CATEGORY_ACTIONS）",
+                                 "risk":  "站起时长拉长",
+                                 "blindspot":  "SOT §8.3.1：stand=2.0为借用值，characters.js无duration形参"
+                             },
+                             {
+                                 "field":  "intensity.walk/run",
+                                 "old":  "walk 0.7-1.2 / run 1.2-2.0",
+                                 "new":  "walk 0.3-1.5 / run 0.3-1.5",
+                                 "reason":  "对齐SOT §2.3 有混合空间动作范围",
+                                 "risk":  "run原上限2.0突破全局1.5，现修正",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "intensity.sit",
+                                 "old":  "0.8-1.2",
+                                 "new":  "0.5-1.0",
+                                 "reason":  "对齐SOT §2.3 sit混合空间范围[0.5,1.0]",
+                                 "risk":  "sit强度上限从1.2降到1.0",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "intensity.wave",
+                                 "old":  "0.5-0.9",
+                                 "new":  "0.4-1.0",
+                                 "reason":  "对齐SOT §2.3 wave混合空间范围[0.4,1.0]",
+                                 "risk":  "下限从0.5降到0.4（视觉阈值0.4）",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "intensity.cheer",
+                                 "old":  "1.2-2.0",
+                                 "new":  "0.3-1.0",
+                                 "reason":  "对齐SOT §2.3 cheer混合空间范围[0.3,1.0]",
+                                 "risk":  "大幅下调cheer强度；celebration模板原写intensity 1.5-2.0将与新范围冲突，需后续同步模板",
+                                 "blindspot":  "SOT §8.5：渲染层clamp 1.5，KB原写2.0属越界"
+                             },
+                             {
+                                 "field":  "intensity.attack",
+                                 "old":  "1.0-2.0",
+                                 "new":  "0.5-1.3",
+                                 "reason":  "对齐SOT §2.3 attack混合空间范围[0.5,1.3]",
+                                 "risk":  "上限从2.0降到1.3",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "intensity.social类(nod/shake_head/look_around/point/bow/shrug)",
+                                 "old":  "nod 0.5-1.0 / shake_head 0.6-1.2 / look_around 0.4-0.8 / point 0.8-1.5 / bow 0.8-1.5 / shrug 0.6-1.0",
+                                 "new":  "统一0.3-1.0",
+                                 "reason":  "任务A6：所有social动作intensity max≤1.0；同时对齐SOT §2.2 social≤1.0建议值",
+                                 "risk":  "point/bow上限从1.5降到1.0；shake_head上限从1.2降到1.0",
+                                 "blindspot":  "SOT §2.3将无混合空间social动作列为[0.3,1.5]，此处按任务A6与§2.2建议值收窄到1.0；渲染层实际仍可到1.5（语义约束非硬截断）"
+                             },
+                             {
+                                 "field":  "intensity.无混合空间非social(stand/stretch/kick/uppercut/cast/jump/hit/dodge/backstep/idle)",
+                                 "old":  "各不相同(0.6-2.5)",
+                                 "new":  "统一0.3-1.5",
+                                 "reason":  "对齐SOT §2.3 无混合空间动作全局默认范围[0.3,1.5]",
+                                 "risk":  "kick/uppercut/cast/hit原上限2.0-2.5越界，现收到1.5",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "visualThreshold字段(6个有混合空间动作)",
+                                 "old":  "无",
+                                 "new":  "walk 0.3 / run 0.3 / sit 0.5 / wave 0.4 / cheer 0.3 / attack 0.5",
+                                 "reason":  "对齐SOT §2.4视觉阈值表（均为从混合空间公式反推的推断值）",
+                                 "risk":  "低intensity时动作可能视觉上接近不可见",
+                                 "blindspot":  "SOT §8.2：characters.js无VISUAL_THRESHOLD常量，阈值是blendValue=0临界点推断，非显式配置"
+                             },
+                             {
+                                 "field":  "_meta.totalActions",
+                                 "old":  "24",
+                                 "new":  "24",
+                                 "reason":  "确认无需修改（SOT §1.2合计24=22可渲染+2辅助）",
+                                 "risk":  "无",
+                                 "blindspot":  "无"
+                             },
+                             {
+                                 "field":  "visualThreshold(6动作)由数值升级为对象",
+                                 "old":  "walk/run/sit/wave/cheer/attack 为裸数值",
+                                 "new":  "{invisibleThreshold, normalRange, maxEffective, weightFormula}",
+                                 "reason":  "[M2-A1] 从_extracted_mechanisms.json visualThresholds完整接入：含半可见点normalRange、attack专属maxEffective=1.3、walk/run永久残留floor",
+                                 "risk":  "下游若有代码按数值读取visualThreshold(如旧checkVisualThresholds)会取到对象而非数字，已同步升级validator；walk/run的invisibleThreshold为字符串\u0027never (floor 0.06)\u0027，数值比较前需先判类型",
+                                 "blindspot":  "normalRange上界=halfVisibleThreshold→maxEffective推断，非characters.js显式normal概念；wave(走2D边)/attack(走2D边)/bow/kick的2D旁路阈值未并入本字段（见blendSpace旁路说明）",
+                                 "date":  "2026-09-15"
+                             },
+                             {
+                                 "field":  "blendSpace字段(全部24动作)由字符串升级为对象/null",
+                                 "old":  "social_2d/locomotion_2d/emotion_2d/combat_2d 等字符串",
+                                 "new":  "{name,type,axisMeaning,weightFormula,triggerCondition,visualEffect} 或 null",
+                                 "reason":  "[M2-C1] 从_extracted_mechanisms.json blendSpaces(9个)按真实1D/2D空间名映射；无混合空间动作(stand/nod/point/hit/dodge等)置null",
+                                 "risk":  "旧字符串键(如\u0027combat_2d\u0027)语义模糊，改为真实空间名_waveBlendSpace/_combatBlendSpace2D等；任何按旧字符串键查blendSpace的下游代码会失效（当前仅validator/engine读取，已同步）",
+                                 "blindspot":  "wave/attack同时叠加1D与2D两个空间(character.js双重混合)，本字段只记主驱动空间；bow/kick把2D空间钉死在顶点(无intensity映射)，triggerCondition注明；idle是所有空间的0点顶点，不自主驱动故null",
+                                 "date":  "2026-09-15"
+                             },
+                             "第61轮：新增武器动作4条（throw_light/throw_heavy stance=attack weapon=held；parry_kick/dodge_weapon stance=defense weapon=incoming）。第66轮 L37-A：死字段 needsProp 改为 weapon 形态语义（held=手持掷出/incoming=预设自 spawn 来袭）。单一真值源仍是 node-registry ACTIONS 表，本文件只服务 API/LLM 提示词。",
+                             "2026-11-09 动作规模扩编留痕：注册表四批扩编（Wave1B 4键：stagger/kneel_cough/fall_back_stiff/hang_off_edge；Wave10 2键：talk/pant_on_knee；武器扩编批 6键：draw_sword/sheathe_sword/sword_parry/blade_shatter/plant_staff/whip_lash；Wave4B D11 5键：slam_desk/raise_fist_half/pump_fist/throw_head_back_yell/combo）共 +17 键，动作键 63→80，_meta.totalActions 67→80 同步实有动作键数。trigger 取 node-registry cn，duration 取注册表/动作模块导出值，未发明词与数值。"
+                         ],
+    "face":  {
+                 "category":  "auxiliary",
+                 "params":  {
+                                "target":  "A|B",
+                                "duration":  "0.3"
+                            },
+                 "trigger":  [
+                                 "面向",
+                                 "面对",
+                                 "转向",
+                                 "看向"
+                             ],
+                 "blendSpace":  null,
+                 "isOneShot":  false,
+                 "description":  "旋转角色面向目标，可与主动作叠加"
+             },
+    "stop":  {
+                 "category":  "auxiliary",
+                 "params":  {
+                                "duration":  "0.3-0.5"
+                            },
+                 "trigger":  [
+                                 "停步",
+                                 "停下",
+                                 "站住",
+                                 "止步"
+                             ],
+                 "blendSpace":  null,
+                 "isOneShot":  true,
+                 "description":  "从walk/run过渡到idle的停步动作，约0.5s"
+             },
+    "idle":  {
+                 "category":  "locomotion",
+                 "params":  {
+                                "duration":  "2.0",
+                                "intensity":  "0.3-1.5"
+                            },
+                 "trigger":  [
+                                 "伫立",
+                                 "站立",
+                                 "站着",
+                                 "待着",
+                                 "休息"
+                             ],
+                 "blendSpace":  null,
+                 "isOneShot":  false,
+                 "description":  "原地呼吸待机，可长时间保持。idle是所有混合空间的0点顶点，不自主驱动混合"
+             },
+    "fly":  {
+                "category":  "locomotion",
+                "params":  {
+                               "duration":  "1.6",
+                               "path":  "x,y,z;x,y,z"
+                           },
+                "trigger":  [
+                                "飞行",
+                                "飞翔",
+                                "飞向",
+                                "飞掠",
+                                "腾空",
+                                "飞天",
+                                "滑翔",
+                                "飞过来",
+                                "飞过去",
+                                "飞来",
+                                "飞去",
+                                "飞来飞去"
+                            ],
+                "blendSpace":  null,
+                "isOneShot":  true,
+                "description":  "一次性飞行移动：需path参数指定路径，支持左手前飞/右手前飞/中性三种变体"
+            },
+    "leap_fwd":  {
+                     "category":  "locomotion",
+                     "params":  {
+                                    "duration":  "1.0",
+                                    "path":  "x,y,z;x,y,z"
+                                },
+                     "trigger":  [
+                                     "前跃",
+                                     "向前跃",
+                                     "跃出",
+                                     "向前跳",
+                                     "扑向",
+                                     "跃向"
+                                 ],
+                     "blendSpace":  null,
+                     "isOneShot":  true,
+                     "description":  "一次性向前跳跃：需path参数指定路径，支持左腿/右腿/中性三种变体"
+                 },
+    "leap_back":  {
+                      "category":  "locomotion",
+                      "params":  {
+                                     "duration":  "1.0",
+                                     "path":  "x,y,z;x,y,z"
+                                 },
+                      "trigger":  [
+                                      "后跃",
+                                      "向后跃",
+                                      "跃退",
+                                      "向后跳",
+                                      "跳回"
+                                  ],
+                      "blendSpace":  null,
+                      "isOneShot":  true,
+                      "description":  "一次性向后跳跃：需path参数指定路径，支持左腿/右腿/中性三种变体"
+                  },
+    "slide":  {
+                  "category":  "locomotion",
+                  "params":  {
+                                 "duration":  "1.2",
+                                 "path":  "x,y,z;x,y,z"
+                             },
+                  "trigger":  [
+                                  "滑行",
+                                  "滑步",
+                                  "滑铲",
+                                  "溜冰",
+                                  "打滑"
+                              ],
+                  "blendSpace":  null,
+                  "isOneShot":  true,
+                  "description":  "一次性落地滑行：需path参数指定路径，支持左腿/右腿/中性三种变体"
+              },
+    "look_at":  {
+                    "category":  "social",
+                    "params":  {
+                                   "duration":  "1.5",
+                                   "target":  "角色id"
+                               },
+                    "trigger":  [
+                                    "注视",
+                                    "盯着",
+                                    "凝视",
+                                    "注视目标",
+                                    "看住"
+                                ],
+                    "blendSpace":  null,
+                    "isOneShot":  false,
+                    "description":  "注视指定目标角色：需target参数"
+                },
+    "remove":  {
+                   "category":  "locomotion",
+                   "params":  {
+                                  "duration":  "0.6"
+                              },
+                   "trigger":  [
+                                   "移除",
+                                   "离场",
+                                   "退场",
+                                   "消失",
+                                   "离开画面"
+                               ],
+                   "blendSpace":  null,
+                   "isOneShot":  false,
+                   "description":  "将角色移出画面（离场/退场）"
+               },
+    "pose":  {
+                 "category":  "pose",
+                 "params":  {
+                                "duration":  "2.0"
+                            },
+                 "trigger":  [
+                                 "摆姿势",
+                                 "姿势",
+                                 "造型",
+                                 "定格",
+                                 "摆pose",
+                                 "摆造型"
+                             ],
+                 "blendSpace":  null,
+                 "isOneShot":  false,
+                 "description":  "摆出静态姿势（T字站立/举手/思考者/马步/胜利等预设，18关节joints参数）"
+             },
+    "walk":  {
+                 "category":  "locomotion",
+                 "params":  {
+                                "duration":  "3.0",
+                                "speed":  "1.5-2.5",
+                                "intensity":  "0.3-1.5",
+                                "path":  "x,y,z;x,y,z"
+                            },
+                 "trigger":  [
+                                 "行走",
+                                 "走路",
+                                 "走去",
+                                 "走近",
+                                 "步入",
+                                 "走向"
+                             ],
+                 "blendSpace":  {
+                                    "name":  "_moveBlendSpace",
+                                    "type":  "1D",
+                                    "axisMeaning":  "行走幅度（speed与intensity双因子乘积）",
+                                    "weightFormula":  "blendValue = min(1, max(0.2, speed/3)) * min(1.5, max(0.3, intensity))",
+                                    "triggerCondition":  "walkAlong()中自动激活；state===\u0027walking\u0027时应用；stopWalking()关闭",
+                                    "visualEffect":  "speed与intensity双因子决定行走幅度；因speed因子floor=0.2、intensity因子floor=0.3，最小乘积0.06，永远不会完全回到idle"
+                                },
+                 "visualThreshold":  {
+                                         "invisibleThreshold":  "never (floor 0.06)",
+                                         "normalRange":  [
+                                                             0.5,
+                                                             1.0
+                                                         ],
+                                         "maxEffective":  1.0,
+                                         "weightFormula":  "min(1, max(0.2, speed/3)) * min(1.5, max(0.3, intensity))"
+                                     },
+                 "isOneShot":  false,
+                 "description":  "正常步速行走，需要path参数指定路径。永远保留6%行走残留，不会完全静止"
+             },
+    "run":  {
+                "category":  "locomotion",
+                "params":  {
+                               "duration":  "2.0",
+                               "speed":  "3.0-5.0",
+                               "intensity":  "0.3-1.5",
+                               "blend2d":  "x,y",
+                               "path":  "x,y,z;x,y,z"
+                           },
+                "trigger":  [
+                                "奔跑",
+                                "跑步",
+                                "冲",
+                                "跑去",
+                                "奔来",
+                                "冲向"
+                            ],
+                "blendSpace":  {
+                                   "name":  "_moveBlendSpace2D",
+                                   "type":  "2D",
+                                   "axisMeaning":  "x=行走(0→1)，y=冲刺(0→1)；run固定x=0.5",
+                                   "weightFormula":  "setMoveBlend2D(0.5, min(1, clamp(intensity,0.3,1.5)))",
+                                   "triggerCondition":  "runAlong()自动激活；state===\u0027running\u0027时应用；stopWalking()关闭",
+                                   "visualEffect":  "intensity驱动奔跑幅度；y轴floor=0.3，永远带30%奔跑残留"
+                               },
+                "visualThreshold":  {
+                                        "invisibleThreshold":  "never (y floor 0.3)",
+                                        "normalRange":  [
+                                                            0.5,
+                                                            1.0
+                                                        ],
+                                        "maxEffective":  1.0,
+                                        "weightFormula":  "setMoveBlend2D(0.5, min(1, clamp(intensity,0.3,1.5)))"
+                                    },
+                "isOneShot":  false,
+                "description":  "快速奔跑，speed\u003e3时必须写blend2d坐标，禁止(0,1)站着全速跑"
+            },
+    "sit":  {
+                "category":  "pose",
+                "params":  {
+                               "duration":  "2.5",
+                               "intensity":  "0.5-1.0"
+                           },
+                "trigger":  [
+                                "坐下",
+                                "落座",
+                                "坐",
+                                "蹲坐"
+                            ],
+                "blendSpace":  {
+                                   "name":  "_sitBlendSpace",
+                                   "type":  "1D",
+                                   "axisMeaning":  "坐下深度/放松度",
+                                   "weightFormula":  "blendValue = min(1, max(0, (intensity - 0.5) / 0.5))",
+                                   "triggerCondition":  "sit()中自动激活；stand()时关闭",
+                                   "visualEffect":  "intensity\u003c0.5仍站立，0.75半坐，1.0完全坐下"
+                               },
+                "visualThreshold":  {
+                                        "invisibleThreshold":  0.5,
+                                        "normalRange":  [
+                                                            0.75,
+                                                            1.0
+                                                        ],
+                                        "maxEffective":  1.0,
+                                        "weightFormula":  "(intensity - 0.5) / 0.5"
+                                    },
+                "isOneShot":  true,
+                "description":  "坐下动作，之后接任何非pose动作必须先stand"
+            },
+    "stand":  {
+                  "category":  "pose",
+                  "params":  {
+                                 "duration":  "2.0",
+                                 "intensity":  "0.3-1.5"
+                             },
+                  "trigger":  [
+                                  "站起",
+                                  "起身",
+                                  "站起来",
+                                  "起立"
+                              ],
+                  "blendSpace":  null,
+                  "isOneShot":  true,
+                  "description":  "从坐姿站起，sit之后的必经过渡"
+              },
+    "wave":  {
+                 "category":  "social",
+                 "params":  {
+                                "duration":  "2.0",
+                                "intensity":  "0.4-1.0"
+                            },
+                 "trigger":  [
+                                 "挥手",
+                                 "招手",
+                                 "打招呼",
+                                 "致意",
+                                 "挥别",
+                                 "摆手"
+                             ],
+                 "blendSpace":  {
+                                    "name":  "_waveBlendSpace",
+                                    "type":  "1D",
+                                    "axisMeaning":  "挥手幅度/热情度",
+                                    "weightFormula":  "blendValue = min(1, max(0, (intensity - 0.4) / 0.6))",
+                                    "triggerCondition":  "wave()中自动激活；wave结束自动关闭。旁路同时写_socialBlendSpace2D(clamp(intensity),0)",
+                                    "visualEffect":  "intensity=0.4以下完全不挥手，0.7半挥手，1.0全力挥手"
+                                },
+                 "visualThreshold":  {
+                                         "invisibleThreshold":  0.4,
+                                         "normalRange":  [
+                                                             0.7,
+                                                             1.0
+                                                         ],
+                                         "maxEffective":  1.0,
+                                         "weightFormula":  "(intensity - 0.4) / 0.6"
+                                     },
+                 "isOneShot":  true,
+                 "description":  "上半身挥手，下半身保持idle。social类intensity≤1.0"
+             },
+    "nod":  {
+                "category":  "social",
+                "params":  {
+                               "duration":  "1.0",
+                               "intensity":  "0.3-1.0"
+                           },
+                "trigger":  [
+                                "点头",
+                                "颔首",
+                                "同意",
+                                "赞许"
+                            ],
+                "blendSpace":  null,
+                "isOneShot":  true,
+                "description":  "点头动作，常用于回应和确认"
+            },
+    "shake_head":  {
+                       "category":  "social",
+                       "params":  {
+                                      "duration":  "1.0",
+                                      "intensity":  "0.3-1.0"
+                                  },
+                       "trigger":  [
+                                       "摇头",
+                                       "否定",
+                                       "拒绝",
+                                       "叹气摇头"
+                                   ],
+                       "blendSpace":  null,
+                       "isOneShot":  true,
+                       "description":  "摇头动作，表示否定或无奈"
+                   },
+    "look_around":  {
+                        "category":  "social",
+                        "params":  {
+                                       "duration":  "3.0",
+                                       "intensity":  "0.3-1.0"
+                                   },
+                        "trigger":  [
+                                        "环顾",
+                                        "张望",
+                                        "环视",
+                                        "打量",
+                                        "四处看"
+                                    ],
+                        "blendSpace":  null,
+                        "isOneShot":  true,
+                        "description":  "头部环顾四周，低强度动作"
+                    },
+    "point":  {
+                  "category":  "social",
+                  "params":  {
+                                 "duration":  "2.0",
+                                 "intensity":  "0.3-1.0"
+                             },
+                  "trigger":  [
+                                  "指向",
+                                  "指点",
+                                  "指",
+                                  "抬手指",
+                                  "指明"
+                              ],
+                  "blendSpace":  null,
+                  "isOneShot":  true,
+                  "description":  "抬手指向目标方向，上半身动作"
+              },
+    "bow":  {
+                "category":  "social",
+                "params":  {
+                               "duration":  "1.5",
+                               "intensity":  "0.3-1.0"
+                           },
+                "trigger":  [
+                                "鞠躬",
+                                "行礼",
+                                "欠身",
+                                "躬身"
+                            ],
+                "blendSpace":  {
+                                   "name":  "_socialBlendSpace2D",
+                                   "type":  "2D",
+                                   "axisMeaning":  "x=热情度，y=恭敬度；bow直接钉在(0.5,1)鞠躬顶点",
+                                   "weightFormula":  "setSocialBlend2D(0.5, 1)（直接钉顶点，无intensity映射）",
+                                   "triggerCondition":  "bow()中直接钉在(0.5,1)；intensity不影响幅度",
+                                   "visualEffect":  "无论intensity高低，鞠躬幅度固定（由顶点决定）"
+                               },
+                "isOneShot":  true,
+                "description":  "鞠躬行礼，上半身前屈"
+            },
+    "shrug":  {
+                  "category":  "social",
+                  "params":  {
+                                 "duration":  "1.0",
+                                 "intensity":  "0.3-1.0"
+                             },
+                  "trigger":  [
+                                  "耸肩",
+                                  "摊手",
+                                  "无奈",
+                                  "无所谓"
+                              ],
+                  "blendSpace":  null,
+                  "isOneShot":  true,
+                  "description":  "耸肩摊手，表示无奈或不知情"
+              },
+    "cheer":  {
+                  "category":  "emotion",
+                  "params":  {
+                                 "duration":  "2.0",
+                                 "intensity":  "0.3-1.0"
+                             },
+                  "trigger":  [
+                                  "欢呼",
+                                  "喝彩",
+                                  "振臂",
+                                  "高举双臂",
+                                  "雀跃"
+                              ],
+                  "blendSpace":  {
+                                     "name":  "_emotionBlendSpace",
+                                     "type":  "1D",
+                                     "axisMeaning":  "欢呼兴奋度",
+                                     "weightFormula":  "blendValue = min(1, max(0, (intensity - 0.3) / 0.7))",
+                                     "triggerCondition":  "cheer()中自动激活；cheer结束自动关闭",
+                                     "visualEffect":  "intensity=0.3以下不欢呼，0.65半举臂，1.0全力欢呼"
+                                 },
+                  "visualThreshold":  {
+                                          "invisibleThreshold":  0.3,
+                                          "normalRange":  [
+                                                              0.65,
+                                                              1.0
+                                                          ],
+                                          "maxEffective":  1.0,
+                                          "weightFormula":  "(intensity - 0.3) / 0.7"
+                                      },
+                  "isOneShot":  true,
+                  "description":  "高举双臂欢呼，高强度情绪爆发动作"
+              },
+    "stretch":  {
+                    "category":  "emotion",
+                    "params":  {
+                                   "duration":  "2.0",
+                                   "intensity":  "0.3-1.5"
+                               },
+                    "trigger":  [
+                                    "伸展",
+                                    "舒展",
+                                    "伸懒腰",
+                                    "活动筋骨"
+                                ],
+                    "blendSpace":  null,
+                    "isOneShot":  true,
+                    "description":  "伸展筋骨，可用于战斗前蓄势或放松"
+                },
+    "attack":  {
+                   "category":  "combat",
+                   "params":  {
+                                  "duration":  "1.0",
+                                  "intensity":  "0.5-1.3"
+                              },
+                   "trigger":  [
+                                   "攻击",
+                                   "出拳",
+                                   "打拳",
+                                   "挥剑",
+                                   "劈砍",
+                                   "砍",
+                                   "击",
+                                   "出招"
+                               ],
+                   "blendSpace":  {
+                                      "name":  "_combatBlendSpace",
+                                      "type":  "1D",
+                                      "axisMeaning":  "攻击强度",
+                                      "weightFormula":  "blendValue = min(1, max(0, (intensity - 0.5) / 0.8))",
+                                      "triggerCondition":  "attack()中自动激活；attack结束自动关闭。旁路同时写_combatBlendSpace2D(clamp(intensity),0)",
+                                      "visualEffect":  "intensity=0.5以下仅戒备站姿，0.9半蓄力轻击，1.3才满幅挥砍（区间比其他动作宽）"
+                                  },
+                   "visualThreshold":  {
+                                           "invisibleThreshold":  0.5,
+                                           "normalRange":  [
+                                                               0.9,
+                                                               1.3
+                                                           ],
+                                           "maxEffective":  1.3,
+                                           "weightFormula":  "(intensity - 0.5) / 0.8"
+                                       },
+                   "isOneShot":  true,
+                   "description":  "前冲攻击，group.position.z会变化。一次性动作必须演完再切。满幅需intensity≥1.3"
+               },
+    "kick":  {
+                 "category":  "combat",
+                 "params":  {
+                                "duration":  "0.8",
+                                "intensity":  "0.3-1.5"
+                            },
+                 "trigger":  [
+                                 "踢腿",
+                                 "踢",
+                                 "飞踢",
+                                 "踢击",
+                                 "扫腿"
+                             ],
+                 "blendSpace":  {
+                                    "name":  "_combatBlendSpace2D",
+                                    "type":  "2D",
+                                    "axisMeaning":  "x=攻击强度，y=踢腿倾向；kick直接钉在(0.5,1)踢腿顶点",
+                                    "weightFormula":  "setCombatBlend2D(0.5, 1)（直接钉顶点，无intensity映射）",
+                                    "triggerCondition":  "kick()中直接钉在(0.5,1)；intensity不影响幅度",
+                                    "visualEffect":  "无论intensity高低，踢腿幅度固定（由顶点决定）"
+                                },
+                 "isOneShot":  true,
+                 "description":  "踢腿攻击，横向动作在侧面最有力量感"
+             },
+    "uppercut":  {
+                     "category":  "combat",
+                     "params":  {
+                                    "duration":  "1.0",
+                                    "intensity":  "0.3-1.5"
+                                },
+                     "trigger":  [
+                                     "上勾拳",
+                                     "勾拳",
+                                     "上击",
+                                     "升龙拳"
+                                 ],
+                     "blendSpace":  null,
+                     "isOneShot":  true,
+                     "description":  "上勾拳重击，高强度动作，适合高潮节拍"
+                 },
+    "cast":  {
+                 "category":  "combat",
+                 "params":  {
+                                "duration":  "2.0",
+                                "intensity":  "0.3-1.5"
+                            },
+                 "trigger":  [
+                                 "施法",
+                                 "念咒",
+                                 "法术",
+                                 "魔法",
+                                 "召唤"
+                             ],
+                 "blendSpace":  null,
+                 "isOneShot":  true,
+                 "description":  "施法动作，长时间蓄力，可配合粒子效果"
+             },
+    "jump":  {
+                 "category":  "combat",
+                 "params":  {
+                                "duration":  "1.0",
+                                "intensity":  "0.3-1.5"
+                            },
+                 "trigger":  [
+                                 "跃起",
+                                 "跳跃",
+                                 "跳",
+                                 "腾空跳"
+                             ],
+                 "blendSpace":  null,
+                 "isOneShot":  true,
+                 "description":  "跳跃位移，垂直方向动作，可用于跨越障碍或情绪爆发"
+             },
+    "hit":  {
+                "category":  "combat",
+                "params":  {
+                               "duration":  "0.5",
+                               "intensity":  "0.3-1.5"
+                           },
+                "trigger":  [
+                                "受击",
+                                "挨打",
+                                "中拳",
+                                "被击中",
+                                "后仰"
+                            ],
+                "blendSpace":  null,
+                "isOneShot":  true,
+                "description":  "受击反应，唯一允许被抢拍的动作（可中断前序动作）"
+            },
+    "dodge":  {
+                  "category":  "combat",
+                  "params":  {
+                                 "duration":  "0.6",
+                                 "intensity":  "0.3-1.5"
+                             },
+                  "trigger":  [
+                                  "闪避",
+                                  "躲闪",
+                                  "侧身",
+                                  "避开",
+                                  "闪躲"
+                              ],
+                  "blendSpace":  null,
+                  "isOneShot":  true,
+                  "description":  "向侧方闪避，position.x会变化，回合制常用反应"
+              },
+    "throw_light":  {
+                        "category":  "combat",
+                        "params":  {
+                                       "duration":  "1.2",
+                                       "intensity":  "0.5-1.3"
+                                   },
+                        "trigger":  [
+                                        "掷剑",
+                                        "投掷",
+                                        "掷出",
+                                        "扔武器",
+                                        "投剑",
+                                        "掷"
+                                    ],
+                        "blendSpace":  null,
+                        "isOneShot":  true,
+                        "stance":  "attack",
+                        "weapon":  "held",
+                        "description":  "武器攻击：把手中武器掷向目标（默认带武器，无武器自动补挂）。武器沿轨道飞到目标脚下，本体四段表演。一次性动作必须演完再切。"
+                    },
+    "throw_heavy":  {
+                        "category":  "combat",
+                        "params":  {
+                                       "duration":  "1.6",
+                                       "intensity":  "0.8-1.5"
+                                   },
+                        "trigger":  [
+                                        "重掷",
+                                        "奋力投掷",
+                                        "掷锤",
+                                        "大力掷出"
+                                    ],
+                        "blendSpace":  null,
+                        "isOneShot":  true,
+                        "stance":  "attack",
+                        "weapon":  "held",
+                        "description":  "武器攻击（重型）：抡转蓄力后奋力掷出重型武器（默认带锤，无则自动补挂），前冲0.4后复位。"
+                    },
+    "parry_kick":  {
+                       "category":  "combat",
+                       "params":  {
+                                      "duration":  "1.4",
+                                      "intensity":  "0.5-1.3"
+                                  },
+                       "trigger":  [
+                                       "踢挡",
+                                       "格挡",
+                                       "踢开来袭",
+                                       "挡开",
+                                       "踢飞武器"
+                                   ],
+                       "blendSpace":  null,
+                       "isOneShot":  true,
+                       "stance":  "defense",
+                       "weapon":  "incoming",
+                       "description":  "武器防守：来袭武器从目标方向飞来，提膝高位踢挡将其踢飞。来袭武器由动作预设自动生成，无需自己持有武器。"
+                   },
+    "dodge_weapon":  {
+                         "category":  "combat",
+                         "params":  {
+                                        "duration":  "1.0",
+                                        "intensity":  "0.3-1.2"
+                                    },
+                         "trigger":  [
+                                         "闪避武器",
+                                         "侧闪",
+                                         "躲武器",
+                                         "避剑"
+                                     ],
+                         "blendSpace":  null,
+                         "isOneShot":  true,
+                         "stance":  "defense",
+                         "weapon":  "incoming",
+                         "description":  "武器防守：压低重心向侧方撤半步，让贴身飞来的武器穿过（来袭武器由动作预设自动生成）。与 dodge(翻滚) 区分：这是贴地侧滑让剑。"
+                     },
+    "backstep":  {
+                     "category":  "combat",
+                     "params":  {
+                                    "duration":  "0.7",
+                                    "intensity":  "0.3-1.5"
+                                },
+                     "trigger":  [
+                                     "后撤步",
+                                     "后退",
+                                     "后撤",
+                                     "退半步",
+                                     "拉开距离"
+                                 ],
+                     "blendSpace":  null,
+                     "isOneShot":  true,
+                     "description":  "向后撤步拉开距离，常用于高强度后的恢复拍"
+                 },
+    "thrust_step":  {
+                        "category":  "combat",
+                        "params":  {
+                                       "duration":  "5.0"
+                                   },
+                        "trigger":  [
+                                        "踏步刺",
+                                        "垫步刺",
+                                        "直线刺"
+                                    ],
+                        "blendSpace":  null,
+                        "isOneShot":  true,
+                        "stance":  "attack",
+                        "weapon":  "held",
+                        "description":  "沉重心引剑蓄力后垫步前冲，双臂伸直将剑尖沿直线刺向目标胸口，随后收剑回腰侧"
+                    },
+    "overhead_swing":  {
+                           "category":  "combat",
+                           "params":  {
+                                          "duration":  "6.0"
+                                      },
+                           "trigger":  [
+                                           "抡劈",
+                                           "立圆劈落"
+                                       ],
+                           "blendSpace":  null,
+                           "isOneShot":  true,
+                           "stance":  "attack",
+                           "weapon":  "held",
+                           "description":  "双手举剑过头重心后坐蓄力，腰带动右臂沿身体右侧立圆向下抡劈落，收势半蹲持剑"
+                       },
+    "rising_swing":  {
+                         "category":  "combat",
+                         "params":  {
+                                        "duration":  "6.0"
+                                    },
+                         "trigger":  [
+                                         "反撩",
+                                         "撩剑"
+                                     ],
+                         "blendSpace":  null,
+                         "isOneShot":  true,
+                         "stance":  "attack",
+                         "weapon":  "held",
+                         "description":  "撤步沉身，腰带动右臂贴身由后下向前上撩剑，仰身反手撩至头前上方后收剑成剑指"
+                     },
+    "sweep_cut":  {
+                      "category":  "combat",
+                      "params":  {
+                                     "duration":  "5.0"
+                                 },
+                      "trigger":  [
+                                      "横斩",
+                                      "横扫",
+                                      "水平斩"
+                                  ],
+                      "blendSpace":  null,
+                      "isOneShot":  true,
+                      "stance":  "attack",
+                      "weapon":  "held",
+                      "description":  "平剑水平横扫过肩线：右拧蓄力引剑，腰猛回拧带动右臂横扫，收势反手提剑"
+                  },
+    "wrist_flick":  {
+                        "category":  "combat",
+                        "params":  {
+                                       "duration":  "4.0"
+                                   },
+                        "trigger":  [
+                                        "点腕",
+                                        "提腕下点"
+                                    ],
+                        "blendSpace":  null,
+                        "isOneShot":  true,
+                        "stance":  "attack",
+                        "weapon":  "held",
+                        "description":  "持剑提腕猛然下点的最小幅度试探攻击，发力集中于腕与前臂"
+                    },
+    "cloud_hew":  {
+                      "category":  "combat",
+                      "params":  {
+                                     "duration":  "7.0"
+                                 },
+                      "trigger":  [
+                                      "云劈",
+                                      "云剑劈"
+                                  ],
+                      "blendSpace":  null,
+                      "isOneShot":  true,
+                      "stance":  "attack",
+                      "weapon":  "held",
+                      "description":  "双手举剑头顶水平绕环一整周蓄力后猛然下劈，收势半蹲横剑于胸前"
+                  },
+    "flower_thrust":  {
+                          "category":  "combat",
+                          "params":  {
+                                         "duration":  "8.0"
+                                     },
+                          "trigger":  [
+                                          "腕花连刺",
+                                          "剪腕花",
+                                          "腕花双刺"
+                                      ],
+                          "blendSpace":  null,
+                          "isOneShot":  true,
+                          "stance":  "attack",
+                          "weapon":  "held",
+                          "description":  "腕部连续两圈立圆绕腕花（先慢后快），接胸前双刺，收剑回腰侧成正握剑指"
+                      },
+    "spin_parry_thrust":  {
+                              "category":  "combat",
+                              "params":  {
+                                             "duration":  "6.5"
+                                         },
+                              "trigger":  [
+                                              "转身挂刺",
+                                              "挂刺"
+                                          ],
+                              "blendSpace":  null,
+                              "isOneShot":  true,
+                              "stance":  "attack",
+                              "weapon":  "held",
+                              "description":  "转身半周以剑贴身挂开来势卸力，转身到位瞬间顺势直刺，攻中带守"
+                          },
+    "feint_lash":  {
+                       "category":  "combat",
+                       "params":  {
+                                      "duration":  "5.5"
+                                  },
+                       "trigger":  [
+                                       "虚点变撩",
+                                       "佯点变撩"
+                                   ],
+                       "blendSpace":  null,
+                       "isOneShot":  true,
+                       "stance":  "attack",
+                       "weapon":  "held",
+                       "description":  "举剑佯点目标面门后回撤沉身，随即由下向上撩击下盘的节奏欺骗攻击"
+                   },
+    "boomerang_throw":  {
+                            "category":  "combat",
+                            "params":  {
+                                           "duration":  "6.0"
+                                       },
+                            "trigger":  [
+                                            "回旋掷",
+                                            "回旋飞掷"
+                                        ],
+                            "blendSpace":  null,
+                            "isOneShot":  true,
+                            "stance":  "attack",
+                            "weapon":  "held",
+                            "description":  "侧身蓄力掷出武器，剑绕过目标侧翼后回旋飞回手中接住，回流终止式 R1 回手"
+                        },
+    "lob_dive":  {
+                     "category":  "combat",
+                     "params":  {
+                                    "duration":  "7.0"
+                                },
+                     "trigger":  [
+                                     "高抛坠刺",
+                                     "抛剑坠刺"
+                                 ],
+                     "blendSpace":  null,
+                     "isOneShot":  true,
+                     "stance":  "attack",
+                     "weapon":  "held",
+                     "description":  "双手托剑蓄力后高抛上掷，剑在最高点悬停半拍再垂直坠刺目标，随后飞回手中接住"
+                 },
+    "ground_skimmer":  {
+                           "category":  "combat",
+                           "params":  {
+                                          "duration":  "6.5"
+                                      },
+                           "trigger":  [
+                                           "贴地掠",
+                                           "地掠"
+                                       ],
+                           "blendSpace":  null,
+                           "isOneShot":  true,
+                           "stance":  "attack",
+                           "weapon":  "held",
+                           "description":  "深蹲蓄力后反手低位掷出长剑，贴地滑行至目标脚下弹起削其小腿，剑飞回手中拄剑收势"
+                       },
+    "hover_threat":  {
+                         "category":  "combat",
+                         "params":  {
+                                        "duration":  "8.0"
+                                    },
+                         "trigger":  [
+                                         "悬停威慑",
+                                         "悬剑威吓"
+                                     ],
+                         "blendSpace":  null,
+                         "isOneShot":  true,
+                         "stance":  "attack",
+                         "weapon":  "held",
+                         "description":  "举剑掷出，剑悬停在目标脸前一臂处自转威慑，收势时原路飞回手中接住"
+                     },
+    "throw_reclaim":  {
+                          "category":  "combat",
+                          "params":  {
+                                         "duration":  "7.5"
+                                     },
+                          "trigger":  [
+                                          "掷而复夺",
+                                          "半空接剑"
+                                      ],
+                          "blendSpace":  null,
+                          "isOneShot":  true,
+                          "stance":  "attack",
+                          "weapon":  "held",
+                          "description":  "掷向目标被格挡弹向空中，掷者深屈蹬伸跃起半空接回，落地收剑成半蹲持剑"
+                      },
+    "overhead_block":  {
+                           "category":  "combat",
+                           "params":  {
+                                          "duration":  "5.0"
+                                      },
+                           "trigger":  [
+                                           "头顶格挡",
+                                           "上架格挡"
+                                       ],
+                           "blendSpace":  null,
+                           "isOneShot":  true,
+                           "stance":  "defense",
+                           "weapon":  "incoming",
+                           "description":  "正面硬架防御：双臂上举横架头顶，来袭武器撞剑被架开悬停，收剑回胸成半蹲持剑"
+                       },
+    "deflect_side":  {
+                         "category":  "combat",
+                         "params":  {
+                                        "duration":  "5.0"
+                                    },
+                         "trigger":  [
+                                         "侧挂",
+                                         "挂拨"
+                                     ],
+                         "blendSpace":  null,
+                         "isOneShot":  true,
+                         "stance":  "defense",
+                         "weapon":  "incoming",
+                         "description":  "剑尖沿身体右侧斜向贴身挂开来袭，腕部外翻发力配合腰拧把来劲导向侧翼"
+                     },
+    "low_stop":  {
+                     "category":  "combat",
+                     "params":  {
+                                    "duration":  "4.5"
+                                },
+                     "trigger":  [
+                                     "下截",
+                                     "低截"
+                                 ],
+                     "blendSpace":  null,
+                     "isOneShot":  true,
+                     "stance":  "defense",
+                     "weapon":  "incoming",
+                     "description":  "持剑斜向下截断来袭下路攻击，膝沉半步生根，截住后保持截势拄剑收势"
+                 },
+    "retreat_dodge":  {
+                          "category":  "combat",
+                          "params":  {
+                                         "duration":  "4.5"
+                                     },
+                          "trigger":  [
+                                          "撤步闪",
+                                          "后撤闪避"
+                                      ],
+                          "blendSpace":  null,
+                          "isOneShot":  true,
+                          "stance":  "defense",
+                          "weapon":  "incoming",
+                          "description":  "整身后撤半步，来袭之剑贴胸掠过瞬间身体后仰到最大，纯步法闪避不格挡"
+                      },
+    "roll_out":  {
+                     "category":  "combat",
+                     "params":  {
+                                    "duration":  "6.0"
+                                },
+                     "trigger":  [
+                                     "滚地脱出",
+                                     "滚地闪避"
+                                 ],
+                     "blendSpace":  null,
+                     "isOneShot":  true,
+                     "stance":  "defense",
+                     "weapon":  "incoming",
+                     "description":  "深蹲蓄势原地团身侧滚一周脱出来袭弹道，来袭武器落空悬停，起身拄剑收势"
+                 },
+    "sweep_block":  {
+                        "category":  "combat",
+                        "params":  {
+                                       "duration":  "5.0"
+                                   },
+                        "trigger":  [
+                                        "扫格",
+                                        "横剑拦截"
+                                    ],
+                        "blendSpace":  null,
+                        "isOneShot":  true,
+                        "stance":  "defense",
+                        "weapon":  "incoming",
+                        "description":  "低位平剑水平拦截，把扫来的剑顶停后飞向侧翼悬停，收势半蹲持剑"
+                    },
+    "spiral_unload":  {
+                          "category":  "combat",
+                          "params":  {
+                                         "duration":  "6.0"
+                                     },
+                          "trigger":  [
+                                          "绞卸",
+                                          "绞转卸力"
+                                      ],
+                          "blendSpace":  null,
+                          "isOneShot":  true,
+                          "stance":  "defense",
+                          "weapon":  "incoming",
+                          "description":  "两刃相搭后手腕连续立圆绞转协同腰拧，把直线来力旋偏，来袭武器旋飞悬停"
+                      },
+    "catch_return":  {
+                         "category":  "combat",
+                         "params":  {
+                                        "duration":  "7.0"
+                                    },
+                         "trigger":  [
+                                         "接剑还掷",
+                                         "借力还掷"
+                                     ],
+                         "blendSpace":  null,
+                         "isOneShot":  true,
+                         "stance":  "defense",
+                         "weapon":  "incoming",
+                         "description":  "守中转攻：半空接住来袭武器，短暂持剑后拧腰反手掷回目标方向，武器悬停于目标头顶"
+                     },
+    "pin_press":  {
+                      "category":  "combat",
+                      "params":  {
+                                     "duration":  "5.5"
+                                 },
+                      "trigger":  [
+                                      "扣压",
+                                      "压剑"
+                                  ],
+                      "blendSpace":  null,
+                      "isOneShot":  true,
+                      "stance":  "defense",
+                      "weapon":  "incoming",
+                      "description":  "右手持剑迎住来袭，左手扣压剑身双臂合力下压压死，余韵收为半蹲持剑"
+                  },
+    "near_miss_wrap":  {
+                           "category":  "combat",
+                           "params":  {
+                                          "duration":  "4.0"
+                                      },
+                           "trigger":  [
+                                           "贴险缠臂",
+                                           "贴脸缠开"
+                                       ],
+                           "blendSpace":  null,
+                           "isOneShot":  true,
+                           "stance":  "defense",
+                           "weapon":  "incoming",
+                           "description":  "来袭剑贴脸掠过时肩颈后仰、右腕大幅外翻缠开来势的最小幅险招，收势反手提剑"
+                       },
+    "brush_up":  {
+                     "category":  "combat",
+                     "params":  {
+                                    "duration":  "5.0"
+                                },
+                     "trigger":  [
+                                     "拂撩上挑",
+                                     "上挑格挡"
+                                 ],
+                     "blendSpace":  null,
+                     "isOneShot":  true,
+                     "stance":  "defense",
+                     "weapon":  "incoming",
+                     "description":  "持剑下沉，剑走低位小弧腕花半圈迎向贴地来袭，拨住接触后上挑把来剑导向上方"
+                 },
+    "turn_deflect":  {
+                         "category":  "combat",
+                         "params":  {
+                                        "duration":  "6.5"
+                                    },
+                         "trigger":  [
+                                         "转身卸掷",
+                                         "转身卸剑"
+                                     ],
+                         "blendSpace":  null,
+                         "isOneShot":  true,
+                         "stance":  "defense",
+                         "weapon":  "incoming",
+                         "description":  "转身半周让剑锋贴背擦过，反手一引把来剑引向侧后方悬停，面向新方向收势"
+                     },
+    "hover_parley":  {
+                         "category":  "combat",
+                         "params":  {
+                                        "duration":  "7.5"
+                                    },
+                         "trigger":  [
+                                         "悬停对峙",
+                                         "剑脊拨转"
+                                     ],
+                         "blendSpace":  null,
+                         "isOneShot":  true,
+                         "stance":  "defense",
+                         "weapon":  "incoming",
+                         "description":  "来袭之剑减速悬停脸前，我伸剑以剑脊轻拨使其转向微移并保持悬停"
+                     },
+    "cast_counter":  {
+                         "category":  "combat",
+                         "params":  {
+                                        "duration":  "6.0"
+                                    },
+                         "trigger":  [
+                                         "弃械迎击",
+                                         "掷剑迎撞"
+                                     ],
+                         "blendSpace":  null,
+                         "isOneShot":  true,
+                         "stance":  "defense",
+                         "weapon":  "incoming",
+                         "description":  "掷出手中剑迎撞来袭之剑，两剑半空相撞后悬停不回，本体空手收成剑指"
+                     },
+    "stagger":  {
+                    "category":  "exaggerated",
+                    "params":  {
+                                   "duration":  "0.8"
+                               },
+                    "trigger":  [
+                                    "受击踉跄",
+                                    "踉跄后退",
+                                    "踉跄",
+                                    "后退几步",
+                                    "晃了晃"
+                                ],
+                    "blendSpace":  null,
+                    "visualThreshold":  null,
+                    "isOneShot":  true,
+                    "description":  "受击后踉跄后退（带 0.3~0.5m 水平位移 + 上身摇晃）；与 hit 区别：hit 是定点后仰脉冲，stagger 有水平位移"
+                },
+    "kneel_cough":  {
+                        "category":  "pose",
+                        "params":  {
+                                       "duration":  "1.5"
+                                   },
+                        "trigger":  [
+                                        "跪撑咳嗽",
+                                        "跪地咳嗽",
+                                        "单膝跪地",
+                                        "撑膝咳嗽",
+                                        "跪咳"
+                                    ],
+                        "blendSpace":  null,
+                        "visualThreshold":  null,
+                        "isOneShot":  false,
+                        "description":  "双膝跪地、上身前倾、一手撑膝一手捂嘴，伴随周期性咳嗽起伏；与 crouch 区别：crouch 是主动半蹲蓄力，kneel_cough 是被动跪地反应"
+                    },
+    "talk":  {
+                "category":  "social",
+                "params":  {
+                               "duration":  "3.0"
+                           },
+                "trigger":  [
+                                "对话",
+                                "说话",
+                                "交谈",
+                                "讲话",
+                                "说话体态"
+                            ],
+                "blendSpace":  null,
+                "visualThreshold":  null,
+                "isOneShot":  false,
+                "description":  "角色说话时的身体语言：轻微点头、手偶尔比划、身体微微晃动；循环体态，由 cinematic 时长驱动切换"
+            },
+    "pant_on_knee":  {
+                        "category":  "pose",
+                        "params":  {
+                                       "duration":  "4.0"
+                                   },
+                        "trigger":  [
+                                        "撑膝喘气",
+                                        "弯腰喘气",
+                                        "双手撑膝",
+                                        "大口喘气",
+                                        "战后喘气",
+                                        "撑膝喘息"
+                                    ],
+                        "blendSpace":  null,
+                        "visualThreshold":  null,
+                        "isOneShot":  false,
+                        "description":  "战斗结束后双脚站地、髋部前屈弯腰、双手撑在膝盖/大腿上、头低下，随喘气节奏躯干起伏；与 kneel_cough 区别：pant_on_knee 双脚仍站地不跪"
+                    },
+    "fall_back_stiff":  {
+                            "category":  "pose",
+                            "params":  {
+                                           "duration":  "1.2"
+                                       },
+"lie_down":  {
+                                "category":  "pose",
+                                "params":  {
+                                    "duration":  "3.2"
+                                },
+                                "trigger":  [
+                                    "躺下",
+                                    "仰躺",
+                                    "躺倒",
+                                    "倒地不起",
+                                    "躺在地上",
+                                    "仰面躺下"
+                                ],
+                                "blendSpace":  null,
+                                "visualThreshold":  null,
+                                "isOneShot":  false,
+                                "description":  "被击倒后仰面躺地停留：前 0.85s 由站姿倒向平躺（waist -π/2、rootY -0.64），其后保持仰卧伴极弱呼吸，不自行起身；与 fall_back_stiff 区别：后者播完即回 idle 起身，lie_down 由节点时长决定躺多久"
+                            },
+                            "trigger":  [
+                                            "僵直向后倒地",
+                                            "直挺挺倒下",
+                                            "向后倒",
+                                            "僵倒",
+                                            "仰面倒地"
+                                        ],
+                            "blendSpace":  null,
+                            "visualThreshold":  null,
+                            "isOneShot":  true,
+                            "description":  "从站立僵直向后倒（不弯腿），背肩着地，停留在平躺姿态；与 hit 区别：hit 只后仰脉冲一下，fall_back_stiff 是连续倒到平躺"
+                        },
+    "hang_off_edge":  {
+                          "category":  "pose",
+                          "params":  {
+                                         "duration":  "2.0"
+                                     },
+                          "trigger":  [
+                                          "扒沿悬垂",
+                                          "扒边悬挂",
+                                          "悬挂在边缘",
+                                          "挂在崖边",
+                                          "扒着边缘"
+                                      ],
+                          "blendSpace":  null,
+                          "visualThreshold":  null,
+                          "isOneShot":  false,
+                          "description":  "身体悬空在边缘下方，双手扒边、腿下垂，伴随小幅晃动；通用姿态，任何剧本可调用"
+                      },
+    "draw_sword":  {
+                       "category":  "weapon_attack",
+                       "params":  {
+                                      "duration":  "2.5"
+                                  },
+                       "trigger":  [
+                                       "拔剑",
+                                       "抽出剑",
+                                       "拔剑出鞘"
+                                   ],
+                       "blendSpace":  null,
+                       "visualThreshold":  null,
+                       "isOneShot":  true,
+                       "stance":  "attack",
+                       "weapon":  "held",
+                       "description":  "从腰间鞘中拔剑出鞘，双臂前平举剑尖指前；与 attack 区别：attack 是挥砍，draw_sword 是起手拔剑"
+                   },
+    "sheathe_sword":  {
+                          "category":  "weapon_attack",
+                          "params":  {
+                                         "duration":  "2.0"
+                                     },
+                          "trigger":  [
+                                          "收刀",
+                                          "收剑",
+                                          "剑入鞘",
+                                          "归鞘"
+                                      ],
+                          "blendSpace":  null,
+                          "visualThreshold":  null,
+                          "isOneShot":  true,
+                          "stance":  "attack",
+                          "weapon":  "held",
+                          "description":  "将前指的剑收回腰间鞘中，手放下回中立；与 draw_sword 互为反向"
+                      },
+    "sword_parry":  {
+                         "category":  "weapon_defense",
+                         "params":  {
+                                        "duration":  "2.5"
+                                    },
+                         "trigger":  [
+                                         "剑格挡",
+                                         "举剑格挡",
+                                         "横剑挡",
+                                         "剑挡开"
+                                     ],
+                         "blendSpace":  null,
+                         "visualThreshold":  null,
+                         "isOneShot":  true,
+                         "stance":  "defense",
+                         "weapon":  "incoming",
+                         "description":  "举剑横挡来袭之刃，剑身接触后弹开来袭武器；与 overhead_block 区别：overhead_block 是头顶上架，sword_parry 是胸前横挡"
+                     },
+    "blade_shatter":  {
+                           "category":  "weapon_defense",
+                           "params":  {
+                                          "duration":  "2.0"
+                                      },
+                           "trigger":  [
+                                           "剑碎裂",
+                                           "剑被打飞",
+                                           "剑脱手",
+                                           "武器被撞飞"
+                                       ],
+                           "blendSpace":  null,
+                           "visualThreshold":  null,
+                           "isOneShot":  true,
+                           "stance":  "defense",
+                           "weapon":  "incoming",
+                           "description":  "举剑格挡时武器被打飞碎裂，双手猛震后张开；与 sword_parry 区别：parry 成功挡开，shatter 格挡失败剑脱手"
+                       },
+    "plant_staff":  {
+                        "category":  "weapon_attack",
+                        "params":  {
+                                       "duration":  "2.5"
+                                   },
+                        "trigger":  [
+                                        "拄杖",
+                                        "拄地",
+                                        "杖撑身",
+                                        "把杖拄下"
+                                    ],
+                        "blendSpace":  null,
+                        "visualThreshold":  null,
+                        "isOneShot":  true,
+                        "stance":  "attack",
+                        "weapon":  "held",
+                        "description":  "右手持杖拄地撑身，身体前倾靠在杖上；propId='staff'；与 sword_lean 收势的区别：plant_staff 是主动拄杖动作"
+                    },
+    "whip_lash":  {
+                      "category":  "weapon_attack",
+                      "params":  {
+                                     "duration":  "2.0"
+                                 },
+                      "trigger":  [
+                                      "挥鞭",
+                                      "鞭抽",
+                                      "一鞭",
+                                      "抽鞭"
+                                  ],
+                      "blendSpace":  null,
+                      "visualThreshold":  null,
+                      "isOneShot":  true,
+                      "stance":  "attack",
+                      "weapon":  "held",
+                      "description":  "右手持鞭后引再向前挥出抽打；propId='whip'；与其他剑击动作的区别：武器是鞭，轨迹更长"
+                  },
+    "slam_desk":  {
+                      "category":  "emotion",
+                      "params":  {
+                                     "duration":  "1.5"
+                                 },
+                      "trigger":  [
+                                      "摔桌",
+                                      "拍桌",
+                                      "捶桌",
+                                      "双手拍桌",
+                                      "猛拍桌面"
+                                  ],
+                      "blendSpace":  null,
+                      "visualThreshold":  null,
+                      "isOneShot":  true,
+                      "description":  "双手猛拍桌面，身体前倾下砸后回弹；情绪爆发类，非武器动作"
+                  },
+    "raise_fist_half":  {
+                             "category":  "emotion",
+                             "params":  {
+                                            "duration":  "2.0"
+                                        },
+                             "trigger":  [
+                                             "举拳停半空",
+                                             "举拳蓄力",
+                                             "拳举到一半",
+                                             "举拳不打"
+                                         ],
+                             "blendSpace":  null,
+                             "visualThreshold":  null,
+                             "isOneShot":  true,
+                             "description":  "右拳举到一半停住保持蓄力不动，再放下；与 punch 的区别：不挥出，停在半空蓄力"
+                         },
+    "pump_fist":  {
+                       "category":  "emotion",
+                       "params":  {
+                                      "duration":  "2.0"
+                                  },
+                       "trigger":  [
+                                       "握拳振臂",
+                                       "振拳",
+                                       "鼓劲挥拳",
+                                       "握拳上下振"
+                                   ],
+                       "blendSpace":  null,
+                       "visualThreshold":  null,
+                       "isOneShot":  true,
+                       "description":  "右拳握拳上下振臂两次（鼓劲/施压）；与 cheer 区别：cheer 双臂上举欢呼，pump_fist 单拳屈肘上下振"
+                   },
+    "throw_head_back_yell":  {
+                                  "category":  "emotion",
+                                  "params":  {
+                                                 "duration":  "2.5"
+                                             },
+                                  "trigger":  [
+                                                  "仰头长啸",
+                                                  "仰天大喊",
+                                                  "仰头喊叫",
+                                                  "长啸"
+                                              ],
+                                  "blendSpace":  null,
+                                  "visualThreshold":  null,
+                                  "isOneShot":  true,
+                                  "description":  "头后仰、张嘴喊叫、身体微仰、双臂微张；情绪爆发类"
+                              },
+    "combo":  {
+                   "category":  "combat",
+                   "params":  {
+                                  "duration":  "4.0"
+                              },
+                   "trigger":  [
+                                   "连击",
+                                   "连招",
+                                   "连续攻击",
+                                   "组合拳",
+                                   "三连击"
+                               ],
+                   "blendSpace":  null,
+                   "visualThreshold":  null,
+                   "isOneShot":  true,
+                   "description":  "一个时间轴内串联三段攻击：右直拳→上勾拳→踢腿；空手连击宏动作，非武器"
+               }
+}

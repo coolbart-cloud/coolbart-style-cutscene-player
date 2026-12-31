@@ -1,0 +1,28 @@
+{
+  "schema": "voxel.project/v1",
+  "version": 1,
+  "name": "wp19-6-case6-legacy",
+  "createdAt": "2026-12-26T00:00:00.000Z",
+  "macroText": "[场景]\ntype=plains\ntime=day\nduration=20\n\n[镜头]\n4: group group=A,B subjects=A,B dur=12 convergeId=g1\n\n[人物A]\nskin=A pos=-3,0,0\n4: talk dur=5.2\n\n[人物B]\nskin=B pos=3,0,0\n4.5: nod\n\n[字幕]\n4: A \"长台词\" dur=5.2",
+  "format": {
+    "schema": "voxel.format/v1",
+    "filmAspect": 1.45,
+    "exchangeFps": 30,
+    "pixelAspectH": 1,
+    "pixelAspectV": 1,
+    "timeOrigin": 0,
+    "exportWidth": null,
+    "exportHeight": null
+  },
+  "state": {
+    "speakerMaps": {
+      "schema": "voxel.w8-speaker-map/v1",
+      "global": {},
+      "byConvergence": {
+        "*": {}
+      }
+    }
+  },
+  "sidecar": {},
+  "artifacts": {}
+}

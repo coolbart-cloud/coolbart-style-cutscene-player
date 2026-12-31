@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-22",
+  "workPackage": "W11-WP06",
+  "evidence": "E3 root 实时 seek / 三格取帧 / 旧动作 z 覆盖",
+  "url": "http://127.0.0.1:5010/cut-player.html?wp06e3nullfix=20261222a",
+  "fixture": {
+    "source": "页面内存隔离宏；未覆盖 Downloads 原始工程",
+    "macro": "[场景]\ntype=plains\ntime=day\n\n[人物A]\nskin=hero pos=-3,0,0\n0: thrust_step nid=n1797899124705abah dur=5 target=C pos=-3,16,0\n",
+    "nodeId": "n1797899124705abah",
+    "duration": 5,
+    "clipDuration": 1.400033,
+    "hitAt": 0.64,
+    "policy": {
+      "mode": "hold-tail",
+      "rate": 1,
+      "hitstopSeconds": 0.1,
+      "tail": "hold-last"
+    }
+  },
+  "reproduce": {
+    "steps": [
+      "硬刷新 cut-player.html",
+      "在 #macroEditor 输入隔离宏并真实点击“将下方文本解析回时间线”",
+      "执行 window._cutPlayer.seek(0)",
+      "执行 window._cutPlayer.setPlaybackPolicy('n1797899124705abah', {mode:'hold-tail',rate:1,hitstopSeconds:0.1,tail:'hold-last'})",
+      "用 compilePlaybackTimeMap 编译 map 后 seek(map.contactWindow)",
+      "读取 characterMgr.get('A') 的 group.position、_actBasePos、_actRootOffset、groundY、_actGroundRefY",
+      "对同一角色包装 applyRootOffset，真实调用 frame-render.renderCardFrames 渲染 ts=0.89/te=1.0 的三格卡片"
+    ]
+  },
+  "map": {
+    "mode": "hold-tail",
+    "sourceClipDuration": 1.400033,
+    "windowDuration": 5,
+    "contactPhase": 0.64,
+    "contactWindow": 0.8960211200000001,
+    "freezeWindow": {
+      "start": 0.8960211200000001,
+      "end": 0.9960211200000001
+    },
+    "tailStartW": 1.5000330000000002,
+    "endW": 5,
+    "mappedAtContact": {
+      "u": 0.64,
+      "phase": "play",
+      "frozen": false
+    }
+  },
+  "liveSeek": {
+    "actual": {
+      "x": -3.0034115934313444,
+      "y": 16.002379798517548,
+      "z": -0.011947655514148843
+    },
+    "expectedBasePlusRoot": {
+      "x": -3.0034115934313444,
+      "y": 16.002379798517548,
+      "z": -0.011947655514148843
+    },
+    "diff": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "base": {
+      "x": -3,
+      "y": 16,
+      "z": 0
+    },
+    "rootOffset": {
+      "x": -0.0034115934313444416,
+      "y": 0.0023797985175478134,
+      "z": -0.011947655514148843
+    },
+    "groundY": 16,
+    "groundRefY": 16,
+    "verticalOwned": true,
+    "seekGen": 2
+  },
+  "nullGroundBaselineBug": {
+    "symptomBeforeFix": {
+      "actualY": 32.00237979851755,
+      "groundY": 16,
+      "baseY": 16,
+      "groundRefY": null,
+      "cause": "Number(null) === 0；reset 后的 null 被地面 y 解析函数误当成地表基准 0，公式变成 16 + (16 - 0) + rootY。"
+    },
+    "fix": [
+      "root-motion.mjs 新增并导出 isFiniteRootNumber，显式拒绝 null/undefined/空串",
+      "resolveGroundedScriptedY 对无效 groundRefY/baseY/rootY 分别回退到当前地面/参照基准/0",
+      "action-runtime.js 初始化 _actGroundRefY 时使用 isFiniteRootNumber"
+    ],
+    "criterion": "P-w11-root-parity.mjs R21b/R21c"
+  },
+  "threeFrames": {
+    "renderCardFrames": {
+      "ok": true,
+      "frames": 3,
+      "gridH": 32,
+      "fromCache": false
+    },
+    "card": {
+      "ts": 0.89,
+      "te": 1.0,
+      "camera": {
+        "pos": [-3, 2.2, 5],
+        "lookAt": [-3, 1.1, 0],
+        "fov": 45
+      }
+    },
+    "applyRootOffsetCalls": [
+      {
+        "gen": 3,
+        "root": {
+          "x": -0.003188254914244232,
+          "y": 0.0023789022073918124,
+          "z": -0.011159202280220965
+        },
+        "after": {
+          "x": -3.003188254914244,
+          "y": 16.002378902207392,
+          "z": -0.011159202280220965
+        },
+        "diffFromBasePlusRoot": {
+          "x": -4.440892098500626e-16,
+          "y": 0,
+          "z": 0
+        }
+      },
+      {
+        "gen": 3,
+        "root": {
+          "x": -0.0034115934313444416,
+          "y": 0.0023797985175478134,
+          "z": -0.011947655514148843
+        },
+        "after": {
+          "x": -3.0034115934313444,
+          "y": 16.00237979851755,
+          "z": -0.011947655514148843
+        },
+        "diffFromBasePlusRoot": {
+          "x": 0,
+          "y": 2.1316282072803006e-14,
+          "z": 0
+        }
+      },
+      {
+        "gen": 3,
+        "root": {
+          "x": -0.003409905820327238,
+          "y": 0.002379793031419335,
+          "z": -0.011941658341525554
+        },
+        "after": {
+          "x": -3.003409905820327,
+          "y": 16.00237979303142,
+          "z": -0.011941658341525554
+        },
+        "diffFromBasePlusRoot": {
+          "x": 0,
+          "y": 1.9539925233402755e-14,
+          "z": 0
+        }
+      }
+    ],
+    "interpretation": "三格取帧中 frame-render 再次 applyRootOffset 后仍等于 _actBasePos+root；修复前同世代把已含 root 的 group 当前位置捕获为 _rootBase，会得到约双倍 root。"
+  },
+  "legacyActionFallBackStiff": {
+    "source": "浏览器动态 import action-registry.js 后调用 getSourcePoseSnapshot('fall_back_stiff', u)",
+    "maxAbsZ": 0.39356478024401004,
+    "samples": [
+      {"u": 0, "root": {"x": 0, "y": 0, "z": 0}},
+      {"u": 0.2, "root": {"x": -0.009699936302611591, "y": -0.09339975501004459, "z": -0.10233966387378118}},
+      {"u": 0.35, "root": {"x": -0.04046999363026116, "y": -0.6487946592189721, "z": -0.39356478024401004}},
+      {"u": 0.5, "root": {"x": -0.04025, "y": -0.6274, "z": -0.3779}},
+      {"u": 0.75, "root": {"x": -0.037774999999999996, "y": -0.6434, "z": -0.3759}},
+      {"u": 1, "root": {"x": -0.0375, "y": -0.6433, "z": -0.3759}}
+    ],
+    "criterion": "P-w11-root-parity.mjs R16b"
+  },
+  "automatedCounts": {
+    "P-w11-time-map": "72/72",
+    "P-w11-playback-consume": "29/29",
+    "P-w11-root-parity": "33/33",
+    "P-w11-w10-derived-contact": "29/29",
+    "P-w11-edit-persist": "18/18",
+    "P-w10-combat-binding-solver": "24/24",
+    "P-w10-project-save-reopen": "15/15",
+    "P-w10-pair-service": "29/29",
+    "P-w10-ui-panel": "31/31",
+    "P-w10-playback-alignment": "21/21",
+    "P-macro-transport": "18/18",
+    "check.mjs": "24 green / 0 red / 0 gap"
+  },
+  "backup": "备份/20261222-w11-wp06-e3-root-seek/",
+  "notDoneInThisProbe": [
+    "E1/E2 连续播放墙钟采样需按修复后代码重跑并单独归档",
+    "E7 finishToIdle 单次、hold-tail handOpen、非法 clip/接近 1 hitAt 的页面抽查未在本探针内关闭"
+  ]
+}

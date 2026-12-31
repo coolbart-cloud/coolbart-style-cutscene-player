@@ -1,0 +1,235 @@
+{
+  "ok": true,
+  "schema": "voxel.cli-w09-timeline-describe/v1",
+  "descriptionSchema": "voxel.timeline-description/v1",
+  "command": "timeline.describe",
+  "fps": null,
+  "filters": {
+    "trackId": null,
+    "kind": null
+  },
+  "counts": {
+    "tracks": 3,
+    "nodes": 2,
+    "cameraNodes": 2,
+    "captions": 1
+  },
+  "tracks": [
+    {
+      "id": "A",
+      "name": null,
+      "kind": "action-track",
+      "nodeCount": 2,
+      "nodes": [
+        {
+          "id": "nmy2ssj0edzz3",
+          "trackId": "A",
+          "kind": "action",
+          "name": "walk",
+          "start": 2,
+          "duration": 1.75,
+          "end": 3.75,
+          "effective": {
+            "start": 2,
+            "duration": 1.75,
+            "end": 3.75,
+            "durationSource": "explicit-action-duration"
+          },
+          "durationContract": {
+            "durationRole": "locomotion-path-window",
+            "automationStatus": "path-speed-and-gait-verification-required",
+            "authorDurationForm": "path-geometry-or-explicit-duration",
+            "registryDuration": 1.75,
+            "naturalDuration": null,
+            "safeStrategies": [],
+            "allowedOperations": [
+              "timing.setNodeDuration",
+              "timing.shiftTimelineRange"
+            ],
+            "dialogueCarrierEligible": false,
+            "dialogueCarrierAutoNormalize": false,
+            "keyed": false,
+            "locomotion": true
+          },
+          "tailDuration": null,
+          "playback": {
+            "mode": "legacy"
+          },
+          "convergeId": null,
+          "durationLock": false,
+          "timingLockedFields": []
+        },
+        {
+          "id": "nmy2ss25y_0h3m2",
+          "trackId": "A",
+          "kind": "action",
+          "name": "thrust_step",
+          "start": 4,
+          "duration": 5.2,
+          "end": 9.2,
+          "effective": {
+            "start": 4,
+            "duration": 5.2,
+            "end": 9.2,
+            "durationSource": "explicit-action-duration"
+          },
+          "durationContract": {
+            "durationRole": "keyed-performance-window",
+            "automationStatus": "w11-playback-policy-available",
+            "authorDurationForm": "explicit-duration",
+            "registryDuration": 5.2,
+            "naturalDuration": null,
+            "safeStrategies": [],
+            "allowedOperations": [
+              "timing.setNodeDuration",
+              "timing.shiftTimelineRange",
+              "timing.setPlaybackPolicy",
+              "timing.holdNodeTail"
+            ],
+            "dialogueCarrierEligible": false,
+            "dialogueCarrierAutoNormalize": false,
+            "keyed": true,
+            "locomotion": false
+          },
+          "tailDuration": null,
+          "playback": {
+            "mode": "legacy"
+          },
+          "convergeId": null,
+          "durationLock": false,
+          "timingLockedFields": []
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": null,
+      "kind": "action-track",
+      "nodeCount": 0,
+      "nodes": []
+    },
+    {
+      "id": "camera",
+      "name": "camera",
+      "kind": "camera-track",
+      "nodeCount": 2,
+      "nodes": [
+        {
+          "id": "c1798191502136r22i",
+          "trackId": "__camera__",
+          "kind": "camera",
+          "name": "cut",
+          "start": 4,
+          "duration": 12,
+          "end": 16,
+          "effective": {
+            "start": 4,
+            "duration": 12,
+            "end": 16,
+            "durationSource": "group-window-close"
+          },
+          "durationContract": {
+            "durationRole": "camera-coverage-boundary",
+            "automationStatus": "coverage-boundary-required",
+            "authorDurationForm": "explicit-duration",
+            "registryDuration": 12,
+            "naturalDuration": null,
+            "safeStrategies": [],
+            "allowedOperations": [
+              "timing.shiftTimelineRange",
+              "coverage.upsertCameraShot",
+              "coverage.cutOnTurn"
+            ],
+            "dialogueCarrierEligible": false,
+            "dialogueCarrierAutoNormalize": false,
+            "keyed": false,
+            "locomotion": false
+          },
+          "tailDuration": null,
+          "playback": {
+            "mode": "legacy"
+          },
+          "convergeId": "g1",
+          "seqStepKey": null,
+          "durationLock": false,
+          "timingLockedFields": []
+        },
+        {
+          "id": "cmy2ss25y_1gu8c",
+          "trackId": "__camera__",
+          "kind": "camera",
+          "name": "group",
+          "start": 4,
+          "duration": 12,
+          "end": 16,
+          "effective": {
+            "start": 4,
+            "duration": 12,
+            "end": 16,
+            "durationSource": "explicit-group-window"
+          },
+          "durationContract": {
+            "durationRole": "camera-transition-duration",
+            "automationStatus": "transition-duration-consumer-known",
+            "authorDurationForm": "explicit-duration",
+            "registryDuration": 12,
+            "naturalDuration": null,
+            "safeStrategies": [
+              "window-only"
+            ],
+            "allowedOperations": [
+              "timing.setNodeDuration"
+            ],
+            "dialogueCarrierEligible": false,
+            "dialogueCarrierAutoNormalize": false,
+            "keyed": false,
+            "locomotion": false
+          },
+          "tailDuration": null,
+          "playback": {
+            "mode": "legacy"
+          },
+          "convergeId": "g1",
+          "seqStepKey": null,
+          "durationLock": false,
+          "timingLockedFields": []
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "id": "smy2ss25y_260mf",
+      "kind": "caption",
+      "start": 4,
+      "duration": 5.2,
+      "end": 9.2,
+      "effective": {
+        "start": 4,
+        "duration": 5.2,
+        "end": 9.2,
+        "durationSource": "explicit-subtitle-duration"
+      },
+      "durationContract": {
+        "durationRole": "subtitle-display-window",
+        "automationStatus": "window-semantics-known",
+        "authorDurationForm": "explicit-duration",
+        "registryDuration": 5.2,
+        "naturalDuration": null,
+        "safeStrategies": [
+          "window-only"
+        ],
+        "allowedOperations": [
+          "timing.alignSubtitleRange"
+        ],
+        "dialogueCarrierEligible": false,
+        "dialogueCarrierAutoNormalize": false,
+        "keyed": false,
+        "locomotion": false
+      },
+      "text": "长台词",
+      "speakerId": null,
+      "dialogueId": null
+    }
+  ]
+}

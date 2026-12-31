@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>B判据探针 · 素体三型 + 出图验收</title>
+<script type="importmap">
+{ "imports": { "three": "../vendor/three.module.js" } }
+</script>
+<style>
+  body { margin:0; background:#1e293b; font:12px/1.4 monospace; color:#e2e8f0; }
+  #res { padding:6px 10px; background:#0f172a; white-space:pre-wrap; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); }
+  .cell { border:1px solid #334155; position:relative; height:440px; }
+  .cell b { position:absolute; top:4px; left:6px; z-index:2; background:rgba(15,23,42,.8); padding:2px 6px; border-radius:4px; }
+  .cell span { position:absolute; bottom:4px; left:6px; z-index:2; background:rgba(15,23,42,.8); padding:2px 6px; border-radius:4px; color:#94a3b8; }
+</style>
+</head>
+<body>
+<div id="res">初始化…</div>
+<div class="grid">
+  <div class="cell"><b>A auto（原有体素）</b><span id="s0"></span><canvas id="c0" width="360" height="440"></canvas></div>
+  <div class="cell"><b>B male（UAL 黄体）</b><span id="s1"></span><canvas id="c1" width="360" height="440"></canvas></div>
+  <div class="cell"><b>C female（Xbot 粉体）</b><span id="s2"></span><canvas id="c2" width="360" height="440"></canvas></div>
+  <div class="cell"><b>D male + soldier 盔甲</b><span id="s3"></span><canvas id="c3" width="360" height="440"></canvas></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { VoxelCharacter } from '../js/characters.js?v=202612292140';
+import { bindMixamoToVoxel } from '../js/bind-pipeline.js?v=202612292140';
+import { UE5_BODY_RIG, DEF_BODY_RIG } from '../js/ue5-retarget-map.js?v=202612292140';
+import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
+
+const V = '202611191805';
+const R = { checks: [], stats: {} };
+const chk = (name, cond, detail = '') => {
+  R.checks.push((cond ? '✓ ' : '✗ ') + name + (detail ? '　' + detail : ''));
+  render();
+};
+const render = () => { document.getElementById('res').textContent = '== B3/B5 机器断言 ==\n' + R.checks.join('\n'); };
+
+function mkCell(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1e293b);
+  const amb = new THREE.AmbientLight(0xffffff, 1.0);
+  const dir = new THREE.DirectionalLight(0xffffff, 2.0);
+  dir.position.set(3, 8, 5);
+  scene.add(amb, dir);
+  const grid = new THREE.GridHelper(10, 10, 0x475569, 0x334155);
+  scene.add(grid);
+  const cam = new THREE.PerspectiveCamera(38, 360 / 440, 0.1, 100);
+  cam.position.set(0, 2.7, 7.2);
+  cam.lookAt(0, 2.5, 0);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setSize(360, 440, false);
+  return { scene, cam, renderer };
+}
+
+function frameAll(cam, root) {
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3();
+  root.traverse((o) => { if (o.isBone) { o.getWorldPosition(_v); box.expandByPoint(_v); } });
+  if (box.isEmpty()) return;
+  const c = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const h = Math.max(size.y, 0.001);
+  cam.position.set(c.x, c.y, c.z + h * 1.9);
+  cam.lookAt(c.x, c.y, c.z);
+}
+const _v = new THREE.Vector3();
+
+function loadGLB(url) {
+  return new Promise((res, rej) => new GLTFLoader().load(url, (g) => res(g.scene), undefined, rej));
+}
+
+const cells = [mkCell('c0'), mkCell('c1'), mkCell('c2'), mkCell('c3')];
+
+// 渲染循环：四格各渲各的场景
+(function loop() {
+  requestAnimationFrame(loop);
+  for (const c of cells) c.renderer.render(c.scene, c.cam);
+})();
+
+// —— A：auto 体素基线 ——
+const charA = new VoxelCharacter(cells[0].scene);
+window.__probe = { chars: [charA], wrappers: [], srcs: {} };
+frameAll(cells[0].cam, charA.group);
+chk('A 体素素体全部可见（_skinParts 无 hidden）',
+  Object.values(charA._skinParts).every(l => l.every(m => m.visible)), 'auto 口径');
+chk('A __bodyHidden=false', charA.__bodyHidden !== true);
+
+(async () => {
+  const [maleSrc, femaleSrc, soldierSrc] = await Promise.all([
+    loadGLB('../models/UAL1_Mannequin.glb'),
+    loadGLB('../models/Xbot.glb'),
+    loadGLB('../models/Soldier.glb'),
+  ]);
+  window.__probe.srcs = { male: maleSrc, female: femaleSrc };
+
+  // —— B：male（UE5 rig，body 模式）——
+  {
+    const ch = new VoxelCharacter(cells[1].scene);
+    window.__probe.chars.push(ch);
+    const { wrapper, stats } = await bindMixamoToVoxel({
+      source: maleSrc, label: 'body_male', char: ch, scene: cells[1].scene,
+      mode: 'body', rig: DEF_BODY_RIG,
+    });
+    ch.attachExternal(wrapper);
+    ch.setBodyVisible(false);
+    window.__probe.wrappers.push({ cell: 'B', wrapper, ch });
+    cells[1].scene.updateMatrixWorld(true);
+    frameAll(cells[1].cam, ch.group);
+    R.stats.male = stats;
+    chk('B 蒙皮绑定 crossSide=0', stats.crossSide === 0, 'crossSide=' + stats.crossSide);
+    chk('B DEF 全量映射 mappedBoneCount≥52', stats.mappedBoneCount >= 52, 'mapped=' + stats.mappedBoneCount);
+    chk('B body 模式不裁顶点 trimBefore===trimAfter', stats.trimBefore === stats.trimAfter,
+      stats.trimBefore + '→' + stats.trimAfter);
+    const hiddenAll = Object.values(ch._skinParts).every(l => l.every(m => m.visible === false));
+    chk('B 体素素体全量隐藏（_skinParts 全 false）', hiddenAll);
+    chk('B __bodyHidden=true', ch.__bodyHidden === true);
+    chk('B wrapper 已挂场景', wrapper.parent === cells[1].scene);
+  }
+
+  // —— C：female（缺省 Mixamo rig，body 模式）——
+  {
+    const ch = new VoxelCharacter(cells[2].scene);
+    window.__probe.chars.push(ch);
+    const { wrapper, stats } = await bindMixamoToVoxel({
+      source: femaleSrc, label: 'body_female', char: ch, scene: cells[2].scene,
+      mode: 'body',
+    });
+    ch.attachExternal(wrapper);
+    ch.setBodyVisible(false);
+    cells[2].scene.updateMatrixWorld(true);
+    frameAll(cells[2].cam, ch.group);
+    R.stats.female = stats;
+    chk('C 蒙皮绑定 crossSide=0', stats.crossSide === 0, 'crossSide=' + stats.crossSide);
+    chk('C mappedBoneCount≥52', stats.mappedBoneCount >= 52, 'mapped=' + stats.mappedBoneCount);
+    chk('C body 模式不裁顶点', stats.trimBefore === stats.trimAfter, stats.trimBefore + '→' + stats.trimAfter);
+    chk('C 体素素体全量隐藏', Object.values(ch._skinParts).every(l => l.every(m => m.visible === false)));
+  }
+
+  // —— D：male + soldier 盔甲（兼容叠加）——
+  {
+    const ch = new VoxelCharacter(cells[3].scene);
+    window.__probe.chars.push(ch);
+    const b = await bindMixamoToVoxel({
+      source: maleSrc, label: 'body_male', char: ch, scene: cells[3].scene,
+      mode: 'body', rig: DEF_BODY_RIG,
+    });
+    ch.attachExternal(b.wrapper);
+    ch.setBodyVisible(false);
+    window.__probe.wrappers.push({ cell: 'D-body', wrapper: b.wrapper, ch });
+    const a = await bindMixamoToVoxel({
+      source: soldierSrc, label: 'soldier', char: ch, scene: cells[3].scene, mode: 'armor',
+    });
+    ch.attachExternal(a.wrapper);
+    window.__probe.wrappers.push({ cell: 'D-armor', wrapper: a.wrapper, ch });
+    ch.placeholderForcedHidden = true;
+    ch.setVoxelLimbsVisible(false);
+    ch.applyOutfit();
+    cells[3].scene.updateMatrixWorld(true);
+    frameAll(cells[3].cam, ch.group);
+    // 素体接管时盔甲脱装守卫：setVoxelLimbsVisible(true) 不得点亮体素四肢
+    ch.setVoxelLimbsVisible(true);
+    const limbLeak = ch.voxelArmMeshes.some(m => m.visible) || ch.voxelLegMeshes.some(m => m.visible);
+    chk('D 守卫：__bodyHidden 下 setVoxelLimbsVisible(true) 不点亮体素四肢', !limbLeak);
+    const bodyStillHidden = Object.values(ch._skinParts).every(l => l.every(m => m.visible === false));
+    chk('D 素体仍全量隐藏（盔甲路径未冲掉素体状态）', bodyStillHidden);
+    chk('D 双 wrapper 共存（body + armor）',
+      cells[3].scene.children.filter(o => /Wrapper_/.test(o.name || '')).length === 2);
+  }
+
+  // —— B5 泄漏：反复切 3 次后 wrapper 数 = 1（每 cell）——
+  //   【隔离场景】不进任何可见 cell：泄漏探针会留下 1 只 wrapper + 1 只素体人偶，
+  //   叠进 B 格渲染污染验收画面（曾误判为"绑定爆炸"）。
+  {
+    const scene = new THREE.Scene();
+    const ch = new VoxelCharacter(scene);
+    for (let i = 0; i < 3; i++) {
+      const r1 = await bindMixamoToVoxel({ source: maleSrc, label: 'leak', char: ch, scene, mode: 'body', rig: DEF_BODY_RIG });
+      ch.attachExternal(r1.wrapper);
+      ch.setBodyVisible(false);
+      ch.setBodyVisible(true);
+      if (ch.__cpLeak) { scene.remove(ch.__cpLeak); }
+      ch.__cpLeak = r1.wrapper;
+    }
+    const leftovers = scene.children.filter(o => /leak/.test(o.name || ''));
+    chk('B5 泄漏探针：3 次绑定后 scene 内只剩当前登记的 1 只 wrapper（前两只已被循环摘除，无孤儿壳）',
+      leftovers.length === 1 && leftovers[0] === ch.__cpLeak, 'scene 内 leak 残留=' + leftovers.length);
+  }
+
+  render();
+  window.__ready = true;
+})().catch(e => {
+  chk('异步 IIFE 异常', false, (e && e.message) + '\n' + ((e && e.stack) || '').split('\n').slice(0, 6).join('\n'));
+  window.__ready = true;
+});
+window.addEventListener('error', (ev) => {
+  chk('页面级 error', false, (ev.message || '') + ' @' + (ev.filename || '') + ':' + (ev.lineno || ''));
+});
+window.addEventListener('unhandledrejection', (ev) => {
+  const r = ev.reason || {};
+  chk('unhandledrejection', false, (r.message || String(r)).slice(0, 300));
+});
+</script>
+</body>
+</html>

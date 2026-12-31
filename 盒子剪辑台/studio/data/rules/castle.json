@@ -1,0 +1,902 @@
+{
+  "version": "1.0",
+  "type": "castle",
+  "description": "Box-Split Grammars 城堡建筑规则表：城墙围合院落 + 四角塔楼 + 城垛",
+  "maxDepth": 25,
+  "terminals": [
+    "wall",
+    "floor",
+    "ceiling",
+    "door",
+    "window",
+    "stairs",
+    "roof_flat",
+    "roof_gabled",
+    "roof_hip",
+    "pillar",
+    "fill",
+    "air",
+    "roof_gable_advanced",
+    "roof_hip_advanced",
+    "roof_flat_advanced",
+    "roof_pyramid_advanced",
+    "roof_tower_advanced",
+    "circle",
+    "cylinder",
+    "arch",
+    "polygon",
+    "spiral_stairs"
+  ],
+  "rules": {
+    "castle": [
+      {
+        "name": "高城堡：基座+主体+城垛基座三层",
+        "constraint": { "dy>=8": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [2, -1, 1],
+        "children": ["foundation", "castle_body", "battlements_base"]
+      },
+      {
+        "name": "矮城堡：基座+主体两层（无独立城垛层）",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["foundation", "castle_body"]
+      }
+    ],
+    "foundation": [
+      {
+        "name": "圆石基座",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 18
+      },
+      {
+        "name": "石头基座变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.4,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 3
+      }
+    ],
+    "castle_body": [
+      {
+        "name": "厚城墙（厚2格）",
+        "constraint": { "dx>=8": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [2, -1, 2],
+        "children": ["west_wall", "castle_core", "east_wall"]
+      },
+      {
+        "name": "薄城墙（厚1格）",
+        "constraint": { "dx<8": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["west_wall", "castle_core", "east_wall"]
+      }
+    ],
+    "castle_core": [
+      {
+        "name": "厚前后城墙",
+        "constraint": { "dz>=8": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [2, -1, 2],
+        "children": ["north_wall", "courtyard", "south_wall"]
+      },
+      {
+        "name": "薄前后城墙",
+        "constraint": { "dz<8": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -1, 1],
+        "children": ["north_wall", "courtyard", "south_wall"]
+      }
+    ],
+    "courtyard": [
+      {
+        "name": "院落石地面+空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["courtyard_floor", "courtyard_air"]
+      },
+      {
+        "name": "大院落中心加主楼塔变体",
+        "constraint": {
+          "all": [{ "dx>=12": true }, { "dz>=10": true }]
+        },
+        "weight": 0.4,
+        "action": "split",
+        "axis": "x",
+        "sizes": [-1, 4, -1],
+        "children": ["yard_left", "keep_tower", "yard_right"]
+      },
+      {
+        "name": "院落作为房间(家具支持)",
+        "constraint": { "dy>=3": true },
+        "weight": 2.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1],
+        "children": ["room"]
+      },
+      {
+        "name": "院落中心加主塔(低阈值)",
+        "constraint": { "all": [{ "dx>=8": true }, { "dz>=6": true }] },
+        "weight": 1.5,
+        "action": "split",
+        "axis": "x",
+        "sizes": [-1, 4, -1],
+        "children": ["yard_left", "keep_tower", "yard_right"]
+      }
+    ],
+    "courtyard_floor": [
+      {
+        "name": "石地面",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 3
+      },
+      {
+        "name": "石砖地面变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 19
+      }
+    ],
+    "courtyard_air": [
+      {
+        "name": "院落内部空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      },
+      {
+        "name": "院落带照明变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.2,
+        "action": "terminal",
+        "terminal": "air",
+        "params": { "lit": true }
+      }
+    ],
+    "west_wall": [
+      {
+        "name": "西墙分4段",
+        "constraint": { "dz>=12": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 4,
+        "child": "wall_segment"
+      },
+      {
+        "name": "西墙分3段",
+        "constraint": {
+          "all": [{ "dz>=8": true }, { "dz<12": true }]
+        },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 3,
+        "child": "wall_segment"
+      },
+      {
+        "name": "西墙整段",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "wall_segment"
+      }
+    ],
+    "east_wall": [
+      {
+        "name": "东墙分4段",
+        "constraint": { "dz>=12": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 4,
+        "child": "wall_segment"
+      },
+      {
+        "name": "东墙分3段",
+        "constraint": {
+          "all": [{ "dz>=8": true }, { "dz<12": true }]
+        },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 3,
+        "child": "wall_segment"
+      },
+      {
+        "name": "东墙整段",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "wall_segment"
+      }
+    ],
+    "north_wall": [
+      {
+        "name": "北墙分4段",
+        "constraint": { "dx>=12": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "x",
+        "count": 4,
+        "child": "wall_segment"
+      },
+      {
+        "name": "北墙分3段",
+        "constraint": {
+          "all": [{ "dx>=8": true }, { "dx<12": true }]
+        },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "x",
+        "count": 3,
+        "child": "wall_segment"
+      },
+      {
+        "name": "北墙整段",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "wall_segment"
+      }
+    ],
+    "south_wall": [
+      {
+        "name": "南墙分4段",
+        "constraint": { "dx>=12": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "x",
+        "count": 4,
+        "child": "wall_segment"
+      },
+      {
+        "name": "南墙分3段",
+        "constraint": {
+          "all": [{ "dx>=8": true }, { "dx<12": true }]
+        },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "x",
+        "count": 3,
+        "child": "wall_segment"
+      },
+      {
+        "name": "南墙整段",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "wall_segment"
+      }
+    ],
+    "wall_segment": [
+      {
+        "name": "沿z两端建角楼",
+        "constraint": { "dz>=6": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -1, 1],
+        "children": ["tower_corner", "wall_mid", "tower_corner"]
+      },
+      {
+        "name": "沿x两端建角楼",
+        "constraint": { "dx>=6": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["tower_corner", "wall_mid", "tower_corner"]
+      },
+      {
+        "name": "无角楼直墙段",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "wall_mid"
+      },
+      {
+        "name": "沿z两端建角楼(低阈值)",
+        "constraint": { "dz>=4": true },
+        "weight": 1.5,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -1, 1],
+        "children": ["tower_corner", "wall_mid", "tower_corner"]
+      },
+      {
+        "name": "沿x两端建角楼(低阈值)",
+        "constraint": { "dx>=4": true },
+        "weight": 1.5,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["tower_corner", "wall_mid", "tower_corner"]
+      }
+    ],
+    "wall_mid": [
+      {
+        "name": "墙身+城垛层",
+        "constraint": { "dy>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1, 1],
+        "children": ["wall_body", "crenellations"]
+      },
+      {
+        "name": "无城垛实墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "rename",
+        "to": "wall_body"
+      }
+    ],
+    "wall_body": [
+      {
+        "name": "墙身开拱门(x向长墙)",
+        "constraint": { "dx>=4": true },
+        "weight": 0.8,
+        "action": "split",
+        "axis": "x",
+        "sizes": [-1, 2, -1],
+        "children": ["wall_body", "door", "wall_body"]
+      },
+      {
+        "name": "墙身开拱门(z向长墙)",
+        "constraint": { "dz>=4": true },
+        "weight": 0.8,
+        "action": "split",
+        "axis": "z",
+        "sizes": [-1, 2, -1],
+        "children": ["wall_body", "door", "wall_body"]
+      },
+      {
+        "name": "圆石墙身",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 18
+      },
+      {
+        "name": "石砖墙身变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "crenellations": [
+      {
+        "name": "沿x方向重复城垛单元",
+        "constraint": { "dx>=4": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "x",
+        "count": 4,
+        "child": "crenel_unit"
+      },
+      {
+        "name": "沿z方向重复城垛单元",
+        "constraint": { "dz>=4": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 4,
+        "child": "crenel_unit"
+      },
+      {
+        "name": "小城垛直接实心填充",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 18
+      }
+    ],
+    "crenel_unit": [
+      {
+        "name": "沿z分垛口和垛口间隙",
+        "constraint": { "dz>=2": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, 1],
+        "children": ["merlon", "crenel_gap"]
+      },
+      {
+        "name": "沿x分垛口和垛口间隙",
+        "constraint": { "dx>=2": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, 1],
+        "children": ["merlon", "crenel_gap"]
+      },
+      {
+        "name": "小单元实心垛",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 18
+      }
+    ],
+    "merlon": [
+      {
+        "name": "圆石垛口",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 18
+      },
+      {
+        "name": "石砖垛口变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 19
+      }
+    ],
+    "crenel_gap": [
+      {
+        "name": "垛口间隙（空气）",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      },
+      {
+        "name": "垛口间隙变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.1,
+        "action": "terminal",
+        "terminal": "air",
+        "params": { "lit": true }
+      }
+    ],
+    "tower_corner": [
+      {
+        "name": "角楼：基座+塔身+屋顶",
+        "constraint": { "dy>=5": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 2],
+        "children": ["tower_base", "tower_shaft", "tower_roof"]
+      },
+      {
+        "name": "平顶角楼：基座+塔身",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["tower_base", "tower_shaft"]
+      },
+      {
+        "name": "圆形角楼",
+        "constraint": { "all": [{ "dy>=5": true }, { "dx>=3": true }, { "dz>=3": true }] },
+        "weight": 1.5,
+        "action": "rename",
+        "to": "round_tower"
+      }
+    ],
+    "tower_base": [
+      {
+        "name": "角楼圆石基座",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 18
+      },
+      {
+        "name": "角楼石头基座变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 3
+      }
+    ],
+    "tower_shaft": [
+      {
+        "name": "角楼圆石塔身",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 18
+      },
+      {
+        "name": "角楼石砖塔身变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      },
+      {
+        "name": "塔身内部房间(家具支持)",
+        "constraint": { "dy>=3": true },
+        "weight": 1.5,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1],
+        "children": ["room"]
+      }
+    ],
+    "tower_roof": [
+      {
+        "name": "角楼双坡屋顶",
+        "constraint": { "dy>=2": true },
+        "weight": 0.5,
+        "action": "terminal",
+        "terminal": "roof_gabled"
+      },
+      {
+        "name": "角楼四坡屋顶",
+        "constraint": {
+          "all": [{ "dy>=2": true }, { "dx>=2": true }, { "dz>=2": true }]
+        },
+        "weight": 0.5,
+        "action": "terminal",
+        "terminal": "roof_hip"
+      },
+      {
+        "name": "角楼塔楼尖顶(advanced)",
+        "constraint": { "dy>=2": true },
+        "weight": 3.0,
+        "action": "terminal",
+        "terminal": "roof_tower_advanced"
+      },
+      {
+        "name": "角楼金字塔尖顶(advanced)",
+        "constraint": { "dy>=2": true },
+        "weight": 2.0,
+        "action": "terminal",
+        "terminal": "roof_pyramid_advanced"
+      }
+    ],
+    "battlements_base": [
+      {
+        "name": "四周城垛+中间留空",
+        "constraint": { "dx>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["bm_west", "bm_core", "bm_east"]
+      },
+      {
+        "name": "小城垛层整体填充",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 18
+      }
+    ],
+    "bm_west": [
+      {
+        "name": "西城垛段",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "crenellations"
+      },
+      {
+        "name": "西城垛段实心变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 18
+      }
+    ],
+    "bm_east": [
+      {
+        "name": "东城垛段",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "crenellations"
+      },
+      {
+        "name": "东城垛段实心变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 18
+      }
+    ],
+    "bm_core": [
+      {
+        "name": "分南北城垛边和中间空",
+        "constraint": { "dz>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -1, 1],
+        "children": ["bm_north", "bm_air", "bm_south"]
+      },
+      {
+        "name": "小城垛核心留空",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      }
+    ],
+    "bm_north": [
+      {
+        "name": "北城垛段",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "crenellations"
+      },
+      {
+        "name": "北城垛段实心变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 18
+      }
+    ],
+    "bm_south": [
+      {
+        "name": "南城垛段",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "crenellations"
+      },
+      {
+        "name": "南城垛段实心变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 18
+      }
+    ],
+    "bm_air": [
+      {
+        "name": "城垛中间天井",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      },
+      {
+        "name": "城垛天井变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.1,
+        "action": "terminal",
+        "terminal": "air",
+        "params": { "lit": true }
+      }
+    ],
+    "keep_tower": [
+      {
+        "name": "主塔：基座+塔身+屋顶",
+        "constraint": { "dy>=5": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 2],
+        "children": ["tower_base", "tower_shaft", "tower_roof"]
+      },
+      {
+        "name": "矮主塔",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["tower_base", "tower_shaft"]
+      },
+      {
+        "name": "圆形主塔",
+        "constraint": { "all": [{ "dy>=5": true }, { "dx>=4": true }, { "dz>=5": true }] },
+        "weight": 1.5,
+        "action": "rename",
+        "to": "round_tower"
+      }
+    ],
+    "yard_left": [
+      {
+        "name": "左院落地坪+空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["courtyard_floor", "courtyard_air"]
+      },
+      {
+        "name": "左院落带顶棚变体",
+        "constraint": { "dy>=4": true },
+        "weight": 0.2,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 1],
+        "children": ["courtyard_floor", "courtyard_air", "ceiling"]
+      }
+    ],
+    "yard_right": [
+      {
+        "name": "右院落地坪+空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["courtyard_floor", "courtyard_air"]
+      },
+      {
+        "name": "右院落带顶棚变体",
+        "constraint": { "dy>=4": true },
+        "weight": 0.2,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 1],
+        "children": ["courtyard_floor", "courtyard_air", "ceiling"]
+      }
+    ],
+    "floor_slab": [
+      {
+        "name": "城堡石楼板",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 3
+      }
+    ],
+    "room": [
+      {
+        "name": "房间楼板加空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["floor_slab", "room_void"]
+      }
+    ],
+    "room_void": [
+      {
+        "name": "房间内部空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      }
+    ],
+    "round_tower": [
+      {
+        "name": "圆形塔楼：圆柱塔身+螺旋楼梯+尖顶",
+        "constraint": { "all": [{ "dy>=6": true }, { "dx>=4": true }, { "dz>=5": true }] },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -2, 2],
+        "children": ["round_tower_base", "round_tower_shaft", "round_tower_roof"]
+      },
+      {
+        "name": "矮圆形塔楼",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["round_tower_base", "round_tower_shaft"]
+      }
+    ],
+    "round_tower_base": [
+      {
+        "name": "圆形塔楼石基座",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "cylinder",
+        "material": 18
+      }
+    ],
+    "round_tower_shaft": [
+      {
+        "name": "圆形塔身+内部螺旋楼梯",
+        "constraint": { "dy>=3": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [-1, 3],
+        "children": ["round_tower_wall", "round_tower_stairs"]
+      },
+      {
+        "name": "圆形塔身（无楼梯）",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "terminal",
+        "terminal": "cylinder",
+        "material": 18
+      }
+    ],
+    "round_tower_wall": [
+      {
+        "name": "圆形塔身墙体",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "cylinder",
+        "material": 18
+      }
+    ],
+    "round_tower_stairs": [
+      {
+        "name": "塔楼螺旋楼梯",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "spiral_stairs",
+        "material": 18,
+        "params": { "steps": 16 }
+      }
+    ],
+    "round_tower_roof": [
+      {
+        "name": "圆形塔楼尖顶",
+        "constraint": { "dy>=2": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "roof_tower_advanced",
+        "material": 18
+      },
+      {
+        "name": "圆形塔楼平顶",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "roof_flat_advanced",
+        "material": 18
+      }
+    ]
+  }
+}

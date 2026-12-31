@@ -1,0 +1,8 @@
+# 姿态检测（POST /api/detect-pose-dwpose、/api/detect-pose-rtmpose）使用的 Python 解释器。
+# server.mjs 与 判据/check.mjs 都读这一行，所以两边问到的必然是同一个解释器。
+# 解析优先级：环境变量 POSEPYTHON > 本文件第一条非注释行 > PATH 上的 python
+# 为什么把它落成文件：只认环境变量的话，换个终端重启就静默退回 vendor python，
+# 而 vendor python 会被 WorkBuddy 升级整体替换（2026-10-15 / 10-17 各一次），
+# 于是「上次能跑，这次 500」会反复重演。这个文件就是那次事故的止血带。
+# 换机器 / 换环境时改这一行即可；改完跑 node 判据/check.mjs 与 node 判据/P-dwpose-e2e.mjs。
+D:/workbuddy/_方块世界-env/Scripts/python.exe

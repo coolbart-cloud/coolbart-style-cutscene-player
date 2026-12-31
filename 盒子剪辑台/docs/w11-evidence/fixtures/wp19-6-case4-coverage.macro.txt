@@ -1,0 +1,18 @@
+[场景]
+type=plains
+time=day
+duration=20
+
+[镜头]
+4: group group=A,B subjects=A,B dur=10 convergeId=g1
+
+[人物A]
+skin=A pos=-3,0,0
+4: talk dur=5.2
+
+[人物B]
+skin=B pos=3,0,0
+4.5: nod dur=1
+
+[字幕]
+4: A "长台词" dur=5.2

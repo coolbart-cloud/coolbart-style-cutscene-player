@@ -1,0 +1,24 @@
+{
+  "actionName": "idle",
+  "actionType": "idle",
+  "kind": "尾帧",
+  "seq": 1,
+  "nodeId": "n008",
+  "scriptChunkId": "n008",
+  "characterId": "A",
+  "playbackTime": 1,
+  "capturedAt": "2026-11-10T00:35:43.623Z",
+  "duration": 1,
+  "coverage": {
+    "camLane": "自由",
+    "charLane": "人物A"
+  },
+  "sourcePage": "cut-player-batch",
+  "labelOriginal": "idle",
+  "autoReverse": "ok",
+  "subjectKind": "action",
+  "copyId": "",
+  "recipeId": "",
+  "convergeId": "",
+  "recipeName": ""
+}

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>影棚 - 像素方块建造工具</title>
+  <link rel="stylesheet" href="styles/main.css?v=202612301700">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js"
+    }
+  }
+  </script>
+  <style>
+    /* 独立影棚：全屏画布，隐藏主界面元素 */
+    body { margin: 0; overflow: hidden; background: #87CEEB; }
+    #gameCanvas { display: block; width: 100vw; height: 100vh; }
+    .config-panel, .camera-panel, #subtitleContainer, #fadeOverlay { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- 3D 画布 -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- ========== 影棚系统覆盖层 ========== -->
+  <div id="studioOverlay" class="studio-overlay" style="display:none;">
+    <!-- 顶部工具栏 -->
+    <div class="studio-toolbar">
+      <div class="studio-toolbar-left">
+        <button id="studioExitBtn" class="studio-tool-btn studio-exit-btn" title="退出影棚 (Esc)">
+          ← 返回
+        </button>
+        <span class="studio-separator">|</span>
+        <span id="studioMode" class="studio-mode-label">建造模式</span>
+        <span id="studioSelectedBlock" class="studio-selected-block" style="display:none;"></span>
+        <span id="studioCoords" class="studio-coords">X:0 Y:0 Z:0</span>
+      </div>
+      <div class="studio-toolbar-center">
+        <button id="studioBuildModeBtn" class="studio-tool-btn active" data-mode="place" aria-pressed="true" title="建造模式开关：开启时可用鼠标建造/破坏；再点一次进入非建造模式">🔨 建造 ✓</button>
+        <button id="studioBreakModeBtn" class="studio-tool-btn" data-mode="break" aria-pressed="false" title="破坏工具（再点一次退出为非建造模式）">💥 破坏</button>
+        <button id="studioUndoBtn" class="studio-tool-btn" title="撤销上一步 (Ctrl+Z)">↩ 撤销</button>
+        <span class="studio-separator">|</span>
+        <select id="studioBlockSelect" class="studio-block-select" title="选择方块类型">
+        </select>
+      </div>
+      <div class="studio-toolbar-right">
+        <button id="studioSeedBtn" class="studio-tool-btn" title="种子地形">🏔️ 种子</button>
+        <button id="studioSetPieceBtn" class="studio-tool-btn" title="布景道具">🎬 布景</button>
+        <button id="studioEquipBtn" class="studio-tool-btn" title="服装装备">👕 装备</button>
+        <button id="studioImportBtn" class="studio-tool-btn" title="导入Minecraft蓝图(.schematic)">📥 导入</button>
+        <button id="studioSaveBtn" class="studio-tool-btn" title="保存影棚">💾 保存</button>
+        <button id="studioToCutBtn" class="studio-tool-btn" title="保存影棚并跳转到剪辑台，用影棚场景作为过场动画背景" style="background:linear-gradient(135deg,#a855f7,#6366f1);">🎬 去剪辑台</button>
+      </div>
+    </div>
+
+    <!-- 十字准心 -->
+    <div id="studioCrosshair" class="studio-crosshair" style="display:none;">
+      <div class="crosshair-h"></div>
+      <div class="crosshair-v"></div>
+    </div>
+
+    <!-- 未锁定提示（右侧可折叠侧栏） -->
+    <button id="studioHintToggle" class="studio-hint-toggle studio-controls-hint" title="展开/收起操作提示">❗</button>
+    <div id="studioControls" class="studio-controls-hint" style="display:none;">
+      <div class="studio-hint-body">
+        <div class="studio-lock-prompt">点击画面锁定鼠标开始建造（锁定不可用时：拖拽环视 · WASD 移动 · 点击准心建造）</div>
+        <div class="studio-key-hints">
+          <span>WASD - 移动</span><span>空格 - 跳跃/上升</span><span>Shift - 下降</span>
+          <span>左键 - 放置</span><span>右键 - 破坏</span><span>Q - 建造/破坏</span><span>再点模式键 - 非建造</span><span>1-9 - 选方块</span><span>滚轮 - 切换</span><span>F - 飞行/落地</span><span>V - 切换视角</span><span>Ctrl+Z - 撤销</span><span>Esc - 释放鼠标</span>
+        </div>
+        <div class="studio-key-hints" style="margin-top:4px;opacity:0.7;">
+          <span>鼠标模式：拖拽方块到快捷栏分配 | Esc再次退出影棚</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 左侧方块选择面板（可滚动，默认收起，点击左侧三角展开） -->
+    <button id="studioBlockPanelToggle" class="studio-block-panel-toggle" style="display:none;" title="展开/收起方块选择">▶</button>
+    <div id="studioBlockPanel" class="studio-block-panel" style="display:none;">
+      <div class="studio-block-panel-header">🧱 方块选择</div>
+      <div class="studio-block-panel-grid" id="studioBlockPanelGrid"></div>
+    </div>
+
+    <!-- 右下角整体视图（小地图总览） -->
+    <div id="studioMinimapPanel" class="studio-minimap-panel" style="display:none;">
+      <div class="studio-minimap-title">🗺️ 地图总览 <span id="studioMinimapScale" class="studio-minimap-scale"></span></div>
+      <canvas id="studioMinimapCanvas" class="studio-minimap-canvas" width="220" height="220"></canvas>
+      <div class="studio-minimap-legend">白框 = 当前位置 · 外框 = 已生成范围</div>
+    </div>
+
+    <!-- 种子面板 -->
+    <div id="studioSeedPanel" class="studio-side-panel" style="display:none;">
+      <div class="panel-header">
+        <h3>🏔️ 种子地形</h3>
+        <button class="panel-close-btn" data-close="studioSeedPanel">✕</button>
+      </div>
+      <div class="panel-body" id="studioSeedList"></div>
+    </div>
+
+    <!-- 布景面板 -->
+    <div id="studioSetPiecePanel" class="studio-side-panel" style="display:none;">
+      <div class="panel-header">
+        <h3>🎬 布景道具</h3>
+        <button class="panel-close-btn" data-close="studioSetPiecePanel">✕</button>
+      </div>
+      <div class="panel-body" id="studioSetPieceList"></div>
+    </div>
+
+    <!-- 装备面板 -->
+    <div id="studioEquipPanel" class="studio-side-panel" style="display:none;">
+      <div class="panel-header">
+        <h3>👕 服装装备</h3>
+        <button class="panel-close-btn" data-close="studioEquipPanel">✕</button>
+      </div>
+      <div class="panel-body" id="studioEquipList"></div>
+    </div>
+
+    <!-- 蓝图导入面板 -->
+    <div id="studioImportPanel" class="studio-side-panel" style="display:none;">
+      <div class="panel-header">
+        <h3>📥 导入Minecraft蓝图</h3>
+        <button class="panel-close-btn" data-close="studioImportPanel">✕</button>
+      </div>
+      <div class="panel-body" style="padding:16px;">
+        <!-- 快捷菜单：5个按钮 -->
+        <div id="buildQuickMenu" style="display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap;">
+          <button class="quick-menu-btn quick-menu-active" data-panel="blueprintFileTab">📁 文件导入</button>
+          <button class="quick-menu-btn" data-panel="blueprintAiTab">🤖 AI直连</button>
+          <button class="quick-menu-btn" data-panel="grammarAIPanel">🏠 室内模式</button>
+          <button class="quick-menu-btn" data-panel="grammarRulePanel">📐 规则驱动</button>
+          <button class="quick-menu-btn" data-panel="grammarIntentPanel">💬 一句话</button>
+        </div>
+        <!-- API 设置（可折叠） -->
+        <div id="apiConfigSection" style="margin-bottom:14px;border:1px solid #334155;border-radius:8px;overflow:hidden;">
+          <div id="apiConfigToggle" style="padding:8px 12px;background:#1e293b;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;">
+            <span style="color:#e2e8f0;font-size:13px;font-weight:bold;">⚙️ API 设置</span>
+            <span id="apiConfigArrow" style="color:#94a3b8;font-size:12px;">▼</span>
+          </div>
+          <div id="apiConfigPanel" style="padding:12px;background:#0f172a;display:none;">
+            <!-- 统一配置说明 -->
+            <div id="apiModeHint" style="margin-bottom:12px;padding:8px 10px;background:#1e293b;border:1px solid #334155;border-radius:6px;font-size:11px;line-height:1.7;color:#94a3b8;">
+              <strong style="color:#cbd5e1;">与主工作台共用同一配置</strong><br>
+              配置由本地服务端统一保存，影棚与主工作台同时生效；Key 留空不会覆盖已保存的 Key。
+            </div>
+            <!-- 配置输入框 -->
+            <div style="margin-bottom:10px;">
+              <label style="display:block;margin-bottom:4px;color:#94a3b8;font-size:11px;">API Key</label>
+              <input type="password" id="apiKeyInput" placeholder="sk-..." style="width:100%;padding:6px 8px;background:#1e293b;border:1px solid #475569;border-radius:4px;color:#e2e8f0;font-size:12px;font-family:monospace;">
+            </div>
+            <div style="margin-bottom:10px;">
+              <label style="display:block;margin-bottom:4px;color:#94a3b8;font-size:11px;">API Endpoint</label>
+              <input type="text" id="apiEndpointInput" placeholder="https://api.deepseek.com/v1/chat/completions" style="width:100%;padding:6px 8px;background:#1e293b;border:1px solid #475569;border-radius:4px;color:#e2e8f0;font-size:12px;font-family:monospace;">
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:block;margin-bottom:4px;color:#94a3b8;font-size:11px;">Model</label>
+              <input type="text" id="apiModelInput" placeholder="deepseek-chat" style="width:100%;padding:6px 8px;background:#1e293b;border:1px solid #475569;border-radius:4px;color:#e2e8f0;font-size:12px;font-family:monospace;">
+            </div>
+            <!-- 按钮 -->
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <button id="apiConfigSaveBtn" style="flex:1;padding:7px;background:#4a9eff;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:12px;font-weight:bold;">保存并应用</button>
+              <button id="apiConfigTestBtn" style="flex:1;padding:7px;background:#334155;color:#e2e8f0;border:1px solid #475569;border-radius:4px;cursor:pointer;font-size:12px;">测试连接</button>
+            </div>
+            <div id="apiConfigStatus" style="font-size:11px;color:#64748b;min-height:16px;"></div>
+          </div>
+        </div>
+        <!-- 隐藏的原标签栏（保留JS兼容性，不显示） -->
+        <div style="display:none;">
+          <button id="tabFileImport" class="bp-tab-btn">📁 文件导入</button>
+          <button id="tabAiBuild" class="bp-tab-btn">🤖 AI生成</button>
+          <button id="tabSmartBuild" class="bp-tab-btn">🏗️ 智能建造</button>
+        </div>
+        <!-- 隐藏的子模式切换栏（保留JS兼容性，不显示） -->
+        <div id="grammarModeSwitch" style="display:none;">
+          <button id="grammarModeAI" class="grammar-mode-btn grammar-mode-active">🤖 AI生成</button>
+          <button id="grammarModeRule" class="grammar-mode-btn">📐 规则驱动</button>
+          <button id="grammarModeIntent" class="grammar-mode-btn">💬 一句话</button>
+        </div>
+        <!-- 隐藏的智能建造标签容器（保留JS兼容性，实际面板已提升为独立板块） -->
+        <div id="blueprintSmartTab" style="display:none;"></div>
+        <!-- 文件导入标签 -->
+        <div id="blueprintFileTab" class="build-panel">
+        <div class="build-panel-desc">
+          <strong>📁 文件导入</strong><br>
+          <span>内在流程：选择 .schematic / .schem / .litematic 文件 → 前端 NBT 二进制解析 → block-mapper 精确映射 Minecraft 方块（376 条字符串映射）→ 外部地图导入重置为固定 400×400 干净地皮并放置选中窗口（自建建筑按 9 倍动态地皮）→ 写入体素世界。纯本地算法，零外部 API。</span>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="display:block;margin-bottom:6px;color:#cbd5e1;font-size:13px;">选择 .schematic 文件</label>
+          <input type="file" id="schematicFileInput" accept=".schematic,.schem,.litematic" style="width:100%;color:#cbd5e1;font-size:12px;">
+        </div>
+        <div id="schematicFileInfo" style="display:none;margin-bottom:12px;padding:10px;background:rgba(30,41,59,0.8);border-radius:6px;font-size:12px;color:#94a3b8;">
+          <div id="schematicFileName"></div>
+          <div id="schematicFileSize"></div>
+          <div id="schematicFileDims"></div>
+        </div>
+        <!-- 蓝图2D预览（俯视图+正视图）—— P1新增，只追加 -->
+        <div id="blueprintPreviewWrap" style="display:none;margin-bottom:12px;">
+          <div style="font-size:11px;color:#94a3b8;margin-bottom:4px;">🏗️ 建筑预览（上：俯视图 / 下：正视图）</div>
+          <canvas id="blueprintPreviewCanvas" width="360" height="300" style="width:100%;background:#0f172a;border:1px solid #334155;border-radius:6px;display:block;"></canvas>
+        </div>
+        <!-- WP36 大蓝图分区预览与局部导入（仅大于64KB文件启用） -->
+        <div id="blueprintPartialHost"></div>
+        <!-- 格式单选（互斥） -->
+        <div style="margin-bottom:12px;">
+          <label style="display:block;margin-bottom:6px;color:#cbd5e1;font-size:13px;">📦 蓝图格式（选择后从资产库浏览）</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <label style="flex:1;min-width:80px;display:flex;align-items:center;gap:4px;padding:6px 8px;background:#1e293b;border:1px solid #475569;border-radius:4px;cursor:pointer;font-size:12px;color:#cbd5e1;">
+              <input type="radio" name="blueprintFormat" value="schematic" checked style="accent-color:#4a9eff;"> .schematic
+            </label>
+            <label style="flex:1;min-width:80px;display:flex;align-items:center;gap:4px;padding:6px 8px;background:#1e293b;border:1px solid #475569;border-radius:4px;cursor:pointer;font-size:12px;color:#cbd5e1;">
+              <input type="radio" name="blueprintFormat" value="schem" style="accent-color:#4a9eff;"> .schem
+            </label>
+            <label style="flex:1;min-width:80px;display:flex;align-items:center;gap:4px;padding:6px 8px;background:#1e293b;border:1px solid #475569;border-radius:4px;cursor:pointer;font-size:12px;color:#cbd5e1;">
+              <input type="radio" name="blueprintFormat" value="litematic" style="accent-color:#4a9eff;"> .litematic
+            </label>
+          </div>
+        </div>
+        <!-- 资产库浏览 -->
+        <div style="margin-bottom:12px;border:1px solid #334155;border-radius:6px;overflow:hidden;">
+          <div id="assetLibToggle" style="padding:8px 12px;background:#1e293b;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#cbd5e1;">
+            <span>📚 浏览资产库</span>
+            <span id="assetLibArrow">▼</span>
+          </div>
+          <div id="assetLibContent" style="display:none;max-height:240px;overflow-y:auto;padding:8px;background:#0f172a;">
+            <div id="assetLibLoading" style="text-align:center;padding:20px;color:#64748b;font-size:12px;">加载中...</div>
+            <div id="assetLibList"></div>
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="display:block;margin-bottom:6px;color:#cbd5e1;font-size:13px;">导入原点坐标（左下角）</label>
+          <div style="display:flex;gap:8px;">
+            <div style="flex:1;"><label style="font-size:11px;color:#64748b;">X</label><input type="number" id="importOriginX" value="0" style="width:100%;padding:4px;background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:4px;font-size:12px;"></div>
+            <div style="flex:1;"><label style="font-size:11px;color:#64748b;">Y</label><input type="number" id="importOriginY" value="14" style="width:100%;padding:4px;background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:4px;font-size:12px;"></div>
+            <div style="flex:1;"><label style="font-size:11px;color:#64748b;">Z</label><input type="number" id="importOriginZ" value="0" style="width:100%;padding:4px;background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:4px;font-size:12px;"></div>
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="display:flex;align-items:center;gap:6px;color:#cbd5e1;font-size:13px;cursor:pointer;">
+            <input type="checkbox" id="importSkipAir" checked> 跳过空气方块
+          </label>
+        </div>
+        <button id="doImportBtn" class="studio-confirm-btn" style="width:100%;padding:10px;background:#4a9eff;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-weight:bold;" disabled>
+          请先选择文件
+        </button>
+        <div id="importResult" style="margin-top:12px;padding:10px;border-radius:6px;font-size:12px;display:none;"></div>
+        <div style="margin-top:16px;padding:10px;background:rgba(30,41,59,0.5);border-radius:6px;font-size:11px;color:#64748b;line-height:1.6;">
+          <div style="color:#94a3b8;margin-bottom:4px;font-weight:bold;">📋 支持格式（三种全支持）</div>
+          <div>• .schematic（旧版WorldEdit，数字ID）</div>
+          <div>• .schem（Sponge格式，Palette+状态）</div>
+          <div>• .litematic（Litematica格式，多Region）</div>
+          <div style="color:#94a3b8;margin:8px 0 4px;font-weight:bold;">📚 资产库</div>
+          <div>• 蓝图资产库位于 像素方块世界/蓝图资产库/</div>
+          <div>• 按格式×分类（建筑/家具/室外/自然）组织</div>
+          <div>• 选择格式后可直接浏览并导入</div>
+          <div style="color:#94a3b8;margin:8px 0 4px;font-weight:bold;">⚠️ 注意事项</div>
+          <div>• 本引擎内置91种方块，Minecraft方块将自动近似映射</div>
+          <div>• 世界高度256层，超出部分将被裁剪</div>
+          <div>• 蓝图来源：Planet Minecraft、Minecraft-Schematics.com</div>
+        </div>
+      </div>
+    
+        </div><!-- /blueprintFileTab -->
+
+        <!-- AI生成标签 -->
+        <div id="blueprintAiTab" class="build-panel" style="display:none;">
+          <div class="build-panel-desc">
+            <strong>🤖 AI 直连生成</strong><br>
+            <span>内在流程：输入描述 + 选择规模 → DeepSeek LLM 直接输出 fill / setblock 方块指令 → 解析为方块列表 → 写入世界。LLM 承担全部建筑结构设计，无本地建筑算法，输出质量依赖描述精度。</span>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="display:block;margin-bottom:6px;color:#cbd5e1;font-size:13px;">描述你想要的建筑</label>
+            <textarea id="aiBuildPrompt" rows="4" placeholder="例如：一座带红色屋顶的小木屋，有烟囱和窗户，门前有小路" style="width:100%;padding:8px;background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:6px;font-size:12px;resize:vertical;box-sizing:border-box;"></textarea>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="display:block;margin-bottom:6px;color:#cbd5e1;font-size:13px;">建筑规模</label>
+            <select id="aiBuildScale" style="width:100%;padding:8px;background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:6px;font-size:13px;">
+              <option value="tiny">微型 - 家具/雕像 (6×5×6, ~50-300方块)</option>
+              <option value="small">小型 - 小屋/棚屋 (12×10×12, ~300-1500方块)</option>
+              <option value="medium" selected>中型 - 大房子/商店 (22×16×22, ~1500-6000方块)</option>
+              <option value="large">大型 - 城堡/庄园 (36×26×36, ~6000-25000方块)</option>
+              <option value="huge">巨型 - 宫殿/建筑群 (55×40×55, ~25000-80000方块)</option>
+            </select>
+          </div>
+          <div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="aiBuildBtn" style="flex:1;min-width:120px;padding:10px;background:#4ade80;color:#0f172a;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-weight:bold;">✨ 生成建筑</button>
+            <button id="aiBuildClearBtn" style="padding:10px 16px;background:#334155;color:#cbd5e1;border:none;border-radius:6px;cursor:pointer;font-size:13px;">清空</button>
+          </div>
+          <div style="margin-bottom:12px;">
+            <div style="font-size:11px;color:#64748b;margin-bottom:6px;">快捷示例（点击填入，按风格分类）：</div>
+            <div style="display:flex;flex-direction:column;gap:4px;max-height:260px;overflow-y:auto;padding-right:4px;">
+              <details style="background:#1e293b;border-radius:4px;"><summary style="padding:5px 8px;cursor:pointer;font-size:11px;color:#fbbf24;font-weight:bold;">🏰 中世纪欧洲</summary><div style="display:flex;gap:4px;flex-wrap:wrap;padding:4px 8px 8px;">
+                <button class="ai-preset-btn" data-prompt="一座中世纪城堡，有高大石墙、四座角楼、中央主塔、内庭院、城门、瞭望窗，内部有大厅和楼梯" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">城堡</button>
+                <button class="ai-preset-btn" data-prompt="一座哥特式大教堂，有尖塔、彩色玻璃窗、飞扶壁、高耸的中殿、玫瑰窗" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">大教堂</button>
+                <button class="ai-preset-btn" data-prompt="一座骑士团要塞，厚重城墙、角楼、训练场、兵营、食堂，石头建造" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">骑士要塞</button>
+                <button class="ai-preset-btn" data-prompt="一座中世纪石塔，高5层，顶部有瞭望台和旗帜，内部有螺旋楼梯" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">石塔</button>
+                <button class="ai-preset-btn" data-prompt="一栋中世纪酒馆，木质结构，有招牌、壁炉、吧台、桌椅，两层楼" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">酒馆</button>
+                <button class="ai-preset-btn" data-prompt="一座荷兰风车，石砌底座、木质风车翼、内部有齿轮和磨盘" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">风车</button>
+              </div></details>
+              <details style="background:#1e293b;border-radius:4px;"><summary style="padding:5px 8px;cursor:pointer;font-size:11px;color:#f87171;font-weight:bold;">🗾 东方亚洲</summary><div style="display:flex;gap:4px;flex-wrap:wrap;padding:4px 8px 8px;">
+                <button class="ai-preset-btn" data-prompt="一栋日式木屋，樱花树在旁边，有推拉门、榻榻米、障子门、庭院" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">日式木屋</button>
+                <button class="ai-preset-btn" data-prompt="一座中式宫殿，红墙黄瓦、飞檐斗拱、正殿、配殿、庭院、龙柱" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">中式宫殿</button>
+                <button class="ai-preset-btn" data-prompt="一座中式佛塔，七层八角、飞檐翘角、塔刹、每层有窗，砖木结构" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">佛塔</button>
+                <button class="ai-preset-btn" data-prompt="一栋韩式韩屋，黑瓦白墙、歇山顶、暖炕地板、庭院有酱缸台" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">韩式韩屋</button>
+                <button class="ai-preset-btn" data-prompt="一座东南亚高脚屋，木桩支撑、坡屋顶、露台、周围有热带植物" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">高脚屋</button>
+                <button class="ai-preset-btn" data-prompt="一座日式城堡，天守阁、石墙、城门、多重屋檐、瓦片屋顶" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">日式城堡</button>
+              </div></details>
+              <details style="background:#1e293b;border-radius:4px;"><summary style="padding:5px 8px;cursor:pointer;font-size:11px;color:#c084fc;font-weight:bold;">✨ 幻想奇幻</summary><div style="display:flex;gap:4px;flex-wrap:wrap;padding:4px 8px 8px;">
+                <button class="ai-preset-btn" data-prompt="一个巫师塔，紫色屋顶，有魔法阵、水晶球、书架、坩埚，高层有天文台" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">巫师塔</button>
+                <button class="ai-preset-btn" data-prompt="一座精灵树屋，建在巨大古树中，木质平台、绳桥、藤蔓装饰、发光水晶" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">精灵树屋</button>
+                <button class="ai-preset-btn" data-prompt="一座矮人要塞，凿山而建、石柱大厅、熔炉、宝库、石雕拱门，黑曜石装饰" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">矮人要塞</button>
+                <button class="ai-preset-btn" data-prompt="一个地下城入口，石门、火炬、台阶向下延伸、两侧有雕像，苔藓石砖" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">地下城入口</button>
+                <button class="ai-preset-btn" data-prompt="一座浮空岛，底部有水晶矿脉、岛上有小屋、花园、瀑布从岛边流下" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">浮空岛</button>
+                <button class="ai-preset-btn" data-prompt="一座巫妖的骨塔，由骨头方块搭建、有骷髅装饰、灵魂沙地面、紫色魔法光" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">巫妖骨塔</button>
+              </div></details>
+              <details style="background:#1e293b;border-radius:4px;"><summary style="padding:5px 8px;cursor:pointer;font-size:11px;color:#fcd34d;font-weight:bold;">🏛️ 古代文明</summary><div style="display:flex;gap:4px;flex-wrap:wrap;padding:4px 8px 8px;">
+                <button class="ai-preset-btn" data-prompt="一座埃及金字塔，砂岩建造、内部有墓室和通道、外部有狮身人面像、顶部有金顶" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">埃及金字塔</button>
+                <button class="ai-preset-btn" data-prompt="一座希腊神庙，大理石柱廊、三角楣、内殿、台阶基座，多立克柱式" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">希腊神庙</button>
+                <button class="ai-preset-btn" data-prompt="一座罗马浴场，拱顶、马赛克地板、冷水池热水池、石柱、大理石装饰" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">罗马浴场</button>
+                <button class="ai-preset-btn" data-prompt="一座玛雅金字塔，阶梯式、顶部有神庙、石雕装饰、周围有广场" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">玛雅金字塔</button>
+                <button class="ai-preset-btn" data-prompt="一座巴比伦空中花园，多层台地、瀑布、花园、拱形结构、棕榈树" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">空中花园</button>
+              </div></details>
+              <details style="background:#1e293b;border-radius:4px;"><summary style="padding:5px 8px;cursor:pointer;font-size:11px;color:#60a5fa;font-weight:bold;">🏢 现代都市</summary><div style="display:flex;gap:4px;flex-wrap:wrap;padding:4px 8px 8px;">
+                <button class="ai-preset-btn" data-prompt="一座现代别墅，大面积玻璃窗、平屋顶、有泳池、开放式布局、混凝土和玻璃" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">现代别墅</button>
+                <button class="ai-preset-btn" data-prompt="一座摩天大楼，玻璃幕墙、钢结构、顶部有天线、多层办公空间、底层大堂" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">摩天大楼</button>
+                <button class="ai-preset-btn" data-prompt="一座玻璃办公楼，全玻璃幕墙、中庭、开放式办公区、会议室、屋顶花园" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">玻璃办公楼</button>
+                <button class="ai-preset-btn" data-prompt="一座地铁站，入口闸机、站台、轨道、指示牌、瓷砖墙面、无障碍电梯" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">地铁站</button>
+              </div></details>
+              <details style="background:#1e293b;border-radius:4px;"><summary style="padding:5px 8px;cursor:pointer;font-size:11px;color:#22d3ee;font-weight:bold;">🚀 科幻未来</summary><div style="display:flex;gap:4px;flex-wrap:wrap;padding:4px 8px 8px;">
+                <button class="ai-preset-btn" data-prompt="一座太空站，环形结构、太阳能板、对接舱、舷窗、金属外壳、有居住舱" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">太空站</button>
+                <button class="ai-preset-btn" data-prompt="一座火星基地，圆顶居住舱、连接通道、太阳能板、氧气塔、红色地表" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">火星基地</button>
+                <button class="ai-preset-btn" data-prompt="一座赛博朋克建筑，霓虹灯、全息广告牌、狭窄窗户、外露管道、多层结构、金属质感" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">赛博朋克</button>
+                <button class="ai-preset-btn" data-prompt="一座未来科研实验室，洁净室、玻璃隔断、实验台、通风管道、白色和金属色调" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">未来实验室</button>
+              </div></details>
+              <details style="background:#1e293b;border-radius:4px;"><summary style="padding:5px 8px;cursor:pointer;font-size:11px;color:#4ade80;font-weight:bold;">🌿 自然生态</summary><div style="display:flex;gap:4px;flex-wrap:wrap;padding:4px 8px 8px;">
+                <button class="ai-preset-btn" data-prompt="一座树屋，建在大树上、木质平台、绳梯、屋顶用树叶、有窗户和阳台" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">树屋</button>
+                <button class="ai-preset-btn" data-prompt="一座冰屋，雪块砌成、圆顶、入口隧道、内部有兽皮和火盆" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">冰屋</button>
+                <button class="ai-preset-btn" data-prompt="一座洞穴居所，岩壁中开凿、有房间和通道、火把照明、入口有石门" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">洞穴居所</button>
+                <button class="ai-preset-btn" data-prompt="一座沙丘堡垒，沙岩建造、有瞭望塔、庭院、水井、拱形门窗，沙漠风格" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">沙丘堡垒</button>
+              </div></details>
+              <details style="background:#1e293b;border-radius:4px;"><summary style="padding:5px 8px;cursor:pointer;font-size:11px;color:#fb923c;font-weight:bold;">⚓ 功能建筑</summary><div style="display:flex;gap:4px;flex-wrap:wrap;padding:4px 8px 8px;">
+                <button class="ai-preset-btn" data-prompt="一座灯塔，白色塔身、顶部灯室、螺旋楼梯、底部有守塔人小屋，海边岩石上" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">灯塔</button>
+                <button class="ai-preset-btn" data-prompt="一座水车，木质结构、大水车轮、石砌水渠、磨坊内部有磨盘和齿轮" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">水车</button>
+                <button class="ai-preset-btn" data-prompt="一座粮仓，石砌圆仓、锥形屋顶、通风口、内部有粮囤和梯子，乡村风格" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">粮仓</button>
+                <button class="ai-preset-btn" data-prompt="一座马厩，木质隔间、饲料槽、干草堆、马鞍架、院子有围栏，乡村风格" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">马厩</button>
+                <button class="ai-preset-btn" data-prompt="一座小型城堡，有城墙和角楼，中央是主塔，内部有庭院和大厅" style="padding:3px 7px;background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:3px;cursor:pointer;font-size:10px;">小城堡</button>
+              </div></details>
+            </div>
+          </div>
+          <div id="aiBuildProgress" style="display:none;margin-bottom:12px;padding:12px;background:#1e293b;border-radius:6px;text-align:center;">
+            <div style="font-size:13px;color:#4ade80;margin-bottom:6px;">⏳ AI 正在设计建筑...</div>
+            <div style="font-size:11px;color:#64748b;">通常需要 10-30 秒</div>
+          </div>
+          <div id="aiBuildResult" style="display:none;margin-bottom:12px;padding:12px;background:#1e293b;border-radius:6px;border:1px solid #334155;">
+            <div style="font-size:13px;color:#4ade80;font-weight:bold;margin-bottom:8px;">✅ 生成成功</div>
+            <div id="aiBuildStats" style="font-size:12px;color:#94a3b8;line-height:1.8;margin-bottom:10px;"></div>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <button id="aiBuildImportBtn" style="flex:1;padding:8px;background:#4a9eff;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-weight:bold;">🚀 导入影棚</button>
+              <button id="aiBuildRegenBtn" style="padding:8px 12px;background:#334155;color:#cbd5e1;border:none;border-radius:6px;cursor:pointer;font-size:12px;">重新生成</button>
+            </div>
+            <!-- 导出到蓝图库 -->
+            <div style="padding:10px;background:rgba(74,158,255,0.08);border:1px solid rgba(74,158,255,0.2);border-radius:6px;">
+              <div style="font-size:12px;color:#4a9eff;font-weight:bold;margin-bottom:8px;">📦 导出到蓝图库（复制入库）</div>
+              <div style="display:flex;gap:6px;margin-bottom:8px;">
+                <input id="aiExportName" type="text" placeholder="输入中文名称，如：哥特式大教堂" style="flex:1;padding:6px 8px;background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:4px;font-size:12px;box-sizing:border-box;">
+                <select id="aiExportCategory" style="padding:6px 8px;background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:4px;font-size:12px;">
+                  <option value="01-建筑">建筑</option>
+                  <option value="02-家具">家具</option>
+                  <option value="03-室外">室外</option>
+                  <option value="04-自然">自然</option>
+                </select>
+              </div>
+              <button id="aiExportBtn" style="width:100%;padding:8px;background:#f59e0b;color:#0f172a;border:none;border-radius:4px;cursor:pointer;font-size:13px;font-weight:bold;">📥 导出到蓝图库</button>
+              <div id="aiExportResult" style="display:none;margin-top:8px;font-size:11px;color:#4ade80;"></div>
+            </div>
+          </div>
+          <div id="aiBuildError" style="display:none;margin-bottom:12px;padding:10px;background:rgba(239,68,68,0.15);border:1px solid #ef4444;border-radius:6px;font-size:12px;color:#f87171;"></div>
+          <div style="margin-top:12px;padding:10px;background:rgba(30,41,59,0.5);border-radius:6px;font-size:11px;color:#64748b;line-height:1.6;">
+            <div style="color:#94a3b8;margin-bottom:4px;font-weight:bold;">🤖 AI 建筑生成</div>
+            <div>• 基于 BuilderGPT 开源方案适配</div>
+            <div>• 描述越详细，生成效果越好</div>
+            <div>• 生成后可直接导入影棚场景</div>
+            <div>• 支持5种规模：微型→巨型，方块数差异达指数级</div>
+          </div>
+        </div><!-- /blueprintAiTab -->
+
+        <!-- 室内模式面板（原旧模板，专注室内空间设计） -->
+        <div id="grammarAIPanel" class="build-panel" style="display:none;">
+          <div class="build-panel-desc">
+            <strong>🏠 室内模式（一层公共空间 + 小房间叠加）</strong><br>
+            <span>内在流程：输入描述 + 建筑类型 → 一层公共空间规划（客厅/厨房/餐厅等，强制一层）→ 小房间叠加（卧室/书房/卫生间，容许最多三层错层）→ 楼梯连接 → 内部结构构造（壁炉/操作台/衣柜等）→ 家具陈设 → 校验修复 → 写入世界。不强化外部建筑结构，专注室内空间与家具。</span>
+          </div>
+          <!-- 步骤1：意图输入 -->
+          <div style="margin-bottom:12px;">
+            <label style="display:block;margin-bottom:6px;color:#cbd5e1;font-size:13px;">描述你想要的建筑</label>
+            <textarea id="smartBuildDesc" rows="2" placeholder="例如：一座带阁楼的乡村小屋，有壁炉和门廊" style="width:100%;padding:8px;background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:6px;font-size:12px;resize:vertical;box-sizing:border-box;"></textarea>
+          </div>
+          <div style="margin-bottom:12px;display:flex;gap:8px;">
+            <div style="flex:1;">
+              <label style="display:block;margin-bottom:4px;color:#cbd5e1;font-size:12px;">建筑类型</label>
+              <select id="smartBuildType" style="width:100%;padding:6px;background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:4px;font-size:12px;">
+                <option value="house">🏠 房屋</option>
+                <option value="castle">🏰 城堡</option>
+                <option value="tower">🗼 塔楼</option>
+                <option value="church">⛪ 教堂</option>
+                <option value="modern">🏢 现代</option>
+              </select>
+            </div>
+            <div style="flex:1;">
+              <label style="display:block;margin-bottom:4px;color:#cbd5e1;font-size:12px;">小房间层数</label>
+              <select id="interiorMaxFloors" style="width:100%;padding:6px;background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:4px;font-size:12px;">
+                <option value="1">1层（全一层平层）</option>
+                <option value="2" selected>2层（一层+小房间二层）</option>
+                <option value="3">3层（一层+小房间二三层，极限）</option>
+              </select>
+            </div>
+          </div>
+          <!-- 层数约束说明 -->
+          <div style="margin-bottom:12px;padding:8px 10px;background:#1e293b;border-radius:4px;font-size:11px;color:#94a3b8;line-height:1.6;">
+            <span style="color:#4a9eff;">📐 公共空间</span>（客厅/厨房/餐厅等）强制<strong>一层</strong>；
+            <span style="color:#f59e0b;">🚪 小房间</span>（卧室/书房/卫生间）按上方选择<strong>叠加层数</strong>（错层/loft）；
+            楼梯连接各层，不强化外部建筑结构，专注室内空间与家具。
+          </div>
+          <button id="smartBuildGenBtn" style="width:100%;padding:10px;background:#4a9eff;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-weight:bold;margin-bottom:12px;">✨ 生成方案</button>
+
+          <!-- 步骤2：方案预览 -->
+          <div id="smartBuildProgrammeSection" style="display:none;margin-bottom:12px;">
+            <div style="font-size:13px;color:#4ade80;font-weight:bold;margin-bottom:8px;">📐 方案预览</div>
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <div style="flex:1;text-align:center;">
+                <div style="font-size:11px;color:#64748b;margin-bottom:4px;">俯视图</div>
+                <canvas id="smartBuildTopView" width="180" height="140" class="smart-build-canvas" style="background:#0f172a;border:1px solid #334155;border-radius:4px;"></canvas>
+              </div>
+              <div style="flex:1;text-align:center;">
+                <div style="font-size:11px;color:#64748b;margin-bottom:4px;">侧视图</div>
+                <canvas id="smartBuildSideView" width="180" height="140" class="smart-build-canvas" style="background:#0f172a;border:1px solid #334155;border-radius:4px;"></canvas>
+              </div>
+            </div>
+            <div id="smartBuildStats" class="smart-build-stats" style="font-size:11px;color:#94a3b8;padding:6px 8px;background:#1e293b;border-radius:4px;margin-bottom:8px;"></div>
+
+            <!-- 参数调整 -->
+            <div style="margin-bottom:8px;">
+              <div style="font-size:12px;color:#cbd5e1;margin-bottom:4px;">⚙️ 参数调整</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <select id="smartBuildRoof" style="padding:4px 6px;background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:4px;font-size:11px;">
+                  <option value="gabled">双坡屋顶</option>
+                  <option value="flat">平顶</option>
+                  <option value="hip">四坡屋顶</option>
+                  <option value="pyramid">尖顶</option>
+                </select>
+                <button id="smartBuildRegenBtn" style="padding:4px 10px;background:#334155;color:#cbd5e1;border:none;border-radius:4px;cursor:pointer;font-size:11px;">应用修改</button>
+              </div>
+            </div>
+
+            <button id="smartBuildConstructBtn" style="width:100%;padding:10px;background:#4ade80;color:#0f172a;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-weight:bold;margin-bottom:8px;">🔨 构造建筑</button>
+          </div>
+
+          <!-- 步骤3：校验报告 -->
+          <div id="smartBuildReportSection" style="display:none;margin-bottom:12px;">
+            <div style="font-size:13px;color:#fbbf24;font-weight:bold;margin-bottom:8px;">🔍 校验报告</div>
+            <div id="smartBuildReport" style="font-size:11px;color:#94a3b8;padding:8px;background:#1e293b;border-radius:4px;line-height:1.8;"></div>
+            <button id="smartBuildImportBtn" style="width:100%;padding:10px;background:#f59e0b;color:#0f172a;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-weight:bold;margin-top:8px;">📥 导入影棚</button>
+          </div>
+
+          <div id="smartBuildResult" style="display:none;margin-top:8px;padding:8px;border-radius:4px;font-size:12px;"></div>
+          </div><!-- /grammarAIPanel -->
+
+          <!-- 规则驱动面板 -->
+          <div id="grammarRulePanel" class="build-panel" style="display:none;">
+            <div class="build-panel-desc">
+              <strong>📐 规则表驱动生成</strong><br>
+              <span>内在流程：选择建筑类型 + 尺寸 + Seed → Box-Split Grammars 递归分割引擎查规则表（5 种建筑共 138 标签 / 308 规则）→ 约束过滤 → 加权选择 → 分割 → 递归 → 终端符号放置方块 → 校验修复 → 写入世界。纯本地算法，零 LLM 依赖，结果可复现。</span>
+            </div>
+            <div class="grammar-input-row">
+              <div class="grammar-input-group">
+                <label>建筑类型</label>
+                <select id="grammarType">
+                  <option value="house">🏠 房屋</option>
+                  <option value="castle">🏰 城堡</option>
+                  <option value="tower">🗼 塔楼</option>
+                  <option value="church">⛪ 教堂</option>
+                  <option value="modern">🏢 现代</option>
+                </select>
+              </div>
+            </div>
+            <div class="grammar-input-row">
+              <div class="grammar-input-group">
+                <label>宽度 (3-60)</label>
+                <input type="number" id="grammarWidth" value="10" min="3" max="60">
+              </div>
+              <div class="grammar-input-group">
+                <label>深度 (3-60)</label>
+                <input type="number" id="grammarDepth" value="8" min="3" max="60">
+              </div>
+              <div class="grammar-input-group">
+                <label>高度 (4-60)</label>
+                <input type="number" id="grammarHeight" value="10" min="4" max="60">
+              </div>
+            </div>
+            <div class="grammar-input-row">
+              <div class="grammar-input-group">
+                <label>Seed（留空=随机）</label>
+                <input type="number" id="grammarSeed" placeholder="随机">
+              </div>
+              <div class="grammar-input-group" style="display:flex;align-items:flex-end;">
+                <button id="grammarRandomSeedBtn" style="padding:6px 12px;background:#334155;color:#cbd5e1;border:1px solid #475569;border-radius:4px;cursor:pointer;font-size:12px;white-space:nowrap;">🎲 随机</button>
+              </div>
+            </div>
+            <button id="grammarGenBtn" class="grammar-gen-btn">✨ 规则生成</button>
+
+            <!-- 生成结果区 -->
+            <div id="grammarResultSection" class="grammar-result-section" style="display:none;">
+              <div class="grammar-stats" id="grammarStats"></div>
+              <canvas id="grammarTopView" class="grammar-preview-canvas"></canvas>
+              <div id="grammarReport" class="grammar-report"></div>
+              <button id="grammarRegenBtn" class="grammar-regen-btn">🔄 换一个变体</button>
+              <button id="grammarImportBtn" class="grammar-import-btn">📥 导入影棚</button>
+            </div>
+
+            <div id="grammarStatus" style="display:none;margin-top:8px;padding:8px;border-radius:4px;font-size:12px;"></div>
+          </div><!-- /grammarRulePanel -->
+
+          <!-- 一句话意图驱动面板 -->
+          <div id="grammarIntentPanel" class="build-panel" style="display:none;">
+            <div class="build-panel-desc">
+              <strong>💬 一句话意图生成（推荐）</strong><br>
+              <span>内在流程：一句话描述 → LLM 意图解析（提取类型 / 规模 / 风格 / 家具指令）→ 规则引擎空间规划 → 7 阶段顺序构建（地基 → 墙体 → 楼板 → 屋顶 → 开口 → 内部 → 装饰）→ 校验修复 → 家具陈设 → 重新校验 → 写入世界。LLM 只做意图理解，建筑结构全部由本地专业算法完成。</span>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:block;margin-bottom:6px;color:#cbd5e1;font-size:13px;">用一句话描述你想要的建筑</label>
+              <textarea id="intentDesc" rows="2" placeholder="例如：一座带烟囱和门廊的乡村小石屋，两层楼高" style="width:100%;padding:8px;background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:6px;font-size:12px;resize:vertical;box-sizing:border-box;"></textarea>
+            </div>
+            <button id="intentGenBtn" style="width:100%;padding:10px;background:#a855f7;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-weight:bold;margin-bottom:12px;">✨ 意图生成</button>
+
+            <!-- 意图解析结果 -->
+            <div id="intentResultSection" style="display:none;margin-bottom:12px;">
+              <div style="font-size:13px;color:#4ade80;font-weight:bold;margin-bottom:8px;">🎯 意图解析</div>
+              <div id="intentInfo" class="intent-info" style="font-size:11px;color:#94a3b8;padding:8px;background:#1e293b;border-radius:4px;line-height:1.8;margin-bottom:8px;"></div>
+              <div class="grammar-stats" id="intentStats"></div>
+              <canvas id="intentTopView" class="grammar-preview-canvas"></canvas>
+              <div id="intentReport" class="grammar-report"></div>
+              <button id="intentRegenBtn" class="grammar-regen-btn">🔄 换一个变体</button>
+              <button id="intentImportBtn" class="grammar-import-btn">📥 导入影棚</button>
+            </div>
+
+            <div id="intentStatus" style="display:none;margin-top:8px;padding:8px;border-radius:4px;font-size:12px;"></div>
+          </div><!-- /grammarIntentPanel -->
+      </div>
+
+    <!-- 布景放置位置指示 -->
+    <div id="studioPlacePreview" class="studio-place-preview" style="display:none;">
+      <span>选择放置位置...</span>
+      <button id="studioPlaceConfirmBtn" class="studio-confirm-btn">确认放置</button>
+      <button id="studioPlaceCancelBtn" class="studio-cancel-btn">取消</button>
+    </div>
+
+    <!-- 快捷栏 (Minecraft-style hotbar) -->
+    <div id="studioHotbar" class="studio-hotbar" style="display:none;"></div>
+
+    <!-- 工具模式指示 -->
+    <div id="studioToolIndicator" class="studio-tool-indicator" style="display:none;">
+      <span id="studioToolIcon">🔨</span>
+      <span id="studioToolLabel">建造</span>
+    </div>
+
+    <!-- 提示信息 -->
+    <div id="studioToast" class="studio-toast"></div>
+  </div>
+
+  <!-- 字幕/淡入淡出（影棚不需要，保留空元素防止JS报错） -->
+  <div id="subtitleContainer" class="subtitle-container"></div>
+  <div id="fadeOverlay" class="fade-overlay"></div>
+
+  <script type="module" src="js/main.js?v=202612310930"></script>
+  <script type="module" src="js/building-pipeline.js?v=202612302610"></script>
+  <script type="module" src="js/building-grammar-ui.js?v=202612302610"></script>
+  <script type="module" src="js/building-intent-ui.js?v=202612302610"></script>
+  <script type="module" src="js/interior-ui.js?v=202612302610"></script>
+  <script type="module" src="js/blueprint-preview.js?v=202612292140"></script>
+  <script type="module" src="js/api-config.js?v=202612312410"></script>
+  <!-- v4 角色/动作/世界已并入正式工人链路（studio.js）；原附加层 v4-demo.js 已归档至 legacy-entries/，不再挂载第二套角色。 -->
+  <script type="module">
+    import { initApiConfigUI } from './js/api-config.js?v=202612312410';
+    // API 设置面板折叠/展开
+    const toggle = document.getElementById('apiConfigToggle');
+    const panel = document.getElementById('apiConfigPanel');
+    const arrow = document.getElementById('apiConfigArrow');
+    if (toggle && panel) {
+      toggle.addEventListener('click', () => {
+        const isOpen = panel.style.display !== 'none';
+        panel.style.display = isOpen ? 'none' : 'block';
+        if (arrow) arrow.textContent = isOpen ? '▼' : '▲';
+      });
+    }
+    // 初始化 API 配置 UI
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => initApiConfigUI(), 300);
+    });
+    if (document.readyState !== 'loading') {
+      setTimeout(() => initApiConfigUI(), 300);
+    }
+  </script>
+  <script src="js/build-quick-menu.js?v=202612292140"></script>
+</body>
+</html>
+
+
+
+
+
+
+

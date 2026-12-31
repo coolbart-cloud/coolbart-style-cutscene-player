@@ -1,0 +1,32 @@
+{
+  "configs": {
+    "full": {
+      "name": "完整版（当前默认）",
+      "description": "机制注入+思维链+few-shot+错误案例+模板层",
+      "mechanismSummary": true,
+      "chainOfThought": true,
+      "fewShot": true,
+      "errorWarning": true,
+      "templateLayer": true
+    },
+    "basic": {
+      "name": "基础版",
+      "description": "只有动作清单+基本规则，无机制注入/思维链/few-shot",
+      "mechanismSummary": false,
+      "chainOfThought": false,
+      "fewShot": false,
+      "errorWarning": false,
+      "templateLayer": true
+    },
+    "no_cot": {
+      "name": "无思维链版",
+      "description": "完整版但关闭思维链，用于对比CoT效果",
+      "mechanismSummary": true,
+      "chainOfThought": false,
+      "fewShot": true,
+      "errorWarning": true,
+      "templateLayer": true
+    }
+  },
+  "default": "full"
+}

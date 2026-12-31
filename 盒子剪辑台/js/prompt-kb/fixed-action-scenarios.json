@@ -1,0 +1,225 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "purpose": "姿态序列合成——固定动作可调用场景解析表",
+    "source": "参考5010盒子剪辑台 js/actions/ 规范 + classification.json + transitions.json",
+    "fixedActionDefinition": "原地无位移动作（locomotion 中仅 idle 算固定；walk/run 有位移不适合原地过渡）",
+    "totalFixedActions": 20,
+    "totalMovingActions": 2,
+    "note": "过渡插值优先使用固定动作；walk/run 有位移，仅在首帧或尾帧本身是移动状态时使用"
+  },
+
+  "actionFamilies": {
+    "idle":         { "family": "neutral",  "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "sit":          { "family": "grounded", "airborne": false, "crouched": true,  "attacking": false, "grounded": true },
+    "stand":        { "family": "neutral",  "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "walk":         { "family": "locomotion","airborne": false,"crouched": false, "attacking": false, "grounded": true, "moving": true },
+    "run":          { "family": "locomotion","airborne": false,"crouched": false, "attacking": false, "grounded": true, "moving": true },
+    "jump":         { "family": "airborne", "airborne": true,  "crouched": false, "attacking": false, "grounded": false },
+    "kick":         { "family": "combat",   "airborne": false, "crouched": false, "attacking": true,  "grounded": true },
+    "attack":       { "family": "combat",   "airborne": false, "crouched": false, "attacking": true,  "grounded": true },
+    "uppercut":     { "family": "combat",   "airborne": false, "crouched": false, "attacking": true,  "grounded": true },
+    "cast":         { "family": "combat",   "airborne": false, "crouched": false, "attacking": true,  "grounded": true },
+    "hit":          { "family": "combat",   "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "dodge":        { "family": "combat",   "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "backstep":     { "family": "combat",   "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "wave":         { "family": "social",   "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "nod":          { "family": "social",   "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "shake_head":   { "family": "social",   "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "look_around":  { "family": "social",   "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "point":        { "family": "social",   "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "bow":          { "family": "social",   "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "shrug":        { "family": "social",   "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "cheer":        { "family": "emotion",  "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "stretch":      { "family": "emotion",  "airborne": false, "crouched": false, "attacking": false, "grounded": true },
+    "crouch":       { "family": "transition","airborne": false,"crouched": true,  "attacking": false, "grounded": true, "status": "新增" },
+    "land":         { "family": "transition","airborne": false,"crouched": false, "attacking": false, "grounded": true, "status": "新增" }
+  },
+
+  "transitionScenarios": [
+    {
+      "id": "airborne_to_combat",
+      "fromFamily": "airborne",
+      "toFamily": "combat",
+      "condition": "首帧在空中（jump/leap/flying），尾帧为地面攻击（kick/attack/uppercut）",
+      "requiredIntermediates": ["land", "crouch"],
+      "recommendedChain": ["land", "crouch", "kick-prep"],
+      "gravityCritical": true,
+      "rationale": "空中不能直接发力踢击，必须先落地缓冲、下蹲蓄力，重心从空中回落到地面再爆发"
+    },
+    {
+      "id": "airborne_to_neutral",
+      "fromFamily": "airborne",
+      "toFamily": "neutral",
+      "condition": "首帧在空中，尾帧为站立/待机",
+      "requiredIntermediates": ["land"],
+      "recommendedChain": ["land", "crouch-recover"],
+      "gravityCritical": true,
+      "rationale": "落地需要缓冲，膝盖弯曲吸收冲击，再恢复直立"
+    },
+    {
+      "id": "neutral_to_airborne",
+      "fromFamily": "neutral",
+      "toFamily": "airborne",
+      "condition": "首帧站立，尾帧在空中（jump）",
+      "requiredIntermediates": ["crouch"],
+      "recommendedChain": ["crouch", "jump-launch"],
+      "gravityCritical": true,
+      "rationale": "跳跃前必须下蹲蓄力，重心下降后再蹬地上升"
+    },
+    {
+      "id": "neutral_to_combat",
+      "fromFamily": "neutral",
+      "toFamily": "combat",
+      "condition": "首帧站立，尾帧为攻击动作（kick/attack/uppercut/cast）",
+      "requiredIntermediates": ["crouch"],
+      "recommendedChain": ["crouch", "attack-prep"],
+      "gravityCritical": false,
+      "rationale": "攻击前需要蓄力姿态，重心微降、重心脚切换，为爆发做准备"
+    },
+    {
+      "id": "combat_to_neutral",
+      "fromFamily": "combat",
+      "toFamily": "neutral",
+      "condition": "首帧为攻击姿态，尾帧为站立/待机",
+      "requiredIntermediates": [],
+      "recommendedChain": ["attack-recover"],
+      "gravityCritical": false,
+      "rationale": "攻击后需要回收姿态，重心回中，可直接过渡"
+    },
+    {
+      "id": "combat_to_combat",
+      "fromFamily": "combat",
+      "toFamily": "combat",
+      "condition": "首帧和尾帧均为攻击姿态",
+      "requiredIntermediates": [],
+      "recommendedChain": ["attack-recover", "attack-prep"],
+      "gravityCritical": false,
+      "rationale": "连击之间需要回收+再蓄力，重心在支撑脚之间切换"
+    },
+    {
+      "id": "grounded_to_neutral",
+      "fromFamily": "grounded",
+      "toFamily": "neutral",
+      "condition": "首帧为坐姿，尾帧为站立",
+      "requiredIntermediates": ["stand"],
+      "recommendedChain": ["stand"],
+      "gravityCritical": false,
+      "rationale": "坐姿到站姿必须经过 stand 动作（SSOT poseExitRule）"
+    },
+    {
+      "id": "neutral_to_grounded",
+      "fromFamily": "neutral",
+      "toFamily": "grounded",
+      "condition": "首帧站立，尾帧为坐姿",
+      "requiredIntermediates": ["sit"],
+      "recommendedChain": ["sit"],
+      "gravityCritical": false,
+      "rationale": "站立到坐姿必须经过 sit 动作"
+    },
+    {
+      "id": "social_to_any",
+      "fromFamily": "social",
+      "toFamily": "*",
+      "condition": "首帧为社交动作（wave/nod/point等），尾帧任意",
+      "requiredIntermediates": [],
+      "recommendedChain": ["social-recover"],
+      "gravityCritical": false,
+      "rationale": "社交动作多为上半身，下半身保持 idle，可直接过渡"
+    },
+    {
+      "id": "emotion_to_any",
+      "fromFamily": "emotion",
+      "toFamily": "*",
+      "condition": "首帧为情绪动作（cheer/stretch），尾帧任意",
+      "requiredIntermediates": [],
+      "recommendedChain": ["emotion-recover"],
+      "gravityCritical": false,
+      "rationale": "情绪动作后回收姿态即可"
+    },
+    {
+      "id": "any_to_social",
+      "fromFamily": "*",
+      "toFamily": "social",
+      "condition": "首帧任意，尾帧为社交动作",
+      "requiredIntermediates": [],
+      "recommendedChain": [],
+      "gravityCritical": false,
+      "rationale": "社交动作可从任意姿态直接进入（上半身动作为主）"
+    },
+    {
+      "id": "locomotion_to_combat",
+      "fromFamily": "locomotion",
+      "toFamily": "combat",
+      "condition": "首帧在移动（walk/run），尾帧为攻击",
+      "requiredIntermediates": ["stop"],
+      "recommendedChain": ["stop", "crouch", "attack-prep"],
+      "gravityCritical": false,
+      "rationale": "移动中攻击需要先停步、降低重心、再蓄力"
+    },
+    {
+      "id": "combat_to_locomotion",
+      "fromFamily": "combat",
+      "toFamily": "locomotion",
+      "condition": "首帧为攻击，尾帧在移动",
+      "requiredIntermediates": [],
+      "recommendedChain": ["attack-recover"],
+      "gravityCritical": false,
+      "rationale": "攻击后可直接接入移动（攻击回收的动量转化为起步）"
+    }
+  ],
+
+  "fixedActionCatalog": {
+    "existingInActionsJson": [
+      "idle", "sit", "stand", "wave", "nod", "shake_head", "look_around",
+      "point", "bow", "shrug", "cheer", "stretch", "attack", "kick",
+      "uppercut", "cast", "jump", "hit", "dodge", "backstep"
+    ],
+    "existingIn5010ActionsDir": [
+      "idle", "walking", "running", "waving", "attacking", "casting", "sitting",
+      "standing", "jumping", "bowing", "nodding", "shaking_head", "looking_around",
+      "pointing", "cheering", "hit", "dodge", "shrugging", "kicking", "uppercutting",
+      "backstepping", "stretching", "flying", "leap-forward", "leap-backward", "slide-landing"
+    ],
+    "missingForTransitions": [
+      {
+        "id": "crouch",
+        "category": "transition",
+        "reason": "下蹲蓄力——跳跃/攻击前的必经过渡，目前用相位帧(type:pose)近似，无独立动作文件",
+        "useCases": ["neutral_to_airborne", "neutral_to_combat", "airborne_to_combat", "locomotion_to_combat"],
+        "duration": 0.3,
+        "5010compatible": true
+      },
+      {
+        "id": "land",
+        "category": "transition",
+        "reason": "落地缓冲——空中到地面的必经过渡，目前用相位帧(land-stable/land-transit)近似，无独立动作文件",
+        "useCases": ["airborne_to_combat", "airborne_to_neutral"],
+        "duration": 0.25,
+        "5010compatible": true
+      }
+    ],
+    "5010ExclusiveNotIn5000": [
+      {"id": "flying", "category": "locomotion", "note": "5010第91轮新增一次性移动动作，5000暂不需要"},
+      {"id": "leap-forward", "category": "locomotion", "note": "5010第91轮新增，前跃位移动作"},
+      {"id": "leap-backward", "category": "locomotion", "note": "5010第91轮新增，后跃位移动作"},
+      {"id": "slide-landing", "category": "locomotion", "note": "5010第91轮新增，落地滑行"}
+    ]
+  },
+
+  "gravityRules": {
+    "airborneMustLandFirst": "空中姿态（jump/flying/leap）过渡到任何地面姿态前，必须插入 land 缓冲",
+    "groundedMustCrouchBeforeExplosive": "站立姿态过渡到爆发动作（jump/kick/attack）前，必须插入 crouch 蓄力",
+    "sitMustStandBeforeNonPose": "坐姿(sit)过渡到非pose动作前，必须经过 stand（SSOT poseExitRule）",
+    "movingMustStopBeforeCombat": "移动中(walk/run)过渡到攻击前，必须经过 stop 停步"
+  },
+
+  "lookupAPI": {
+    "getScenario": "function(fromAction, toAction) → 匹配 transitionScenarios 中 fromFamily/toFamily 组合",
+    "getRequiredIntermediates": "function(fromAction, toAction) → 返回必须插入的固定动作列表",
+    "getRecommendedChain": "function(fromAction, toAction) → 返回推荐的完整过渡动作链（含相位帧）",
+    "isFixedAction": "function(actionId) → action !== 'walk' && action !== 'run'",
+    "isAirborne": "function(actionId) → actionFamilies[actionId].airborne === true",
+    "isCrouched": "function(actionId) → actionFamilies[actionId].crouched === true"
+  }
+}

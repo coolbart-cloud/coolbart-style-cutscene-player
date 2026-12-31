@@ -1,0 +1,66 @@
+{
+  "_meta": {
+    "role": "offline-only test fixture",
+    "runtime_loads": "docs/cli-contract.json",
+    "note": "本文件不被运行时代码引用，仅用于 ._verify/r245-verify-*.mjs 离线校验；运行时只加载 docs/cli-contract.json + docs/fewshot.jsonl（server.mjs:945-946）"
+  },
+  "$schema": "r245-endpoint-contract/v1",
+  "endpoint": "E6",
+  "route": "/api/macro-to-storyboard",
+  "label": "3→2 宏→分镜",
+  "handler": "server.mjs:handleMacroToStoryboard (1436-1503)",
+  "pipeline": "js/converters/macro-to-storyboard-pipeline.js:runMacroToStoryboardPipeline（parse_macro → infer_narrative → build_ir → render_storyboard → continuity_check）",
+  "stages": [
+    {
+      "id": "infer_narrative",
+      "llmCall": 1,
+      "system": "你是情感节拍分析器，只输出 JSON。",
+      "userBuilder": "buildNarrativePrompt(timeline, shotTimes, contractBrief)",
+      "background": ["contractBrief"],
+      "purpose": "只反推 scene/beats/visualContract/shotNotes；镜头/动作数值由确定性 parse+render 保留，不经 LLM 改写"
+    }
+  ],
+  "injected": {
+    "infer_narrative": [
+      {"field": "只推断叙事不改数值", "tokens": ["不要改动镜头", "禁止修改镜头/动作的数值"], "semanticTokens": ["只推断叙事"], "required": true},
+      {"field": "beats.at 取自镜头时刻", "tokens": ["必须取自", "镜头时刻"], "semanticTokens": ["无法被任何镜头引用", "否则该节拍"], "required": true},
+      {"field": "scene.mood/time/lighting(场景氛围)", "tokens": ["mood", "time", "lighting"], "semanticTokens": ["情绪基调", "时间/光线", "灯光"], "required": true, "note": "重点：场景氛围注释不得被重写/丢失"},
+      {"field": "visualContract", "tokens": ["visualContract", "palette", "atmosphere"], "semanticTokens": ["色调", "氛围"], "required": false},
+      {"field": "合法枚举背景", "tokens": ["合法枚举", "镜头/动作取值只能用这些"], "semanticTokens": ["8维枚举", "分镜契约"], "required": false}
+    ]
+  },
+  "deterministicRetention": {
+    "note": "以下字段不经 LLM，由 parseBlocks → blockDataToStoryboardIR → irToStoryboardText 确定性保留，验证只查产物不查 prompt：",
+    "fields": [
+      {"field": "移动动作 path", "semantic": "walk/run 等移动类 path 坐标串原样保留（第243轮缺陷：移动动作丢失）"},
+      {"field": "speed", "semantic": "移动速度原样保留"},
+      {"field": "intensity(非1)", "semantic": "intensity=0.8 等非1强弱原样保留（第243轮缺陷：intensity 被剥离）"},
+      {"field": "镜头 shot/view/lens/support/relation", "semantic": "镜头行参数原样保留"},
+      {"field": "五区块格式", "semantic": "产物必须是分镜五区块[场景]/[人物A]/[人物B]/[镜头]/[字幕]，不得输出宏语法或 IR JSON"}
+    ]
+  },
+  "legalValues": {
+    "macro.view": ["low", "high", "level"],
+    "macro.lens": ["wide_spatial", "natural_35mm", "portrait_compression", "macro_detail", "telephoto"],
+    "macro.support": ["locked_off", "handheld", "slider", "dolly", "crane", "drone", "gimbal", "fpv"],
+    "macro.relation": ["follows", "leads", "discovers", "holds", "observes", "blocks"],
+    "macro.shotTypes": ["EXTREME_WIDE", "WIDE", "MEDIUM_WIDE", "MEDIUM", "MEDIUM_CLOSE_UP", "CLOSE_UP", "EXTREME_CLOSE_UP", "OVER_SHOULDER", "LOW_ANGLE", "HIGH_ANGLE", "BIRD_EYE", "POV", "MACRO", "PROFILE", "INSERT"]
+  },
+  "outputChecks": [
+    {"id": "fmt-block-scene", "desc": "分镜[场景]区块", "regex": "\\[场景\\]", "required": true},
+    {"id": "fmt-block-camera", "desc": "分镜[镜头]区块", "regex": "\\[镜头\\]", "required": true},
+    {"id": "fmt-block-charA", "desc": "分镜[人物A]区块", "regex": "\\[人物A\\]", "required": true},
+    {"id": "fmt-not-macro", "desc": "非宏专属区块(无[依赖]/[特效])", "regex": "\\[依赖\\]|\\[特效\\]|\\[粒子\\]", "invert": true, "required": true},
+    {"id": "fmt-not-ir", "desc": "非 IR JSON(无 characters[]/shotType 裸键)", "regex": "\"(characters|shotType|startFacing|handProps)\"", "invert": true, "required": true},
+    {"id": "act-path", "desc": "移动 path= 保留(缺陷1)", "regex": "path=", "required": true},
+    {"id": "act-speed", "desc": "speed= 保留", "regex": "speed=", "required": true},
+    {"id": "act-intensity", "desc": "intensity=0.8 保留(缺陷2:剥离)", "regex": "intensity=0\\.8", "required": true},
+    {"id": "cam-shot", "desc": "镜头 shot= 保留", "regex": "shot=\\w+", "required": true},
+    {"id": "cam-view", "desc": "view= 保留", "regex": "view=(low|high|level)", "required": true},
+    {"id": "cam-lens", "desc": "lens= 保留", "regex": "lens=\\w+", "required": true},
+    {"id": "cam-support", "desc": "support= 保留", "regex": "support=\\w+", "required": true},
+    {"id": "cam-relation", "desc": "relation= 保留", "regex": "relation=\\w+", "required": true},
+    {"id": "atmosphere", "desc": "场景氛围注释(缺陷3:重写) #情绪/时间/灯光", "regex": "#\\s*(情绪基调|时间/光线|灯光|氛围)", "required": true}
+  ],
+  "notes": "E6 的格式与字段保留是确定性的（LLM 只加叙事注释），故 prompt 覆盖只查 infer_narrative 必需项，稳定性主要查产物保留与五区块格式。"
+}

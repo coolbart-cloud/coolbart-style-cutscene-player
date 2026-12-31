@@ -1,0 +1,103 @@
+{
+  "schema": "voxel.project/v1",
+  "version": 1,
+  "name": "方块世界剪辑工程",
+  "createdAt": "2026-12-21T00:50:06.197Z",
+  "macroText": "[场景]\ntype=plains\ntime=day\n\n[镜头]\n\n[人物A]\nskin=hero pos=-3,0,0\n1: thrust_step nid=n1797814169366384k dur=5 target=B pos=-3,16,0\n\n[人物B]\nskin=villager pos=0,0,0\n3.2: parry_kick nid=n1797814169366tzib dur=2 target=A pos=0,16,0\n\n[人物C]\nskin=wizard pos=3,0,0\n1.6: sweep_cut nid=n1797814175297rsn9 dur=5 target=B pos=3,16,0\n",
+  "format": {
+    "schema": "voxel.format/v1",
+    "filmAspect": 1.45,
+    "exchangeFps": 30,
+    "pixelAspectH": 1,
+    "pixelAspectV": 1,
+    "timeOrigin": 0,
+    "exportWidth": null,
+    "exportHeight": null
+  },
+  "state": {
+    "speakerMaps": {
+      "schema": "voxel.w8-speaker-map/v1",
+      "global": {},
+      "byConvergence": {
+        "*": {}
+      }
+    }
+  },
+  "sidecar": {
+    "schema": "voxel.project-sidecar/v1",
+    "version": 1,
+    "nodes": [],
+    "captions": [],
+    "w10Combat": {
+      "schema": "voxel.w10-combat-interaction/v1",
+      "bridges": [
+        {
+          "id": "w10-bridge:n1797814169366tzib",
+          "defenseNodeId": "n1797814169366tzib",
+          "attackNodeIds": [
+            "n1797814169366384k",
+            "n1797814175297rsn9"
+          ],
+          "label": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "w10-edge:n1797814169366384k:n1797814169366tzib",
+          "bridgeId": "w10-bridge:n1797814169366tzib",
+          "attackNodeId": "n1797814169366384k",
+          "defenseNodeId": "n1797814169366tzib",
+          "distance": 1.6,
+          "attackContactAt": 4.2,
+          "defenseContactAt": 4.2,
+          "locked": false,
+          "metadata": {
+            "attackType": "thrust_step",
+            "defenseType": "parry_kick"
+          }
+        },
+        {
+          "id": "w10-edge:n1797814175297rsn9:n1797814169366tzib",
+          "bridgeId": "w10-bridge:n1797814169366tzib",
+          "attackNodeId": "n1797814175297rsn9",
+          "defenseNodeId": "n1797814169366tzib",
+          "distance": 1.6,
+          "attackContactAt": 4.75,
+          "defenseContactAt": 4.2,
+          "locked": false,
+          "metadata": {
+            "attackType": "sweep_cut",
+            "defenseType": "parry_kick"
+          }
+        }
+      ],
+      "nodeFingerprints": {
+        "n1797814169366384k": {
+          "category": "weapon_attack",
+          "path": null,
+          "target": "B",
+          "time": 1,
+          "trackId": "A",
+          "type": "thrust_step"
+        },
+        "n1797814169366tzib": {
+          "category": "weapon_defense",
+          "path": null,
+          "target": "A",
+          "time": 3.2,
+          "trackId": "B",
+          "type": "parry_kick"
+        },
+        "n1797814175297rsn9": {
+          "category": "weapon_attack",
+          "path": null,
+          "target": "B",
+          "time": 1.6,
+          "trackId": "C",
+          "type": "sweep_cut"
+        }
+      }
+    }
+  },
+  "artifacts": {}
+}

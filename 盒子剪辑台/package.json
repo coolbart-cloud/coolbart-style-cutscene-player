@@ -1,0 +1,29 @@
+{
+  "name": "cut-player-cli",
+  "version": "0.1.0",
+  "description": "像素方块世界 · 过场动画 CLI：把自然语言分镜转成核心引擎可识别的宏语言",
+  "type": "module",
+  "bin": {
+    "cutcli": "cli.mjs"
+  },
+  "main": "lib/cli-core.mjs",
+  "scripts": {
+    "cli": "node cli.mjs",
+    "start": "node server.mjs",
+    "test": "node 判据/check.mjs",
+    "judge": "node 判据/run.mjs",
+    "selftest": "node 判据/selftest-5010.mjs"
+  },
+  "keywords": [
+    "storyboard",
+    "cinematic",
+    "macro-language",
+    "cut-player",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "private": true
+}

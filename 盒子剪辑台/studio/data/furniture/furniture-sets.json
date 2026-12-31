@@ -1,0 +1,137 @@
+{
+  "version": "2.0",
+  "description": "房间家具套装模板v2（适配programme实际小房间尺寸3x4~7x8）。offset为家具在套装局部坐标系中的位置(0,0=套装西北角)，facing为旋转角度。bounds为全部items的AABB。appliesTo列出适用的已映射房间类型名。",
+  "sets": [
+    {
+      "id": "bedroom_set_cozy",
+      "name": "温馨卧室套装",
+      "appliesTo": ["bedroom"],
+      "bounds": { "w": 3, "d": 4, "h": 3 },
+      "minRoomSize": { "w": 3, "d": 4 },
+      "anchor": { "wall": "north" },
+      "preferredWalls": ["north"],
+      "styleVariants": ["rustic", "modern", "medieval"],
+      "items": [
+        { "furnitureId": "bed", "offset": { "dx": 0, "dy": 0, "dz": 0 }, "facing": 0, "role": "bed" },
+        { "furnitureId": "nightstand", "offset": { "dx": 2, "dy": 0, "dz": 0 }, "facing": 0, "role": "nightstand" },
+        { "furnitureId": "rug_small", "offset": { "dx": 0, "dy": 0, "dz": 2 }, "facing": 0, "role": "rug" }
+      ]
+    },
+    {
+      "id": "living_set_tv",
+      "name": "客厅电视墙套装",
+      "appliesTo": ["living_room", "great_hall"],
+      "bounds": { "w": 6, "d": 7, "h": 3 },
+      "minRoomSize": { "w": 6, "d": 6 },
+      "anchor": { "wall": "north" },
+      "preferredWalls": ["north", "south"],
+      "styleVariants": ["rustic", "modern", "medieval"],
+      "items": [
+        { "furnitureId": "sofa", "offset": { "dx": 1, "dy": 0, "dz": 0 }, "facing": 0, "role": "sofa" },
+        { "furnitureId": "coffee_table", "offset": { "dx": 2, "dy": 0, "dz": 3 }, "facing": 0, "role": "coffee_table" },
+        { "furnitureId": "tv_stand", "offset": { "dx": 1, "dy": 0, "dz": 6 }, "facing": 0, "role": "tv_stand" },
+        { "furnitureId": "rug", "offset": { "dx": 1, "dy": 0, "dz": 2 }, "facing": 0, "role": "rug" },
+        { "furnitureId": "bookshelf", "offset": { "dx": 0, "dy": 0, "dz": 0 }, "facing": 90, "role": "bookshelf" },
+        { "furnitureId": "lamp", "offset": { "dx": 5, "dy": 0, "dz": 0 }, "facing": 0, "role": "lamp" }
+      ]
+    },
+    {
+      "id": "dining_set_small",
+      "name": "小餐厅套装",
+      "appliesTo": ["dining_room"],
+      "bounds": { "w": 3, "d": 3, "h": 3 },
+      "minRoomSize": { "w": 3, "d": 3 },
+      "anchor": { "wall": "center" },
+      "preferredWalls": ["center"],
+      "styleVariants": ["rustic", "modern", "medieval"],
+      "items": [
+        { "furnitureId": "table", "offset": { "dx": 0, "dy": 0, "dz": 0 }, "facing": 0, "role": "table" },
+        { "furnitureId": "stool", "offset": { "dx": 0, "dy": 0, "dz": 2 }, "facing": 0, "role": "stool" },
+        { "furnitureId": "stool", "offset": { "dx": 2, "dy": 0, "dz": 2 }, "facing": 0, "role": "stool" },
+        { "furnitureId": "chandelier", "offset": { "dx": 1, "dy": 1, "dz": 1 }, "facing": 0, "role": "light" }
+      ]
+    },
+    {
+      "id": "kitchen_set_compact",
+      "name": "紧凑厨房套装",
+      "appliesTo": ["kitchen"],
+      "bounds": { "w": 3, "d": 3, "h": 3 },
+      "minRoomSize": { "w": 3, "d": 3 },
+      "anchor": { "wall": "north" },
+      "preferredWalls": ["north", "west"],
+      "styleVariants": ["rustic", "modern"],
+      "items": [
+        { "furnitureId": "kitchen_counter", "offset": { "dx": 0, "dy": 0, "dz": 0 }, "facing": 0, "role": "counter" },
+        { "furnitureId": "stove", "offset": { "dx": 0, "dy": 0, "dz": 2 }, "facing": 0, "role": "stove" },
+        { "furnitureId": "chest", "offset": { "dx": 2, "dy": 0, "dz": 2 }, "facing": 0, "role": "storage" }
+      ]
+    },
+    {
+      "id": "bathroom_set_basic",
+      "name": "基础浴室套装",
+      "appliesTo": ["bathroom"],
+      "bounds": { "w": 3, "d": 3, "h": 3 },
+      "minRoomSize": { "w": 3, "d": 3 },
+      "anchor": { "wall": "north" },
+      "preferredWalls": ["north"],
+      "styleVariants": ["modern", "rustic"],
+      "items": [
+        { "furnitureId": "toilet", "offset": { "dx": 0, "dy": 0, "dz": 0 }, "facing": 0, "role": "toilet" },
+        { "furnitureId": "sink", "offset": { "dx": 2, "dy": 0, "dz": 0 }, "facing": 0, "role": "sink" },
+        { "furnitureId": "bathroom_cabinet", "offset": { "dx": 1, "dy": 0, "dz": 2 }, "facing": 0, "role": "cabinet" }
+      ]
+    },
+    {
+      "id": "study_set_compact",
+      "name": "紧凑书房套装",
+      "appliesTo": ["study"],
+      "bounds": { "w": 3, "d": 4, "h": 4 },
+      "minRoomSize": { "w": 3, "d": 4 },
+      "anchor": { "wall": "north" },
+      "preferredWalls": ["north"],
+      "styleVariants": ["rustic", "modern", "medieval"],
+      "items": [
+        { "furnitureId": "desk", "offset": { "dx": 0, "dy": 0, "dz": 0 }, "facing": 0, "role": "desk" },
+        { "furnitureId": "chair_desk", "offset": { "dx": 2, "dy": 0, "dz": 0 }, "facing": 270, "role": "chair" },
+        { "furnitureId": "bookshelf", "offset": { "dx": 0, "dy": 0, "dz": 3 }, "facing": 0, "role": "bookshelf" }
+      ]
+    },
+    {
+      "id": "great_hall_set_feast",
+      "name": "大厅宴会套装",
+      "appliesTo": ["great_hall"],
+      "bounds": { "w": 7, "d": 6, "h": 4 },
+      "minRoomSize": { "w": 7, "d": 6 },
+      "anchor": { "wall": "center" },
+      "preferredWalls": ["center"],
+      "styleVariants": ["medieval", "rustic"],
+      "items": [
+        { "furnitureId": "dining_table", "offset": { "dx": 2, "dy": 0, "dz": 1 }, "facing": 0, "role": "table" },
+        { "furnitureId": "bench", "offset": { "dx": 2, "dy": 0, "dz": 0 }, "facing": 0, "role": "bench" },
+        { "furnitureId": "bench", "offset": { "dx": 2, "dy": 0, "dz": 4 }, "facing": 0, "role": "bench" },
+        { "furnitureId": "chandelier", "offset": { "dx": 3, "dy": 1, "dz": 2 }, "facing": 0, "role": "light" },
+        { "furnitureId": "chest", "offset": { "dx": 0, "dy": 0, "dz": 0 }, "facing": 0, "role": "storage" },
+        { "furnitureId": "chest", "offset": { "dx": 6, "dy": 0, "dz": 5 }, "facing": 0, "role": "storage" }
+      ]
+    },
+    {
+      "id": "nave_set_pews",
+      "name": "教堂中殿长椅套装",
+      "appliesTo": ["living_room"],
+      "bounds": { "w": 7, "d": 6, "h": 4 },
+      "minRoomSize": { "w": 7, "d": 6 },
+      "anchor": { "wall": "center" },
+      "preferredWalls": ["center"],
+      "styleVariants": ["medieval"],
+      "items": [
+        { "furnitureId": "pew", "offset": { "dx": 1, "dy": 0, "dz": 1 }, "facing": 0, "role": "pew" },
+        { "furnitureId": "pew", "offset": { "dx": 4, "dy": 0, "dz": 1 }, "facing": 0, "role": "pew" },
+        { "furnitureId": "pew", "offset": { "dx": 1, "dy": 0, "dz": 3 }, "facing": 0, "role": "pew" },
+        { "furnitureId": "pew", "offset": { "dx": 4, "dy": 0, "dz": 3 }, "facing": 0, "role": "pew" },
+        { "furnitureId": "altar", "offset": { "dx": 2, "dy": 0, "dz": 5 }, "facing": 0, "role": "altar" },
+        { "furnitureId": "candle", "offset": { "dx": 0, "dy": 0, "dz": 0 }, "facing": 0, "role": "candle" },
+        { "furnitureId": "candle", "offset": { "dx": 6, "dy": 0, "dz": 0 }, "facing": 0, "role": "candle" }
+      ]
+    }
+  ]
+}

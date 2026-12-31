@@ -1,0 +1,247 @@
+[
+  {
+    "type": "throw_light",
+    "label": "throw_light",
+    "duration": null,
+    "hitAt": null,
+    "kind": "attack"
+  },
+  {
+    "type": "throw_heavy",
+    "label": "throw_heavy",
+    "duration": null,
+    "hitAt": null,
+    "kind": "attack"
+  },
+  {
+    "type": "parry_kick",
+    "label": "parry_kick",
+    "duration": null,
+    "hitAt": null,
+    "kind": "defense"
+  },
+  {
+    "type": "dodge_weapon",
+    "label": "dodge_weapon",
+    "duration": null,
+    "hitAt": null,
+    "kind": "defense"
+  },
+  {
+    "type": "thrust_step",
+    "label": "thrust_step",
+    "duration": 1.400033,
+    "hitAt": 0.64,
+    "kind": "attack"
+  },
+  {
+    "type": "overhead_swing",
+    "label": "overhead_swing",
+    "duration": 2.2,
+    "hitAt": 0.62,
+    "kind": "attack"
+  },
+  {
+    "type": "rising_swing",
+    "label": "rising_swing",
+    "duration": 2,
+    "hitAt": 0.63,
+    "kind": "attack"
+  },
+  {
+    "type": "sweep_cut",
+    "label": "sweep_cut",
+    "duration": 1.8,
+    "hitAt": 0.63,
+    "kind": "attack"
+  },
+  {
+    "type": "wrist_flick",
+    "label": "wrist_flick",
+    "duration": 1.2,
+    "hitAt": 0.68,
+    "kind": "attack"
+  },
+  {
+    "type": "cloud_hew",
+    "label": "cloud_hew",
+    "duration": 2.6,
+    "hitAt": 0.62,
+    "kind": "attack"
+  },
+  {
+    "type": "flower_thrust",
+    "label": "flower_thrust",
+    "duration": 2.8,
+    "hitAt": 0.619,
+    "kind": "attack"
+  },
+  {
+    "type": "spin_parry_thrust",
+    "label": "spin_parry_thrust",
+    "duration": 2.4,
+    "hitAt": 0.62,
+    "kind": "attack"
+  },
+  {
+    "type": "feint_lash",
+    "label": "feint_lash",
+    "duration": 1.75,
+    "hitAt": 0.63,
+    "kind": "attack"
+  },
+  {
+    "type": "boomerang_throw",
+    "label": "boomerang_throw",
+    "duration": 1.8,
+    "hitAt": 0.6,
+    "kind": "attack"
+  },
+  {
+    "type": "lob_dive",
+    "label": "lob_dive",
+    "duration": 2.2,
+    "hitAt": 0.62,
+    "kind": "attack"
+  },
+  {
+    "type": "ground_skimmer",
+    "label": "ground_skimmer",
+    "duration": 2,
+    "hitAt": 0.63,
+    "kind": "attack"
+  },
+  {
+    "type": "hover_threat",
+    "label": "hover_threat",
+    "duration": 2.2,
+    "hitAt": 0.62,
+    "kind": "attack"
+  },
+  {
+    "type": "throw_reclaim",
+    "label": "throw_reclaim",
+    "duration": 2.4,
+    "hitAt": 0.62,
+    "kind": "attack"
+  },
+  {
+    "type": "overhead_block",
+    "label": "overhead_block",
+    "duration": 1.208333,
+    "hitAt": 0.65,
+    "kind": "defense"
+  },
+  {
+    "type": "deflect_side",
+    "label": "deflect_side",
+    "duration": 1.2,
+    "hitAt": 0.65,
+    "kind": "defense"
+  },
+  {
+    "type": "low_stop",
+    "label": "low_stop",
+    "duration": 1.3,
+    "hitAt": 0.62,
+    "kind": "defense"
+  },
+  {
+    "type": "retreat_dodge",
+    "label": "retreat_dodge",
+    "duration": 1,
+    "hitAt": 0.7,
+    "kind": "defense"
+  },
+  {
+    "type": "roll_out",
+    "label": "roll_out",
+    "duration": 1.6,
+    "hitAt": 0.7,
+    "kind": "defense"
+  },
+  {
+    "type": "sweep_block",
+    "label": "sweep_block",
+    "duration": 1.3,
+    "hitAt": 0.62,
+    "kind": "defense"
+  },
+  {
+    "type": "spiral_unload",
+    "label": "spiral_unload",
+    "duration": 1.4,
+    "hitAt": 0.7,
+    "kind": "defense"
+  },
+  {
+    "type": "catch_return",
+    "label": "catch_return",
+    "duration": 2.2,
+    "hitAt": 0.63,
+    "kind": "defense"
+  },
+  {
+    "type": "pin_press",
+    "label": "pin_press",
+    "duration": 1.6,
+    "hitAt": 0.65,
+    "kind": "defense"
+  },
+  {
+    "type": "near_miss_wrap",
+    "label": "near_miss_wrap",
+    "duration": 1.2,
+    "hitAt": 0.68,
+    "kind": "defense"
+  },
+  {
+    "type": "brush_up",
+    "label": "brush_up",
+    "duration": 1.2,
+    "hitAt": 0.64,
+    "kind": "defense"
+  },
+  {
+    "type": "turn_deflect",
+    "label": "turn_deflect",
+    "duration": 1.6,
+    "hitAt": 0.64,
+    "kind": "defense"
+  },
+  {
+    "type": "hover_parley",
+    "label": "hover_parley",
+    "duration": 2.2,
+    "hitAt": 0.65,
+    "kind": "defense"
+  },
+  {
+    "type": "cast_counter",
+    "label": "cast_counter",
+    "duration": 1.8,
+    "hitAt": 0.63,
+    "kind": "defense"
+  },
+  {
+    "type": "sword_parry",
+    "label": "sword_parry",
+    "duration": 2.5,
+    "hitAt": 0.5,
+    "kind": "defense"
+  },
+  {
+    "type": "blade_shatter",
+    "label": "blade_shatter",
+    "duration": 2,
+    "hitAt": 0.5,
+    "kind": "defense"
+  },
+  {
+    "type": "whip_lash",
+    "label": "whip_lash",
+    "duration": 2,
+    "hitAt": 0.6,
+    "kind": "attack"
+  }
+]

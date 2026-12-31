@@ -1,0 +1,856 @@
+{
+  "version": "1.0",
+  "type": "church",
+  "description": "Box-Split Grammars 教堂建筑规则表（中殿+侧廊+钟楼+尖拱窗+后殿）",
+  "maxDepth": 25,
+  "terminals": [
+    "wall",
+    "floor",
+    "ceiling",
+    "door",
+    "window",
+    "stairs",
+    "roof_flat",
+    "roof_gabled",
+    "roof_hip",
+    "pillar",
+    "fill",
+    "air",
+    "roof_gable_advanced",
+    "roof_hip_advanced",
+    "roof_flat_advanced",
+    "roof_pyramid_advanced",
+    "roof_tower_advanced"
+  ],
+  "rules": {
+    "church": [
+      {
+        "name": "高大教堂：基座+主体+屋顶层",
+        "constraint": { "dy>=8": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 2],
+        "children": ["foundation", "church_body", "roof_zone"]
+      },
+      {
+        "name": "低矮教堂无独立屋顶层",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["foundation", "church_body"]
+      }
+    ],
+    "foundation": [
+      {
+        "name": "石砖基座",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 19
+      },
+      {
+        "name": "毛石基座变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.4,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 3
+      }
+    ],
+    "church_body": [
+      {
+        "name": "有侧廊：侧廊-中殿-侧廊",
+        "constraint": { "dx>=12": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [3, -1, 3],
+        "children": ["aisle_left", "nave", "aisle_right"]
+      },
+      {
+        "name": "小教堂无侧廊",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "nave"
+      }
+    ],
+    "nave": [
+      {
+        "name": "普通中殿：地面+高空间",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["nave_floor", "nave_space"]
+      },
+      {
+        "name": "带钟楼的中殿：塔段+主殿",
+        "constraint": { "dz>=12": true },
+        "weight": 0.4,
+        "action": "split",
+        "axis": "z",
+        "sizes": [4, -1],
+        "children": ["tower_section", "nave_main"]
+      }
+    ],
+    "nave_main": [
+      {
+        "name": "主殿地面+空间",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["nave_floor", "nave_space"]
+      },
+      {
+        "name": "主殿带装饰腰线",
+        "constraint": { "dy>=8": true },
+        "weight": 0.25,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 1],
+        "children": ["nave_floor", "nave_space", "nave_band"]
+      }
+    ],
+    "nave_band": [
+      {
+        "name": "石砖腰线",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 19
+      },
+      {
+        "name": "毛石腰线变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 3
+      }
+    ],
+    "nave_floor": [
+      {
+        "name": "石砖地面",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 19
+      },
+      {
+        "name": "石板地面变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.35,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 3
+      }
+    ],
+    "nave_space": [
+      {
+        "name": "沿x切出侧墙",
+        "constraint": { "dx>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["nave_wall_left", "nave_interior", "nave_wall_right"]
+      },
+      {
+        "name": "窄中殿直接为空气",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "rename",
+        "to": "nave_air"
+      },
+      {
+        "name": "中殿作为房间(家具支持)",
+        "constraint": { "dy>=3": true },
+        "weight": 2.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1],
+        "children": ["room"]
+      }
+    ],
+    "nave_interior": [
+      {
+        "name": "沿z切出前后墙",
+        "constraint": { "dz>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -1, 1],
+        "children": ["nave_wall_front", "nave_air", "nave_wall_back"]
+      },
+      {
+        "name": "短中殿直接为空气",
+        "constraint": { "ELSE": true },
+        "weight": 0.4,
+        "action": "rename",
+        "to": "nave_air"
+      }
+    ],
+    "nave_air": [
+      {
+        "name": "中殿高大空间",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      },
+      {
+        "name": "中殿带照明",
+        "constraint": { "ELSE": true },
+        "weight": 0.2,
+        "action": "terminal",
+        "terminal": "air",
+        "params": { "lit": true }
+      }
+    ],
+    "nave_wall_left": [
+      {
+        "name": "左高墙三段重复尖拱窗",
+        "constraint": { "dz>=9": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 3,
+        "child": "church_window_unit"
+      },
+      {
+        "name": "左高墙两段重复",
+        "constraint": {
+          "all": [{ "dz>=6": true }, { "dz<9": true }]
+        },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 2,
+        "child": "church_window_unit"
+      },
+      {
+        "name": "左高墙实墙变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.35,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "nave_wall_right": [
+      {
+        "name": "右高墙三段重复尖拱窗",
+        "constraint": { "dz>=9": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 3,
+        "child": "church_window_unit"
+      },
+      {
+        "name": "右高墙两段重复",
+        "constraint": {
+          "all": [{ "dz>=6": true }, { "dz<9": true }]
+        },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 2,
+        "child": "church_window_unit"
+      },
+      {
+        "name": "右高墙实墙变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.35,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "church_window_unit": [
+      {
+        "name": "墙段中央开高窗",
+        "constraint": { "dy>=5": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [2, -1, 2],
+        "children": ["wall_pier", "tall_window", "wall_pier"]
+      },
+      {
+        "name": "矮墙段实墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.4,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "tall_window": [
+      {
+        "name": "尖拱高窗",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "window"
+      },
+      {
+        "name": "高窗带窗台",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "window",
+        "params": { "tall": true }
+      }
+    ],
+    "wall_pier": [
+      {
+        "name": "石墙垛",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      },
+      {
+        "name": "毛石墙垛变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 3
+      }
+    ],
+    "nave_wall_front": [
+      {
+        "name": "入口立面：大门+上部",
+        "constraint": { "dy>=5": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [2, -1],
+        "children": ["entrance", "upper_facade"]
+      },
+      {
+        "name": "前脸实墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.05,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "entrance": [
+      {
+        "name": "中央大门",
+        "constraint": { "dx>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [-1, 2, -1],
+        "children": ["wall_pier", "main_door", "wall_pier"]
+      },
+      {
+        "name": "窄入口墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.05,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "main_door": [
+      {
+        "name": "教堂大门",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "door"
+      },
+      {
+        "name": "双开门变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "door",
+        "params": { "double": true }
+      }
+    ],
+    "upper_facade": [
+      {
+        "name": "上部玫瑰窗",
+        "constraint": { "dy>=3": true },
+        "weight": 0.6,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1, 2],
+        "children": ["rose_window", "wall_pier"]
+      },
+      {
+        "name": "上部实墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "rose_window": [
+      {
+        "name": "玫瑰窗",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "window"
+      },
+      {
+        "name": "玫瑰窗装饰",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "window",
+        "params": { "ornate": true }
+      }
+    ],
+    "nave_wall_back": [
+      {
+        "name": "后殿祭坛高窗",
+        "constraint": { "dy>=5": true },
+        "weight": 0.7,
+        "action": "split",
+        "axis": "y",
+        "sizes": [2, -1, 2],
+        "children": ["wall_pier", "altar_window", "wall_pier"]
+      },
+      {
+        "name": "后殿实墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "altar_window": [
+      {
+        "name": "祭坛高窗",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "window"
+      },
+      {
+        "name": "祭坛花窗",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "window",
+        "params": { "tall": true }
+      }
+    ],
+    "aisle_left": [
+      {
+        "name": "侧廊有平顶（比中殿低）",
+        "constraint": { "dy>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 1],
+        "children": ["aisle_floor", "aisle_space", "aisle_ceiling"]
+      },
+      {
+        "name": "侧廊无平顶",
+        "constraint": { "ELSE": true },
+        "weight": 0.4,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["aisle_floor", "aisle_space"]
+      }
+    ],
+    "aisle_right": [
+      {
+        "name": "右侧廊有平顶",
+        "constraint": { "dy>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 1],
+        "children": ["aisle_floor", "aisle_space", "aisle_ceiling"]
+      },
+      {
+        "name": "右侧廊无平顶",
+        "constraint": { "ELSE": true },
+        "weight": 0.4,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["aisle_floor", "aisle_space"]
+      }
+    ],
+    "aisle_floor": [
+      {
+        "name": "侧廊石砖地",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 19
+      },
+      {
+        "name": "侧廊石板地",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 3
+      }
+    ],
+    "aisle_ceiling": [
+      {
+        "name": "侧廊石砖平顶",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 19
+      },
+      {
+        "name": "侧廊毛石平顶",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 3
+      }
+    ],
+    "aisle_space": [
+      {
+        "name": "侧廊四开间柱列",
+        "constraint": { "dz>=8": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 4,
+        "child": "aisle_bay"
+      },
+      {
+        "name": "侧廊单开间",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "aisle_bay"
+      },
+      {
+        "name": "侧廊作为房间(家具支持)",
+        "constraint": { "dy>=2": true },
+        "weight": 1.5,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1],
+        "children": ["room"]
+      }
+    ],
+    "aisle_bay": [
+      {
+        "name": "开间：外墙+空间+柱廊",
+        "constraint": { "dx>=3": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["outer_wall", "aisle_void", "colonnade"]
+      },
+      {
+        "name": "窄开间直接为墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "outer_wall": [
+      {
+        "name": "侧廊外墙开窗",
+        "constraint": { "dy>=5": true },
+        "weight": 0.7,
+        "action": "split",
+        "axis": "y",
+        "sizes": [2, -1, 2],
+        "children": ["wall_pier", "outer_window", "wall_pier"]
+      },
+      {
+        "name": "侧廊外墙实墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "outer_window": [
+      {
+        "name": "侧廊矮窗",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "window"
+      },
+      {
+        "name": "侧廊高窗变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "window",
+        "params": { "tall": true }
+      }
+    ],
+    "aisle_void": [
+      {
+        "name": "侧廊空间",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      },
+      {
+        "name": "侧廊带照明",
+        "constraint": { "ELSE": true },
+        "weight": 0.2,
+        "action": "terminal",
+        "terminal": "air",
+        "params": { "lit": true }
+      }
+    ],
+    "colonnade": [
+      {
+        "name": "石柱廊",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "pillar",
+        "material": 19
+      },
+      {
+        "name": "毛石柱变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "pillar",
+        "material": 3
+      }
+    ],
+    "tower_section": [
+      {
+        "name": "钟楼：基座+塔身+尖顶",
+        "constraint": { "dy>=6": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 2],
+        "children": ["tower_base", "tower_shaft", "spire"]
+      },
+      {
+        "name": "平顶钟楼",
+        "constraint": { "ELSE": true },
+        "weight": 0.35,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["tower_base", "tower_shaft"]
+      }
+    ],
+    "tower_base": [
+      {
+        "name": "钟楼石基座",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 19
+      },
+      {
+        "name": "钟楼毛石基座",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 3
+      }
+    ],
+    "tower_shaft": [
+      {
+        "name": "钟楼分层",
+        "constraint": { "dy>=4": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "y",
+        "count": 2,
+        "child": "tower_level"
+      },
+      {
+        "name": "钟楼单层",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "rename",
+        "to": "tower_level"
+      }
+    ],
+    "tower_level": [
+      {
+        "name": "钟楼层：墙-芯-墙",
+        "constraint": { "dx>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["wall_pier", "tower_core", "wall_pier"]
+      },
+      {
+        "name": "窄钟楼层实墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "tower_core": [
+      {
+        "name": "钟室：前墙-空-后墙",
+        "constraint": { "dz>=3": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -1, 1],
+        "children": ["wall_pier", "bell_air", "wall_pier"]
+      },
+      {
+        "name": "窄钟室实心",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "bell_air": [
+      {
+        "name": "钟室空间",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      },
+      {
+        "name": "钟室带钟",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "air",
+        "params": { "lit": true }
+      }
+    ],
+    "spire": [
+      {
+        "name": "尖顶双坡",
+        "constraint": { "ELSE": true },
+        "weight": 0.6,
+        "action": "terminal",
+        "terminal": "roof_gabled"
+      },
+      {
+        "name": "尖顶四坡",
+        "constraint": { "ELSE": true },
+        "weight": 0.4,
+        "action": "terminal",
+        "terminal": "roof_hip"
+      },
+      {
+        "name": "钟楼塔楼尖顶(advanced)",
+        "constraint": { "dy>=2": true },
+        "weight": 3.0,
+        "action": "terminal",
+        "terminal": "roof_tower_advanced"
+      },
+      {
+        "name": "钟楼金字塔尖顶(advanced)",
+        "constraint": { "dy>=2": true },
+        "weight": 2.0,
+        "action": "terminal",
+        "terminal": "roof_pyramid_advanced"
+      }
+    ],
+    "roof_zone": [
+      {
+        "name": "中殿双坡屋顶",
+        "constraint": { "dy>=2": true },
+        "weight": 0.7,
+        "action": "terminal",
+        "terminal": "roof_gabled"
+      },
+      {
+        "name": "平顶屋顶",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "roof_flat"
+      },
+      {
+        "name": "中殿双坡屋顶(advanced)",
+        "constraint": { "dy>=2": true },
+        "weight": 3.0,
+        "action": "terminal",
+        "terminal": "roof_gable_advanced"
+      },
+      {
+        "name": "中殿四坡屋顶(advanced)",
+        "constraint": { "all": [{ "dy>=2": true }, { "dx>=4": true }, { "dz>=4": true }] },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "roof_hip_advanced"
+      }
+    ],
+    "floor_slab": [
+      {
+        "name": "教堂石砖楼板",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 19
+      }
+    ],
+    "room": [
+      {
+        "name": "房间楼板加空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["floor_slab", "room_void"]
+      }
+    ],
+    "room_void": [
+      {
+        "name": "房间内部空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      }
+    ]
+  }
+}

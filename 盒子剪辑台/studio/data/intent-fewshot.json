@@ -1,0 +1,162 @@
+{
+  "version": "1.0",
+  "description": "L0 建筑意图解析 few-shot 示例：输入一句话自然语言描述，输出完整 7 字段结构化意图。用于引导 LLM 从简短描述中推断丰富参数（T2BM Input Refining 思路）。",
+  "examples": [
+    {
+      "input": "帮我建一座温馨的小木屋",
+      "output": {
+        "type": "house",
+        "scale": "small",
+        "style": "rustic",
+        "materials": ["spruce_planks", "cobblestone", "oak_log"],
+        "rooms": ["bedroom", "living_room"],
+        "features": ["chimney", "porch"],
+        "constraints": { "roof_style": "gabled", "max_height": 12 }
+      }
+    },
+    {
+      "input": "一栋带地下室和车库的两层乡村住宅",
+      "output": {
+        "type": "house",
+        "scale": "large",
+        "style": "farmhouse",
+        "materials": ["oak_planks", "stone_bricks", "glass", "wood_door"],
+        "rooms": ["bedroom", "kitchen", "living_room", "garage", "basement", "bathroom"],
+        "features": ["chimney", "porch", "garage", "basement"],
+        "constraints": { "floors": 2, "roof_style": "gabled" }
+      }
+    },
+    {
+      "input": "建一座中世纪城堡，要有护城河和塔楼",
+      "output": {
+        "type": "castle",
+        "scale": "large",
+        "style": "medieval",
+        "materials": ["stone_bricks", "cobblestone", "iron_bars", "torch"],
+        "rooms": ["great_hall", "throne_room", "dungeon", "armory", "library"],
+        "features": ["moat", "drawbridge", "tower", "battlements", "portcullis"],
+        "constraints": { "symmetrical": true, "wall_thickness": 2 }
+      }
+    },
+    {
+      "input": "一座小小的岩石要塞",
+      "output": {
+        "type": "castle",
+        "scale": "tiny",
+        "style": "medieval",
+        "materials": ["cobblestone", "stone"],
+        "rooms": ["keep"],
+        "features": ["battlements"],
+        "constraints": { "max_height": 10 }
+      }
+    },
+    {
+      "input": "一座高耸的魔法塔",
+      "output": {
+        "type": "tower",
+        "scale": "large",
+        "style": "wizard_fantasy",
+        "materials": ["stone_bricks", "dark_oak", "glass", "glowstone"],
+        "rooms": ["library", "laboratory", "bedroom", "observatory"],
+        "features": ["spire", "balcony", "torch"],
+        "constraints": { "height_ratio": "tall", "symmetrical": true }
+      }
+    },
+    {
+      "input": "一座简洁的瞭望塔",
+      "output": {
+        "type": "tower",
+        "scale": "small",
+        "style": "medieval",
+        "materials": ["cobblestone", "oak_planks"],
+        "rooms": ["observation_deck"],
+        "features": ["ladder", "battlements"],
+        "constraints": { "max_height": 16 }
+      }
+    },
+    {
+      "input": "建一座带尖顶和彩色玻璃的教堂",
+      "output": {
+        "type": "church",
+        "scale": "medium",
+        "style": "gothic",
+        "materials": ["stone_bricks", "stained_glass", "oak_planks"],
+        "rooms": ["nave", "altar", "bell_tower", "confessional"],
+        "features": ["spire", "stained_glass", "cross"],
+        "constraints": { "symmetrical": true, "pew_rows": 4 }
+      }
+    },
+    {
+      "input": "一座极简主义现代别墅，全玻璃幕墙",
+      "output": {
+        "type": "modern",
+        "scale": "large",
+        "style": "minimalist",
+        "materials": ["concrete", "glass", "steel", "white_quartz"],
+        "rooms": ["living_room", "bedroom", "kitchen", "bathroom", "garage", "study"],
+        "features": ["flat_roof", "floor_to_ceiling_windows", "balcony", "swimming_pool"],
+        "constraints": { "open_plan": true, "floors": 2 }
+      }
+    },
+    {
+      "input": "一间小型现代工作室公寓",
+      "output": {
+        "type": "modern",
+        "scale": "tiny",
+        "style": "minimalist",
+        "materials": ["concrete", "white_wool", "glass"],
+        "rooms": ["studio", "bathroom"],
+        "features": ["large_window"],
+        "constraints": { "open_plan": true }
+      }
+    },
+    {
+      "input": "客厅放L型沙发和电视，卧室放双人床",
+      "output": {
+        "type": "house",
+        "scale": "medium",
+        "style": "modern",
+        "materials": ["white_concrete", "oak_planks", "glass", "wool"],
+        "rooms": ["living_room", "bedroom", "kitchen", "bathroom"],
+        "features": ["flat_roof", "large_window"],
+        "constraints": { "floors": 2, "open_plan": true },
+        "furniture": [
+          { "room": "living_room", "items": [{"id": "sofa", "style": "L-shape"}, {"id": "tv_stand"}] },
+          { "room": "bedroom", "items": [{"id": "bed", "size": "double"}] }
+        ]
+      }
+    },
+    {
+      "input": "厨房里要灶台和水槽，书房放书架和书桌",
+      "output": {
+        "type": "house",
+        "scale": "small",
+        "style": "rustic",
+        "materials": ["oak_planks", "cobblestone", "glass"],
+        "rooms": ["kitchen", "study", "bedroom", "living_room"],
+        "features": ["chimney", "porch"],
+        "constraints": { "roof_style": "gabled" },
+        "furniture": [
+          { "room": "kitchen", "items": [{"id": "kitchen_counter"}, {"id": "sink"}] },
+          { "room": "study", "items": [{"id": "bookshelf", "count": 3}, {"id": "desk"}] }
+        ]
+      }
+    },
+    {
+      "input": "浴室要浴缸和马桶，客厅放壁炉",
+      "output": {
+        "type": "house",
+        "scale": "large",
+        "style": "farmhouse",
+        "materials": ["oak_planks", "stone_bricks", "glass"],
+        "rooms": ["living_room", "bathroom", "bedroom", "kitchen"],
+        "features": ["chimney", "porch"],
+        "constraints": { "floors": 2, "roof_style": "gabled" },
+        "furniture": [
+          { "room": "bathroom", "items": [{"id": "bathtub"}, {"id": "toilet"}] },
+          { "room": "living_room", "items": [{"id": "fireplace"}] }
+        ]
+      }
+    }
+  ]
+}

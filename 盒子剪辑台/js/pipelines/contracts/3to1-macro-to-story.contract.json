@@ -1,0 +1,64 @@
+{
+  "_meta": {
+    "role": "offline-only test fixture",
+    "runtime_loads": "docs/cli-contract.json",
+    "note": "本文件不被运行时代码引用，仅用于 ._verify/r245-verify-*.mjs 离线校验；运行时只加载 docs/cli-contract.json + docs/fewshot.jsonl（server.mjs:945-946）"
+  },
+  "$schema": "r245-endpoint-contract/v1",
+  "endpoint": "E5",
+  "route": "/api/macro-to-story",
+  "label": "3→1 宏→故事（两阶段跳级）",
+  "handler": "server.mjs:handleMacroToStory (1509-1560+)",
+  "pipeline": "js/converters/macro-to-story-pipeline.js:runMacroToStoryPipeline（①runMacroToStoryboardPipeline → ②runStoryboardToStoryPipeline）",
+  "stages": [
+    {
+      "id": "stage1-narrative",
+      "llmCall": "①",
+      "system": "你是情感节拍分析器，只输出 JSON。",
+      "userBuilder": "buildNarrativePrompt(timeline, shotTimes, contractBrief)",
+      "background": ["contractBrief"],
+      "purpose": "宏 → 反推 scene/beats/visualContract/shotNotes（不改镜头动作数值）"
+    },
+    {
+      "id": "stage2-story",
+      "llmCall": "②",
+      "system": "你是故事改写器，只输出 JSON。",
+      "userBuilder": "buildStoryPrompt(timeline, facts, contractBrief)",
+      "background": ["inline四槽位叙事口径", "contractBrief"],
+      "purpose": "①产出的分镜中间产物 → 去镜头化叙事散文"
+    }
+  ],
+  "injected": {
+    "stage1-narrative": [
+      {"field": "只推断叙事不改数值", "tokens": ["不要改动镜头", "禁止修改镜头/动作的数值"], "semanticTokens": ["只推断叙事"], "required": true},
+      {"field": "beats.at 取自镜头时刻", "tokens": ["shotTimes", "必须取自", "镜头时刻"], "semanticTokens": ["无法被任何镜头引用", "否则该节拍"], "required": true},
+      {"field": "scene.mood/time/lighting", "tokens": ["mood", "time", "lighting"], "semanticTokens": ["情绪基调", "时间/光线", "灯光"], "required": true},
+      {"field": "visualContract", "tokens": ["visualContract", "palette", "atmosphere"], "semanticTokens": ["色调", "氛围"], "required": false},
+      {"field": "contractBrief 枚举", "tokens": ["合法枚举", "镜头/动作取值只能用这些"], "semanticTokens": ["8维枚举"], "required": false}
+    ],
+    "stage2-story": [
+      {"field": "景别 shotType→画面范围", "tokens": ["shotType", "中景", "特写"], "semanticTokens": ["画面范围", "半身", "面部", "逼到眼前"], "required": true},
+      {"field": "视角 view→观察角度(high→俯瞰)", "tokens": ["view", "high", "low", "level"], "semanticTokens": ["从高处俯瞰", "从低处仰看", "平视"], "legalEnum": "macro.view", "required": true, "note": "重点：view=high → 从高处俯瞰 3/3"},
+      {"field": "运镜 rig→画面运动(dolly_in→靠近)", "tokens": ["dolly_in", "dolly_out", "fade_in", "fade_out"], "semanticTokens": ["缓缓靠近", "缓缓拉开", "渐显", "隐去"], "legalEnum": "macro.rigMoves", "required": true, "note": "重点：dolly_in → 缓缓靠近 3/3"},
+      {"field": "relation→人物关系", "tokens": ["relation", "observes", "follows"], "semanticTokens": ["静静看着", "跟在身后"], "legalEnum": "macro.relation", "required": true},
+      {"field": "禁技术碎片", "tokens": ["禁止", "景别", "机位", "运镜", "时间码"], "semanticTokens": ["制作术语"], "required": true},
+      {"field": "覆盖动作与字幕", "tokens": ["覆盖全部动作", "字幕"], "semanticTokens": ["不要遗漏情节"], "required": true}
+    ]
+  },
+  "legalValues": {
+    "macro.view": ["low", "high", "level"],
+    "macro.relation": ["follows", "leads", "discovers", "holds", "observes", "blocks"],
+    "macro.rigMoves": ["pan_left", "pan_right", "tilt_up", "tilt_down", "pedestal_up", "pedestal_down", "truck_left", "truck_right", "dolly_in", "dolly_out", "zoom_in", "zoom_out", "arc", "spiral_up", "dolly_zoom", "whip_pan", "rack_focus", "crane_up", "reveal", "dutch_tilt"],
+    "macro.shotTypes": ["EXTREME_WIDE", "WIDE", "MEDIUM_WIDE", "MEDIUM", "MEDIUM_CLOSE_UP", "CLOSE_UP", "EXTREME_CLOSE_UP", "OVER_SHOULDER", "LOW_ANGLE", "HIGH_ANGLE", "BIRD_EYE", "POV", "MACRO", "PROFILE", "INSERT"]
+  },
+  "outputChecks": [
+    {"id": "view-high-prose", "desc": "view=high → 高处俯瞰", "regex": "俯瞰|居高临下|从高处", "required": true},
+    {"id": "shot-prose", "desc": "景别白描(半身/面部/特写/开阔)", "regex": "半身|面部|面容|特写|开阔|全貌|放大", "required": true},
+    {"id": "rig-prose", "desc": "运镜白描(靠近/渐显/隐去/拉开)", "regex": "靠近|缓缓.*(近|推)|拉开|渐显|渐渐清晰|隐去|淡出|朦胧", "required": true},
+    {"id": "relation-prose", "desc": "关系白描(注视/望着/守候/观察)【软项·非必需】", "regex": "注视|守候|望着|看着|观察|守望|目光落在|打量|留意", "required": false},
+    {"id": "subtitle", "desc": "字幕台词覆盖(来吧)", "regex": "来吧", "required": true},
+    {"id": "length", "desc": "长度≥80字", "regex": "^[\\s\\S]{80,}$", "required": true},
+    {"id": "no-technical", "desc": "无残留技术碎片(对齐server TECH_PATTERNS)", "regex": "[（(]\\s*\\d+(?:\\.\\d+)?\\s*[-–—~]\\s*\\d+(?:\\.\\d+)?\\s*s\\s*[)）]|[·・]\\s*(远|全|中|近|特|大远)景|(远|全|中|近|特|大远)景[·・]|(微仰|微俯|平视|俯视|仰视)\\s*[|｜]|→|[|｜]|(固定机位|缓慢推进|快速跟拍|正反打|缓慢环绕|快速横移)", "invert": true, "required": true}
+  ],
+  "notes": "E5 两段：①只反推叙事层（确定性 parse/render 保留镜头动作）；②复用 E3 的 buildStoryPrompt 做去镜头化。view=high、dolly_in 的叙事映射必须 3/3。"
+}

@@ -1,0 +1,21 @@
+{
+  "actionName": "face",
+  "actionType": "face",
+  "kind": "首帧",
+  "seq": 1,
+  "nodeId": "n013",
+  "scriptChunkId": "n013",
+  "characterId": "B",
+  "playbackTime": 0,
+  "capturedAt": "2026-11-08T12:08:49.755Z",
+  "duration": 2,
+  "coverage": {
+    "camLane": "自由",
+    "charLane": "人物B"
+  },
+  "sourcePage": "cut-player-batch",
+  "labelOriginal": "face",
+  "autoReverse": "ok",
+  "subjectKind": "action",
+  "copyId": ""
+}

@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-22",
+  "project": "D:\\workbuddy\\方块世界tailorrig\\盒子剪辑台",
+  "url": "http://127.0.0.1:5010/cut-player.html?wp06seek=20261222c",
+  "uploadFile": "C:\\Users\\zbrush\\Downloads\\voxel-project-20261222003005.voxel.json",
+  "macro": {
+    "length": 445,
+    "fnv1a32": "12a8d672"
+  },
+  "spawnInputs": {
+    "A": [-3, 0, 0],
+    "B": [0, 0, 0],
+    "C": [3, 0, 0]
+  },
+  "E4": {
+    "seek2": {
+      "ct": 2,
+      "isPlaying": true,
+      "isPaused": true,
+      "A": {"state": "throwing", "actElapsed": 1, "throwElapsed": 1},
+      "C": {"state": "parry_kicking", "actElapsed": 1, "parryKickElapsed": 1},
+      "realEvent": {
+        "time": 1,
+        "generic": false,
+        "A": {"type": "character_throw_light", "animState": "throwing", "duration": 2},
+        "C": {"type": "character_parry_kick", "animState": "parry_kicking", "duration": 2}
+      }
+    },
+    "resumeAfterMs": 700,
+    "resume": {
+      "ct": 2.750099999994037,
+      "A": {"state": "throwing", "actElapsed": 1.7500999999940388},
+      "C": {"state": "parry_kicking", "actElapsed": 1.7500999999940388}
+    },
+    "seek3_5": {
+      "ct": 3.5,
+      "A": {"state": "idle", "base": "idle"},
+      "C": {"state": "idle", "base": "idle"}
+    },
+    "stop": {"ct": 0, "isPlaying": false, "isPaused": false}
+  },
+  "E8Panel": {
+    "nodeId": "n1797899124705abah",
+    "before": {
+      "label": "n1797899124705abah · thrust_step",
+      "mode": "legacy",
+      "duration": 5,
+      "hasPlayback": false
+    },
+    "nativeSelectLabel": "自然时长·定格",
+    "after": {
+      "mode": "hold-tail",
+      "message": "已更新播放方式。",
+      "playback": {
+        "mode": "hold-tail",
+        "rate": 1,
+        "hitstopSeconds": 0.1,
+        "tail": "hold-last"
+      },
+      "duration": 5,
+      "macroLength": 445,
+      "macroFnv1a32": "12a8d672",
+      "macroHasPlaybackText": false
+    }
+  },
+  "criteria": {
+    "P-w11-time-map": "72/72",
+    "P-w11-playback-consume": "29/29",
+    "P-w11-root-parity": "21/21",
+    "P-w11-w10-derived-contact": "29/29",
+    "P-w11-edit-persist": "18/18",
+    "P-w10-combat-binding-solver": "24/24",
+    "P-w10-pair-service": "29/29",
+    "P-w10-playback-alignment": "21/21",
+    "P-w10-project-save-reopen": "15/15",
+    "P-w10-ui-panel": "31/31",
+    "P-macro-transport": "18/18",
+    "check.mjs": "24 绿 / 0 红 / 0 缺口",
+    "run.mjs --offline": "265：绿 258 / 红 7 / 可疑 0 / 跳过 0"
+  },
+  "historicalRedIds": [
+    "P265-manual-completeness",
+    "Q161-verify-symbols",
+    "Q162-verify-snapshot",
+    "P-l47d-matrix-compare",
+    "P-framing-subblocks",
+    "P-asset-version",
+    "P-76-skip-bak"
+  ],
+  "notCoveredInThisProbe": [
+    "E1/E2 连续播放采样",
+    "E3 root 实时位置与三格取帧",
+    "E5 duration 5→2 后 W10 contact=1.28/time+1=2.28/undo 真实页面链路",
+    "E6 冻结包络与烘焙失效真实页面链路",
+    "E7 finishToIdle 单次、handOpen、非法 clip 边界",
+    "E8 保存下载、刷新重传 sidecar 保留、undo/redo 页面链路"
+  ]
+}

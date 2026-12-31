@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>镜头颗粒对照表（69 项）· 工具语言追溯 · 汇流适用清单</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --panel2: #273449;
+    --text: #e2e8f0; --dim: #94a3b8; --faint: #64748b;
+    --green: #34d399; --blue: #60a5fa; --cyan: #22d3ee;
+    --orange: #fbbf24; --purple: #a78bfa; --red: #f87171;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.6; padding: 24px;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; font-weight: 600; }
+  h2 { font-size: 16px; margin: 28px 0 12px; padding-left: 10px; border-left: 4px solid var(--green); font-weight: 600; }
+  h3 { font-size: 14px; margin: 20px 0 8px; color: var(--cyan); font-weight: 600; }
+  .sub { color: var(--dim); font-size: 13px; margin: 0 0 20px; }
+  .note { font-size: 12px; color: var(--faint); }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; margin-left: 6px; }
+  .b-shot { background: rgba(52,211,153,.15); color: var(--green); }
+  .b-anchor { background: rgba(96,165,250,.15); color: var(--blue); }
+  .b-rig { background: rgba(34,211,238,.15); color: var(--cyan); }
+  .b-support { background: rgba(251,191,36,.15); color: var(--orange); }
+  .b-lens { background: rgba(167,139,250,.15); color: var(--purple); }
+  .b-relation { background: rgba(248,113,113,.15); color: var(--red); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 8px 0 16px; }
+  th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; font-size: 12px; position: sticky; top: 0; background: var(--panel2); }
+  td.key { font-family: "Consolas", "SF Mono", monospace; font-size: 11px; color: var(--faint); }
+  td.exec { font-family: "Consolas", monospace; font-size: 11.5px; color: var(--cyan); }
+  .ok { color: var(--green); font-weight: 600; }
+  .approx { color: var(--orange); font-weight: 600; }
+  .sect { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+  .stat-grid { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+  .stat { background: var(--panel2); border-radius: 10px; padding: 12px 16px; min-width: 120px; }
+  .stat .num { font-size: 24px; font-weight: 600; }
+  .stat .lbl { font-size: 12px; color: var(--dim); }
+  .verdict { padding: 10px 14px; border-radius: 10px; margin: 10px 0; font-size: 13px; }
+  .verdict.good { background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.3); }
+  .verdict.warn { background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.3); }
+  .tag { display: inline-block; background: var(--panel2); border-radius: 6px; padding: 0 6px; margin: 1px 2px; font-size: 11px; color: var(--dim); }
+</style>
+</head>
+<body>
+
+<h1>镜头颗粒对照表（69 项）</h1>
+<p class="sub">数据来源：<code>shot-tag-system.js</code> + <code>cinematic-grammar.js</code> 实际导出 · 工具语言（executor）已逐一核实映射到 <code>CameraController</code> 真实方法</p>
+
+<div class="sect">
+  <div class="stat-grid">
+    <div class="stat"><div class="num" style="color:var(--green);">69</div><div class="lbl">镜头颗粒总数</div></div>
+    <div class="stat"><div class="num" style="color:var(--blue);">6</div><div class="lbl">维度（景别/锚点/运镜/器械/焦段/关系）</div></div>
+    <div class="stat"><div class="num" style="color:var(--cyan);">10</div><div class="lbl">真实执行器方法</div></div>
+    <div class="stat"><div class="num" style="color:var(--orange);">1</div><div class="lbl">语义近似项（见下方说明）</div></div>
+  </div>
+</div>
+
+<div class="verdict good">
+  <b>追溯结论（已验证）：</b>69 个镜头颗粒的工具语言 100% 映射到 <code>CameraController</code> 真实存在的执行器方法，从 UI 设置 → 宏语言 → 时间线事件 → 执行器 → 画面渲染，五段链路无断裂，可在动画页面真实看到效果。
+</div>
+
+<div class="verdict warn">
+  <b>诚实边界（第41轮已补齐 roll/shake 通道，现仅剩 1 项近似）：</b>原「3 项语义近似」已消除 2 项：
+  <br>① <code>handheld</code>（手持抖动）→ ✅ <b>已真实实现</b>：<code>setShake()</code> 每帧叠加高频抖动；
+  <br>② <code>dutch_tilt</code>（荷兰角斜构图）→ ✅ <b>已真实实现</b>：<code>setRoll()</code> 绕视线轴翻滚（rotation.z）；
+  <br>③ <code>rack_focus</code>（移焦景深）→ 仍用 <code>quickTransition</code> 的 FOV 变化<b>近似</b>（体素引擎无后处理管线，景深在方块美学下语义降级，属合理设计）。
+</div>
+
+<!-- ============ 第一部分：69 镜头标签对照表 ============ -->
+<h2>一、69 镜头颗粒 · 标签对照表</h2>
+<h3>1-15. 景别（15）<span class="badge b-shot">shot</span></h3>
+<table>
+<tr><th>#</th><th>镜头</th><th>key</th><th>中文标签（含别名）</th><th>情绪/剧情标签</th><th>动作语义标签</th></tr>
+<tr><td>1</td><td>大远景</td><td class="key">EXTREME_WIDE</td><td>大远景 / 极远景 / 远景全景 / 建立远景</td><td>建立场景 · 渺小 · 浩瀚 · 史诗 · 孤绝</td><td>—</td></tr>
+<tr><td>2</td><td>远景</td><td class="key">WIDE</td><td>远景 / 全景镜头 / 广景</td><td>全身展示 · 环境交代 · 空间关系 · 动作场面</td><td>—</td></tr>
+<tr><td>3</td><td>中远景</td><td class="key">MEDIUM_WIDE</td><td>中远景 / 中全景 / 膝盖以上</td><td>肢体动作 · 手势展示 · 走动交代</td><td>—</td></tr>
+<tr><td>4</td><td>中景</td><td class="key">MEDIUM</td><td>中景 / 腰部以上 / 腰上镜头</td><td>对话 · 日常 · 中性距离 · 平和 · 松弛 · 寻常</td><td>—</td></tr>
+<tr><td>5</td><td>中近景</td><td class="key">MEDIUM_CLOSE_UP</td><td>中近景 / 胸部以上 / 半身近景</td><td>表情反应 · 情绪线索 · 陈述 · 温情 · 关切</td><td>—</td></tr>
+<tr><td>6</td><td>特写</td><td class="key">CLOSE_UP</td><td>特写 / 面部特写 / 近景特写</td><td>亲密 · 内心世界 · 紧张情绪 · 思绪 · 会心 · 温存</td><td>—</td></tr>
+<tr><td>7</td><td>大特写</td><td class="key">EXTREME_CLOSE_UP</td><td>大特写 / 极特写 / 局部特写</td><td>细节象征 · 焦虑 · 侵入感 · 超聚焦</td><td>—</td></tr>
+<tr><td>8</td><td>过肩镜头</td><td class="key">OVER_SHOULDER</td><td>过肩镜头 / 过肩 / 肩上视角</td><td>对峙 · 视线交接 · 关系交涉</td><td>—</td></tr>
+<tr><td>9</td><td>仰角</td><td class="key">LOW_ANGLE</td><td>仰角 / 仰拍 / 低角度 / 仰视角度</td><td>权力 · 支配 · 英雄 · 权威 · 威慑</td><td>—</td></tr>
+<tr><td>10</td><td>俯角</td><td class="key">HIGH_ANGLE</td><td>俯角 / 俯拍 / 高角度 / 俯视角度</td><td>脆弱 · 弱小 · 挫败 · 监视 · 屈从</td><td>—</td></tr>
+<tr><td>11</td><td>鸟瞰</td><td class="key">BIRD_EYE</td><td>鸟瞰 / 俯视全景 / 俯瞰 / 上帝视角</td><td>全知 · 图案 · 迷宫 · 棋盘</td><td>—</td></tr>
+<tr><td>12</td><td>主观视点</td><td class="key">POV</td><td>主观视点 / 主观视角 / 视角镜头 / 第一人称视角</td><td>沉浸 · 认同 · 凝视 · 主观</td><td>—</td></tr>
+<tr><td>13</td><td>微距景别</td><td class="key">MACRO</td><td>微距景别 / 极近特写 / 放大特写</td><td>纹理 · 表面材质 · 放大 · 微观世界</td><td>—</td></tr>
+<tr><td>14</td><td>侧面</td><td class="key">PROFILE</td><td>侧面 / 侧脸 / 侧面角度</td><td>剪影 · 轮廓 · 神秘莫测 · 出神 · 凝望</td><td>—</td></tr>
+<tr><td>15</td><td>插入镜头</td><td class="key">INSERT</td><td>插入镜头 / 插入 / 物件插入</td><td>线索 · 道具 · 物件细节 · 信息镜头</td><td>—</td></tr>
+</table>
+
+<h3>16-30. 锚点（15）<span class="badge b-anchor">anchor</span></h3>
+<table>
+<tr><th>#</th><th>镜头</th><th>key</th><th>中文标签（含别名）</th><th>情绪/剧情标签</th><th>动作语义标签</th></tr>
+<tr><td>16</td><td>全身</td><td class="key">full</td><td>全身 / 整个人 / 整个人物 / 人形 / 身影</td><td>整个人物 · 整体姿态</td><td>全景身姿 · 站立 · 行走 · 奔跑 · 身法</td></tr>
+<tr><td>17</td><td>上半身</td><td class="key">upper</td><td>上半身 / 胸部 / 躯干 / 上身</td><td>躯干姿态 · 上身动作</td><td>挺胸 · 含胸 · 转体 · 上肢</td></tr>
+<tr><td>18</td><td>下半身</td><td class="key">lower</td><td>下半身 / 腿部 / 膝盖 / 脚步 / 踝部</td><td>腿部动作 · 下肢姿态</td><td>迈步 · 跨步 · 屈膝 · 下蹲 · 步伐</td></tr>
+<tr><td>19</td><td>头部</td><td class="key">head</td><td>头部 / 面部 / 眼睛 / 眼神 / 嘴 / 嘴唇 / 鼻子 / 眉毛 / 表情 / 脸庞</td><td>面部表情 · 眼神</td><td>抬头 · 低头 · 回眸 · 转头 · 点头 · 摇头</td></tr>
+<tr><td>20</td><td>颈部</td><td class="key">neck</td><td>颈部 / 脖子 / 喉咙</td><td>颈部细节 · 喉部</td><td>引颈 · 缩脖 · 吞咽 · 颈动</td></tr>
+<tr><td>21</td><td>肩部</td><td class="key">shoulder</td><td>肩部 / 双肩 / 肩膀</td><td>肩部姿态 · 锁骨</td><td>耸肩 · 塌肩 · 撞肩</td></tr>
+<tr><td>22</td><td>左手</td><td class="key">left_hand</td><td>左手 / 左拳 / 左掌 / 左手指</td><td>左手动作 · 左握持</td><td>左握拳 · 左抬手 · 左伸掌 · 左抓取</td></tr>
+<tr><td>23</td><td>右手</td><td class="key">right_hand</td><td>右手 / 右拳 / 右掌 / 右手指</td><td>右手动作 · 右握持</td><td>右握拳 · 右抬手 · 右伸掌 · 右抓取</td></tr>
+<tr><td>24</td><td>左臂</td><td class="key">left_arm</td><td>左臂 / 左肘 / 左胳膊</td><td>左臂动作 · 左前臂</td><td>左挥臂 · 左摆手 · 左抱臂</td></tr>
+<tr><td>25</td><td>右臂</td><td class="key">right_arm</td><td>右臂 / 右肘 / 右胳膊</td><td>右臂动作 · 右前臂</td><td>右挥臂 · 右摆手 · 右抱臂</td></tr>
+<tr><td>26</td><td>左腿</td><td class="key">left_leg</td><td>左腿 / 左膝 / 左脚 / 左小腿</td><td>左腿动作 · 左步伐</td><td>左迈腿 · 左抬脚 · 左跨步 · 左踢腿</td></tr>
+<tr><td>27</td><td>右腿</td><td class="key">right_leg</td><td>右腿 / 右膝 / 右脚 / 右小腿</td><td>右腿动作 · 右步伐</td><td>右迈腿 · 右抬脚 · 右跨步 · 右踢腿</td></tr>
+<tr><td>28</td><td>髋部</td><td class="key">hip</td><td>髋部 / 腰部 / 臀部 / 骨盆</td><td>髋部姿态 · 腰部姿态</td><td>扭胯 · 顶胯 · 坐姿 · 叉腰</td></tr>
+<tr><td>29</td><td>双手</td><td class="key">hands</td><td>双手 / 手部 / 两手指 / 手掌</td><td>双手动作 · 抓握</td><td>握拳 · 双手合十 · 鼓掌 · 摊手 · 搓手</td></tr>
+<tr><td>30</td><td>双脚</td><td class="key">feet</td><td>双脚 / 脚部 / 两脚 / 足部</td><td>双脚动作 · 步法</td><td>跺脚 · 踮脚 · 踏步 · 站定 · 落脚</td></tr>
+</table>
+
+<h3>31-50. 运镜（20）<span class="badge b-rig">rig</span></h3>
+<table>
+<tr><th>#</th><th>镜头</th><th>key</th><th>中文标签（含别名）</th><th>情绪/剧情标签</th><th>动作语义标签</th></tr>
+<tr><td>31</td><td>左摇</td><td class="key">pan_left</td><td>左摇 / 向左摇 / 左向环视</td><td>左向环视 · 左向扫视 · 左向揭示</td><td>—</td></tr>
+<tr><td>32</td><td>右摇</td><td class="key">pan_right</td><td>右摇 / 向右摇 / 右向环视</td><td>右向环视 · 右向扫视 · 右向揭示</td><td>—</td></tr>
+<tr><td>33</td><td>仰摇</td><td class="key">tilt_up</td><td>仰摇 / 上摇 / 向上摇 / 仰视升高</td><td>仰视升高 · 敬仰 · 身量</td><td>—</td></tr>
+<tr><td>34</td><td>俯摇</td><td class="key">tilt_down</td><td>俯摇 / 下摇 / 向下摇 / 俯视下移</td><td>俯视下移 · 地面细节 · 贬抑</td><td>—</td></tr>
+<tr><td>35</td><td>上升</td><td class="key">pedestal_up</td><td>上升 / 升移 / 垂直上升 / 整机升高</td><td>高度揭示 · 攀升 · 揭障</td><td>—</td></tr>
+<tr><td>36</td><td>下降</td><td class="key">pedestal_down</td><td>下降 / 降移 / 垂直下降 / 整机降低</td><td>降低视角 · 下沉 · 沉降</td><td>—</td></tr>
+<tr><td>37</td><td>左移</td><td class="key">truck_left</td><td>左移 / 左横移 / 向左横移</td><td>左侧平行跟随 · 左侧横移 · 左侧扫列</td><td>—</td></tr>
+<tr><td>38</td><td>右移</td><td class="key">truck_right</td><td>右移 / 右横移 / 向右横移</td><td>右侧平行跟随 · 右侧横移 · 右侧扫列</td><td>—</td></tr>
+<tr><td>39</td><td>推近</td><td class="key">dolly_in</td><td>推近 / 推镜 / 推入 / 向前推</td><td>逼近 · 聚焦强化 · 领悟</td><td>—</td></tr>
+<tr><td>40</td><td>拉远</td><td class="key">dolly_out</td><td>拉远 / 拉镜 / 向后拉 / 拉回</td><td>抽离 · 孤独 · 收场 · 释然 · 落幕</td><td>—</td></tr>
+<tr><td>41</td><td>变焦推</td><td class="key">zoom_in</td><td>变焦推 / 放大变焦 / 突然放大 / 光学拉近</td><td>突然放大 · 抓取注意 · 强调</td><td>—</td></tr>
+<tr><td>42</td><td>变焦拉</td><td class="key">zoom_out</td><td>变焦拉 / 缩小变焦 / 光学后拉</td><td>语境扩展 · 暴露语境 · 揭示范围</td><td>—</td></tr>
+<tr><td>43</td><td>弧线环绕</td><td class="key">arc</td><td>弧线环绕 / 环绕 / 轨道环绕 / 三百六十度环绕</td><td>英雄环绕 · 浪漫 · 展示 · 留恋 · 留连</td><td>—</td></tr>
+<tr><td>44</td><td>螺旋升</td><td class="key">spiral_up</td><td>螺旋升 / 螺旋上升 / 涡旋上升</td><td>涡旋上升 · 梦境上升 · 超升</td><td>—</td></tr>
+<tr><td>45</td><td>希区柯克</td><td class="key">dolly_zoom</td><td>希区柯克 / 滑动变焦 / 眩晕变焦 / 推拉变焦</td><td>眩晕 · 迷失方向 · 顿悟震惊 · 恐惧 · 心理转变</td><td>—</td></tr>
+<tr><td>46</td><td>甩摇</td><td class="key">whip_pan</td><td>甩摇 / 甩镜 / 快速横摇 / 急摇</td><td>快速转场 · 混乱 · 能量爆发</td><td>—</td></tr>
+<tr><td>47</td><td>移焦</td><td class="key">rack_focus</td><td>移焦 / 变焦点 / 焦点转移 / 拉焦点</td><td>注意转移 · 焦点揭示 · 恍然大悟</td><td>—</td></tr>
+<tr><td>48</td><td>升机</td><td class="key">crane_up</td><td>升机 / 摇臂升起 / 吊臂上升 / 大幅升机</td><td>宏大揭示 · 告别 · 高飞 · 升腾 · 辽阔</td><td>—</td></tr>
+<tr><td>49</td><td>揭示</td><td class="key">reveal</td><td>揭示 / 揭幕 / 前景掠过 / 展现全景</td><td>前景掠过 · 期待 · 露出 · 惊喜 · 焕然</td><td>—</td></tr>
+<tr><td>50</td><td>斜角</td><td class="key">dutch_tilt</td><td>斜角 / 荷兰角 / 倾斜构图 / 斜向镜头</td><td>不安定 · 不安 · 倾斜迷失 · 错乱</td><td>—</td></tr>
+</table>
+
+<h3>51-58. 器械（8）<span class="badge b-support">support</span></h3>
+<table>
+<tr><th>#</th><th>镜头</th><th>key</th><th>中文标签（含别名）</th><th>情绪/剧情标签</th><th>动作语义标签</th></tr>
+<tr><td>51</td><td>固定机位</td><td class="key">locked_off</td><td>固定机位 / 锁死机位 / 静止机位 / 三脚架固定</td><td>正式 · 客观 · 观察性 · 克制 · 冷峻</td><td>—</td></tr>
+<tr><td>52</td><td>手持</td><td class="key">handheld</td><td>手持 / 肩扛 / 手持感 / 手执拍摄</td><td>晃动 · 纪实 · 粗粝 · 紧迫 · 贴身</td><td>—</td></tr>
+<tr><td>53</td><td>滑轨</td><td class="key">slider</td><td>滑轨 / 轨道平移 / 滑动拍摄</td><td>平滑滑动 · 视差 · 滑行 · 精准</td><td>—</td></tr>
+<tr><td>54</td><td>推轨</td><td class="key">dolly</td><td>推轨 / 轨道车 / 轨道推进 / 轨道拍摄</td><td>稳定推进 · 跟随轨道 · 纵深移动</td><td>—</td></tr>
+<tr><td>55</td><td>升降机</td><td class="key">crane</td><td>升降机 / 摇臂 / 吊臂 / 吊车机位</td><td>垂直升降 · 大场面 · 扫掠</td><td>—</td></tr>
+<tr><td>56</td><td>无人机</td><td class="key">drone</td><td>无人机 / 航拍 / 空中拍摄 / 飞行拍摄</td><td>飞越 · 高空 · 自由</td><td>—</td></tr>
+<tr><td>57</td><td>稳定器</td><td class="key">gimbal</td><td>稳定器 / 斯坦尼康 / 平衡器</td><td>流畅 · 漂浮 · 顺滑 · 轻盈 · 丝滑</td><td>—</td></tr>
+<tr><td>58</td><td>第一视角</td><td class="key">fpv</td><td>第一视角 / 穿越机 / 贴身视角 / 主观飞行</td><td>俯冲 · 高速 · 肾上腺素 · 追逐</td><td>—</td></tr>
+</table>
+
+<h3>59-63. 焦段（5）<span class="badge b-lens">lens</span></h3>
+<table>
+<tr><th>#</th><th>镜头</th><th>key</th><th>中文标签（含别名）</th><th>情绪/剧情标签</th><th>动作语义标签</th></tr>
+<tr><td>59</td><td>广角空间</td><td class="key">wide_spatial</td><td>广角空间 / 广角镜头 / 空间感广角</td><td>扩展纵深 · 沉浸空间 · 畸变 · 开阔空间</td><td>—</td></tr>
+<tr><td>60</td><td>自然35mm</td><td class="key">natural_35mm</td><td>自然35mm / 标准焦 / 自然视角</td><td>人眼视角 · 真实 · 纪实视角 · 平实 · 质朴</td><td>—</td></tr>
+<tr><td>61</td><td>长焦压缩</td><td class="key">portrait_compression</td><td>长焦压缩 / 人像压缩 / 肖像压缩</td><td>背景虚化 · 扁平化 · 美化</td><td>—</td></tr>
+<tr><td>62</td><td>微距细节</td><td class="key">macro_detail</td><td>微距细节 / 材质微距 / 近焦细节</td><td>纹理细节 · 极近距离</td><td>—</td></tr>
+<tr><td>63</td><td>远摄</td><td class="key">telephoto</td><td>远摄 / 长焦镜头 / 远距镜头</td><td>偷窥 · 远距监视 · 狙击 · 不可及</td><td>—</td></tr>
+</table>
+
+<h3>64-69. 主体关系（6）<span class="badge b-relation">relation</span></h3>
+<table>
+<tr><th>#</th><th>镜头</th><th>key</th><th>中文标签（含别名）</th><th>情绪/剧情标签</th><th>动作语义标签</th></tr>
+<tr><td>64</td><td>跟随</td><td class="key">follows</td><td>跟随 / 尾随 / 镜头跟随 / 跟拍主体</td><td>背后 · 尾随 · 第三人称 · 追随</td><td>—</td></tr>
+<tr><td>65</td><td>引导</td><td class="key">leads</td><td>引导 / 领着 / 镜头引导 / 倒退引领</td><td>前方 · 面向 · 引导前行 · 迎面</td><td>—</td></tr>
+<tr><td>66</td><td>发现</td><td class="key">discovers</td><td>发现 / 共同发现 / 由远及近 / 探索主体</td><td>揭晓 · 共同揭示 · 好奇 · 探索</td><td>—</td></tr>
+<tr><td>67</td><td>静止守候</td><td class="key">holds</td><td>静止守候 / 守候 / 等主体 / 机位守候</td><td>稳住 · 停留 · 耐心 · 见证 · 陪伴 · 静候</td><td>—</td></tr>
+<tr><td>68</td><td>旁观</td><td class="key">observes</td><td>旁观 / 客观旁观 / 纪录旁观 / 旁观视角</td><td>旁观 · 疏离 · 注视 · 外部视角</td><td>—</td></tr>
+<tr><td>69</td><td>前景遮挡</td><td class="key">blocks</td><td>前景遮挡 / 遮挡 / 窥视 / 前景窥视</td><td>遮蔽 · 窥孔 · 隐藏 · 偷看</td><td>—</td></tr>
+</table>
+
+<!-- ============ 第二部分：工具语言可执行性追溯 ============ -->
+<h2>二、工具语言可执行性追溯（Trace）</h2>
+<p class="note">下表逐项列出每个颗粒的「工具语言」与它映射到的真实执行器，并标注是否真实落地（✓）或语义近似（≈）。</p>
+
+<h3>器械 → 执行器（8）</h3><table>
+<tr><th>器械</th><th>工具语言(executor)</th><th>落地状态</th><th>执行说明</th></tr>
+<tr><td>固定机位</td><td class="exec">stop</td><td class="ok">✓ 真实</td><td>锁死不动：对白/字幕锚点，画面绝对稳定</td></tr>
+<tr><td>手持</td><td class="exec">setShake</td><td class="ok">✓ 真实</td><td>每帧高频抖动（真实 shake 通道）</td></tr>
+<tr><td>滑轨</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>直线平滑平移</td></tr>
+<tr><td>推轨</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>轨道推进/后拉</td></tr>
+<tr><td>升降机</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>垂直大幅升降</td></tr>
+<tr><td>无人机</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>高空俯瞰</td></tr>
+<tr><td>稳定器</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>超平滑跟随</td></tr>
+<tr><td>第一视角</td><td class="exec">follow</td><td class="ok">✓ 真实</td><td>贴身跟随主观视角</td></tr>
+</table>
+
+<h3>运镜 → 执行器（20）</h3><table>
+<tr><th>运镜</th><th>工具语言(executor)</th><th>落地状态</th><th>执行说明</th></tr>
+<tr><td>左摇</td><td class="exec">orbit</td><td class="ok">✓ 真实</td><td>绕主体水平左转</td></tr>
+<tr><td>右摇</td><td class="exec">orbit</td><td class="ok">✓ 真实</td><td>绕主体水平右转</td></tr>
+<tr><td>仰摇</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>垂直上摇</td></tr>
+<tr><td>俯摇</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>垂直下摇</td></tr>
+<tr><td>上升</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>整机垂直上升</td></tr>
+<tr><td>下降</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>整机垂直下降</td></tr>
+<tr><td>左移</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>整机水平左移</td></tr>
+<tr><td>右移</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>整机水平右移</td></tr>
+<tr><td>推近</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>向前推近</td></tr>
+<tr><td>拉远</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>向后拉远</td></tr>
+<tr><td>变焦推</td><td class="exec">quickTransition</td><td class="ok">✓ 真实</td><td>收窄 FOV（光学推近）</td></tr>
+<tr><td>变焦拉</td><td class="exec">quickTransition</td><td class="ok">✓ 真实</td><td>放宽 FOV（光学拉远）</td></tr>
+<tr><td>弧线环绕</td><td class="exec">orbit</td><td class="ok">✓ 真实</td><td>绕主体弧线环绕</td></tr>
+<tr><td>螺旋升</td><td class="exec">spiral</td><td class="ok">✓ 真实</td><td>螺旋上升环绕</td></tr>
+<tr><td>希区柯克</td><td class="exec">quickTransition</td><td class="ok">✓ 真实</td><td>推近+FOV 收窄，背景剧变</td></tr>
+<tr><td>甩摇</td><td class="exec">orbit</td><td class="ok">✓ 真实</td><td>极快横摇转场</td></tr>
+<tr><td>移焦</td><td class="exec">quickTransition</td><td class="approx">≈ 近似</td><td>用 FOV 变化表达注意力转移（体素引擎无后处理景深）</td></tr>
+<tr><td>升机</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>升降机大幅上升</td></tr>
+<tr><td>揭示</td><td class="exec">moveTo</td><td class="ok">✓ 真实</td><td>拉远升高揭示环境</td></tr>
+<tr><td>斜角</td><td class="exec">setRoll</td><td class="ok">✓ 真实</td><td>绕视线轴翻滚（真实 roll 通道）</td></tr>
+</table>
+
+<h3>其余维度 → 执行通道</h3><table>
+<tr><th>维度</th><th>工具语言</th><th>落地状态</th><th>执行说明</th></tr>
+<tr><td>景别（15）</td><td class="exec">hardCut / moveTo(resolveShotPose)</td><td class="ok">✓ 真实</td><td>景别距离 + 高度偏移 → 真实机位</td></tr>
+<tr><td>锚点（15）</td><td class="exec">anchor（取景锚点）</td><td class="ok">✓ 真实</td><td>ANCHOR_GROUPS 语义锚点 → 部位坐标</td></tr>
+<tr><td>焦段（5）</td><td class="exec">fov = {78 / 55 / 34 / 22 / 28}</td><td class="ok">✓ 真实</td><td>真实落地 camera.fov</td></tr>
+<tr><td>主体关系（6）</td><td class="exec">applyRelationToPose</td><td class="ok">✓ 真实</td><td>strategy + 距离倍率 → 取景距离/方位</td></tr>
+</table>
+<!-- ============ 第三部分：汇流适用清单 ============ -->
+<h2>三、汇流全景适用清单（双角色近距离 → 全景图）</h2>
+<p class="note">汇流机制：多人物（双角色）进入「汇流半径」内 → 镜头切换为「区域全景特写」，镜头范围绑定群体包围盒（<code>detectConvergence</code> + <code>convergeShotPose</code>）。以下从 69 镜头中挑出<b>适用于群体全景取景</b>的镜头。</p>
+
+<h3>可直接作为「汇流全景」主体景别（5）</h3>
+<table>
+  <tr><th>镜头</th><th>key</th><th>适用理由</th></tr>
+  <tr><td>大远景</td><td class="key">EXTREME_WIDE</td><td>建立群体与环境全貌，群体包围盒自然入画</td></tr>
+  <tr><td>远景</td><td class="key">WIDE</td><td>标准双人全景，交代空间关系</td></tr>
+  <tr><td>中远景</td><td class="key">MEDIUM_WIDE</td><td>双人互动全景，兼顾肢体与表情</td></tr>
+  <tr><td>鸟瞰</td><td class="key">BIRD_EYE</td><td>上帝视角俯瞰群体，强调相对位置/图案</td></tr>
+  <tr><td>俯角</td><td class="key">HIGH_ANGLE</td><td>俯视群体，表现脆弱/监视/从属关系</td></tr>
+</table>
+
+<h3>可叠加的「群体交代」运镜（9）</h3>
+<table>
+  <tr><th>运镜</th><th>key</th><th>适用理由</th></tr>
+  <tr><td>拉远</td><td class="key">dolly_out</td><td>从近景拉远至全景，逐步交代群体</td></tr>
+  <tr><td>变焦拉</td><td class="key">zoom_out</td><td>光学拉远，扩展语境纳入多人</td></tr>
+  <tr><td>升机</td><td class="key">crane_up</td><td>大幅上升俯视群体，交代尺度/登场</td></tr>
+  <tr><td>揭示</td><td class="key">reveal</td><td>从遮挡拉远升高，揭示群体全景</td></tr>
+  <tr><td>弧线环绕</td><td class="key">arc</td><td>环绕群体一圈，展示多角度</td></tr>
+  <tr><td>螺旋升</td><td class="key">spiral_up</td><td>螺旋上升俯瞰，梦境/史诗感群体</td></tr>
+  <tr><td>俯摇</td><td class="key">tilt_down</td><td>从高处下摇至群体，交代地面细节</td></tr>
+  <tr><td>左摇</td><td class="key">pan_left</td><td>水平扫视，纳入两侧人物</td></tr>
+  <tr><td>右摇</td><td class="key">pan_right</td><td>水平扫视，纳入两侧人物</td></tr>
+</table>
+
+<h3>可叠加的「高空/大幅」器械（3）</h3>
+<table>
+  <tr><th>器械</th><th>key</th><th>适用理由</th></tr>
+  <tr><td>无人机</td><td class="key">drone</td><td>高空俯瞰群体，自由飞越</td></tr>
+  <tr><td>升降机</td><td class="key">crane</td><td>垂直升降拍大场面群体</td></tr>
+  <tr><td>稳定器</td><td class="key">gimbal</td><td>平滑环绕跟拍群体</td></tr>
+</table>
+
+<h3>可叠加的「广角容纳多人」焦段（1）</h3>
+<table>
+  <tr><th>焦段</th><th>key</th><th>适用理由</th></tr>
+  <tr><td>广角空间</td><td class="key">wide_spatial</td><td>广角 FOV=78，才能容纳多人物同框</td></tr>
+</table>
+
+<h3>可叠加的「远观群体」关系（2）</h3>
+<table>
+  <tr><th>关系</th><th>key</th><th>适用理由</th></tr>
+  <tr><td>旁观</td><td class="key">observes</td><td>远距离客观旁观群体（距离倍率 1.8）</td></tr>
+  <tr><td>发现</td><td class="key">discovers</td><td>由远及近共同揭示群体（距离倍率 2.2）</td></tr>
+</table>
+
+<div class="verdict good">
+  <b>汇流适用合计：5 + 9 + 3 + 1 + 2 = 20 项。</b>其中「景别 5 项」可作为汇流全景的<b>主体取景</b>，「运镜/器械/焦段/关系 15 项」可作为<b>叠加维度</b>（引擎已支持汇流镜头叠加 lens/support，见 UI「汇流镜头」板块）。
+</div>
+
+<p class="note">说明：锚点（15 项）是「单人部位」语义，与「群体全景」语义冲突，故全部不纳入汇流适用；运镜中的「推近/变焦推/希区柯克/甩摇/移焦/斜角/仰摇/上升/下降/左移/右移」等 11 项聚焦单人主体或戏剧特写，亦不纳入。</p>
+
+</body>
+</html>

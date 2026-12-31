@@ -1,0 +1,135 @@
+{
+  "workPackage": "WP08-B",
+  "date": "2026-12-22",
+  "subject": "手写动作源采样、播放 map 消费与 hitstop 元数据同源",
+  "server": {
+    "url": "http://127.0.0.1:5010/cut-player.html?wp08bsource=20261222a",
+    "httpStatus": 200
+  },
+  "fixture": {
+    "source": "C:\\Users\\zbrush\\Downloads\\voxel-project-20261222003005.voxel.json",
+    "workDir": "%TEMP%\\wp08b-browser-20261222",
+    "input": "skimmer-in.voxel.json",
+    "playbackPlan": {
+      "timing.setPlaybackPolicy": {
+        "mode": "hold-tail",
+        "rate": 1,
+        "hitstopSeconds": 0.06,
+        "tail": "hold-last"
+      }
+    },
+    "output": "skimmer-holdtail.voxel.json",
+    "macroLine": "0: ground_skimmer nid=n1797899124705abah dur=5 target=C pos=-3,16,0",
+    "macroContainsPlayback": false,
+    "sidecarNode": {
+      "id": "n1797899124705abah",
+      "time": 0,
+      "duration": 5,
+      "playback": {
+        "mode": "hold-tail",
+        "rate": 1,
+        "hitstopSeconds": 0.06,
+        "tail": "hold-last"
+      }
+    },
+    "isolatedSoloCopy": "docs/w11-evidence/fixtures/wp08b-skimmer-solo.voxel.json",
+    "isolatedSoloBrowserImportVerified": false,
+    "isolatedSoloNote": "过滤同轨 throw_light 与后续 thrust_step 后生成；浏览器自动化原生上传/DataTransfer 导入均超时，不能作为已完成的按钮暂停验收。"
+  },
+  "realPageObservations": [
+    {
+      "step": "通过 #openProjectFile 真实 change 上传 skimmer-holdtail.voxel.json",
+      "result": "页面动作标签显示“贴地掠5.0s”；宏文本不含 hold-tail，工程 sidecar 保留 playback。"
+    },
+    {
+      "step": "player.seek(0.4) 后读取角色与映射",
+      "node": {
+        "time": 0,
+        "duration": 5
+      },
+      "character": {
+        "state": "ground_skimmer",
+        "actElapsed": 0.4,
+        "actDuration": 5
+      },
+      "map": {
+        "endW": 5,
+        "segmentKinds": ["play", "hold", "play", "hold"]
+      },
+      "pose": {
+        "bodyPivotRotationX": 0.21175328660557202,
+        "sampleSourcePoseAtU02Body": 0.211753286605572,
+        "legacySnapshotAtWindow008Body": 0
+      },
+      "interpretation": "0.4s 位于 ground_skimmer 源时长 2s 的线性源进度 u=0.2；旧 hitstop 包装在窗口 0.08s 仍处于命中前，因此为 0，证明播放 map 已把窗口时间换算为源时间，而非二次套用旧顿帧。"
+    },
+    {
+      "step": "真实 player.play() 后监听 generic action-start",
+      "event": {
+        "t": 0,
+        "generic": true,
+        "duration": 5,
+        "hasMap": true
+      },
+      "result": "播放期间角色持续挂载 playbackTimeMap；通过暂停 API 后 map 与姿态冻结。"
+    },
+    {
+      "step": "真实暂停按钮探针",
+      "result": "一次按钮暂停后读到 state=throwing、hasMap=false。排查为播放时间越过同轨 1.0s 的 throw_light 节点，ground_skimmer 被无 playback 策略的 throw_light 正常替换；不是 ground_skimmer map 播放链丢失。",
+      "cleanSoloButtonPauseVerified": false
+    }
+  ],
+  "nodeEvidence": {
+    "criterion": "判据/P-w11-handwritten-source-sampling.mjs",
+    "firstCompleteRun": "9 条能力缺口失败",
+    "afterSourceSamplingWiring": "44/44",
+    "afterHitstopSourceAssertionsRed": "44/57（13 条新增断言失败）",
+    "afterHitstopSourceFix": "57/57",
+    "related": {
+      "P-w11-time-map": "72/72",
+      "P-w11-playback-consume": "29/29",
+      "P-w11-w10-policy-align": "14/14",
+      "P-w11-w10-derived-contact": "29/29",
+      "P-w11-duration-defense-align": "13/13",
+      "P-w10-pair-service": "29/29",
+      "P-w10-playback-alignment": "21/21",
+      "P-action-poses": "9/9",
+      "P-action-timing": "14/14",
+      "P-chirality": "25/25",
+      "P-w10-ui-panel": "31/31"
+    },
+    "check": "24 绿 / 0 红 / 0 缺口",
+    "offline": "265 项：258 绿 / 7 红 / 0 可疑 / 0 跳过",
+    "offlineLog": "docs/w11-evidence/probes/wp08b-hitstop-offline-20261222.log",
+    "knownHistoricalReds": [
+      "P265-manual-completeness",
+      "Q161-verify-symbols",
+      "Q162-verify-snapshot",
+      "P-l47d-matrix-compare",
+      "P-framing-subblocks",
+      "P-asset-version",
+      "P-76-skip-bak"
+    ]
+  },
+  "hitstopSourceOfTruth": {
+    "nodeRegistry": {
+      "ground_skimmer": 0.06,
+      "hover_threat": 0.06,
+      "pin_press": 0.1,
+      "hover_parley": 0.1,
+      "combo": 0
+    },
+    "consumers": [
+      "js/playback-time-map.mjs legacy compile 使用归一化 hsWall/C",
+      "js/actions/legacy-hitstop.js 懒编译传入 meta.hitstopSeconds",
+      "js/cut-player.js _attachPlaybackPolicies 编译时传入 action meta",
+      "五个动作模块导出 HITSTOP_SECONDS，仅在注册表缺值时保留旧字面量兜底"
+    ],
+    "notClaimed": "data-action.js 懒编译与其他历史武器动作尚未全部提升到注册表 hitstop 元数据；本批不声称全站动作 HS 已单一真源。"
+  },
+  "backups": [
+    "备份/20261222-wp08b-source-sampling/",
+    "备份/20261222-wp08b-hitstop-source/"
+  ],
+  "cacheCaveat": "本机硬刷新/服务器重新校验可加载修改；未擅自统一升级全站资源版本戳。普通用户发布缓存链是否需要构建指纹，归入 WP08-C/D。"
+}

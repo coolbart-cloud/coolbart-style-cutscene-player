@@ -1,0 +1,177 @@
+{
+  "_meta": {
+    "version": "1.1.0",
+    "note": "镜头语法结构化定义，与cinematic-grammar.js和shot-system.js保持一致。数值已对齐SINGLE_SOURCE_OF_TRUTH.md v1.0。"
+  },
+
+  "_modificationLog": [
+    {"field": "actionToShotMapping键名", "old": "combat_vertical/emotion_peak用low_angle；establishing用high_angle", "new": "统一改为low/high", "reason": "对齐angles对象实际键名（high/low/level）；SOT §7明确标注此为已知bug（JSON层F8）。代码侧cinematic-grammar.js:173-174虽同时接受low/low_angle与high/high_angle别名，但angles对象键名是low/high，故统一为low/high", "risk": "若下游代码曾硬编码引用low_angle/high_angle字符串字面量，会失配；但cinematic-grammar.js别名表兼容，实际无影响", "blindspot": "选择改actionToShotMapping而非angles对象键名，因angles对象键名high/low/level是SOT §7确认的权威命名，改动量最小"},
+    {"field": "shotTypes 7种景别参数", "old": "extreme_wide18/2.0, wide12/1.4, medium5/0, medium_close3/-0.1, closeup2/-0.2, over_shoulder4/0, pov0/0", "new": "保持不变", "reason": "经核对与SOT §7表格完全一致，无需修改", "risk": "无", "blindspot": "无"},
+    {"field": "shotTypes 漂移修正 + 补8个缺失景别", "old": "medium_close distance=3; over_shoulder distance=4/heightOffset=0; pov distance=0; 缺medium_wide/extreme_close_up/low_angle/high_angle/bird_eye/macro/profile/insert", "new": "medium_close distance=3.5; over_shoulder distance=2.6/heightOffset=0.2; pov distance=1.5; 新增medium_wide(8/0.8)/extreme_close_up(1.2/-0.2)/low_angle(4.0/-2.5)/high_angle(6.0/3.5)/bird_eye(2.0/14.0)/macro(0.6/0.0)/profile(5.0/0.0)/insert(1.5/0.0)", "reason": "以cinematic-grammar.js第45-115行SHOT_HEIGHT_OFFSET与SHOT_DISTANCE三表为权威源对齐；之前_modificationLog第2条误判\"7种景别与SOT一致\"，实际代码层medium_close/over_shoulder/pov三处数值已漂移，且8种景别在代码三表中存在但KB未收录", "risk": "下游prompt engine若按旧distance值推断镜头距离，本次修正后生成的prompt参数会与代码运行时一致；新增8景别对未引用它们的映射无影响", "blindspot": "use/actionFit字段为按已有景别风格补写的中文描述，非代码原文；若需与其他KB文档严格对仗，后续可再校准措辞"}
+  ],
+
+  "shotTypes": {
+    "extreme_wide": {"chinese": "大远景", "distance": 18, "heightOffset": 2.0, "use": "环境建立，空间关系", "actionFit": "走/跑/跳跃/群战走位"},
+    "wide": {"chinese": "全景", "distance": 12, "heightOffset": 1.4, "use": "全身动作，空间关系", "actionFit": "踢腿/上勾/跳跃，横向动作侧面最有力量感"},
+    "medium": {"chinese": "中景", "distance": 5, "heightOffset": 0, "use": "腰以上，互动场景", "actionFit": "坐下站起/攻击/施法/挥手/指向/欢呼"},
+    "medium_close": {"chinese": "近景", "distance": 3.5, "heightOffset": -0.1, "use": "胸以上，反应细节", "actionFit": "点头/摇头/环顾/耸肩（远景里点头等于没演）"},
+    "closeup": {"chinese": "特写", "distance": 2, "heightOffset": -0.2, "use": "面部（本引擎无面部动作，特写只看躯干）", "actionFit": "禁止安排身体大动作"},
+    "chest_close": {"chinese": "胸顶超近景", "distance": 1.4, "heightOffset": -0.1, "use": "胸到头顶，情绪峰值/细节（眼神、嘴唇、汗珠），比特写更近一档", "actionFit": "只演微表情/呼吸/泪，禁止身体大动作；用于告白/崩溃/凝视等情绪顶点"},
+    "over_shoulder": {"chinese": "过肩", "distance": 2.6, "heightOffset": 0.2, "use": "远景/中景过肩正反打，保留两人空间关系", "actionFit": "对话问候用正面平视或过肩"},
+    "ots_close": {"chinese": "过肩近景", "distance": 2.5, "heightOffset": 0.2, "use": "近景胸像正反打：越过一方肩头看另一方胸像，电影对话常见档位；两人间距应收敛到约2.5格", "actionFit": "静态对话、表情与台词交锋；开机前需完成走近走位，坐姿或时间不足时不要硬用"},
+    "ots_wide": {"chinese": "过肩远景", "distance": 4.0, "heightOffset": 0.2, "use": "远景过肩正反打/过肩全身，保留环境与站位", "actionFit": "对峙、边走边谈、需要空间关系的对话"},
+    "pov": {"chinese": "主观", "distance": 1.5, "heightOffset": 0, "use": "第一人称视角", "actionFit": "特殊叙事需求"},
+    "medium_wide": {"chinese": "中远景", "distance": 8, "heightOffset": 0.8, "use": "膝盖以上，人物与环境兼顾，对话带空间关系", "actionFit": "起手式/走位/双人对峙，比全景更近一档"},
+    "extreme_close_up": {"chinese": "大特写", "distance": 1.2, "heightOffset": -0.2, "use": "局部细节，眼睛/手/武器/道具特写", "actionFit": "只演微表情/手指动作/物件细节，禁止身体大动作"},
+    "low_angle": {"chinese": "仰拍", "distance": 4.0, "heightOffset": -2.5, "use": "低机位向上拍，增强压迫感/英雄气概", "actionFit": "攻击起手/英雄亮相/对峙压场，配合crane上摇更有力量"},
+    "high_angle": {"chinese": "俯拍", "distance": 6.0, "heightOffset": 3.5, "use": "高机位向下拍，弱化角色/收束情绪", "actionFit": "倒地/蜷缩/孤独场景，配合pull_out拉远"},
+    "bird_eye": {"chinese": "鸟瞰", "distance": 2.0, "heightOffset": 14.0, "use": "正上方垂直俯视，展示地面布局/走位全局", "actionFit": "群体站位/战术走位/场景全貌，角色只作小点"},
+    "macro": {"chinese": "微距", "distance": 0.6, "heightOffset": 0.0, "use": "极近距离拍物件/手部/细节纹理", "actionFit": "只演手指捏物/物件反光/微动作，禁止任何身体位移"},
+    "profile": {"chinese": "侧面", "distance": 5.0, "heightOffset": 0.0, "use": "正侧面拍摄，轮廓/剪影/横向动作轨迹", "actionFit": "行走/拔剑/挥砍横向轨迹，轮廓线条最清晰"},
+    "insert": {"chinese": "插入镜头", "distance": 1.5, "heightOffset": 0.0, "use": "插入关键道具/手部动作的短切镜头", "actionFit": "只拍手/物/关键小道具，时长1-2s，切回主镜头"}
+  },
+
+  "angles": {
+    "high": {"chinese": "俯视", "use": "建立镜头，收束镜头，弱化角色", "useCases": ["倒地/蜷缩/垂挂场景收束情绪", "弱化角色的孤独/劣势场景"]},
+    "low": {"chinese": "仰视", "use": "对峙/攻击增强压迫感，英雄气概，高潮动作", "useCases": ["对峙/攻击起手压场", "英雄亮相/高潮动作", "情绪顶点呐喊增强气势"]},
+    "level": {"chinese": "平视", "use": "对话，中性叙事，互动场景", "useCases": ["对话正反打", "中性叙事与双人互动", "常规反应镜头"]}
+  },
+
+  "movements": {
+    "static": {"chinese": "固定机位", "use": "对话，反应镜头，稳定叙事"},
+    "push_in": {"chinese": "推镜", "use": "建立→推进，强调细节，微推用于情绪节拍"},
+    "pull_out": {"chinese": "拉镜", "use": "收束，环境归于静谧，拉远升高"},
+    "follow": {"chinese": "跟移/跟拍", "use": "跟随角色移动，奔跑入场"},
+    "orbit": {"chinese": "环绕", "use": "氛围镜头，高潮动作，60°/120°/180°/270°"},
+    "crane": {"chinese": "升降", "use": "决定性一击，垂直方向动作"},
+    "pan": {"chinese": "摇镜", "use": "横向扫视，跟随快速移动"}
+  },
+
+  "actionToShotMapping": {
+    "locomotion_large": ["extreme_wide", "wide"],
+    "combat_horizontal": ["wide", "medium"],
+    "combat_vertical": ["wide", "low"],
+    "social_interaction": ["medium", "over_shoulder"],
+    "social_subtle": ["medium_close"],
+    "emotion_peak": ["medium_close", "low"],
+    "dialogue": ["over_shoulder", "medium"],
+    "establishing": ["extreme_wide", "high"]
+  },
+
+  "actionShotMapping": {
+    "_note": "逐动作景别映射；键必须落在 node-registry ACTION_TYPE_KEYS 内。shots 取自本表 shotTypes.actionFit 与上方 actionToShotMapping 类别映射；na=true 的动作不独立配镜，reason 注明依据。",
+    "walk": {"shots": ["medium_wide", "profile"], "source": "shotTypes.medium_wide/profile.actionFit"},
+    "run": {"shots": ["wide", "profile"], "source": "shotTypes.extreme_wide/wide.profile.actionFit"},
+    "fly": {"shots": ["extreme_wide", "wide"], "source": "shotTypes.extreme_wide.actionFit（腾空走位）"},
+    "leap_fwd": {"shots": ["wide", "profile"], "source": "shotTypes.wide/profile.actionFit"},
+    "leap_back": {"shots": ["wide", "medium"], "source": "shotTypes.wide.actionFit（后撤跳跃）"},
+    "slide": {"shots": ["wide", "profile"], "source": "shotTypes.wide/profile.actionFit"},
+    "idle": {"shots": ["medium", "medium_close"], "source": "shotTypes.medium/medium_close.actionFit"},
+    "wave": {"shots": ["medium", "over_shoulder"], "source": "shotTypes.medium/over_shoulder.actionFit"},
+    "bow": {"shots": ["medium_wide", "over_shoulder"], "source": "shotTypes.medium_wide/over_shoulder.actionFit"},
+    "nod": {"shots": ["medium_close", "over_shoulder"], "source": "shotTypes.medium_close/over_shoulder.actionFit"},
+    "shake_head": {"shots": ["medium_close"], "source": "shotTypes.medium_close.actionFit"},
+    "point": {"shots": ["medium", "over_shoulder"], "source": "shotTypes.medium.actionFit"},
+    "look_around": {"shots": ["medium_close", "medium_wide"], "source": "shotTypes.medium_close.actionFit"},
+    "shrug": {"shots": ["medium_close"], "source": "shotTypes.medium_close.actionFit"},
+    "stretch": {"shots": ["medium", "medium_wide"], "source": "shotTypes.medium.actionFit（热身起手式）"},
+    "sit": {"shots": ["medium", "medium_wide"], "source": "shotTypes.medium.actionFit"},
+    "stand": {"shots": ["medium", "medium_wide"], "source": "shotTypes.medium.actionFit"},
+    "jump": {"shots": ["wide", "low_angle"], "source": "shotTypes.wide.actionFit（跳跃）"},
+    "face": {"na": true, "reason": "辅助朝向命令，不独立配镜（注册表 auxiliary）"},
+    "stop": {"na": true, "reason": "辅助停步命令，不独立配镜（注册表 auxiliary）"},
+    "look_at": {"na": true, "reason": "注视目标由 target 表达，不独立配镜"},
+    "remove": {"na": true, "reason": "离场命令，不独立配镜"},
+    "cheer": {"shots": ["medium_close", "wide"], "source": "shotTypes.medium.actionFit（欢呼）"},
+    "attack": {"shots": ["medium", "low_angle"], "source": "shotTypes.medium/low_angle.actionFit"},
+    "kick": {"shots": ["wide", "medium"], "source": "shotTypes.wide.actionFit（踢腿）"},
+    "uppercut": {"shots": ["wide", "low_angle"], "source": "shotTypes.wide/low_angle.actionFit（上勾）"},
+    "cast": {"shots": ["medium", "medium_close"], "source": "shotTypes.medium.actionFit（施法）"},
+    "dodge": {"shots": ["medium", "wide"], "source": "actionToShotMapping.combat_horizontal"},
+    "backstep": {"shots": ["medium", "wide"], "source": "actionToShotMapping.combat_horizontal"},
+    "hit": {"shots": ["medium_close", "medium"], "source": "shotTypes.medium_close.actionFit（受击反应）"},
+    "throw_light": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit（投掷横向轨迹）"},
+    "throw_heavy": {"shots": ["wide", "profile"], "source": "shotTypes.wide/profile.actionFit"},
+    "parry_kick": {"shots": ["wide", "medium"], "source": "actionToShotMapping.combat_horizontal"},
+    "dodge_weapon": {"shots": ["medium", "wide"], "source": "actionToShotMapping.combat_horizontal"},
+    "thrust_step": {"shots": ["wide", "profile"], "source": "shotTypes.profile.actionFit"},
+    "overhead_swing": {"shots": ["wide", "profile"], "source": "shotTypes.profile.actionFit（抡劈）"},
+    "rising_swing": {"shots": ["wide", "profile"], "source": "shotTypes.profile.actionFit（撩剑）"},
+    "sweep_cut": {"shots": ["wide", "profile"], "source": "shotTypes.profile.actionFit（横斩）"},
+    "wrist_flick": {"shots": ["medium_close", "profile"], "source": "shotTypes.profile/extreme_close_up.actionFit（手腕动作）"},
+    "cloud_hew": {"shots": ["wide", "profile"], "source": "shotTypes.profile.actionFit"},
+    "flower_thrust": {"shots": ["wide", "profile"], "source": "shotTypes.profile.actionFit"},
+    "spin_parry_thrust": {"shots": ["wide", "profile"], "source": "shotTypes.profile.actionFit"},
+    "feint_lash": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit"},
+    "boomerang_throw": {"shots": ["wide", "profile"], "source": "shotTypes.profile.actionFit"},
+    "lob_dive": {"shots": ["wide", "low_angle"], "source": "shotTypes.low_angle.actionFit（扑击）"},
+    "ground_skimmer": {"shots": ["wide", "profile"], "source": "shotTypes.profile.actionFit"},
+    "hover_threat": {"shots": ["medium", "low_angle"], "source": "shotTypes.low_angle.actionFit（压场威胁）"},
+    "throw_reclaim": {"shots": ["wide", "profile"], "source": "shotTypes.profile.actionFit"},
+    "overhead_block": {"shots": ["medium", "wide"], "source": "actionToShotMapping.combat_horizontal"},
+    "deflect_side": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit"},
+    "low_stop": {"shots": ["medium", "wide"], "source": "actionToShotMapping.combat_horizontal"},
+    "retreat_dodge": {"shots": ["medium", "wide"], "source": "actionToShotMapping.combat_horizontal"},
+    "roll_out": {"shots": ["wide", "profile"], "source": "shotTypes.profile.actionFit"},
+    "sweep_block": {"shots": ["medium", "wide"], "source": "actionToShotMapping.combat_horizontal"},
+    "spiral_unload": {"shots": ["wide", "profile"], "source": "shotTypes.profile.actionFit"},
+    "catch_return": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit"},
+    "pin_press": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit"},
+    "near_miss_wrap": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit"},
+    "brush_up": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit"},
+    "turn_deflect": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit"},
+    "hover_parley": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit"},
+    "cast_counter": {"shots": ["medium", "wide"], "source": "actionToShotMapping.combat_horizontal"},
+    "pose": {"na": true, "reason": "静态姿态由 joints 决定，不独立配镜"},
+    "stagger": {"shots": ["medium", "medium_close"], "source": "shotTypes.medium_close.actionFit（踉跄反应）"},
+    "kneel_cough": {"shots": ["medium", "medium_wide"], "source": "shotTypes.medium_wide.actionFit（蜷伏）"},
+    "talk": {"shots": ["medium", "over_shoulder"], "source": "shotTypes.over_shoulder.actionFit（对话）"},
+    "pant_on_knee": {"shots": ["medium", "medium_wide"], "source": "shotTypes.medium_wide.actionFit"},
+    "fall_back_stiff": {"shots": ["medium_wide", "high_angle"], "source": "shotTypes.high_angle.actionFit（倒地）"},
+    "lie_down": {"shots": ["medium_wide", "high_angle"], "source": "shotTypes.high_angle.actionFit（仰卧倒地停留）"},
+    "hang_off_edge": {"shots": ["medium_wide", "high_angle"], "source": "shotTypes.high_angle.actionFit（蜷缩垂挂）"},
+    "draw_sword": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit（拔剑）"},
+    "sheathe_sword": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit"},
+    "sword_parry": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit（格挡）"},
+    "blade_shatter": {"shots": ["medium_close", "profile"], "source": "shotTypes.extreme_close_up.actionFit（兵器碎裂细节）"},
+    "plant_staff": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit"},
+    "whip_lash": {"shots": ["wide", "profile"], "source": "shotTypes.profile.actionFit"},
+    "slam_desk": {"shots": ["medium", "profile"], "source": "shotTypes.profile.actionFit"},
+    "raise_fist_half": {"shots": ["medium_close", "profile"], "source": "shotTypes.profile.actionFit"},
+    "pump_fist": {"shots": ["medium_close", "profile"], "source": "shotTypes.profile.actionFit"},
+    "throw_head_back_yell": {"shots": ["medium_close", "low_angle"], "source": "shotTypes.chest_close/low_angle.actionFit（情绪顶点呐喊）"},
+    "combo": {"shots": ["wide", "medium"], "source": "actionToShotMapping.combat_horizontal"}
+  },
+
+  "emotionProgression": [
+    {
+      "level": "low",
+      "intensityRange": [0.3, 0.6],
+      "shotProgression": "medium_wide → medium（保留环境关系，反应从宽景收到中景）",
+      "angle": "level",
+      "source": "rules.intensityRules.emotionPeakIntensity 下界 + shotTypes.medium_wide/medium.use"
+    },
+    {
+      "level": "mid",
+      "intensityRange": [0.6, 0.9],
+      "shotProgression": "medium → medium_close（收至反应细节）",
+      "angle": "level",
+      "source": "rules.intensityRules.emotionPeakIntensity 区间 + shotTypes.medium_close.use"
+    },
+    {
+      "level": "peak",
+      "intensityRange": [0.9, 1.0],
+      "shotProgression": "medium_close → chest_close（情绪顶点只演微表情/呼吸）",
+      "angle": "low",
+      "source": "rules.intensityRules.emotionPeakIntensity 上界 + shotTypes.chest_close.use + angles.low.use"
+    }
+  ],
+
+  "forbidden": {
+    "cameraEffects": ["景深", "虚化", "慢动作", "手持晃动", "鱼眼", "畸变"],
+    "closeupActions": "特写里不要安排身体大动作（本引擎特写只看躯干）",
+    "keyActionInCloseup": "不要把关键动作放进特写/大特写"
+  },
+
+  "outputFormat": "镜头N (起始-结束s)：景别·视角 | 描述内容 → 轨迹"
+}

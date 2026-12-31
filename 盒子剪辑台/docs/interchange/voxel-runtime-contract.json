@@ -1,0 +1,461 @@
+{
+  "schema": "voxel.runtime-contract/v1",
+  "updated": "2026-12-19",
+  "scope": "5010 cut-player active authoring/playback path only; legacy cinematic.js formulas are reference unless consumed by this path.",
+  "time": {
+    "authoringStaticTime": {
+      "status": "active",
+      "module": "js/cut-player.js",
+      "symbols": [
+        "CutPlayer.buildMacro",
+        "CutPlayer.setNodeTime"
+      ],
+      "description": "track/camera/subtitle nodes keep authored time; dependency resolution is compiled separately."
+    },
+    "resolvedPlaybackTime": {
+      "status": "active",
+      "module": "js/cut-player.js",
+      "symbols": [
+        "CutPlayer.buildMacro",
+        "CutPlayer._applyResolvedTimes",
+        "CutPlayer._buildPlayMacro"
+      ],
+      "description": "macro._resolvedTimes is generated for dependency successors and applied to a playback clone; static node.time is not rewritten by dependency resolution."
+    },
+    "actionDuration": {
+      "status": "active",
+      "module": "js/cut-player.js",
+      "symbols": [
+        "CutPlayer.buildMacro",
+        "isMovementType",
+        "isOneShotMoveType"
+      ],
+      "description": "Explicit positive node.duration is primary for walk/run and one-shot movement; path length/speed fallback is only used when duration is absent and speed/path are valid."
+    },
+    "cameraDurationFallbacks": {
+      "status": "fragmented",
+      "module": "js/macro-system.js",
+      "symbols": [
+        "macroToTimeline"
+      ],
+      "description": "Camera event compilation still has shot-type-specific default durations. W8-4 projection must reuse the active compiler or explicitly record default-duration source rather than invent one global shot duration."
+    },
+    "subtitleDuration": {
+      "status": "aligned",
+      "module": "js/macro-system.js",
+      "symbols": [
+        "parseSubtitleLine",
+        "macroToTimeline"
+      ],
+      "defaultSeconds": 2,
+      "otherWriters": [
+        "CutPlayer.addSubtitle"
+      ],
+      "description": "Macro parsing, player insertion, and timeline compilation now share a 2s fallback. Explicit dur remains authoritative."
+    },
+    "totalDuration": {
+      "status": "active",
+      "module": "js/cut-player.js",
+      "symbols": [
+        "CutPlayer.getTotalDuration"
+      ],
+      "description": "tailDuration wins when positive; otherwise max action/camera/subtitle end plus 2s, with a 5s floor."
+    }
+  },
+  "groupWindow": {
+    "status": "not-centralized",
+    "candidateSources": [
+      "explicit group node time/duration",
+      "camera nodes sharing convergeId",
+      "copyOf source action window",
+      "recipe invocation context C.time/C.duration"
+    ],
+    "resolutionOrder": [
+      "explicit-group-window",
+      "convergence-camera-min-max",
+      "copy-of-source-window",
+      "unresolved-diagnostic"
+    ],
+    "requiredBeforeW8bW8cWrites": true
+  },
+  "persistence": {
+    "macroRoundtrip": {
+      "status": "active",
+      "module": "js/cut-player.js",
+      "symbols": [
+        "CutPlayer.buildMacro",
+        "CutPlayer.exportMacroLanguage",
+        "CutPlayer.importMacroLanguage"
+      ],
+      "description": "Macro text is the current stable serialization channel; only parser/serializer-supported fields survive."
+    },
+    "projectJson": {
+      "status": "not-found-in-audited-cut-player-symbols",
+      "description": "No generic toJSON/fromJSON project document API was identified in the W8-F0 symbol search. W8-8 must verify page-level persistence before promising sidecar auto-save."
+    },
+    "undoStack": {
+      "status": "not-found-as-unified-transaction",
+      "description": "Camera parameter restore snapshots exist, but no timeline-wide ripple transaction/undo stack was identified. W8-7 must add an explicit snapshot/restore boundary or integrate an existing page command stack if later found."
+    }
+  },
+  "subtitles": {
+    "status": "active-with-w8-cue-identity",
+    "module": "js/cut-player.js",
+    "symbols": [
+      "CutPlayer.addSubtitle",
+      "CutPlayer.removeSubtitle",
+      "CutPlayer.previewSrtText",
+      "CutPlayer.importSrtText",
+      "CutPlayer.importSubtitleCues",
+      "CutPlayer.setW8SpeakerMapping",
+      "CutPlayer.buildMacro"
+    ],
+    "identity": "Runtime subtitle id remains macro-regenerated; SRT-derived records additionally carry stable cueId/dialogueId/sourceCueIds and optional speakerId/shotPlanId.",
+    "cueIdRule": "srt:<index>:<start3>:<end3>; cue text revision does not change identity.",
+    "parserDurationSource": "parseSubtitleLine() marks quoted lines as explicit or parser-default; comma format requires an explicit duration field. SRT cue end-start is imported as explicit duration.",
+    "speakerPolicy": "Unknown prefixes are not treated as speakers unless explicit preserveUnknownPrefix/import mode requests it; unconfirmed prefixes retain speakerConfirmed=false. Unmapped speakers remain original IDs and produce warnings instead of automatic lead/support/narrator assignment.",
+    "limitation": "Macro text still serializes base subtitle fields only; W8 identity fields are restored through scheduling sidecar fingerprint matching after macro roundtrip."
+  },
+  "dependencies": {
+    "status": "active",
+    "module": "js/cut-player.js",
+    "symbols": [
+      "CutPlayer.addDependency",
+      "CutPlayer.removeDependency",
+      "CutPlayer.buildMacro"
+    ],
+    "edgeFields": [
+      "from",
+      "to",
+      "on",
+      "delay"
+    ],
+    "rippleRule": "W8-7 must compute transitive successors and invalidate macro._resolvedTimes after static time edits; shifting only _resolvedTimes is insufficient for macro roundtrip."
+  },
+  "externalInterchange": {
+    "timeKernel": "js/interchange/time-code.mjs",
+    "srtAdapter": "js/interchange/srt-adapter.mjs",
+    "cueImporter": {
+      "status": "active-idempotent-import-and-speaker-map",
+      "module": "js/w8-cue-importer.mjs",
+      "judgment": "P-w8-srt-dialogue-import",
+      "speakerMapSchema": "voxel.w8-speaker-map/v1",
+      "importResultSchema": "voxel.w8-cue-import-result/v1",
+      "speakerMapResolutionOrder": [
+        "byConvergence[convergeId][speaker]",
+        "byConvergence['*'][speaker]",
+        "global[speaker]",
+        "legacy flat mapping"
+      ],
+      "matchOrder": [
+        "sourceCueIds/dialogueId stable identity",
+        "time+duration+speaker+text fingerprint for legacy subtitles"
+      ],
+      "persistence": "doc.state.speakerMaps plus scheduling sidecar caption extension fields; repeated import updates existing cues instead of appending duplicates."
+    },
+    "timelineProjection": {
+      "status": "active-read-only",
+      "module": "js/interchange/timeline-projection.mjs",
+      "judgment": "P-w8-timeline-projection",
+      "scope": "Projects parsed macros or player-like tracks into authoring/effective action, caption, hard-cut, group-window and dependency intervals with duration sources and diagnostics.",
+      "notIncluded": [
+        "dependency successor resolution",
+        "ripple mutation",
+        "walk idempotency keys",
+        "undo transaction",
+        "page button or server API integration"
+      ],
+      "groupResolutionOrder": [
+        "explicit group/converge node duration",
+        "same convergeId camera min/max declared span",
+        "copyOf source action window",
+        "group-window-unresolved diagnostic"
+      ],
+      "effectiveCutCloseOrder": [
+        "next unique hard-cut boundary",
+        "resolved group window end",
+        "manual tailDuration",
+        "positive declared camera duration",
+        "project duration",
+        "unclosed-final-cut diagnostic"
+      ]
+    },
+    "dialogueShotPlan": {
+      "status": "active-read-only",
+      "module": "js/dialogue-shot-plan.mjs",
+      "transcriptAdapter": "js/interchange/transcript-adapter.mjs",
+      "judgment": "P-w8-dialogue-shot-plan",
+      "schema": "voxel.shot-plan/v1",
+      "scope": "Builds grouped dialogue shot intervals from timeline projection cues, external transcripts or SRT-like cues without moving speech or writing macro nodes.",
+      "notIncluded": [
+        "recipe application",
+        "page button integration",
+        "speaker suggestion persistence",
+        "automatic ripple"
+      ]
+    },
+    "convergenceSchedule": {
+      "status": "active-read-only",
+      "module": "js/convergence-schedule.mjs",
+      "judgment": "P-w8-convergence-schedule",
+      "schema": "voxel.schedule-report/v1",
+      "reusedModules": [
+        "js/combo-spacing.mjs",
+        "js/ots-timeline-blocking.mjs"
+      ],
+      "statuses": [
+        "ready",
+        "need-ripple",
+        "blocked",
+        "unsupported-shot-count"
+      ],
+      "scope": "Reports lead time, earliest feasible cut, candidate walk window(s), conflicts, ripple closure, unresolved dependencies and post-shift conflicts for one convergence group. singleMover:false produces same-window parallel walkPlans[] and evaluates the legacy blocker on a read-only closure-shifted node clone.",
+      "parallelConflictRule": "A walk-window occupancy conflict only applies to a node on that mover's own track; parallel actions on other character tracks do not block the walk.",
+      "notIncluded": [
+        "static node time mutation",
+        "walk insertion or replacement",
+        "dependency graph repair",
+        "undo transaction",
+        "page button or server API integration"
+      ],
+      "rippleClosureKinds": [
+        "same convergence group and camera copies",
+        "walk, face, reaction and in-window actions",
+        "intersecting or cue-linked captions",
+        "copyOf and attachTo references",
+        "transitive dependency successors",
+        "post-shift subsequent group conflicts"
+      ]
+    },
+    "timelineTransaction": {
+      "status": "active-transaction",
+      "module": "js/timeline-transaction.mjs",
+      "judgment": "P-w8-timeline-transaction",
+      "schema": "voxel.timeline-transaction/v1",
+      "reportSchema": "voxel.schedule-report/v1",
+      "hostEntryPoints": [
+        "CutPlayer.applyScheduleTransaction",
+        "CutPlayer.applyScheduleBatchTransaction",
+        "CutPlayer.undoScheduleTransaction",
+        "CutPlayer.redoScheduleTransaction",
+        "CutPlayer.clearScheduleHistory",
+        "CutPlayer.invalidatePlaybackCache"
+      ],
+      "walkIdempotencyKey": "convergeId|moverId|approach|targetKey-or-targetCutId",
+      "walkNodeFields": [
+        "convergeId",
+        "walkRole",
+        "walkConvergeId",
+        "walkTargetCutId",
+        "walkTargetKey",
+        "walkIdemKey"
+      ],
+      "stableTargetKey": "recipe-step/window logical identity; generated from original pre-ripple group start and preferred over regenerable recipe camera copy ids",
+      "batchWalkPlans": "Optional report.walkPlans[] for multiple movers sharing one cut/end/ripple closure; each plan carries moverId, walkKey/targetKey, targetCutId, walkNodeId and explicit migrationNodeIds. The transaction performs one snapshot, one ripple, one recipe mutation, one verification and one undo/redo history record.",
+      "sequenceBatch": {
+        "status": "active-kernel-and-html-sequence-wired",
+        "module": "js/schedule-batch-transaction.mjs",
+        "judgments": [
+          "P-w8-sequence-batch-transaction",
+          "P-w8-sequence-ui-batch-wiring"
+        ],
+        "schema": "voxel.schedule-batch-transaction/v1",
+        "stepInput": "Schedule steps have report or resolveReport({host,completed}); pure generation steps use kind:'mutation' (or mutationOnly:true) plus mutate(context). Every step needs a stable stepKey/targetKey/targetCutId/targetKeys/targetCutIds or report convergence identity.",
+        "guarantees": [
+          "all stable identities and mutation handlers are validated before execution",
+          "later reports may be recomputed after earlier ripple mutations",
+          "one outer before/after snapshot and one ScheduleHistory record",
+          "blocked report or mutation failure restores the whole sequence",
+          "composite undo/redo restores all windows",
+          "three_way plain dialogue windows are mutation steps and are not forced to synthesize walk plans"
+        ],
+        "uiBoundary": "cut-player.html expands sequence recipes after async sub-recipe preload and submits all windows through player.applyScheduleBatchTransaction; weapon-stance conflicts remain per-step skips, while hard creation failures roll back the batch. seqStepKey is persisted through the sparse sidecar.cameraNodes channel; browser save/reopen camera-id matching remains covered by the W8-9c matrix."
+      },
+      "acceptedStatuses": [
+        "ready",
+        "need-ripple with explicit allowRipple"
+      ],
+      "rejectedCodes": [
+        "schedule-report-required",
+        "schedule-blocked",
+        "unsupported-shot-count",
+        "ripple-not-accepted",
+        "unresolved-dependencies",
+        "post-shift-conflicts",
+        "walk-plan-required",
+        "group-window-required",
+        "mover-track-required",
+        "schedule-report-stale",
+        "closure-ids-unresolved",
+        "walk-key-unresolved",
+        "legacy-walk-ambiguous",
+        "sequence-steps-required",
+        "sequence-step-invalid",
+        "sequence-report-required",
+        "sequence-mutate-required",
+        "sequence-step-key-required",
+        "sequence-report-resolve-failed",
+        "sequence-mutation-failed"
+      ],
+      "transactionSteps": [
+        "snapshot",
+        "static-time ripple",
+        "idempotent approach walk replace/insert",
+        "mover closure fixed-action position migration",
+        "invalidate _resolvedTimes/_playMacroCache",
+        "optional atomic external recipe mutation",
+        "reprojection verification",
+        "commit or full rollback"
+      ],
+      "notIncluded": [
+        "sequence recipe loop DOM integration into the new batch kernel",
+        "macro text convergeId/walkRole native syntax",
+        "non-schedule global command stack"
+      ]
+    },
+    "projectDocument": {
+      "status": "active-file-roundtrip",
+      "module": "js/interchange/project-document.mjs",
+      "historyModule": "js/schedule-history.mjs",
+      "judgment": "P-w8-project-persistence",
+      "schema": "voxel.project/v1",
+      "sidecarSchema": "voxel.project-sidecar/v1",
+      "entryPoints": [
+        "CutPlayer.exportProjectDocument",
+        "CutPlayer.importProjectDocument",
+        "CutPlayer.getScheduleHistory",
+        "CutPlayer.undoScheduleTransaction",
+        "CutPlayer.redoScheduleTransaction",
+        "CutPlayer.clearScheduleHistory"
+      ],
+      "historyLifecycle": "importProjectDocument clears undo/redo and _lastTimelineTransaction after macro timeline replacement; topbar buttons are schedule-transaction-only, not a global editor undo stack",
+      "macroIsAuthorTimelineSource": true,
+      "documentStateFields": [
+        "speakerMaps"
+      ],
+      "sidecarNodeFields": [
+        "convergeId",
+        "walkRole",
+        "walkConvergeId",
+        "walkTargetCutId",
+        "walkTargetKey",
+        "walkIdemKey"
+      ],
+      "sidecarCaptionFields": [
+        "dialogueId",
+        "speakerId",
+        "sourceCueIds",
+        "shotPlanId"
+      ],
+      "captionMatch": "sourceCueIds/dialogueId first, then time+duration+speaker+text fingerprint because runtime subtitle ids are regenerated by macro roundtrip",
+      "missingRecords": "reported as missingNodeIds/missingCaptionFingerprints; never create ghost nodes"
+    },
+    "recipeScheduleFlow": {
+      "status": "active-orchestration-core",
+      "module": "js/recipe-schedule-flow.mjs",
+      "judgment": "P-w8-recipe-flow",
+      "schema": "voxel.recipe-schedule-flow/v1",
+      "order": [
+        "blocked/unsupported/unresolved/post-shift rejection",
+        "need-ripple confirmation gate",
+        "W8-7 ripple/walk/migrate with atomic recipe mutation",
+        "recipe copies generated at shifted group window and included in undo snapshot",
+        "ready report without walk plan uses direct generation only when delta is zero"
+      ],
+      "batchContextFields": [
+        "targetKeys",
+        "targetCutIds",
+        "scheduleWindow.walkNodeIds",
+        "scheduleWindow.walks"
+      ],
+      "domButtonWiring": "W8-9a1 active for manual single-mover reverse_close/forceOtsConverge clicks; the legacy one-click converge scanner passes a time/member-validated converge-scan intent into the same recipe flow and can use same-window multi-mover transactions. Sequence recipes still lack multi-window W8 group rollback."
+    },
+    "recipeButtonController": {
+      "status": "active-button-router-and-executor",
+      "module": "js/w8-recipe-button-controller.mjs",
+      "judgment": "P-w8-recipe-button-wiring",
+      "schema": "voxel.w8-recipe-button-controller/v1",
+      "entryPoints": [
+        "resolveRecipeButtonRoute",
+        "executeW8RecipeRoute"
+      ],
+      "routes": [
+        "html-sequence-batch",
+        "legacy-standard",
+        "legacy-composite",
+        "blocked",
+        "w8-ripple-confirmation",
+        "w8-direct",
+        "w8-transaction"
+      ],
+      "batchSupport": "resolveRecipeButtonRoute accepts batchMoverSupported and executeW8RecipeRoute auto-enables it for request.walkPlans[]; direct-ready requests without walk plans bypass the missing-batch gate. cut-player.html forwards targetKeys/targetCutIds. Manual reverse_close remains single-mover; the legacy converge scanner is an explicit dual-batch entry with 202612191010 browser commit/undo/redo evidence. Ripple-confirmation, persistence reopen and full recipe matrix remain under W8-9c/W8-12b.",
+      "browserEvidence": "docs/w8-evidence/w8-9a1-recipe-transaction-smoke-202612190718.json",
+      "convergeScanBrowserEvidence": "docs/w8-evidence/w8-7b-scan-dual-smoke-202612191010.json"
+    },
+    "pageScheduleAdapter": {
+      "status": "active-readonly-adapter",
+      "module": "js/w8-page-adapter.mjs",
+      "judgment": "P-w8-page-adapter",
+      "schema": "voxel.w8-page-adapter/v1",
+      "entryPoints": [
+        "buildPageScheduleRequest",
+        "buildStableScheduleTargetKey",
+        "classifyScheduleOutcome",
+        "deriveParallelWalkPlans",
+        "resolveDialogueEntrySchedulePolicy",
+        "resolveProjectDialogueInput",
+        "resolveMemberPositions",
+        "createNodesByTrack"
+      ],
+      "batchAdapterBoundary": "deriveParallelWalkPlans converts ready and verified need-ripple same-window multi-mover reports when postShiftConflicts/unresolvedDependencies are empty; resolveDialogueEntrySchedulePolicy keeps manual reverse_close single-mover while allowing the legacy converge-scan entry to request parallel batch planning; sequence multiple time windows still require the separate sequence batch orchestrator.",
+      "dialogueCueBoundary": "Manual reverse_close does not automatically consume project subtitles; converge-scan, explicit cues, or includeProjectCues:true convert player.subtitles time/duration into dialogue planner start/end cues and pass sourceCueIds plus speakerMaps. The UI currently writes mappings to byConvergence['*']; per-selected-convergence mapping selection remains future work.",
+      "classifications": [
+        "unsupported-sequence",
+        "unsupported-multi-mover",
+        "blocked",
+        "need-ripple",
+        "direct-ready",
+        "walk-transaction-ready"
+      ],
+      "boundary": "Does not touch DOM, show confirmations, execute transactions, or replace legacy recipe buttons; W8-9a1 owns click-handler wiring."
+    },
+    "recipeRegistry": {
+      "status": "active-dto",
+      "module": "js/combo-recipe-registry.mjs",
+      "capabilityModule": "js/combo-recipe-capabilities.mjs",
+      "judgment": "P-w8-recipe-registry",
+      "endpoint": "GET /api/combo-recipes/list",
+      "capabilityFields": [
+        "forceOtsConverge",
+        "spacing",
+        "sequenceMode",
+        "shotPlanSupport"
+      ],
+      "unknownCapabilityValue": null,
+      "cacheInvalidation": "file mtimeMs cache-busting dynamic import"
+    },
+    "formatDocument": {
+      "status": "active-format-source-partial-wiring",
+      "module": "js/interchange/format-document.mjs",
+      "judgment": "P-w8-project-persistence",
+      "schema": "voxel.format/v1",
+      "filmAspectDefault": 1.45,
+      "exchangeFpsDefault": 30,
+      "exportWidthDefault": null,
+      "exportHeightDefault": null,
+      "note": "Contain rect/export dimension resolution and project persistence are active; batch exporter and all render consumers still need explicit migration in W8-11."
+    },
+    "w8Fixture": {
+      "status": "active-deterministic-fixture",
+      "module": "js/testing-w8-dual-shot.mjs",
+      "judgment": "P-w8-fixture-contract",
+      "id": "w8-dual-shot-flat-v1",
+      "fixedY": 0
+    },
+    "fps": {
+      "status": "exchange-default-only",
+      "default": 30,
+      "note": "W8-11 format-document now carries the exchange default and project format; this is not playback rate and final export fps remains unconfirmed."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "actionName": "idle",
+  "actionType": "idle",
+  "kind": "中段",
+  "seq": 1,
+  "nodeId": "n019",
+  "scriptChunkId": "n019",
+  "characterId": "B",
+  "playbackTime": 3,
+  "capturedAt": "2026-11-10T00:35:52.956Z",
+  "duration": 6,
+  "coverage": {
+    "camLane": "自由",
+    "charLane": "人物B"
+  },
+  "sourcePage": "cut-player-batch",
+  "labelOriginal": "idle",
+  "autoReverse": "ok",
+  "subjectKind": "action",
+  "copyId": "",
+  "recipeId": "",
+  "convergeId": "",
+  "recipeName": ""
+}

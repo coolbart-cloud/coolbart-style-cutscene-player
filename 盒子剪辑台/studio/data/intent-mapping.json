@@ -1,0 +1,230 @@
+{
+  "_comment": "L2 参数映射表：L0 结构化意图 -> 规则引擎参数。纯数据，无逻辑。",
+  "type_to_rule": {
+    "house": "house",
+    "castle": "castle",
+    "tower": "tower",
+    "church": "church",
+    "modern": "modern"
+  },
+  "scale_to_size": {
+    "tiny": {
+      "width": 6,
+      "depth": 6,
+      "height": 5
+    },
+    "small": {
+      "width": 10,
+      "depth": 10,
+      "height": 8
+    },
+    "medium": {
+      "width": 16,
+      "depth": 14,
+      "height": 12
+    },
+    "large": {
+      "width": 24,
+      "depth": 20,
+      "height": 18
+    },
+    "huge": {
+      "width": 36,
+      "depth": 30,
+      "height": 26
+    }
+  },
+  "style_to_materials": {
+    "medieval": {
+      "wall": "stone_bricks",
+      "roof": "brick",
+      "foundation": "cobblestone"
+    },
+    "rustic": {
+      "wall": "oak_planks",
+      "roof": "oak_stairs",
+      "foundation": "cobblestone"
+    },
+    "modern": {
+      "wall": "white_concrete",
+      "roof": "flat",
+      "foundation": "stone"
+    },
+    "fantasy": {
+      "wall": "prismarine",
+      "roof": "purple_glazed_terracotta",
+      "foundation": "deepslate"
+    },
+    "colonial": {
+      "wall": "birch_planks",
+      "roof": "brick_stairs",
+      "foundation": "stone_bricks"
+    },
+    "oriental": {
+      "wall": "spruce_planks",
+      "roof": "dark_oak_stairs",
+      "foundation": "cobblestone"
+    },
+    "brutalist": {
+      "wall": "deepslate",
+      "roof": "flat",
+      "foundation": "deepslate"
+    },
+    "default": {}
+  },
+  "feature_to_terminal_hint": {
+    "chimney": {
+      "terminal": "fill",
+      "position_hint": "roof_edge"
+    },
+    "porch": {
+      "terminal": "fill",
+      "position_hint": "entrance_overlay"
+    },
+    "tower": {
+      "terminal": "fill",
+      "position_hint": "corner"
+    },
+    "dungeon": {
+      "terminal": "fill",
+      "position_hint": "basement"
+    },
+    "garden": {
+      "terminal": "fill",
+      "position_hint": "perimeter"
+    },
+    "balcony": {
+      "terminal": "fill",
+      "position_hint": "upper_floor_edge"
+    },
+    "fountain": {
+      "terminal": "fill",
+      "position_hint": "courtyard_center"
+    },
+    "moat": {
+      "terminal": "fill",
+      "position_hint": "outer_perimeter"
+    },
+    "bridge": {
+      "terminal": "fill",
+      "position_hint": "entrance_axis"
+    },
+    "staircase": {
+      "terminal": "fill",
+      "position_hint": "interior_core"
+    }
+  },
+  "furniture_mapping": {
+    "description": "自然语言家具描述到家具id的映射",
+    "aliases": {
+      "沙发": "sofa",
+      "L型沙发": "sofa",
+      "长沙发": "sofa",
+      "电视": "tv_stand",
+      "电视柜": "tv_stand",
+      "床": "bed",
+      "双人床": "bed",
+      "单人床": "bed",
+      "桌子": "table",
+      "餐桌": "dining_table",
+      "咖啡桌": "coffee_table",
+      "茶几": "coffee_table",
+      "椅子": "chair",
+      "餐椅": "chair",
+      "书桌椅": "chair_desk",
+      "书架": "bookshelf",
+      "书柜": "bookshelf",
+      "衣柜": "wardrobe",
+      "衣橱": "wardrobe",
+      "壁炉": "fireplace",
+      "灶台": "kitchen_counter",
+      "厨房台面": "kitchen_counter",
+      "水槽": "sink",
+      "洗手池": "sink",
+      "马桶": "toilet",
+      "浴缸": "bathtub",
+      "浴池": "bathtub",
+      "地毯": "rug",
+      "吊灯": "chandelier",
+      "台灯": "lamp",
+      "落地灯": "lamp",
+      "书桌": "desk",
+      "写字台": "desk",
+      "箱子": "chest",
+      "储物箱": "chest",
+      "床头柜": "nightstand"
+    },
+    "room_aliases": {
+      "客厅": "living_room",
+      "起居室": "living_room",
+      "厨房": "kitchen",
+      "餐厅": "dining_room",
+      "卧室": "bedroom",
+      "浴室": "bathroom",
+      "卫生间": "bathroom",
+      "走廊": "hallway",
+      "书房": "study",
+      "储藏室": "storage",
+      "大厅": "great_hall",
+      "王座室": "throne_room"
+    }
+  },
+  "style_to_card": {
+    "medieval": {
+      "roof": "gable",
+      "pitch": "steep",
+      "window": "arched",
+      "column": "stone",
+      "ornamentDensity": 0.55
+    },
+    "rustic": {
+      "roof": "gable",
+      "pitch": "low",
+      "window": "square",
+      "column": "timber",
+      "ornamentDensity": 0.35
+    },
+    "modern": {
+      "roof": "flat",
+      "pitch": "none",
+      "window": "ribbon",
+      "column": "concrete",
+      "ornamentDensity": 0.15
+    },
+    "fantasy": {
+      "roof": "spire",
+      "pitch": "steep",
+      "window": "round",
+      "column": "carved",
+      "ornamentDensity": 0.8
+    },
+    "colonial": {
+      "roof": "hip",
+      "pitch": "medium",
+      "window": "double_hung",
+      "column": "white",
+      "ornamentDensity": 0.45
+    },
+    "oriental": {
+      "roof": "curved",
+      "pitch": "medium",
+      "window": "lattice",
+      "column": "wood",
+      "ornamentDensity": 0.65
+    },
+    "brutalist": {
+      "roof": "flat",
+      "pitch": "none",
+      "window": "slit",
+      "column": "monolithic",
+      "ornamentDensity": 0.1
+    },
+    "default": {
+      "roof": "gable",
+      "pitch": "medium",
+      "window": "square",
+      "column": "plain",
+      "ornamentDensity": 0.3
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "actionName": "talk",
+  "actionType": "talk",
+  "kind": "尾帧",
+  "seq": 1,
+  "nodeId": "n007",
+  "scriptChunkId": "n007",
+  "characterId": "A",
+  "playbackTime": 3,
+  "capturedAt": "2026-11-10T00:35:42.957Z",
+  "duration": 3,
+  "coverage": {
+    "camLane": "自由",
+    "charLane": "人物A"
+  },
+  "sourcePage": "cut-player-batch",
+  "labelOriginal": "talk",
+  "autoReverse": "ok",
+  "subjectKind": "action",
+  "copyId": "",
+  "recipeId": "",
+  "convergeId": "",
+  "recipeName": ""
+}

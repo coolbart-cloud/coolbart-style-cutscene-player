@@ -1,0 +1,34 @@
+[场景]
+type=studio
+studio=1
+time=day
+duration=13
+
+[人物A]
+skin=hero
+pos=0,0,20
+0: wave dur=2
+2.2: look_around dur=2.4
+4.8: bow dur=1.6
+6.8: point dur=1.6
+8.8: wave dur=2
+10.8: bow dur=1.5
+
+[人物B]
+skin=villager
+pos=-90,0,76
+0: look_around dur=2.4
+2.5: wave dur=2
+4.8: bow dur=1.6
+6.8: look_around dur=2.4
+9.2: wave dur=2
+11.2: bow dur=1.5
+
+[镜头]
+0: cut shot=WIDE subject=A az=0 dist=12 fov=50
+2: cut shot=WIDE subject=B az=0.12 dist=11 fov=52
+4: cut shot=WIDE subject=A az=0.55 dist=10 fov=48
+6: cut shot=HIGH_ANGLE subject=B az=-0.25 dist=10 fov=50
+8: cut shot=MEDIUM subject=A az=-0.5 dist=8 fov=45
+10: cut shot=EXTREME_WIDE subject=B az=0.18 dist=17 fov=52
+12: fade_out dur=1

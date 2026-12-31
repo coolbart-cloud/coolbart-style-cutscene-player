@@ -1,0 +1,72 @@
+{
+  "schema": "voxel.wp15-acceptance-fixture/v1",
+  "id": "wp15-dock-dialogue",
+  "description": "码头黄昏三句对白：A/B 交替说话，动作短于对白且跨汇流组连续顺延；用于 WP15-A 状态归约与真实事务一致性验收。",
+  "story": "黄昏的码头，海风很大，木栈桥边停着一条帆船。老船夫A正在收帆，赶路的年轻人B匆匆赶来。\nA：船今晚不走，风浪太大！\nB：我愿意加钱，必须赶在午夜前到对岸。\nA：可以走，但你要帮我一起收帆。",
+  "storyboard": "镜头1 (4.0-7.0)：码头全景，老船夫A在栈桥边开口劝阻。\n镜头2 (8.0-12.5)：中景，年轻人B上前递钱坚持赶路。\n镜头3 (13.0-16.0)：双人中景，A指向船帆，要求B一起收帆。",
+  "macroText": "[场景]\ntype=bridge\ntime=dusk\n\n[镜头]\n\n[人物A]\nskin=hero pos=-3,0,0\n4: face n_dock_a1 dur=2 converge=g1\n12.2: talk n_dock_a2 dur=2.5 converge=g2\n20.2: nod n_dock_a3 dur=1 converge=g3\n\n[人物B]\nskin=villager pos=3,0,0\n6.8: talk n_dock_b1 dur=2 converge=g1\n15.6: face n_dock_b2 dur=1 converge=g2\n",
+  "initial": {
+    "tracks": [
+      {
+        "id": "A",
+        "characterId": "A",
+        "position": [-3, 0, 0],
+        "nodes": [
+          { "id": "a1", "characterId": "A", "type": "face", "time": 4, "duration": 2, "convergeId": "g1" },
+          { "id": "a2", "characterId": "A", "type": "talk", "time": 12.2, "duration": 2.5, "convergeId": "g2" },
+          { "id": "a3", "characterId": "A", "type": "nod", "time": 20.2, "duration": 1, "convergeId": "g3" }
+        ]
+      },
+      {
+        "id": "B",
+        "characterId": "B",
+        "position": [3, 0, 0],
+        "nodes": [
+          { "id": "b1", "characterId": "B", "type": "talk", "time": 6.8, "duration": 2, "convergeId": "g1" },
+          { "id": "b2", "characterId": "B", "type": "face", "time": 15.6, "duration": 1, "convergeId": "g2" }
+        ]
+      }
+    ],
+    "cameraTrack": {
+      "nodes": [
+        { "id": "g1", "type": "group", "time": 4, "duration": 8, "convergeId": "g1" },
+        { "id": "g2", "type": "group", "time": 12, "duration": 8, "convergeId": "g2" },
+        { "id": "g3", "type": "group", "time": 20, "duration": 4, "convergeId": "g3" }
+      ]
+    },
+    "subtitles": [
+      { "id": "s1", "time": 4, "duration": 3, "speaker": "A", "text": "船今晚不走，风浪太大！", "metadata": { "speaker": "A" } },
+      { "id": "s2", "time": 8, "duration": 4.5, "speaker": "B", "text": "我愿意加钱，必须赶在午夜前到对岸。", "metadata": { "speaker": "B" } },
+      { "id": "s3", "time": 13, "duration": 3, "speaker": "A", "text": "可以走，但你要帮我一起收帆。", "metadata": { "speaker": "A" } }
+    ],
+    "dependencies": [],
+    "tailDuration": 24
+  },
+  "cues": [
+    { "cueId": "s1", "captionId": "s1", "start": 4, "end": 7, "speaker": "A", "text": "船今晚不走，风浪太大！" },
+    { "cueId": "s2", "captionId": "s2", "start": 8, "end": 12.5, "speaker": "B", "text": "我愿意加钱，必须赶在午夜前到对岸。" },
+    { "cueId": "s3", "captionId": "s3", "start": 13, "end": 16, "speaker": "A", "text": "可以走，但你要帮我一起收帆。" }
+  ],
+  "expected": {
+    "durationTargets": { "a1": 3, "b1": 5.7, "a2": 3.8 },
+    "final": {
+      "tracks": {
+        "a1": { "time": 4, "duration": 3 },
+        "b1": { "time": 7, "duration": 5.7 },
+        "a2": { "time": 12.9, "duration": 3.8 },
+        "b2": { "time": 16.3, "duration": 1 },
+        "a3": { "time": 20.9, "duration": 1 }
+      },
+      "subtitles": {
+        "s1": { "time": 4, "duration": 3 },
+        "s2": { "time": 8.2, "duration": 4.5 },
+        "s3": { "time": 13.7, "duration": 3 }
+      },
+      "groups": {
+        "g1": { "time": 4, "duration": 8.7 },
+        "g2": { "time": 12.7, "duration": 8 },
+        "g3": { "time": 20.7, "duration": 4 }
+      }
+    }
+  }
+}

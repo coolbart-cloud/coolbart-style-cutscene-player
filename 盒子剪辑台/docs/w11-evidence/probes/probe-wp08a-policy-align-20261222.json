@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-22",
+  "workpackage": "WP08-A",
+  "title": "W10 显式对齐在 hold-tail 策略下的口径修复",
+  "url": "http://127.0.0.1:5010/cut-player.html?wp08apolicy=20261222a",
+  "sourceProject": "C:\\Users\\zbrush\\Downloads\\voxel-project-20261222003005.voxel.json",
+  "backupDir": "盒子剪辑台\\备份\\20261222-wp08a-policy-contact\\",
+  "changedFiles": [
+    "js/combat-pair-service.mjs",
+    "js/w10-combat-ui.mjs",
+    "cut-player.html",
+    "判据/P-w11-w10-policy-align.mjs",
+    "判据/manifest.json"
+  ],
+  "hardRefreshSmoke": {
+    "urlAfterGoto": "http://127.0.0.1:5010/cut-player.html?wp08apolicy=20261222a",
+    "spawnInputs": {
+      "A": [-3, 0, 0],
+      "B": [0, 0, 0],
+      "C": [3, 0, 0]
+    },
+    "chineseActionLabelsObserved": ["踏步刺", "踢挡", "掷剑", "头顶格挡", "防守对齐攻击", "攻击对齐防守"],
+    "note": "硬刷新后的 AX 快照显示中文动作名与按钮；未观察到英文标签退化。"
+  },
+  "cliFixtures": {
+    "workDir": "%TEMP%\\wp08a-browser-20261222",
+    "node": "v22.23.2",
+    "holdTailOnly": {
+      "command": "node cli.mjs timing apply in.voxel.json --plan plan-playback.json -o holdtail.voxel.json",
+      "exit": 0,
+      "attackId": "n1797899124705abah",
+      "playback": {
+        "mode": "hold-tail",
+        "rate": 1,
+        "hitstopSeconds": 0.1,
+        "tail": "hold-last"
+      },
+      "macroLength": 445,
+      "macroLeaksPlayback": false,
+      "edgeBeforeUi": { "ac": 0.896, "dc": 2 }
+    },
+    "holdTailDefenseD1": {
+      "command": "node cli.mjs timing apply in.voxel.json --plan plan-d1.json -o holdtail-d1.voxel.json",
+      "exit": 0,
+      "defenseMacroLine": "1: parry_kick nid=n1797898956447rski dur=1 target=A pos=0,16,0",
+      "macroLeaksPlayback": false,
+      "headlessState": {
+        "attack": { "time": 0, "duration": 5, "playback": "hold-tail" },
+        "defense": { "time": 1, "duration": 1 },
+        "edge": { "ac": 0.896, "dc": 1.5 }
+      }
+    }
+  },
+  "macroApplyCaveat": {
+    "control": "#macroApplyBtn",
+    "finding": "上传控件 change 事件走 player.importProjectDocument(text)，会恢复 sidecar；但点击“将下方文本解析回时间线”只调用 importMacroLanguage(text)，宏文本不携带 playback，重建节点后 attack.playback 回到 legacy。WP08-A 浏览器策略验收因此走真实“打开 .voxel.json 工程文件”路径，不把宏应用后的旧 edge 缓存误判为策略生效。",
+    "followUp": "WP08-C/D 需决定宏应用是否复用最近一次工程 sidecar 合并，或在 UI 明确提示“仅应用宏会丢弃调度扩展”。"
+  },
+  "realUi": {
+    "edgeRowSelector": ".w10-edge-row[data-edge-id=\"w10-edge:n1797899124705abah:n1797898956447rski\"]",
+    "unreachableNegativeStart": {
+      "fixture": "holdtail.voxel.json",
+      "before": {
+        "attack": { "time": 0, "duration": 5, "playback": "hold-tail" },
+        "defense": { "time": 1, "duration": 2 },
+        "edge": { "ac": 0.896, "dc": 2 },
+        "rowText": "接触漂移 -1.10s · 播放时实时求解"
+      },
+      "click": "防守对齐攻击",
+      "after": {
+        "attack": { "time": 0, "duration": 5, "playback": "hold-tail" },
+        "defense": { "time": 1, "duration": 2 },
+        "edge": { "ac": 0.896, "dc": 2 },
+        "rowText": "接触漂移 -1.10s · 播放时实时求解",
+        "message": "按攻击接触帧反推会把防守起点推到 -0.10s（早于 0s）。请后移攻击节点，或右移防守节点后再对齐。"
+      },
+      "verdict": "PASS：拒绝移动、不写伪对齐成功、edge 缓存不变。"
+    },
+    "attackRoleOverlapGuard": {
+      "click": "攻击对齐防守",
+      "result": "合法重叠校验拦截：对齐后的攻击区间会与同一轴上的相邻节点重叠（冲突节点 n1797898956447mswg），攻击时间保持 0。",
+      "note": "真实原始工程 A 轴在 1.0s 有 throw_light，hold-tail 反推起点 1.104s 会重叠；移动端策略反推的无重叠正路径由 Node 判据 WP08A-03 覆盖。"
+    },
+    "reachableDefenseAlign": {
+      "fixture": "holdtail-d1.voxel.json",
+      "before": {
+        "attack": { "time": 0, "duration": 5, "playback": "hold-tail" },
+        "defense": { "time": 1, "duration": 1 },
+        "edge": { "ac": 0.896, "dc": 1.5 },
+        "rowText": "接触漂移 -0.60s · 播放时实时求解"
+      },
+      "click": "防守对齐攻击",
+      "after": {
+        "defense": { "time": 0.396, "duration": 1 },
+        "edge": { "ac": 0.896, "dc": 0.896 },
+        "rowText": "接触漂移 0.00s · 播放时实时求解",
+        "message": "防守承接节点已按攻击接触帧对齐。"
+      },
+      "undoClick": "#w10UndoBtn",
+      "afterUndo": {
+        "defense": { "time": 1, "duration": 1 },
+        "edge": { "ac": 0.896, "dc": 1.5 },
+        "rowText": "接触漂移 -0.60s · 播放时实时求解",
+        "message": "已撤销最近一次 W10 操作。"
+      },
+      "verdict": "PASS：真实按钮、真实 W10 历史撤销均按 hold-tail 策略接触工作。"
+    }
+  },
+  "nodeChecks": {
+    "newCriterion": {
+      "command": "node 判据/P-w11-w10-policy-align.mjs",
+      "redBeforeFix": "5 passed / 9 failed（目标仍按 φ×D=3.2、移动反推 3.2、负起点被错误对齐、追加攻击旧口径、静态约束失败）",
+      "greenAfterFix": "14/14"
+    },
+    "related": [
+      { "file": "P-w11-duration-defense-align.mjs", "result": "13/13" },
+      { "file": "P-w11-w10-derived-contact.mjs", "result": "29/29" },
+      { "file": "P-w10-pair-service.mjs", "result": "29/29" },
+      { "file": "P-w10-ui-panel.mjs", "result": "31/31" },
+      { "file": "P-w10-playback-alignment.mjs", "result": "21/21" },
+      { "file": "P-macro-transport.mjs", "result": "18/18" }
+    ],
+    "manifestCheck": {
+      "command": "node 判据/check.mjs",
+      "result": "24 绿 / 0 红 / 0 缺口"
+    },
+    "offlineRegression": {
+      "command": "node 判据/run.mjs --offline",
+      "log": "docs/w11-evidence/probes/wp08a-offline-regression-20261222.log",
+      "total": 265,
+      "green": 258,
+      "red": 7,
+      "suspicious": 0,
+      "skipped": 0,
+      "redBaselineIds": [
+        "P265-manual-completeness",
+        "Q161-verify-symbols",
+        "Q162-verify-snapshot",
+        "P-l47d-matrix-compare",
+        "P-framing-subblocks",
+        "P-asset-version",
+        "P-76-skip-bak"
+      ]
+    }
+  },
+  "verdict": "WP08-A 命令端纯函数、CLI 工程写入、真实浏览器打开/点击/撤销与全量回归均有可复现证据；未触碰 7 个历史红项，未统一升级资源版本戳。"
+}

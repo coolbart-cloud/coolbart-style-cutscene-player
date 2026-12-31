@@ -1,0 +1,11 @@
+{
+  "name": "studio-standalone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "独立影棚 - 像素方块建造工具（端口5020）",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}

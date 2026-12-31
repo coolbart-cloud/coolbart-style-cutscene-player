@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "role": "offline-only test fixture",
+    "runtime_loads": "docs/cli-contract.json",
+    "note": "本文件不被运行时代码引用，仅用于 ._verify/r245-verify-*.mjs 离线校验；运行时只加载 docs/cli-contract.json + docs/fewshot.jsonl（server.mjs:945-946）"
+  },
+  "$schema": "r245-endpoint-contract/v1",
+  "endpoint": "E4",
+  "route": "/api/storyboard-to-macro",
+  "label": "2→3 分镜→宏（核心路径）",
+  "handler": "server.mjs:handleStoryboardToMacro (970-1070)",
+  "pipeline": "js/converters/macro-ir-pipeline.js:runMacroIrPipeline（extract_fields → constrain_enums+build_ir → serialize_macro → lint）",
+  "stages": [
+    {
+      "id": "extract_fields",
+      "llmCall": 1,
+      "systemBuilder": "buildIrSystemPrompt(systemBackground)",
+      "userBuilder": "请把下面的分镜脚本抽取为 macro IR（只输出 JSON 对象）",
+      "background": ["IR字段语义对照块", "contractBrief", "fewshotMacro"],
+      "purpose": "分镜 → 字段级 macro IR；确定性序列化宏 + lint 硬门禁"
+    }
+  ],
+  "injected": {
+    "extract_fields": [
+      {"field": "IR结构 scene/camera/characters/subtitles/dependencies/effects", "tokens": ["camera[]", "characters[]", "actions[]", "subtitles[]"], "semanticTokens": ["字段级 JSON IR", "不是宏文本"], "required": true},
+      {"field": "camera[].type(8)", "tokens": ["CAMERA_TYPES"], "semanticTokens": ["type 必须取自 CAMERA_TYPES"], "legalEnum": "macro.cameraTypes", "required": true},
+      {"field": "camera[].shotType(15)", "tokens": ["shotType"], "semanticTokens": ["景别，15枚举；不是 shot"], "legalEnum": "macro.shotTypes", "required": true, "note": "★第244轮 E4 修复点：shotType 不得静默丢失"},
+      {"field": "camera[].view", "tokens": ["view"], "semanticTokens": ["view(low/high/level)"], "legalEnum": "macro.view", "required": true},
+      {"field": "camera[].lens(5)", "tokens": ["lens"], "semanticTokens": ["lens(5)"], "legalEnum": "macro.lens", "required": true},
+      {"field": "camera[].support(8)", "tokens": ["support"], "semanticTokens": ["support(8)"], "legalEnum": "macro.support", "required": true},
+      {"field": "camera[].relation(6)", "tokens": ["relation"], "semanticTokens": ["relation(6)"], "legalEnum": "macro.relation", "required": true},
+      {"field": "camera[].rig(20)", "tokens": ["rig"], "semanticTokens": ["rig(20，仅 shot/cut/rig)"], "legalEnum": "macro.rigMoves", "required": false},
+      {"field": "camera[].duration", "tokens": ["duration"], "semanticTokens": ["duration(秒；不是 dur)"], "required": true},
+      {"field": "actions[].type(31)", "tokens": ["ACTION_TYPES", "type(31动作)"], "semanticTokens": ["31动作"], "legalEnum": "macro.actionTypes", "required": true},
+      {"field": "actions[].duration", "tokens": ["duration"], "semanticTokens": ["duration(秒；不是 dur)"], "required": true},
+      {"field": "actions[].target", "tokens": ["target"], "semanticTokens": ["对准角色"], "required": true},
+      {"field": "actions[].path", "tokens": ["path"], "semanticTokens": ["[[x,y,z]", "移动类必填≥2点"], "legalEnum": "macro.movementActions", "required": true},
+      {"field": "actions[].speed", "tokens": ["speed"], "semanticTokens": ["米/秒"], "required": true},
+      {"field": "actions[].intensity", "tokens": ["intensity"], "semanticTokens": ["0~1，1=正常用力，等于1可省略"], "required": true},
+      {"field": "actions[].facing/startFacing/endFacing", "tokens": ["facing", "startFacing", "endFacing"], "semanticTokens": ["固定动作朝向", "移动类改用", "不要写 face/face_start/face_end"], "required": false},
+      {"field": "actions[].handProps", "tokens": ["handProps"], "semanticTokens": ["handProps:{left,right}", "不是 hand_left/hand_right"], "required": false},
+      {"field": "actions[].variant", "tokens": ["variant"], "semanticTokens": [], "required": false},
+      {"field": "actions[].joints/transition", "tokens": ["joints", "transition"], "semanticTokens": ["仅 pose"], "required": false},
+      {"field": "actions[].nodeId/seqGroup", "tokens": ["nodeId", "seqGroup"], "semanticTokens": ["不是 nid", "不是 seq"], "required": false},
+      {"field": "characters[].position", "tokens": ["position"], "semanticTokens": ["position:[x,y,z]", "必填", "缺失会导致序列化崩溃"], "required": true},
+      {"field": "硬规则7条", "tokens": ["硬规则", "needsPath", "移动类"], "semanticTokens": ["违反即失败", "path 点数 < 2"], "required": true},
+      {"field": "枚举全集9维", "tokens": ["CAMERA_TYPES", "ACTION_TYPES", "SHOT_TYPES", "RIG_MOVES", "LENS", "SUPPORT", "RELATION", "VIEW", "MOVEMENT_ACTIONS"], "semanticTokens": ["可用枚举"], "required": true}
+    ]
+  },
+  "legalValues": {
+    "macro.cameraTypes": ["cut", "shot", "move", "orbit", "follow", "rig", "group", "converge"],
+    "macro.shotTypes": ["EXTREME_WIDE", "WIDE", "MEDIUM_WIDE", "MEDIUM", "MEDIUM_CLOSE_UP", "CLOSE_UP", "EXTREME_CLOSE_UP", "OVER_SHOULDER", "LOW_ANGLE", "HIGH_ANGLE", "BIRD_EYE", "POV", "MACRO", "PROFILE", "INSERT"],
+    "macro.rigMoves": ["pan_left", "pan_right", "tilt_up", "tilt_down", "pedestal_up", "pedestal_down", "truck_left", "truck_right", "dolly_in", "dolly_out", "zoom_in", "zoom_out", "arc", "spiral_up", "dolly_zoom", "whip_pan", "rack_focus", "crane_up", "reveal", "dutch_tilt"],
+    "macro.view": ["low", "high", "level"],
+    "macro.lens": ["wide_spatial", "natural_35mm", "portrait_compression", "macro_detail", "telephoto"],
+    "macro.support": ["locked_off", "handheld", "slider", "dolly", "crane", "drone", "gimbal", "fpv"],
+    "macro.relation": ["follows", "leads", "discovers", "holds", "observes", "blocks"],
+    "macro.actionTypes": ["walk", "run", "fly", "leap_fwd", "leap_back", "slide", "idle", "wave", "bow", "nod", "shake_head", "point", "look_around", "shrug", "stretch", "sit", "stand", "jump", "face", "stop", "look_at", "remove", "cheer", "attack", "kick", "uppercut", "cast", "dodge", "backstep", "hit", "pose"],
+    "macro.movementActions": ["walk", "run", "fly", "leap_fwd", "leap_back", "slide"]
+  },
+  "outputChecks": [
+    {"id": "block-scene", "desc": "宏[场景]", "regex": "\\[场景\\]", "required": true},
+    {"id": "block-charA", "desc": "宏[人物A]", "regex": "\\[人物A\\]", "required": true},
+    {"id": "cam-shot", "desc": "★镜头 shot= 景别不静默丢失", "regex": "shot=\\w+", "required": true},
+    {"id": "cam-view", "desc": "镜头 view= 视角", "regex": "view=(low|high|level)", "required": true},
+    {"id": "cam-lens", "desc": "镜头 lens= 焦段", "regex": "lens=\\w+", "required": true},
+    {"id": "cam-support", "desc": "镜头 support= 机位", "regex": "support=\\w+", "required": true},
+    {"id": "cam-relation", "desc": "镜头 relation= 关系", "regex": "relation=\\w+", "required": true},
+    {"id": "act-path", "desc": "移动动作 path= 保留", "regex": "path=", "required": true},
+    {"id": "act-speed", "desc": "speed= 保留", "regex": "speed=", "required": true},
+    {"id": "act-intensity", "desc": "intensity=0.8 保留(非1的强弱)", "regex": "intensity=0\\.8", "required": true},
+    {"id": "act-dur", "desc": "动作 dur= 保留", "regex": "dur=", "required": true},
+    {"id": "char-pos", "desc": "角色 pos= 站位保留", "regex": "pos=-?[\\d,]+", "required": true}
+  ],
+  "notes": "E4 输入为分镜（非故事），LLM 只产 IR；shotType 经 IR shotType 字段序列化回宏 shot=，第244轮修复后必须 3/3 出现。intensity=1 可省略，故用非1的 0.8 做保留判据。"
+}

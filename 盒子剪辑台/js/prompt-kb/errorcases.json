@@ -1,0 +1,142 @@
+{
+  "_meta": {
+    "totalErrorTypes": 16,
+    "source": "GOLDEN_TEST_CASES.md + VALIDATION_REPORT_v2.md + CURRENT_STATE_AUDIT.md",
+    "note": "buildErrorWarningLayer按severity+frequency抽Top5事前预防；checkCommonErrors按模式事后兜底。"
+  },
+
+  "_modificationLog": [
+    {"field": "全部", "old": "不存在", "new": "新建", "reason": "[M2-F1] 从_extracted_examples.json errorCases(16类)结构化接入错误案例库", "risk": "checkCommonErrors只检查时间重叠/缺过渡/参数缺失/场景违禁四类，其余错误靠既有fixCoherence/fillMissingParams兜底", "blindspot": "'镜头与动作不匹配'(确定性降级缺陷)是主路径LLM未接通前的已知问题，validator层无法修；分类口径矛盾(jump/shrug)以actions.json为准", "date": "2026-09-15"}
+  ],
+
+  "errors": [
+    {
+      "errorType": "动作时间重叠（双人同步）",
+      "description": "两角色同一主动作同时间点发生，未体现A→B回合制",
+      "example": "A:2.0 wave; B:2.0 wave（应错开0.2-0.4s）",
+      "fixMethod": "fixTurnTaking(): 跨角色同类动作差<0.2s时后者延后0.2s",
+      "preventionRule": "双人交互动作错开0.2-0.4s（fight=0.2/conversation=0.2-0.3；celebration高潮cheer例外可同步）",
+      "severity": "high", "frequency": "high"
+    },
+    {
+      "errorType": "缺少stop过渡（walk直连静止动作）",
+      "description": "walk后直接接sit/attack/wave/bow，走路中挥手出招",
+      "example": "0.0 walk; 2.0 wave（应在1.7-2.0插stop dur=0.3）",
+      "fixMethod": "fixCoherence(): walk→X之间自动插stop",
+      "preventionRule": "walk/run后接非locomotion动作前必须stop(≈0.3s)",
+      "severity": "high", "frequency": "high"
+    },
+    {
+      "errorType": "参数缺失（walk/run缺speed/blend2d）",
+      "description": "walk/run未带path+speed；speed>3未带blend2d",
+      "example": "run speed=5.0无blend2d",
+      "fixMethod": "fillMissingParams()补speed；checkBlendSpaceParams提示补blend2d",
+      "preventionRule": "walk/run必带path+speed；speed>3必带blend2d=x,y",
+      "severity": "medium", "frequency": "medium"
+    },
+    {
+      "errorType": "intensity越界或低于视觉阈值",
+      "description": "intensity超出动作专属区间或低于阈值致静默失败",
+      "example": "wave=0.2(<0.4看不到)；attack=1.6(>1.3)",
+      "fixMethod": "checkVisualThresholds()<0.3自动抬到normalRange下限；checkBlendSpaceParams告警越界",
+      "preventionRule": "每动作专属区间：wave[0.4,1.0]/cheer[0.3,1.0]/attack[0.5,1.3]/sit[0.5,1.0]，勿只看全局1.5",
+      "severity": "high", "frequency": "high"
+    },
+    {
+      "errorType": "使用非法/幻觉动作",
+      "description": "输出不在注册表63动作内的动作名(smile等)",
+      "example": "输入'微笑'输出smile",
+      "fixMethod": "checkActionWhitelist()替换为最近义合法动作",
+      "preventionRule": "所有动作名∈场景allowedActions且∈注册表63动作",
+      "severity": "high", "frequency": "medium"
+    },
+    {
+      "errorType": "场景违禁动作（跨场景污染）",
+      "description": "违反场景forbiddenActions",
+      "example": "greeting输出attack；conversation输出combat",
+      "fixMethod": "checkActionWhitelist()替换为allowedActions内等价动作",
+      "preventionRule": "每场景有forbidden表：greeting禁combat全系/cheer/sit/run；fight禁wave/bow/nod",
+      "severity": "high", "frequency": "medium"
+    },
+    {
+      "errorType": "一次性动作被打断",
+      "description": "oneshot动作未演完就切下一个",
+      "example": "3.0 wave dur=2.0; 3.4 nod",
+      "fixMethod": "fixCoherence oneshot_interrupted仅报告",
+      "preventionRule": "一次性动作退出用at_end等演完；oneshot相邻间隔建议≥0.5s",
+      "severity": "medium", "frequency": "medium"
+    },
+    {
+      "errorType": "动作顺序逻辑错误（时序反转/连打无喘息）",
+      "description": "hit早于kick；或attack→attack三连无idle",
+      "example": "B:3.0 hit; A:3.5 kick（hit应在kick后）",
+      "fixMethod": "按turnPairs与recoveryRule校验",
+      "preventionRule": "受击晚于出招0.15-0.25s；高强度combat间≥0.5s恢复拍",
+      "severity": "high", "frequency": "medium"
+    },
+    {
+      "errorType": "缺少face面对面对视",
+      "description": "双人互动未face或face缺target",
+      "example": "A挥手未face target=B",
+      "fixMethod": "低连贯性时autoFix插face",
+      "preventionRule": "双人互动双方都有face且target互相对方",
+      "severity": "medium", "frequency": "medium"
+    },
+    {
+      "errorType": "sit后漏stand",
+      "description": "sit后直接接point/attack/walk未先站",
+      "example": "5.0 sit; 6.0 point",
+      "fixMethod": "fixCoherence(): sit后非pose前插stand",
+      "preventionRule": "sit/stand成对；sit→stand过渡≥0.3s",
+      "severity": "high", "frequency": "medium"
+    },
+    {
+      "errorType": "镜头与动作不匹配（输出与输入无关）",
+      "description": "确定性降级把不同输入翻成相同模板",
+      "example": "5个不同故事产出完全相同6镜头",
+      "fixMethod": "主路径依赖LLM+三层提示词解决；API接通后复测",
+      "preventionRule": "每镜头动作由该镜头分镜驱动，不套通用模板",
+      "severity": "high", "frequency": "high"
+    },
+    {
+      "errorType": "镜头时间轴重叠",
+      "description": "相邻镜头时间区间重叠",
+      "example": "镜头2结束4.5s，镜头3开始4.3s",
+      "fixMethod": "validateStoryboard()时间递增校验",
+      "preventionRule": "镜头时间戳单调递增；同角色相邻动作间隔≥0.05s",
+      "severity": "medium", "frequency": "medium"
+    },
+    {
+      "errorType": "景别术语不规范",
+      "description": "镜头术语不在合法词表",
+      "example": "'大远景'应映射'远景'",
+      "fixMethod": "validateStoryboard()自动规范化",
+      "preventionRule": "景别从camera.json.shotTypes选7个",
+      "severity": "low", "frequency": "medium"
+    },
+    {
+      "errorType": "speed档位错误或两条路径不一致",
+      "description": "speed用非6档值(1.5/4.0/8)",
+      "example": "walk speed=1.5；run speed=8被错clamp到1.5",
+      "fixMethod": "checkBlendSpaceParams告警；映射最近档",
+      "preventionRule": "speed合法6档{1.2,2.0,2.5,3.5,5.0,6.0}；run合理档5.0/6.0",
+      "severity": "medium", "frequency": "medium"
+    },
+    {
+      "errorType": "分类口径矛盾（jump/shrug/intensity天花板）",
+      "description": "同动作在不同源分类或参数区间不一致",
+      "example": "jump: combat vs locomotion；intensity: 1.8 vs 1.3",
+      "fixMethod": "以prompt-kb/actions.json为SSOT单向回写",
+      "preventionRule": "分类/参数区间改动必须三处同步",
+      "severity": "high", "frequency": "high"
+    },
+    {
+      "errorType": "空/过短输入硬套模板或崩溃",
+      "description": "空输入崩溃返回null或强套7拍模板",
+      "example": "'他挥手。'输出9s模板含walk/face/bow",
+      "fixMethod": "autoFix兜底：空输入降级单拍idle",
+      "preventionRule": "不发明场景/角色/镜头参数；信息不足返回最小合法idle序列",
+      "severity": "medium", "frequency": "low"
+    }
+  ]
+}

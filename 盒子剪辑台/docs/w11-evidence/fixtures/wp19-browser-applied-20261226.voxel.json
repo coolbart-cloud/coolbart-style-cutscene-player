@@ -1,0 +1,43 @@
+{
+  "schema": "voxel.project/v1",
+  "version": 1,
+  "name": "wp19-browser-applied-20261226",
+  "createdAt": "2026-12-26T00:00:00.000Z",
+  "macroText": "[场景]\ntype=plains\ntime=day\nduration=20\n\n[镜头]\n4: group group=A,B subjects=A,B dur=12 convergeId=g1 cid=c1798180419811htll\n4: cut shot=OTS_CLOSE subject=A dur=12 anchor=upper copyOf=n1798180419810dowe lane=1 convergeId=g1 cid=c1798190000445e802\n\n[人物A]\nskin=A pos=-3,0,0\n2: walk nid=nmy2rwcarm4ng path=-3,0,0;0.5,0,0 speed=2 dur=1.75 face_end=1.5708\n4: thrust_step nid=n1798180419810dowe dur=5.2 target=B pos=0.5,0,0\n\n[人物B]\nskin=B pos=3,0,0\n\n[字幕]\n4: A \"长台词\" dur=5.2 sid=s1\n",
+  "format": {
+    "schema": "voxel.format/v1",
+    "filmAspect": 1.45,
+    "exchangeFps": 30,
+    "pixelAspectH": 1,
+    "pixelAspectV": 1,
+    "timeOrigin": 0,
+    "exportWidth": null,
+    "exportHeight": null
+  },
+  "state": {
+    "speakerMaps": {
+      "schema": "voxel.w8-speaker-map/v1",
+      "global": {},
+      "byConvergence": {
+        "*": {}
+      }
+    }
+  },
+  "sidecar": {
+    "schema": "voxel.project-sidecar/v1",
+    "version": 1,
+    "nodes": [],
+    "cameraNodes": [],
+    "captions": [],
+    "w9Timing": {
+      "schema": "voxel.w9-timing-overrides/v1",
+      "version": 1,
+      "cueLocks": {},
+      "nodeLocks": {},
+      "manualCueTimes": {},
+      "manualNodeDurations": {}
+    },
+    "artifacts": {}
+  },
+  "artifacts": {}
+}

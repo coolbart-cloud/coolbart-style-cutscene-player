@@ -1,0 +1,3114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>动作捕捉与对齐 — 像素方块世界</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js"
+  }
+}
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border-bottom: 1px solid #334155;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 {
+    font-size: 16px;
+    background: linear-gradient(90deg, #a855f7, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .header .back-btn {
+    padding: 5px 14px;
+    background: #334155;
+    color: #94a3b8;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    text-decoration: none;
+  }
+  .header .back-btn:hover { background: #475569; color: #e2e8f0; }
+
+  .main {
+    display: grid;
+    grid-template-columns: 280px minmax(400px, 1fr) 340px;
+    gap: 12px;
+    padding: 12px 16px;
+    height: calc(100vh - 49px);
+    min-width: 1050px;
+    overflow-x: auto;
+  }
+
+  .panel > * {
+    flex-shrink: 0;
+  }
+  .panel > .preview-3d {
+    flex-shrink: 1;
+    flex: 1;
+  }
+  /* 左右面板内容可滚动 */
+  .panel:not(.panel-center) {
+    overflow-y: auto;
+  }
+  .panel:not(.panel-center)::-webkit-scrollbar {
+    width: 6px;
+  }
+  .panel:not(.panel-center)::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+  }
+
+  .panel {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #a855f7;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* 左侧 */
+  .upload-zone {
+    border: 2px dashed #475569;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: #a855f7;
+    background: rgba(168, 85, 247, 0.05);
+  }
+  .upload-zone .icon { font-size: 28px; margin-bottom: 4px; }
+  .upload-zone .text { color: #94a3b8; font-size: 12px; }
+  .upload-zone .hint { color: #64748b; font-size: 10px; margin-top: 2px; }
+
+  .preview-img {
+    max-width: 100%;
+    max-height: 100px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    margin: 8px 0;
+    display: none;
+    object-fit: contain;
+  }
+
+  /* 路径选择器 */
+  .path-selector {
+    display: flex;
+    gap: 4px;
+    margin: 8px 0 4px;
+    flex-shrink: 0;
+  }
+  .path-btn {
+    flex: 1;
+    padding: 6px 4px;
+    background: #0f172a;
+    color: #64748b;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 10px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .path-btn:hover { border-color: #475569; color: #94a3b8; }
+  .path-btn.active {
+    background: rgba(168, 85, 247, 0.15);
+    border-color: #a855f7;
+    color: #a855f7;
+  }
+  .path-btn .path-name { font-weight: bold; display: block; }
+  .path-btn .path-desc { font-size: 8px; opacity: 0.7; margin-top: 1px; }
+
+  /* 关节角度面板 */
+  .angles-panel {
+    margin-top: 8px;
+    padding: 8px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    display: none;
+  }
+  .angles-panel.show { display: block; }
+  .angles-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr 340px;
+    gap: 4px 8px;
+    font-size: 10px;
+  }
+  .angle-item { display: flex; justify-content: space-between; }
+  .angle-item .label { color: #64748b; }
+  .angle-item .value { color: #4ade80; font-weight: bold; }
+  .angle-item .value.high { color: #f87171; }
+  .match-log {
+    margin-top: 6px;
+    padding: 6px;
+    background: #1e293b;
+    border-radius: 4px;
+    font-size: 9px;
+    color: #94a3b8;
+    max-height: 80px;
+    overflow-y: auto;
+    font-family: monospace;
+    line-height: 1.5;
+  }
+  .analyze-btn {
+    width: 100%;
+    padding: 8px;
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 8px;
+    display: block;
+    transition: opacity 0.2s;
+  }
+  .analyze-btn:hover:not(:disabled) { opacity: 0.9; }
+  .analyze-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .status {
+    margin-top: 6px;
+    padding: 5px 10px;
+    background: #0f172a;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #64748b;
+    min-height: 32px;
+    flex-shrink: 0;
+  }
+  .status.loading { color: #a855f7; }
+  .status.success { color: #4ade80; }
+  .status.error { color: #f87171; }
+
+  /* 3D预览 */
+  .preview-3d {
+    flex: 1;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    margin-top: 8px;
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+  }
+  .preview-3d canvas { width: 100% !important; height: 100% !important; display: block; }
+  .preview-3d .placeholder {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    text-align: center; color: #475569; font-size: 11px;
+  }
+  .preview-3d .placeholder .icon { font-size: 28px; margin-bottom: 4px; }
+  /* 3D预览控制栏 */
+  .preview-controls {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: flex;
+    gap: 4px;
+    z-index: 10;
+  }
+  .ctrl-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(30, 41, 59, 0.85);
+    color: #94a3b8;
+    border: 1px solid #475569;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    padding: 0;
+  }
+  .ctrl-btn:hover { background: rgba(168, 85, 247, 0.2); border-color: #a855f7; color: #e2e8f0; }
+  .ctrl-btn.active { background: rgba(168, 85, 247, 0.3); border-color: #a855f7; color: #a855f7; }
+
+  .preview-hint {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    background: rgba(15, 23, 42, 0.8);
+    color: #64748b;
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .preview-skin-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .preview-skin-bar label {
+    font-size: 10px;
+    color: #64748b;
+    white-space: nowrap;
+  }
+  .preview-skin-bar select {
+    flex: 1;
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .preview-3d .badge {
+    position: absolute; top: 6px; left: 6px;
+    background: rgba(168, 85, 247, 0.8); color: white;
+    padding: 2px 8px; border-radius: 4px; font-size: 10px;
+  }
+
+  /* 右侧 */
+  .result-section { margin-bottom: 8px; }
+  .result-label { font-size: 11px; color: #64748b; margin-bottom: 3px; }
+  .result-value {
+    font-size: 12px; color: #e2e8f0;
+    padding: 6px 10px; background: #0f172a; border-radius: 6px;
+    border-left: 3px solid #a855f7;
+  }
+  .result-value.action { font-weight: bold; color: #a855f7; font-size: 14px; }
+  .result-value.confidence { color: #4ade80; }
+
+  .action-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .action-tag {
+    padding: 2px 6px; background: rgba(168, 85, 247, 0.15);
+    color: #a855f7; border-radius: 4px; font-size: 10px;
+  }
+
+  .macro-output { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 4px; }
+  .macro-output textarea {
+    flex: 1; width: 100%; background: #0f172a; color: #4ade80;
+    border: 1px solid #334155; border-radius: 6px; padding: 8px;
+    font-family: 'Consolas', 'Monaco', monospace; font-size: 11px;
+    resize: none; line-height: 1.5;
+  }
+  .macro-actions { display: flex; gap: 6px; margin-top: 6px; }
+  .macro-actions button {
+    flex: 1; padding: 7px; border: 1px solid #475569; border-radius: 6px;
+    cursor: pointer; font-size: 11px; transition: all 0.2s;
+  }
+  .btn-copy { background: #334155; color: #94a3b8; }
+  .btn-copy:hover { background: #475569; color: #e2e8f0; }
+  .btn-refine { background: #f59e0b; color: #1e293b; border: none; font-weight: bold; }
+  .btn-refine:hover { opacity: 0.9; }
+  .btn-refine:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-apply { background: linear-gradient(135deg, #a855f7, #6366f1); color: white; border: none; }
+  .btn-apply:hover { opacity: 0.9; }
+  .btn-apply:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* 修正对比区域 */
+  .refine-panel {
+    margin-top: 8px; padding: 8px; background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 6px;
+    display: none;
+  }
+  .refine-panel.active { display: block; }
+  .refine-title { font-size: 11px; color: #f59e0b; font-weight: bold; margin-bottom: 6px; }
+  .refine-images { display: flex; gap: 6px; margin-bottom: 6px; }
+  .refine-img-box { flex: 1; text-align: center; }
+  .refine-img-box img { width: 100%; max-height: 80px; object-fit: contain; border-radius: 4px; border: 1px solid #334155; }
+  .refine-img-box .label { font-size: 9px; color: #64748b; margin-top: 2px; }
+  .refine-feedback {
+    width: 100%; background: #0f172a; color: #e2e8f0; border: 1px solid #475569;
+    border-radius: 4px; padding: 6px; font-size: 11px; resize: vertical;
+    min-height: 40px; font-family: inherit;
+  }
+
+  .loading-spinner {
+    display: inline-block; width: 12px; height: 12px;
+    border: 2px solid #475569; border-top-color: #a855f7;
+    border-radius: 50%; animation: spin 0.8s linear infinite;
+    vertical-align: middle; margin-right: 4px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .skin-select {
+    background: #0f172a; color: #e2e8f0; border: 1px solid #475569;
+    border-radius: 4px; padding: 2px 6px; font-size: 11px; cursor: pointer;
+  }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      vertical-align: middle;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(255,255,255,0.15);
+      transition: .3s;
+      border-radius: 22px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+    input:checked + .slider { background-color: #4CAF50; }
+    input:checked + .slider:before { transform: translateX(18px); }
+    .part-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    background: #334155;
+    color: #94a3b8;
+    border: 1px solid #475569;
+  }
+  .part-badge.locked {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border-color: #22c55e;
+  }
+  .part-badge.locked::before {
+    content: '✅ ';
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🎭 动作捕捉与对齐</h1>
+  <a href="/" class="back-btn">← 返回主页面</a>
+</div>
+
+<div class="main">
+<!-- 左侧：图片上传 + 3D预览 -->
+  <div class="panel">
+    <div class="panel-title">
+      <span>📷 上传动作图片</span>
+    </div>
+
+    <div class="upload-zone" id="uploadZone">
+      <div class="icon">📷</div>
+      <div class="text">点击或拖拽上传人物动作图片</div>
+      <div class="hint">支持 JPG/PNG，建议全身、光线充足</div>
+      <input type="file" id="fileInput" accept="image/*" style="display:none">
+    </div>
+
+    <img class="preview-img" id="previewImg" alt="原始图片">
+
+    <div class="path-selector" id="pathSelector">
+      <div class="path-btn active" data-path="api">
+        <span class="path-name">A: API识别</span>
+        <span class="path-desc">语义理解·适合复杂姿势</span>
+      </div>
+      <div class="path-btn" data-path="keypoint">
+        <span class="path-name">B: 关键点</span>
+        <span class="path-desc">Mediapipe·精确角度</span>
+      </div>
+      <div class="path-btn" data-path="hybrid">
+        <span class="path-name">C: 混合</span>
+        <span class="path-desc">关键点+API·高精度</span>
+      </div>
+    </div>
+    <button class="analyze-btn" id="analyzeBtn" disabled>🔍 识别动作并生成宏语言</button>
+
+    <div class="status" id="status">状态：等待上传图片</div>
+
+  <!-- 角色选择 -->
+<div style="margin-bottom:10px; padding:8px; background:#1e293b; border-radius:6px; border:1px solid #334155;">
+  <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+    <span style="font-size:12px; color:#94a3b8;">🎭 当前角色:</span>
+    <select id="characterSelect" style="flex:1; background:#0f172a; color:#e2e8f0; border:1px solid #334155; border-radius:4px; padding:4px 8px; font-size:12px;">
+      <option value="A">人物A (主角)</option>
+      <option value="B">人物B</option>
+      <option value="C">人物C</option>
+    </select>
+    <span id="charPoseStatus" style="font-size:10px; color:#64748b;">无姿态</span>
+  </div>
+  <div style="display:flex; gap:4px;">
+    <button id="copyPoseToA" class="btn-action" style="flex:1; font-size:10px; padding:3px; background:#334155;">→A</button>
+    <button id="copyPoseToB" class="btn-action" style="flex:1; font-size:10px; padding:3px; background:#334155;">→B</button>
+    <button id="copyPoseToC" class="btn-action" style="flex:1; font-size:10px; padding:3px; background:#334155;">→C</button>
+    <button id="clearCharPose" class="btn-action" style="flex:1; font-size:10px; padding:3px; background:#7f1d1d;">清除</button>
+  </div>
+</div>
+<!-- 姿态序列控制 -->
+<div style="margin-bottom:10px; padding:8px; background:#1e293b; border-radius:6px; border:1px solid #334155;">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+    <span style="font-size:12px; color:#94a3b8;">🎬 姿态序列（关键帧）</span>
+    <span id="sequenceCount" style="font-size:10px; color:#64748b;">0帧</span>
+  </div>
+  <div style="display:flex; gap:4px; margin-bottom:6px;">
+    <button id="addKeyframeBtn" class="btn-action" style="flex:1; font-size:10px; padding:4px; background:#059669;">+ 添加当前姿态</button>
+    <button id="clearSequenceBtn" class="btn-action" style="flex:1; font-size:10px; padding:4px; background:#7f1d1d;">清空序列</button>
+  </div>
+  <div id="keyframesList" style="max-height:80px; overflow-y:auto; font-size:10px; color:#94a3b8;">
+    <div style="text-align:center; padding:8px; color:#475569;">暂无关键帧</div>
+  </div>
+  <!-- 可视化时间轴 -->
+  <div id="timelineContainer" style="margin-top:8px; display:none;">
+    <div style="font-size:10px; color:#64748b; margin-bottom:4px;">⏱ 时间轴</div>
+    <div id="timelineTrack" style="position:relative; height:30px; background:#0f172a; border-radius:4px; border:1px solid #334155;">
+      <div id="timelineProgress" style="position:absolute; left:0; top:0; bottom:0; width:0%; background:rgba(124,58,237,0.2); border-right:1px solid #7c3aed;"></div>
+      <div id="timelineMarkers" style="position:absolute; top:0; left:0; right:0; bottom:0;"></div>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:9px; color:#475569; margin-top:2px;">
+      <span>0s</span>
+      <span id="timelineMaxTime">10s</span>
+    </div>
+  </div>
+  <div style="display:flex; gap:4px; margin-top:6px;">
+    <button id="exportSequenceBtn" class="btn-action" style="flex:1; font-size:10px; padding:4px; background:#0891b2;" disabled>📤 导出序列</button>
+    <button id="applySequenceBtn" class="btn-action" style="flex:1; font-size:10px; padding:4px; background:#7c3aed;" disabled>🎬 应用到影棚</button>
+  </div>
+  <div style="margin-top:6px; display:flex; align-items:center; gap:6px;">
+    <label style="font-size:10px; color:#94a3b8; display:flex; align-items:center; gap:4px; cursor:pointer;">
+      <input type="checkbox" id="interpolationCheck" checked style="cursor:pointer;">
+      🔄 关键帧插值（平滑过渡）
+    </label>
+    <span style="font-size:9px; color:#475569;">间隔:</span>
+    <select id="interpInterval" style="background:#0f172a; color:#e2e8f0; border:1px solid #334155; border-radius:3px; padding:2px 4px; font-size:9px;">
+      <option value="0.5">0.5s</option>
+      <option value="1" selected>1s</option>
+      <option value="2">2s</option>
+    </select>
+  </div>
+  <div style="display:flex; gap:4px; margin-top:6px;">
+    <button id="playSequenceBtn" class="btn-action" style="flex:1; font-size:10px; padding:4px; background:#059669;" disabled>▶ 播放序列</button>
+    <button id="stopSequenceBtn" class="btn-action" style="flex:1; font-size:10px; padding:4px; background:#7f1d1d;" disabled>⏹ 停止</button>
+  </div>
+  <div style="display:flex; gap:4px; margin-top:6px;">
+    <button id="saveSequenceBtn" class="btn-action" style="flex:1; font-size:10px; padding:4px; background:#0891b2;" disabled>💾 保存序列</button>
+    <select id="loadSequenceSelect" style="flex:1; background:#0f172a; color:#e2e8f0; border:1px solid #334155; border-radius:3px; padding:4px; font-size:10px;">
+      <option value="">📂 加载序列...</option>
+    </select>
+    <button id="deleteSequenceBtn" class="btn-action" style="font-size:10px; padding:4px 8px; background:#7f1d1d;" disabled>🗑️</button>
+  </div>
+</div>
+  </div>
+
+  <!-- 中间：3D角色预览 -->
+  <div class="panel panel-center">
+    <div class="panel-title">
+      <span>🧍 3D角色预览</span>
+    </div>
+    <div class="preview-3d" id="preview3d" style="display:flex; flex-direction:row; gap:0; position:relative;">
+      <!-- 左栏：3D渲染 -->
+      <div id="previewRenderArea" style="flex:1 1 55%; position:relative; min-width:0; overflow:hidden;">
+        <div class="placeholder" id="previewPlaceholder">
+          <div class="icon">🧍</div>
+          <div>3D角色预览</div>
+          <div style="font-size:9px; margin-top:2px; color:#475569;">拖拽旋转 · 滚轮缩放</div>
+        </div>
+      </div>
+      <!-- 右栏：深度图 -->
+      <div id="previewDepthArea" style="flex:0 0 45%; position:relative; min-width:0; overflow:hidden; border-left:1px solid #334155; background:#000;">
+        <div style="position:absolute; top:4px; left:6px; font-size:9px; color:#94a3b8; z-index:5; background:rgba(15,23,42,0.9); padding:2px 6px; border-radius:3px; font-weight:bold;">深度图 (近白远黑)</div>
+        <div id="depthRendererContainer" style="width:100%; height:100%; position:absolute; top:0; left:0;"></div>
+      </div>
+      <div class="preview-controls" style="z-index:10;">
+        <button class="ctrl-btn" id="ctrlZoomIn" title="放大">➕</button>
+        <button class="ctrl-btn" id="ctrlZoomOut" title="缩小">➖</button>
+        <button class="ctrl-btn" id="ctrlReset" title="重置视角">🎯</button>
+        <button class="ctrl-btn" id="ctrlAutoRotate" title="自动旋转开关（默认关闭）">🔄</button>
+        <button class="ctrl-btn" id="ctrlScreenshot" title="截图（保存当前3D预览）">📷</button>
+        <button class="ctrl-btn" id="ctrlAngle" title="人物角度（正面/45°/侧面/背面）">📐</button>
+        <button class="ctrl-btn" id="ctrlProportion" title="头身比（5/6/7/8/9头身）">📏</button>
+        <button class="ctrl-btn" id="ctrlDepth0" title="深度图：标准模式" style="background:#1e3a5f;">🌓</button>
+        <button class="ctrl-btn" id="ctrlDepth1" title="深度图：高对比模式" style="background:#1e3a5f;">🌗</button>
+        <button class="ctrl-btn" id="ctrlDepth2" title="深度图：线性模式" style="background:#1e3a5f;">🌑</button>
+      </div>
+      <!-- 角度可填项（点击📐按钮显示/隐藏） -->
+      <div class="angle-quick-bar" id="angleQuickBar" style="display:none; position:absolute; top:40px; right:8px; background:rgba(15,23,42,0.95); border:1px solid #475569; border-radius:6px; padding:8px; z-index:10; min-width:160px;">
+        <div style="font-size:10px; color:#94a3b8; margin-bottom:4px;">人物角度（0°=正面，顺时针）</div>
+        <div style="display:flex; gap:4px; margin-bottom:6px;">
+          <input type="number" id="angleInput" min="0" max="360" step="1" value="0" style="flex:1; background:#0f172a; color:#e2e8f0; border:1px solid #475569; border-radius:3px; padding:3px 6px; font-size:11px; width:60px;">
+          <span style="font-size:11px; color:#94a3b8; align-self:center;">°</span>
+          <button class="ctrl-btn" id="angleApplyBtn" style="font-size:10px; padding:3px 8px; background:#7c3aed;">应用</button>
+        </div>
+        <div style="display:flex; gap:3px; flex-wrap:wrap;">
+          <button class="ctrl-btn" data-angle="0" style="font-size:9px; padding:2px 5px;">0°正面</button>
+          <button class="ctrl-btn" data-angle="45" style="font-size:9px; padding:2px 5px;">45°</button>
+          <button class="ctrl-btn" data-angle="90" style="font-size:9px; padding:2px 5px;">90°侧面</button>
+          <button class="ctrl-btn" data-angle="180" style="font-size:9px; padding:2px 5px;">180°背面</button>
+          <button class="ctrl-btn" data-angle="270" style="font-size:9px; padding:2px 5px;">270°</button>
+        </div>
+      </div>
+      <!-- 头身比可填项（点击📏按钮显示/隐藏） -->
+      <div class="proportion-quick-bar" id="proportionQuickBar" style="display:none; position:absolute; top:40px; right:8px; background:rgba(15,23,42,0.95); border:1px solid #475569; border-radius:6px; padding:8px; z-index:10; min-width:160px;">
+        <div style="font-size:10px; color:#94a3b8; margin-bottom:4px;">头身比（头高占全身比例）</div>
+        <div style="display:flex; gap:4px; margin-bottom:6px;">
+          <input type="number" id="proportionInput" min="4" max="12" step="0.1" value="7" style="flex:1; background:#0f172a; color:#e2e8f0; border:1px solid #475569; border-radius:3px; padding:3px 6px; font-size:11px; width:60px;">
+          <span style="font-size:11px; color:#94a3b8; align-self:center;">头身</span>
+          <button class="ctrl-btn" id="proportionApplyBtn" style="font-size:10px; padding:3px 8px; background:#7c3aed;">应用</button>
+        </div>
+        <div style="display:flex; gap:3px; flex-wrap:wrap;">
+          <button class="ctrl-btn" data-prop="5" style="font-size:9px; padding:2px 5px;">5Q版</button>
+          <button class="ctrl-btn" data-prop="6" style="font-size:9px; padding:2px 5px;">6儿童</button>
+          <button class="ctrl-btn" data-prop="7" style="font-size:9px; padding:2px 5px;">7成人</button>
+          <button class="ctrl-btn" data-prop="8" style="font-size:9px; padding:2px 5px;">8动漫</button>
+          <button class="ctrl-btn" data-prop="9" style="font-size:9px; padding:2px 5px;">9超模</button>
+        </div>
+      </div>
+      <div class="preview-hint">拖拽旋转 · 滚轮缩放 · 右键/双指也可</div>
+    </div>
+    <!-- 皮肤选择栏 -->
+    <div class="preview-skin-bar">
+      <label>👤 角色皮肤</label>
+      <select id="skinSelectBottom">
+        <option value="hero">英雄</option>
+        <option value="knight">骑士</option>
+        <option value="mage">法师</option>
+        <option value="villager">村民</option>
+        <option value="merchant">商人</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- 右侧：识别结果 + 宏语言 + 修正 -->
+  <div class="panel">
+    <div class="panel-title"><span>🎯 识别结果与宏语言</span></div>
+
+    <!-- 姿态编辑区 -->
+<div style="margin-top:8px; display:flex; align-items:center; gap:10px;">
+      <label style="font-size:13px; color:#94a3b8;">⚔️ 显示武器</label>
+      <label class="switch">
+        <input type="checkbox" id="weaponToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <!-- 头身比选择 -->
+    <div style="margin-top:8px; display:flex; align-items:center; gap:10px;">
+      <label style="font-size:13px; color:#94a3b8; white-space:nowrap;">📏 头身比</label>
+      <select id="proportionSelect" style="flex:1; background:#1e293b; color:#e2e8f0; border:1px solid #334155; border-radius:4px; padding:4px 8px; font-size:12px;">
+        <option value="1.0">正常 (5头身)</option>
+        <option value="1.2">6头身</option>
+        <option value="1.4">7头身</option>
+        <option value="1.6">8头身 (动漫)</option>
+        <option value="1.8">9头身 (超模)</option>
+      </select>
+    </div>
+    <div style="margin-top:8px;">
+  <button class="btn-action" id="tweakPoseBtn" disabled style="width:100%; background:#7c3aed; font-size:12px; padding:6px;">🎛️ 微调关节姿态</button>
+</div>
+<!-- 预设姿态 -->
+<div style="margin-top:8px;">
+  <label style="font-size:13px; color:#94a3b8; white-space:nowrap; display:block; margin-bottom:4px;">📋 预设姿态</label>
+  <select id="presetPoseSelect" style="width:100%; background:#1e293b; color:#e2e8f0; border:1px solid #334155; border-radius:4px; padding:5px 8px; font-size:12px;">
+    <option value="">-- 选择预设姿态 --</option>
+    <optgroup label="🧍 基础">
+      <option value="stand">🧍 站立</option>
+      <option value="sit">🪑 坐姿</option>
+      <option value="squat">🦵 蹲姿</option>
+      <option value="kneel">🧎 跪姿</option>
+      <option value="lie">🛌 躺卧</option>
+      <option value="jump">⬆️ 跳跃</option>
+    </optgroup>
+    <optgroup label="⚔️ 战斗">
+      <option value="attack">⚔️ 攻击</option>
+      <option value="defend">🛡️ 防御</option>
+      <option value="kick">🦵 踢腿</option>
+      <option value="punch">👊 拳击</option>
+      <option value="dodge">💨 闪避</option>
+      <option value="hurt">💢 受伤</option>
+    </optgroup>
+    <optgroup label="✨ 幻想">
+      <option value="cast">✨ 施法</option>
+      <option value="summon">🔮 召唤</option>
+      <option value="fly">🕊️ 飞行</option>
+    </optgroup>
+    <optgroup label="🤝 社交">
+      <option value="wave">👋 挥手</option>
+      <option value="bow">🙇 鞠躬</option>
+      <option value="salute">🫡 敬礼</option>
+      <option value="cheer">🎉 欢呼</option>
+      <option value="point">👉 指方向</option>
+    </optgroup>
+    <optgroup label="😐 情绪">
+      <option value="think">🤔 思考</option>
+      <option value="surprise">😲 惊讶</option>
+      <option value="angry">😠 愤怒</option>
+    </optgroup>
+  </select>
+</div>
+<div style="margin-top:6px; display:flex; gap:6px;">
+  <button id="randomPoseBtn" class="btn-action" style="flex:1; font-size:11px; background:#7c3aed; padding:5px;">🎲 随机姿态</button>
+  <button id="savePoseBtn" class="btn-action" style="flex:1; font-size:11px; background:#0891b2; padding:5px;" disabled>💾 保存姿态</button>
+  <button id="managePosesBtn" class="btn-action" style="flex:1; font-size:11px; background:#475569; padding:5px;">📂 管理</button>
+</div>
+<!-- 视角预设 -->
+    <div style="margin-top:8px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+      <label style="font-size:13px; color:#94a3b8; white-space:nowrap;">🎥 视角</label>
+      <button class="view-angle-btn" data-angle="front" style="padding:3px 8px; font-size:11px; background:#1e293b; color:#94a3b8; border:1px solid #334155; border-radius:3px; cursor:pointer;">正面</button>
+      <button class="view-angle-btn" data-angle="front_right" style="padding:3px 8px; font-size:11px; background:#1e293b; color:#94a3b8; border:1px solid #334155; border-radius:3px; cursor:pointer;">45°</button>
+      <button class="view-angle-btn" data-angle="right" style="padding:3px 8px; font-size:11px; background:#1e293b; color:#94a3b8; border:1px solid #334155; border-radius:3px; cursor:pointer;">侧面</button>
+      <button class="view-angle-btn" data-angle="back" style="padding:3px 8px; font-size:11px; background:#1e293b; color:#94a3b8; border:1px solid #334155; border-radius:3px; cursor:pointer;">背面</button>
+      <button id="flipBtn" style="padding:3px 8px; font-size:11px; background:#7c3aed; color:#fff; border:1px solid #7c3aed; border-radius:3px; cursor:pointer; margin-left:4px;">↔ 翻转</button>
+    </div>
+    <div style="margin-top:6px; display:flex; align-items:center; gap:6px;">
+      <label style="font-size:11px; color:#94a3b8; display:flex; align-items:center; gap:4px; cursor:pointer;">
+        <input type="checkbox" id="angleLockCheck" style="cursor:pointer;">
+        🔒 锁定角度（1:1截屏对比）
+      </label>
+      <span id="lockedAngleDisplay" style="font-size:10px; color:#64748b;">未锁定</span>
+    </div>
+
+
+    <div id="resultArea" style="display:none; flex-shrink:0;">
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:6px;">
+        <div>
+          <div class="result-label">主要动作</div>
+          <div class="result-value action" id="resultAction">-</div>
+        </div>
+        <div>
+          <div class="result-label">置信度</div>
+          <div class="result-value confidence" id="resultConfidence">-</div>
+        </div>
+        <div>
+          <div class="result-label">朝向</div>
+          <div class="result-value" id="resultFacing">-</div>
+        </div>
+      </div>
+      <div class="result-section">
+        <div class="result-label">部位评分锁定状态</div>
+        <div id="partStatusDisplay" style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
+          <span class="part-badge" data-part="bodyAxis">身体轴</span>
+          <span class="part-badge" data-part="rightArm">右臂</span>
+          <span class="part-badge" data-part="leftArm">左臂</span>
+          <span class="part-badge" data-part="rightLeg">右腿</span>
+          <span class="part-badge" data-part="leftLeg">左腿</span>
+        </div>
+      </div>
+      <div class="result-section">
+        <div class="result-label">动作描述</div>
+        <div class="result-value" id="resultDescription" style="font-size:11px; line-height:1.5;">-</div>
+        <div style="margin-top:8px; padding:6px; background:rgba(168,85,247,0.08); border-radius:4px; border-left:3px solid #a855f7;">
+          <div style="font-size:10px; color:#a855f7; font-weight:bold; margin-bottom:3px;">上半身分析</div>
+          <div class="result-value" id="resultUpperBody" style="font-size:10px; line-height:1.5; color:#cbd5e1;">-</div>
+        </div>
+        <div style="margin-top:6px; padding:6px; background:rgba(34,197,94,0.08); border-radius:4px; border-left:3px solid #22c55e;">
+          <div style="font-size:10px; color:#22c55e; font-weight:bold; margin-bottom:3px;">下半身分析</div>
+          <div class="result-value" id="resultLowerBody" style="font-size:10px; line-height:1.5; color:#cbd5e1;">-</div>
+        </div>
+      </div>
+      <div class="result-section">
+        <div class="result-label">动作序列</div>
+        <div class="action-tags" id="resultTags"></div>
+      </div>
+    </div>
+
+    <!-- 路径B：关节角度面板 -->
+    <div class="angles-panel" id="anglesPanel">
+      <div class="result-label" style="margin-bottom:4px; color:#a855f7;">📐 关节角度分析（路径B/C）</div>
+      <div class="angles-grid" id="anglesGrid"></div>
+      <div class="result-label" style="margin:6px 0 2px; color:#64748b;">规则匹配过程</div>
+      <div class="match-log" id="matchLog"></div>
+    </div>
+
+    <!-- 修正对比面板 -->
+    <div class="refine-panel" id="refinePanel">
+      <div class="refine-title">🔄 API复合修正 — 原始图 vs 3D渲染对比</div>
+      <div class="refine-images">
+        <div class="refine-img-box">
+          <img id="refineOriginalImg" alt="原始图片">
+          <div class="label">原始图片</div>
+        </div>
+        <div class="refine-img-box">
+          <img id="refineRenderImg" alt="3D渲染">
+          <div class="label">3D渲染结果</div>
+        </div>
+      </div>
+      <div class="result-label" style="margin-bottom:3px;">问题描述（API会根据此修正）</div>
+      <textarea class="refine-feedback" id="refineFeedback" placeholder="描述3D渲染与原始图片的差异，例如：手臂角度不对、缺少鞠躬动作、朝向应该是左侧..."></textarea>
+    </div>
+
+    <div class="macro-output">
+      <div class="result-label" style="margin-bottom:4px;">宏语言输出</div>
+      <textarea id="macroOutput" readonly placeholder="识别后将在此显示宏语言JSON..."></textarea>
+      <div class="macro-actions">
+        <button class="btn-copy" id="copyBtn" disabled>📋 复制</button>
+        <button class="btn-copy" id="exportStudioBtn" disabled style="background:#059669; color:#fff;">🎬 导出影棚格式</button>
+        <button class="btn-refine" id="refineBtn" disabled>🔄 对比修正</button>
+        <button class="btn-apply" id="applyBtn" disabled>✨ 应用到影棚</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { PosePreview } from './js/pose-preview.js?v=202612292140';
+import { PoseKeypointDetector } from './js/pose-keypoint.js?v=202612292140';
+import { PoseRuleMapper } from './js/pose-rule-mapper.js?v=202612292140';
+// 【第26轮·W8阶段三】截图受控保存（契约 14 §4）。本页是直开探索页，无 node 绑定。
+import { saveCaptureToStore, charLaneFromId } from './js/shot-save-client.js?v=202612292140';
+import { readMacroText, readNodeMeta } from './js/shot-autoreverse.js?v=202612292140';
+
+// ===== 全局状态 =====
+let posePreview = null;
+let currentImageData = null;
+let currentResult = null;
+let currentRenderShot = null;
+let currentDepthShot = null;  // 深度图截图（用于API三方对比）
+let refineRound = 0;
+let angleLocked = false;  // 是否锁定3D预览角度（用于1:1截屏对比）
+let lockedAngle = null;   // 锁定的角度
+const MAX_REFINE_ROUNDS = 7;  // 最大自动修正轮数（分阶段：身体轴3轮+双腿2轮+双臂2轮）
+let currentPath = 'api'; // api | keypoint | hybrid
+let keypointDetector = null;
+let ruleMapper = null;
+let lastKeypointResult = null;
+
+// ===== DOM元素 =====
+const uploadZone = document.getElementById('uploadZone');
+const fileInput = document.getElementById('fileInput');
+const previewImg = document.getElementById('previewImg');
+const analyzeBtn = document.getElementById('analyzeBtn');
+const statusEl = document.getElementById('status');
+const resultArea = document.getElementById('resultArea');
+const macroOutput = document.getElementById('macroOutput');
+const copyBtn = document.getElementById('copyBtn');
+const refineBtn = document.getElementById('refineBtn');
+const applyBtn = document.getElementById('applyBtn');
+const exportStudioBtn = document.getElementById('exportStudioBtn');
+const refinePanel = document.getElementById('refinePanel');
+const refineOriginalImg = document.getElementById('refineOriginalImg');
+const refineRenderImg = document.getElementById('refineRenderImg');
+const refineFeedback = document.getElementById('refineFeedback');
+const skinSelect = document.getElementById('skinSelectBottom');
+const previewPlaceholder = document.getElementById('previewPlaceholder');
+const ctrlZoomIn = document.getElementById('ctrlZoomIn');
+const ctrlZoomOut = document.getElementById('ctrlZoomOut');
+const ctrlReset = document.getElementById('ctrlReset');
+const ctrlAutoRotate = document.getElementById('ctrlAutoRotate');
+const pathSelector = document.getElementById('pathSelector');
+const ctrlDepth0 = document.getElementById('ctrlDepth0');
+const ctrlDepth1 = document.getElementById('ctrlDepth1');
+const ctrlDepth2 = document.getElementById('ctrlDepth2');
+const anglesPanel = document.getElementById('anglesPanel');
+const anglesGrid = document.getElementById('anglesGrid');
+const matchLog = document.getElementById('matchLog');
+
+// ===== 初始化3D预览 =====
+function initPreview() {
+  const container = document.getElementById('preview3d');
+  const depthContainer = document.getElementById('depthRendererContainer');
+  posePreview = new PosePreview(container, {
+    width: container.clientWidth,
+    height: container.clientHeight,
+    skin: skinSelect.value,
+    autoRotate: false,
+    depthContainer: depthContainer,  // 深度图容器（双渲染器绑定，实时同步）
+  });
+  if (previewPlaceholder) previewPlaceholder.style.display = 'none';
+  window._posePreview = posePreview; // 调试用
+  // 把3D渲染canvas移到左栏（previewRenderArea）
+  const renderArea = document.getElementById('previewRenderArea');
+  if (renderArea && posePreview.renderer && posePreview.renderer.domElement) {
+    if (posePreview.renderer.domElement.parentNode !== renderArea) {
+      renderArea.appendChild(posePreview.renderer.domElement);
+    }
+    // 设置canvas样式填满左栏
+    posePreview.renderer.domElement.style.position = 'absolute';
+    posePreview.renderer.domElement.style.top = '0';
+    posePreview.renderer.domElement.style.left = '0';
+    posePreview.renderer.domElement.style.width = '100%';
+    posePreview.renderer.domElement.style.height = '100%';
+    posePreview.renderer.domElement.style.display = 'block';
+    
+    // 关键：等待布局完成后调用resize，确保canvas尺寸与容器匹配，角色不被压扁
+    setTimeout(function() {
+      if (renderArea.clientWidth > 0 && renderArea.clientHeight > 0) {
+        posePreview.resize(renderArea.clientWidth, renderArea.clientHeight);
+        console.log('[布局] 3D canvas已resize到', renderArea.clientWidth, 'x', renderArea.clientHeight);
+      }
+    }, 100);
+  }
+  
+  // 窗口大小改变时重新resize
+  window.addEventListener('resize', function() {
+    if (renderArea && posePreview && renderArea.clientWidth > 0) {
+      posePreview.resize(renderArea.clientWidth, renderArea.clientHeight);
+    }
+  });
+  
+  // 深度图更新函数（确保和3D渲染1:1对称，不被压扁）
+  window._updateDepthCanvas = function() {
+    if (!posePreview) return;
+    try {
+      const depthDataUrl = posePreview.captureDepth();
+      const depthCanvas = document.getElementById('depthCanvas');
+      const depthArea = document.getElementById('previewDepthArea');
+      if (depthCanvas && depthDataUrl && depthArea) {
+        const ctx = depthCanvas.getContext('2d');
+        const img = new Image();
+        img.onload = function() {
+          // 关键：canvas像素尺寸 = 3D渲染canvas像素尺寸（确保1:1对称）
+          const renderCanvas = posePreview.renderer.domElement;
+          depthCanvas.width = renderCanvas.width;
+          depthCanvas.height = renderCanvas.height;
+          
+          // 清空并绘制深度图（保持原始比例，不拉伸）
+          ctx.clearRect(0, 0, depthCanvas.width, depthCanvas.height);
+          // 计算保持比例的绘制区域
+          const scale = Math.min(depthCanvas.width / img.width, depthCanvas.height / img.height);
+          const drawW = img.width * scale;
+          const drawH = img.height * scale;
+          const drawX = (depthCanvas.width - drawW) / 2;
+          const drawY = (depthCanvas.height - drawH) / 2;
+          ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        };
+        img.src = depthDataUrl;
+      }
+    } catch(e) { console.warn('深度图更新失败:', e); }
+  };
+  
+  // 初始更新一次深度图
+  setTimeout(function() { if (window._updateDepthCanvas) window._updateDepthCanvas(); }, 1000);
+}
+
+// 皮肤切换
+skinSelect.addEventListener('change', () => {
+  if (posePreview) {
+    posePreview.setSkin(skinSelect.value);
+    // 切换皮肤后重新检测武器并保持当前开关状态
+    setTimeout(() => {
+      posePreview._detectWeapon();
+      posePreview.setWeaponVisible(weaponToggle.checked);
+    }, 100);
+  }
+});
+
+// 武器显示/隐藏
+const weaponToggle = document.getElementById('weaponToggle');
+weaponToggle.addEventListener('change', () => {
+  if (posePreview) posePreview.setWeaponVisible(weaponToggle.checked);
+});
+
+// ===== 3D视角控制按钮 =====
+ctrlZoomIn.addEventListener('click', () => {
+  if (posePreview) posePreview.zoomIn();
+});
+ctrlZoomOut.addEventListener('click', () => {
+  if (posePreview) posePreview.zoomOut();
+});
+ctrlReset.addEventListener('click', () => {
+  if (posePreview) {
+    posePreview.resetView();
+  }
+});
+
+// 深度图模式切换按钮
+if (ctrlDepth0) ctrlDepth0.addEventListener('click', () => {
+  if (posePreview) { posePreview.setDepthMode(0); ctrlDepth0.style.background='#2563eb'; ctrlDepth1.style.background='#1e3a5f'; ctrlDepth2.style.background='#1e3a5f'; }
+});
+if (ctrlDepth1) ctrlDepth1.addEventListener('click', () => {
+  if (posePreview) { posePreview.setDepthMode(1); ctrlDepth1.style.background='#2563eb'; ctrlDepth0.style.background='#1e3a5f'; ctrlDepth2.style.background='#1e3a5f'; }
+});
+if (ctrlDepth2) ctrlDepth2.addEventListener('click', () => {
+  if (posePreview) { posePreview.setDepthMode(2); ctrlDepth2.style.background='#2563eb'; ctrlDepth0.style.background='#1e3a5f'; ctrlDepth1.style.background='#1e3a5f'; }
+});
+ctrlAutoRotate.addEventListener('click', () => {
+  if (!posePreview) return;
+  const isActive = ctrlAutoRotate.classList.toggle('active');
+  posePreview.setAutoRotate(isActive);
+});
+
+// 截图按钮
+const ctrlScreenshot = document.getElementById('ctrlScreenshot');
+if (ctrlScreenshot) {
+  ctrlScreenshot.addEventListener('click', async () => {
+    if (!posePreview) return;
+    try {
+      const dataUrl = posePreview.capture();
+      // 【第26轮·W8阶段三】受控保存（契约 14 §4）。失败由模块内部退回原有 <a download>。
+      // 本页是直开探索页，无 node 绑定 ⇒ nodeId/characterId 空、duration 0。
+      // 动作名取识别结果的显示名；未识别取「未命名」（契约 §4.2 空名规则）。
+      const _t = ((document.getElementById('resultAction') || {}).textContent || '').trim();
+      const actionName = (_t && _t !== '-') ? _t : '';
+      // 【第28轮·S4 职责收缩（17 §4.7）】本页无 node 绑定，读不到 type。
+      // 宏全文仍交服务端。服务端抽行需要 (动作类型或动作键, kind, 序号)，缺 type 时用动作键兜底。
+      saveCaptureToStore({
+        dataUrl,
+        kind: '首帧',
+        meta: {
+          actionName,
+          actionType: '',
+          labelOriginal: actionName,
+          nodeId: '',
+          characterId: '',
+          duration: 0,
+          sourcePage: 'pose-studio',
+        },
+        coverage: { camLane: '自由', charLane: charLaneFromId('') },
+        macro: readMacroText(),
+        fallbackFilename: 'pose-screenshot-' + Date.now() + '.png',
+        setStatus,
+      });
+    } catch(e) {
+      console.error('截图失败:', e);
+      setStatus('截图失败: ' + e.message, 'error');
+    }
+  });
+}
+
+// 人物角度按钮（显示/隐藏快捷栏）
+const ctrlAngle = document.getElementById('ctrlAngle');
+const angleQuickBar = document.getElementById('angleQuickBar');
+const proportionQuickBar = document.getElementById('proportionQuickBar');
+if (ctrlAngle && angleQuickBar) {
+  ctrlAngle.addEventListener('click', () => {
+    const isVisible = angleQuickBar.style.display !== 'none';
+    angleQuickBar.style.display = isVisible ? 'none' : 'block';
+    proportionQuickBar.style.display = 'none'; // 关闭另一个
+    ctrlAngle.classList.toggle('active', !isVisible);
+  });
+}
+
+// 头身比按钮（显示/隐藏快捷栏）
+const ctrlProportion = document.getElementById('ctrlProportion');
+if (ctrlProportion && proportionQuickBar) {
+  ctrlProportion.addEventListener('click', () => {
+    const isVisible = proportionQuickBar.style.display !== 'none';
+    proportionQuickBar.style.display = isVisible ? 'none' : 'block';
+    angleQuickBar.style.display = 'none'; // 关闭另一个
+    ctrlProportion.classList.toggle('active', !isVisible);
+  });
+}
+
+// 角度可填项：应用按钮
+const angleApplyBtn = document.getElementById('angleApplyBtn');
+const angleInput = document.getElementById('angleInput');
+if (angleApplyBtn && angleInput) {
+  angleApplyBtn.addEventListener('click', () => {
+    if (!posePreview) return;
+    const deg = parseFloat(angleInput.value);
+    if (!isNaN(deg) && deg >= 0 && deg <= 360) {
+      posePreview.setViewAngle(deg);
+      angleQuickBar.style.display = 'none';
+      ctrlAngle.classList.remove('active');
+      setStatus('视角已设置为: ' + deg + '°', 'info');
+    }
+  });
+  // 回车也应用
+  angleInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') angleApplyBtn.click();
+  });
+}
+// 角度快捷按钮（填入输入框，不立即应用）
+if (angleQuickBar) {
+  angleQuickBar.querySelectorAll('.ctrl-btn[data-angle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const deg = btn.getAttribute('data-angle');
+      if (angleInput) angleInput.value = deg;
+      // 自动应用
+      if (angleApplyBtn) angleApplyBtn.click();
+    });
+  });
+}
+
+// 头身比可填项：应用按钮
+const proportionApplyBtn = document.getElementById('proportionApplyBtn');
+const proportionInput = document.getElementById('proportionInput');
+if (proportionApplyBtn && proportionInput) {
+  proportionApplyBtn.addEventListener('click', () => {
+    if (!posePreview) return;
+    const headRatio = parseFloat(proportionInput.value);
+    if (!isNaN(headRatio) && headRatio >= 4 && headRatio <= 12) {
+      // 转换为proportion系数：头身比N -> proportion = (N-1)/4
+      const proportion = (headRatio - 1) / 4;
+      posePreview.setBodyProportion(proportion);
+      proportionQuickBar.style.display = 'none';
+      ctrlProportion.classList.remove('active');
+      setStatus('头身比已设置为: ' + headRatio + '头身', 'info');
+    }
+  });
+  proportionInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') proportionApplyBtn.click();
+  });
+}
+// 头身比快捷按钮（填入输入框并应用）
+if (proportionQuickBar) {
+  proportionQuickBar.querySelectorAll('.ctrl-btn[data-prop]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const headRatio = parseFloat(btn.getAttribute('data-prop'));
+      if (proportionInput) proportionInput.value = headRatio;
+      if (proportionApplyBtn) proportionApplyBtn.click();
+    });
+  });
+}
+
+// 点击预览区域其他地方时关闭快捷栏
+const preview3d = document.getElementById('preview3d');
+if (preview3d) {
+  preview3d.addEventListener('click', (e) => {
+    if (!e.target.closest('.ctrl-btn') && !e.target.closest('.angle-quick-bar') && !e.target.closest('.proportion-quick-bar')) {
+      if (angleQuickBar) angleQuickBar.style.display = 'none';
+      if (proportionQuickBar) proportionQuickBar.style.display = 'none';
+      if (ctrlAngle) ctrlAngle.classList.remove('active');
+      if (ctrlProportion) ctrlProportion.classList.remove('active');
+    }
+  });
+}
+
+// 头身比选择器
+const proportionSelect = document.getElementById('proportionSelect');
+if (proportionSelect) {
+  proportionSelect.addEventListener('change', () => {
+    if (posePreview) {
+      const val = parseFloat(proportionSelect.value);
+      posePreview.setBodyProportion(val);
+    }
+  });
+}
+
+// 视角预设按钮
+document.querySelectorAll('.view-angle-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (posePreview) {
+      const angle = btn.dataset.angle;
+      posePreview.setViewAngle(angle);
+      // 高亮当前按钮
+      document.querySelectorAll('.view-angle-btn').forEach(b => {
+        b.style.background = '#1e293b';
+        b.style.color = '#94a3b8';
+      });
+      btn.style.background = '#3b82f6';
+      btn.style.color = '#fff';
+    }
+  });
+});
+
+// 左右翻转按钮
+const flipBtn = document.getElementById('flipBtn');
+if (flipBtn) {
+  flipBtn.addEventListener('click', () => {
+    if (posePreview) {
+      posePreview.flipLeftRight();
+      const flipped = posePreview.isFlipped();
+      flipBtn.style.background = flipped ? '#dc2626' : '#7c3aed';
+      flipBtn.textContent = flipped ? '↔ 已翻转' : '↔ 翻转';
+    }
+  });
+}
+
+// 路径选择器
+pathSelector.addEventListener('click', (e) => {
+  const btn = e.target.closest('.path-btn');
+  if (!btn) return;
+  pathSelector.querySelectorAll('.path-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentPath = btn.dataset.path;
+  // 路径B/C显示角度面板
+  if (currentPath === 'keypoint' || currentPath === 'hybrid') {
+    anglesPanel.classList.add('show');
+  } else {
+    anglesPanel.classList.remove('show');
+  }
+  setStatus(`已切换到路径${currentPath.toUpperCase()}`, 'success');
+});
+
+// 延迟初始化（等待DOM布局完成）
+setTimeout(initPreview, 300);
+
+// ===== 图片上传 =====
+uploadZone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+uploadZone.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+uploadZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  uploadZone.classList.remove('dragover');
+  if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+});
+
+function handleFile(file) {
+  if (!file || !file.type.startsWith('image/')) {
+    setStatus('请上传图片文件（JPG/PNG）', 'error');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    currentImageData = e.target.result;
+    previewImg.src = currentImageData;
+    previewImg.style.display = 'block';
+    analyzeBtn.disabled = false;
+    refineRound = 0;
+    refinePanel.classList.remove('active');
+    // 新识别开始时解锁所有部位并重置关节对比数据
+    if (posePreview) posePreview.unlockAllParts();
+    _prevJointsData = null;
+    updatePartStatusDisplay();
+    setStatus('图片已加载，点击识别按钮开始分析', 'success');
+  };
+  reader.readAsDataURL(file);
+}
+
+// ===== 动作识别 =====
+analyzeBtn.addEventListener('click', async () => {
+  if (!currentImageData) return;
+  await runAnalysis(currentImageData, null, 0);
+});
+
+// 上一轮的关节数据（用于对比变化）
+let _prevJointsData = null;
+
+// 兜底自动锁定：对比上一轮关节角度，变化很小的部位自动锁定
+function autoLockStableParts(newJoints) {
+  if (!window._posePreview || !newJoints || !_prevJointsData) return;
+  
+  const PART_JOINT_MAP = {
+    bodyAxis: ['waist', 'body', 'neck', 'head'],
+    rightArm: ['rightShoulder', 'rightArm', 'rightForearm', 'rightWrist'],
+    leftArm: ['leftShoulder', 'leftArm', 'leftForearm', 'leftWrist'],
+    rightLeg: ['rightLeg', 'rightShin', 'rightAnkle'],
+    leftLeg: ['leftLeg', 'leftShin', 'leftAnkle'],
+  };
+  
+  const lockStatus = window._posePreview.getPartLockStatus();
+  const THRESHOLD = 0.15;  // 角度变化阈值（弧度），小于此值认为稳定
+  
+  for (const [part, joints] of Object.entries(PART_JOINT_MAP)) {
+    if (lockStatus[part]) continue;  // 已锁定则跳过
+    
+    let maxChange = 0;
+    for (const jointName of joints) {
+      const prev = _prevJointsData[jointName];
+      const curr = newJoints[jointName];
+      if (prev && curr) {
+        const dx = Math.abs((curr.x || 0) - (prev.x || 0));
+        const dy = Math.abs((curr.y || 0) - (prev.y || 0));
+        const dz = Math.abs((curr.z || 0) - (prev.z || 0));
+        maxChange = Math.max(maxChange, dx, dy, dz);
+      }
+    }
+    
+    if (maxChange < THRESHOLD) {
+      window._posePreview.lockPart(part);
+      console.log(`[自动锁定] ${part} 连续两轮变化=${maxChange.toFixed(3)} < ${THRESHOLD}，已锁定`);
+    }
+  }
+  
+  // 保存当前关节数据
+  _prevJointsData = JSON.parse(JSON.stringify(newJoints));
+  updatePartStatusDisplay();
+}
+
+// 更新部位评分锁定状态显示
+function updatePartStatusDisplay() {
+  if (!window._posePreview) return;
+  const lockStatus = window._posePreview.getPartLockStatus();
+  document.querySelectorAll('.part-badge').forEach(badge => {
+    const part = badge.dataset.part;
+    if (lockStatus[part]) {
+      badge.classList.add('locked');
+    } else {
+      badge.classList.remove('locked');
+    }
+  });
+}
+
+async function runAnalysis(imageData, feedbackMsg, round) {
+  analyzeBtn.disabled = true;
+  refineBtn.disabled = true;
+  resultArea.style.display = 'none';
+  macroOutput.value = '';
+
+  try {
+    let data, elapsed;
+
+    if (currentPath === 'api') {
+      // ===== 路径A：纯API语义识别 =====
+      setStatus(round === 0 ? '正在调用AI识别动作...' : `正在进行第${round}轮修正...`, 'loading');
+      const t0 = Date.now();
+      const body = { image: imageData };
+      if (feedbackMsg) body.feedback = feedbackMsg;
+      if (round > 0) body.round = round;
+      if (currentRenderShot && round > 0) body.renderShot = currentRenderShot;
+      if (currentDepthShot && round > 0) body.depthShot = currentDepthShot;
+
+      const resp = await fetch('/api/analyze-pose', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      data = await resp.json();
+      elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+      if (!resp.ok) throw new Error(data.error || '识别失败');
+      anglesPanel.classList.remove('show');
+
+    } else if (currentPath === 'keypoint') {
+      // ===== 路径B：Mediapipe关键点 + 规则映射 =====
+      setStatus('正在加载Mediapipe模型并检测关键点...', 'loading');
+      const t0 = Date.now();
+
+      // 懒加载检测器
+      if (!keypointDetector) {
+        keypointDetector = new PoseKeypointDetector({ modelComplexity: 1 });
+      }
+      if (!ruleMapper) {
+        ruleMapper = new PoseRuleMapper();
+      }
+
+      // 检测关键点
+      const kpResult = await keypointDetector.detect(imageData);
+      lastKeypointResult = kpResult;
+
+      if (!kpResult.detected) {
+        throw new Error('Mediapipe未检测到人体关键点，请确保图片中有人物');
+      }
+
+      // 规则映射
+      data = ruleMapper.map(kpResult.angles);
+      data.attempts = 1;
+      elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+
+      // 显示角度面板
+      showAnglesPanel(kpResult.angles, data.matchLog);
+
+    } else if (currentPath === 'hybrid') {
+      // ===== 路径C：混合方案（关键点角度 + API语义理解） =====
+      setStatus('正在检测关键点并调用AI语义分析...', 'loading');
+      const t0 = Date.now();
+
+      // 1. 检测关键点
+      if (!keypointDetector) {
+        keypointDetector = new PoseKeypointDetector({ modelComplexity: 1 });
+      }
+      const kpResult = await keypointDetector.detect(imageData);
+      lastKeypointResult = kpResult;
+
+      if (!kpResult.detected) {
+        throw new Error('Mediapipe未检测到人体关键点');
+      }
+
+      // 2. 生成角度描述文本
+      const anglesText = PoseKeypointDetector.anglesToText(kpResult.angles);
+
+      // 3. 将图片+角度数据一起发给API
+      const body = {
+        image: imageData,
+        context: `=== MEDIAPIPE KEYPOINT ANGLE DATA ===\n${anglesText}\n\n=== INSTRUCTIONS ===\nThe above angle data was computed from the image using Mediapipe Pose. Use these precise joint angles to improve your action recognition. Pay special attention to:\n- Hip flexion > 60° + Knee flexion > 60° = SITTING (not standing)\n- Elbow flexion < 30° + arm extended = POINTING (not attacking)\n- Elbow flexion 30-90° + fist = ATTACKING\n- Shoulder abduction > 120° + wrist above shoulder = WAVING\nUse the angle data as ground truth, and your visual understanding for context. Output the macro-language action.`,
+      };
+      if (feedbackMsg) body.feedback = feedbackMsg;
+      if (round > 0) body.round = round;
+
+      const resp = await fetch('/api/analyze-pose', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      data = await resp.json();
+      elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+      if (!resp.ok) throw new Error(data.error || '识别失败');
+
+      // 显示角度面板（用Mediapipe检测的角度）
+      showAnglesPanel(kpResult.angles, ['[混合方案] Mediapipe关键点检测完成', '[混合方案] 角度数据已发送给API辅助语义识别', ...(data.matchLog || [])]);
+    }
+
+    currentResult = data;
+    showResult(data, elapsed);
+
+    // 3D预览：优先使用静态姿态定格（关节级），无关节数据时回退到动态动作
+    if (data.recognized && posePreview) {
+      if (data.joints && typeof data.joints === 'object') {
+        // 优先：使用API估算的18关节角度（经过提示词优化和典型姿态参考）
+        const appliedCount = posePreview.applyPose(data.joints);
+        console.log(`[识别] 静态姿态已应用(API估算): ${appliedCount}个关节`);
+        // 保存当前数据用于反馈循环
+        window._lastPoseData = data;
+        // 分部位锁定：检测API返回的各部位correct字段，合格则锁定该部位
+        // 【阶段保护】只有当前阶段的部位才能被API的correct字段锁定，非当前阶段部位忽略
+        // 5个部位：bodyAxis/rightArm/leftArm/rightLeg/leftLeg
+        const PART_CORRECT_FIELDS = {
+          bodyAxis: 'bodyAxisCorrect',
+          rightArm: 'rightArmCorrect',
+          leftArm: 'leftArmCorrect',
+          rightLeg: 'rightLegCorrect',
+          leftLeg: 'leftLegCorrect',
+        };
+        // 确定当前阶段允许锁定的部位（round1-3身体轴, round4-5双腿, round6-7双臂）
+        let stageAllowLock = [];
+        if (round <= 3) stageAllowLock = ['bodyAxis'];
+        else if (round <= 5) stageAllowLock = ['rightLeg', 'leftLeg'];
+        else stageAllowLock = ['rightArm', 'leftArm'];
+        
+        const lockStatus = posePreview.getPartLockStatus();
+        for (const [part, field] of Object.entries(PART_CORRECT_FIELDS)) {
+          if (data[field] === true && !lockStatus[part]) {
+            if (stageAllowLock.includes(part)) {
+              posePreview.lockPart(part);
+              console.log(`[部位锁定] API确认${part}正确，已锁定（当前阶段允许）`);
+            } else {
+              console.log(`[阶段保护] API返回${part}正确，但非当前阶段，忽略锁定`);
+            }
+          }
+        }
+        // 更新部位状态显示
+        updatePartStatusDisplay();
+        
+        // 分阶段兜底锁定机制
+        // round>=2: 身体轴阶段结束，锁定身体轴
+        // round>=4: 双腿阶段结束，锁定双腿
+        // round>=6: 双臂阶段结束，锁定双臂（所有部位）
+        if (round >= 3 && !posePreview.getPartLockStatus().bodyAxis) {
+          posePreview.lockPart('bodyAxis');
+          console.log('[分阶段锁定] 身体轴阶段(3轮)结束，自动锁定身体轴');
+        }
+        if (round >= 5) {
+          for (const part of ['rightLeg', 'leftLeg']) {
+            if (!posePreview.getPartLockStatus()[part]) {
+              posePreview.lockPart(part);
+            }
+          }
+          console.log('[分阶段锁定] 双腿阶段结束，自动锁定双腿');
+        }
+        if (round >= MAX_REFINE_ROUNDS) {
+          for (const part of ['rightArm', 'leftArm']) {
+            if (!posePreview.getPartLockStatus()[part]) {
+              posePreview.lockPart(part);
+            }
+          }
+          console.log('[分阶段锁定] 双臂阶段结束，自动锁定双臂（全部完成）');
+        }
+        updatePartStatusDisplay();
+      } else if (data.keypoints && typeof data.keypoints === 'object') {
+        // 备选实验：从2D关键点计算角度（算法待优化）
+        const appliedCount = posePreview.applyPoseFromKeypoints(data.keypoints, null);
+        console.log(`[识别] 从关键点计算静态姿态(实验): ${appliedCount}个关节`);
+      } else if (data.actions) {
+        // 回退：动态动作播放
+        posePreview.clearPose();
+        posePreview.playActionSequence(data.actions);
+      }
+      refineBtn.disabled = false;
+      
+      // 根据API识别的人物朝向角度，设置3D角色旋转到相同角度（用于反馈截屏对比）
+      // 优先使用angle字段（具体度数，0-360），其次使用facing枚举
+      // 注意：如果身体轴已锁定，说明角度也已确认，不再重置角度（避免来回振荡）
+      if (posePreview && (data.angle !== undefined || data.facing) && !posePreview.bodyAxisLocked) {
+        try {
+          const angleVal = (data.angle !== undefined) ? data.angle : data.facing;
+          posePreview.setViewAngle(angleVal);
+          // 同步角度输入框
+          const angleInput = document.getElementById('angleInput');
+          if (angleInput && typeof angleVal === 'number') angleInput.value = Math.round(angleVal);
+          if (round === 0) {
+            angleLocked = true;
+            lockedAngle = angleVal;
+            const lockCheck = document.getElementById('angleLockCheck');
+            if (lockCheck) lockCheck.checked = true;
+            const angleDisplay = document.getElementById('lockedAngleDisplay');
+            if (angleDisplay) angleDisplay.textContent = '已锁定: ' + (typeof angleVal === 'number' ? angleVal + '°' : angleVal);
+          }
+          console.log('[识别] 角色朝向已设置为: ' + angleVal + '（与图片一致，用于反馈截屏对比）');
+        } catch(e) { console.warn('设置朝向角度失败:', e); }
+      }
+      
+      if (data.head_ratio && posePreview) {
+        try {
+          const hr = Math.min(9, Math.max(5, Math.round(data.head_ratio)));
+          posePreview.setBodyProportion(hr);
+          // 同步可填项输入框
+          const propInput = document.getElementById('proportionInput');
+          if (propInput) propInput.value = hr;
+          // 同步右侧选择器（兼容旧UI）
+          const propSelect = document.getElementById('proportionSelect');
+          if (propSelect) {
+            const oldPropVal = (1.0 + (hr - 5) * 0.2).toFixed(1);
+            for (let i = 0; i < propSelect.options.length; i++) {
+              if (propSelect.options[i].value === oldPropVal) {
+                propSelect.selectedIndex = i;
+                break;
+              }
+            }
+          }
+          console.log('[识别] 头身比已自动设置为: ' + hr + '头身 (规范表)');
+        } catch(e) { console.warn('设置头身比失败:', e); }
+      }
+      
+      // 等待渲染完成后截屏（用await确保截屏完成后再进行修正）
+      await new Promise(r => setTimeout(r, 500));
+      try { currentRenderShot = await posePreview.captureAfter(500); }
+      catch(e) { console.warn('截屏失败:', e); }
+      // 同时保存深度图截图（用于API三方对比）
+      try { currentDepthShot = posePreview.captureDepth(); }
+      catch(e) { console.warn('深度图截屏失败:', e); }
+      try { currentDepthShot = posePreview.captureDepth(); } catch(e) { console.warn('深度图截屏失败:', e); }
+      
+      // 自动进行多轮反馈修正（循环直到达到最大轮数）
+      if (round < MAX_REFINE_ROUNDS && currentRenderShot && data.joints) {
+        const nextRound = round + 1;
+        console.log(`[识别] 自动进行第${nextRound}/${MAX_REFINE_ROUNDS}轮反馈修正（对比原图与渲染结果）...`);
+        setStatus(`正在进行自动修正（第${nextRound}/${MAX_REFINE_ROUNDS}轮，AI对比原图与3D渲染）...`, 'loading');
+        try {
+          // 动态获取当前确定的头身比，只发送该比例对应的规范数据
+          const currentHR = (window._lastApiResult && window._lastApiResult.head_ratio) ? Math.round(window._lastApiResult.head_ratio) : 7;
+          const propTable = {
+            5: '躯干0.65,脖子0.7,上臂0.65,前臂0.65,手0.8,大腿0.6,小腿0.6,脚0.75',
+            6: '躯干0.8,脖子0.85,上臂0.8,前臂0.8,手0.9,大腿0.78,小腿0.78,脚0.85',
+            7: '全部1.0（基准）',
+            8: '躯干0.95,脖子1.05,上臂1.05,前臂1.08,手1.0,大腿1.15,小腿1.2,脚1.05',
+            9: '躯干0.9,脖子1.1,上臂1.1,前臂1.15,手1.0,大腿1.3,小腿1.4,脚1.1'
+          };
+          const currentPropSpec = propTable[currentHR] || propTable[7];
+          // 分阶段修正：根据轮次决定当前关注哪些部位
+          // round 1-2: 身体轴（粗调+精调）
+          // round 3-4: 双腿（粗调+精调）
+          // round 5-6: 双臂（粗调+精调）
+          const lockStatus = posePreview.getPartLockStatus();
+          const lockedParts = Object.entries(lockStatus).filter(([k,v]) => v).map(([k]) => k);
+          const partNames = { bodyAxis: '身体轴(躯干/头部)', rightArm: '右臂', leftArm: '左臂', rightLeg: '右腿', leftLeg: '左腿' };
+          
+          // 确定当前阶段的目标部位
+          let targetParts = [];
+          let stageName = '';
+          let stageFocus = '';
+          if (nextRound <= 3) {
+            targetParts = ['bodyAxis'];
+            stageName = '身体轴阶段';
+            stageFocus = '【本轮重点：身体轴】只关注整体朝向角度(angle)、躯干前倾/后仰/侧倾/扭转(waist/body)、颈部/头部朝向(neck/head)。四肢保持当前姿态不要修改！身体轴是最关键的基础，必须反复对比确认对齐！';
+          } else if (nextRound <= 5) {
+            targetParts = ['rightLeg', 'leftLeg'];
+            stageName = '双腿阶段';
+            stageFocus = '【本轮重点：双腿】只关注左右大腿抬起角度(rightLeg/leftLeg)、膝盖弯曲(rightShin/leftShin，shin.x必须≥0不能反向)、小腿方向、脚踝/脚部姿态(rightAnkle/leftAnkle)。身体轴已锁定不要修改！双臂保持当前姿态不要修改！';
+          } else {
+            targetParts = ['rightArm', 'leftArm'];
+            stageName = '双臂阶段';
+            stageFocus = '【本轮重点：双臂】只关注左右上臂抬起角度(rightArm/leftArm)、肘部弯曲(rightForearm/leftForearm，forearm.x必须≤0)、前臂方向、手腕/手部姿态(rightWrist/leftWrist)。身体轴和双腿已锁定不要修改！';
+          }
+          
+          // 已锁定部位提示
+          let partLockHint = '';
+          if (lockedParts.length > 0) {
+            const lockedNames = lockedParts.map(p => partNames[p]).join('、');
+            partLockHint = `\n【已锁定部位】${lockedNames}已确认正确并锁定，joints中这些部位的角度必须保持不变！\n`;
+          }
+          
+          // 当前阶段未锁定的目标部位
+          const unlockedTargets = targetParts.filter(p => !lockStatus[p]);
+          const targetNames = unlockedTargets.map(p => partNames[p]).join('、');
+          
+          const feedbackMsg = `第${nextRound}/${MAX_REFINE_ROUNDS}轮修正（${stageName}）：请仔细对比原始参考图片和3D体素角色渲染结果。${stageFocus}${partLockHint}
+
+【当前已确定参数】
+- 头身比: ${currentHR}头身（对应关节长度规范: ${currentPropSpec}）
+- 请保持head_ratio=${currentHR}不变
+
+【本轮只需检查并修正以下部位】
+${targetNames || '（当前阶段部位已全部锁定，可跳过）'}
+
+【通用检查规则】
+1. 左右区分：根据angle判断，正面时图片左侧=人物右手/右腿，背面时相反
+2. 膝盖弯曲：shin.x必须≥0（只能向后弯）
+3. 肘部弯曲：forearm.x必须≤0（只能向前弯）
+4. 夸张动作：动态姿态应使用更大角度（±1.5~2.5 rad），不要保守
+5. 非对称动作：左右关节角度必须明显不同
+
+【返回前自检】
+- 是否修改了已锁定部位？（绝对不能改！）
+- 膝盖是否反向弯曲？（shin.x≥0）
+- 肘部是否反向弯曲？（forearm.x≤0）
+- 左右是否搞反？（根据angle判断）
+
+如果${targetNames || '目标部位'}与原图不符，请修正joints字段中对应关节的x/y/z角度（弧度制），并在upper_body/lower_body中详细描述修正后的姿态。已锁定部位的joints值必须原样返回，不要修改！`;
+          await runAnalysis(imageData, feedbackMsg, nextRound);
+        } catch(e) {
+          console.warn('[识别] 自动修正失败:', e);
+          setStatus('识别完成（自动修正跳过）', 'success');
+        }
+      } else if (round >= MAX_REFINE_ROUNDS) {
+        console.log(`[识别] 已达到最大修正轮数(${MAX_REFINE_ROUNDS})，停止循环`);
+        setStatus(`识别完成（经过${MAX_REFINE_ROUNDS}轮自动修正）`, 'success');
+      }
+    }
+  } catch (e) {
+    console.error(e);
+    setStatus('识别失败: ' + e.message, 'error');
+  } finally {
+    analyzeBtn.disabled = false;
+  }
+}
+
+// ===== 显示关节角度面板 =====
+function showAnglesPanel(angles, matchLogLines) {
+  anglesPanel.classList.add('show');
+
+  const a = angles;
+  const items = [
+    { label: '左肩外展', value: a.leftShoulder.abduction, high: a.leftShoulder.abduction > 120 },
+    { label: '左肘屈', value: a.leftElbow, high: a.leftElbow < 30 },
+    { label: '右肩外展', value: a.rightShoulder.abduction, high: a.rightShoulder.abduction > 120 },
+    { label: '右肘屈', value: a.rightElbow, high: a.rightElbow < 30 },
+    { label: '左髋屈', value: a.leftHip.flexion, high: a.leftHip.flexion > 60 },
+    { label: '左膝屈', value: a.leftKnee, high: a.leftKnee > 60 },
+    { label: '右髋屈', value: a.rightHip.flexion, high: a.rightHip.flexion > 60 },
+    { label: '右膝屈', value: a.rightKnee, high: a.rightKnee > 60 },
+    { label: '躯干前倾', value: a.torso.forwardLean, high: a.torso.forwardLean > 30 },
+    { label: '头部倾斜', value: a.head.tilt, high: false },
+  ];
+
+  anglesGrid.innerHTML = items.map(item =>
+    `<div class="angle-item"><span class="label">${item.label}</span><span class="value${item.high ? ' high' : ''}">${item.value.toFixed(0)}°</span></div>`
+  ).join('');
+
+  matchLog.innerHTML = (matchLogLines || []).map(line =>
+    `<div>${line.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`
+  ).join('');
+}
+
+// ===== 显示结果 =====
+function showResult(data, elapsed) {
+  resultArea.style.display = 'block';
+
+  const actionNames = {
+    'character_walk': '🚶 行走', 'character_run': '🏃 跑步', 'character_stop': '⏹ 停止',
+    'character_wave': '👋 挥手', 'character_bow': '🙇 鞠躬', 'character_nod': '点头',
+    'character_shake_head': '摇头', 'character_look_around': '环顾', 'character_point': '👉 指向',
+    'character_cheer': '🎉 欢呼', 'character_attack': '⚔️ 攻击', 'character_cast': '✨ 施法',
+    'character_hit': '💥 受击', 'character_dodge': '↪️ 闪避',
+    'character_sit': '🪑 坐下', 'character_stand': '🧍 站立', 'character_jump': '🦘 跳跃',
+  };
+
+  document.getElementById('resultAction').textContent = actionNames[data.primary_action] || data.primary_action;
+  document.getElementById('resultConfidence').textContent = (data.confidence * 100).toFixed(0) + '%';
+  document.getElementById('resultFacing').textContent = data.facing || '-';
+  document.getElementById('resultDescription').textContent = data.description || '-';
+  // 保存并显示上下半身分析
+  window._lastApiResult = data;
+  const upperEl = document.getElementById('resultUpperBody');
+  const lowerEl = document.getElementById('resultLowerBody');
+  if (upperEl) upperEl.textContent = data.upper_body || '(API未返回上半身分析)';
+  if (lowerEl) lowerEl.textContent = data.lower_body || '(API未返回下半身分析)';
+  
+  // 应用衣服颜色（如果API返回了clothing字段）
+  if (data.clothing && posePreview) {
+    try {
+      posePreview.setClothing(data.clothing);
+      console.log('[识别] 衣服颜色已应用:', Object.keys(data.clothing).join(', '));
+    } catch(e) { console.warn('应用衣服颜色失败:', e); }
+  }
+
+  const tagsEl = document.getElementById('resultTags');
+  tagsEl.innerHTML = (data.actions || []).map(a => {
+    const name = actionNames[a.type] || a.type;
+    const dur = a.duration ? ` (${a.duration}s)` : '';
+    return `<span class="action-tag">${name}${dur}</span>`;
+  }).join('');
+
+  // 宏语言输出
+  const macro = generateMacroLanguage(data);
+  macroOutput.value = JSON.stringify(macro, null, 2);
+  // 保存到当前角色
+  try {
+    const actions = macro.character ? macro.character.actions : [];
+    const poseAction = actions.find(a => a.type === 'character_pose' || a.type === 'pose');
+    if (poseAction && poseAction.joints) {
+      characterPoses[currentCharacter] = JSON.parse(JSON.stringify(poseAction.joints));
+      updateCharPoseStatus();
+    }
+  } catch(e) {}
+  exportStudioBtn.disabled = false;
+  tweakPoseBtn.disabled = false;
+      savePoseBtn.disabled = false;
+  copyBtn.disabled = false;
+  applyBtn.disabled = false;
+
+  if (data.recognized === false) {
+    setStatus('未识别到人物动作（耗时' + elapsed + 's）', 'error');
+  } else {
+    setStatus(`✅ 识别成功: ${actionNames[data.primary_action] || data.primary_action}（${elapsed}s，重试${data.attempts}次）`, 'success');
+  }
+}
+
+function generateMacroLanguage(data) {
+  if (!data.recognized) return { recognized: false };
+  
+  // 如果有静态姿态关节角度，输出character_pose格式（关节级控制）
+  if (data.joints && typeof data.joints === 'object') {
+    const poseAction = {
+      type: 'character_pose',
+      time: 0,
+      duration: 3,
+      joints: data.joints
+    };
+    return {
+      character: { id: 'a', actions: [poseAction] },
+      meta: {
+        source: 'pose-analysis-static',
+        primary_action: data.primary_action,
+        confidence: data.confidence,
+        facing: data.facing,
+        description: data.description,
+        poseMode: true,
+        jointCount: Object.keys(data.joints).length,
+        refineRound: refineRound,
+        generatedAt: new Date().toISOString(),
+      }
+    };
+  }
+  
+  // 回退：动态动作格式
+  if (!data.actions) return { recognized: false };
+  const actions = data.actions.map(a => {
+    const type = a.type.replace('character_', '');
+    const act = { type, time: a.time || 0 };
+    if (a.duration) act.duration = a.duration;
+    if (a.intensity) act.intensity = a.intensity;
+    if (a.path) act.path = a.path;
+    if (a.speed) act.speed = a.speed;
+    return act;
+  });
+  return {
+    character: { id: data.actions[0]?.id || 'a', actions },
+    meta: {
+      source: 'pose-analysis',
+      primary_action: data.primary_action,
+      confidence: data.confidence,
+      facing: data.facing,
+      description: data.description,
+      refineRound: refineRound,
+      generatedAt: new Date().toISOString(),
+    }
+  };
+}
+
+// ===== 对比修正（API复合反馈）=====
+refineBtn.addEventListener('click', async () => {
+  if (!currentImageData || !currentRenderShot) return;
+
+  refineRound++;
+  refinePanel.classList.add('active');
+  refineOriginalImg.src = currentImageData;
+  refineRenderImg.src = currentRenderShot;
+
+  // 自动填充问题描述（用户可编辑）
+  if (!refineFeedback.value) {
+    refineFeedback.value = `请对比原始图片和3D渲染结果，修正动作识别：
+- 原始图片主要动作: ${currentResult.primary_action}
+- 3D渲染可能存在的问题: 动作幅度、手臂/腿部角度、朝向、缺少关键动作等
+请重新输出更准确的宏语言动作。`;
+  }
+
+  setStatus(`准备第${refineRound}轮修正...`, 'loading');
+
+  // 给用户一点时间查看对比图和编辑反馈
+  setTimeout(async () => {
+    const feedback = refineFeedback.value || '请对比原始图片和3D渲染，修正动作识别结果。';
+    await runAnalysis(currentImageData, feedback, refineRound);
+
+    // 更新修正面板中的渲染图为最新
+    setTimeout(async () => {
+      if (posePreview) {
+        currentRenderShot = await posePreview.captureAfter(800);
+        refineRenderImg.src = currentRenderShot;
+        try { currentDepthShot = posePreview.captureDepth(); } catch(e) {}
+      }
+    }, 1000);
+  }, 1500);
+});
+
+// ===== 复制 =====
+copyBtn.addEventListener('click', () => {
+  macroOutput.select();
+  document.execCommand('copy');
+  const orig = copyBtn.textContent;
+  copyBtn.textContent = '✅ 已复制';
+  setTimeout(() => copyBtn.textContent = orig, 1500);
+});
+
+// ===== JSON宏语言 → 影棚结构化文本格式转换 =====
+function convertMacroToStudioFormat(macroJson) {
+  try {
+    const macro = typeof macroJson === 'string' ? JSON.parse(macroJson) : macroJson;
+    const lines = [];
+    lines.push('[场景]');
+    lines.push('type=plains time=day');
+    lines.push('');
+    const chars = macro.characters || (macro.character ? [macro.character] : []);
+    chars.forEach((char, idx) => {
+      const label = idx === 0 ? 'A' : (idx === 1 ? 'B' : String.fromCharCode(65 + idx));
+      lines.push('[人物' + label + ']');
+      lines.push('skin=hero pos=0,0,0');
+      const actions = char.actions || [];
+      actions.forEach(act => {
+        const time = act.time || 0;
+        const type = act.type || 'pose';
+        if (type === 'character_pose' || type === 'pose') {
+          const joints = act.joints || {};
+          const jointsStr = JSON.stringify(joints);
+          const dur = act.duration || 3;
+          lines.push(time + ': pose dur=' + dur + ' joints=' + jointsStr);
+        } else {
+          const baseType = type.replace('character_', '');
+          let line = time + ': ' + baseType;
+          if (act.duration) line += ' dur=' + act.duration;
+          if (act.intensity) line += ' intensity=' + act.intensity;
+          lines.push(line);
+        }
+      });
+      lines.push('');
+    });
+    return lines.join('\n');
+  } catch(e) {
+    console.error('格式转换失败:', e);
+    return null;
+  }
+}
+
+// ===== 导出影棚格式 =====
+if (exportStudioBtn) {
+  exportStudioBtn.addEventListener('click', () => {
+    let macroData = macroOutput.value;
+    const multiMacro = generateMultiCharacterMacro();
+    if (multiMacro && multiMacro.characters && multiMacro.characters.length > 1) {
+      macroData = JSON.stringify(multiMacro);
+    }
+    const studioFormat = convertMacroToStudioFormat(macroData);
+    if (studioFormat) {
+      macroOutput.value = studioFormat;
+      macroOutput.select();
+      document.execCommand('copy');
+      const orig = exportStudioBtn.textContent;
+      exportStudioBtn.textContent = '✅ 已复制影棚格式';
+      setTimeout(() => exportStudioBtn.textContent = orig, 2000);
+      setStatus('✅ 已转换为影棚格式并复制，可直接粘贴到影棚宏语言输入框', 'success');
+    } else {
+      setStatus('❌ 格式转换失败', 'error');
+    }
+  });
+}
+
+// ===== 关节微调功能 =====
+const TWEAK_JOINTS = [
+  { key: 'waist', label: '腰', group: '躯干' },
+  { key: 'body', label: '躯干', group: '躯干' },
+  { key: 'neck', label: '颈', group: '躯干' },
+  { key: 'head', label: '头', group: '躯干' },
+  { key: 'leftShoulder', label: '左肩', group: '左臂' },
+  { key: 'leftArm', label: '左肘', group: '左臂' },
+  { key: 'leftForearm', label: '左腕', group: '左臂' },
+  { key: 'rightShoulder', label: '右肩', group: '右臂' },
+  { key: 'rightArm', label: '右肘', group: '右臂' },
+  { key: 'rightForearm', label: '右腕', group: '右臂' },
+  { key: 'leftLeg', label: '左髋', group: '左腿' },
+  { key: 'leftShin', label: '左膝', group: '左腿' },
+  { key: 'leftAnkle', label: '左踝', group: '左腿' },
+  { key: 'rightLeg', label: '右髋', group: '右腿' },
+  { key: 'rightShin', label: '右膝', group: '右腿' },
+  { key: 'rightAnkle', label: '右踝', group: '右腿' },
+];
+const TWEAK_AXES = [
+  { axis: 'x', label: '前后', min: -3.14, max: 3.14 },
+  { axis: 'y', label: '左右', min: -1.57, max: 1.57 },
+  { axis: 'z', label: '扭转', min: -1.57, max: 1.57 },
+];
+
+let originalJoints = null;
+let currentTweakJoints = null;
+
+const tweakPoseBtn = document.getElementById('tweakPoseBtn');
+const tweakPanel = document.getElementById('tweakPanel');
+const tweakControls = document.getElementById('tweakControls');
+const closeTweakBtn = document.getElementById('closeTweakBtn');
+const resetTweakBtn = document.getElementById('resetTweakBtn');
+const applyTweakBtn = document.getElementById('applyTweakBtn');
+
+function buildTweakControls() {
+  if (!currentTweakJoints) return;
+  tweakControls.innerHTML = '';
+  const groups = {};
+  TWEAK_JOINTS.forEach(j => {
+    if (!groups[j.group]) groups[j.group] = [];
+    groups[j.group].push(j);
+  });
+  Object.entries(groups).forEach(([groupName, joints]) => {
+    const groupDiv = document.createElement('div');
+    groupDiv.style.cssText = 'margin-bottom:10px; border:1px solid #334155; border-radius:6px; overflow:hidden;';
+    const header = document.createElement('div');
+    header.style.cssText = 'background:#334155; padding:5px 10px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;';
+    header.innerHTML = '<span style="color:#e2e8f0; font-weight:bold; font-size:12px;">📌 ' + groupName + '</span><span style="color:#94a3b8;">▼</span>';
+    const body = document.createElement('div');
+    body.style.cssText = 'padding:8px; background:#0f172a;';
+    header.addEventListener('click', () => {
+      body.style.display = body.style.display === 'none' ? 'block' : 'none';
+      header.querySelector('span:last-child').textContent = body.style.display === 'none' ? '▶' : '▼';
+    });
+    joints.forEach(joint => {
+      const jointDiv = document.createElement('div');
+      jointDiv.style.cssText = 'margin-bottom:8px; padding:5px; background:#1e293b; border-radius:4px;';
+      jointDiv.innerHTML = '<div style="color:#cbd5e1; font-size:11px; margin-bottom:3px; font-weight:bold;">' + joint.label + '</div>';
+      TWEAK_AXES.forEach(ax => {
+        const val = currentTweakJoints[joint.key] ? currentTweakJoints[joint.key][ax.axis] : 0;
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex; align-items:center; gap:6px; margin-bottom:2px;';
+        row.innerHTML = '<span style="color:#94a3b8; font-size:10px; width:30px;">' + ax.label + '</span>' +
+          '<input type="range" min="' + ax.min + '" max="' + ax.max + '" step="0.01" value="' + val + '" ' +
+          'data-key="' + joint.key + '" data-axis="' + ax.axis + '" ' +
+          'style="flex:1; accent-color:#7c3aed; height:4px;">' +
+          '<span class="val-display" style="color:#a78bfa; font-family:monospace; font-size:10px; width:40px; text-align:right;">' + val.toFixed(2) + '</span>';
+        jointDiv.appendChild(row);
+      });
+      body.appendChild(jointDiv);
+    });
+    groupDiv.appendChild(header);
+    groupDiv.appendChild(body);
+    tweakControls.appendChild(groupDiv);
+  });
+  // 绑定滑块事件
+  tweakControls.querySelectorAll('input[type=range]').forEach(slider => {
+    slider.addEventListener('input', (e) => {
+      const key = e.target.dataset.key;
+      const axis = e.target.dataset.axis;
+      const val = parseFloat(e.target.value);
+      if (currentTweakJoints[key]) {
+        currentTweakJoints[key][axis] = val;
+      }
+      e.target.parentElement.querySelector('.val-display').textContent = val.toFixed(2);
+      if (posePreview && currentTweakJoints) {
+        posePreview.applyPose(currentTweakJoints);
+      }
+    });
+  });
+}
+
+if (tweakPoseBtn) {
+  tweakPoseBtn.addEventListener('click', () => {
+    // 从当前宏语言中提取joints
+    try {
+      const macro = JSON.parse(macroOutput.value);
+      const actions = macro.character ? macro.character.actions : [];
+      const poseAction = actions.find(a => a.type === 'character_pose' || a.type === 'pose');
+      if (poseAction && poseAction.joints) {
+        originalJoints = JSON.parse(JSON.stringify(poseAction.joints));
+        currentTweakJoints = JSON.parse(JSON.stringify(poseAction.joints));
+        buildTweakControls();
+        tweakPanel.style.display = 'block';
+      } else {
+        setStatus('❌ 当前宏语言中没有pose动作数据', 'error');
+      }
+    } catch(e) {
+      setStatus('❌ 解析宏语言失败: ' + e.message, 'error');
+    }
+  });
+}
+
+if (closeTweakBtn) {
+  closeTweakBtn.addEventListener('click', () => {
+    tweakPanel.style.display = 'none';
+    // 恢复原始姿态
+    if (posePreview && originalJoints) {
+      posePreview.applyPose(originalJoints);
+    }
+  });
+}
+
+if (resetTweakBtn) {
+  resetTweakBtn.addEventListener('click', () => {
+    if (originalJoints) {
+      currentTweakJoints = JSON.parse(JSON.stringify(originalJoints));
+      buildTweakControls();
+      if (posePreview) posePreview.applyPose(currentTweakJoints);
+    }
+  });
+}
+
+if (applyTweakBtn) {
+  applyTweakBtn.addEventListener('click', () => {
+    // 更新宏语言中的joints
+    try {
+      const macro = JSON.parse(macroOutput.value);
+      const actions = macro.character ? macro.character.actions : [];
+      const poseAction = actions.find(a => a.type === 'character_pose' || a.type === 'pose');
+      if (poseAction && currentTweakJoints) {
+        poseAction.joints = currentTweakJoints;
+        macroOutput.value = JSON.stringify(macro, null, 2);
+        originalJoints = JSON.parse(JSON.stringify(currentTweakJoints));
+        tweakPanel.style.display = 'none';
+        setStatus('✅ 关节微调已应用到宏语言', 'success');
+      }
+    } catch(e) {
+      setStatus('❌ 应用失败: ' + e.message, 'error');
+    }
+  });
+}
+
+// ===== 预设姿态库 =====
+const PRESET_POSES = {
+  stand: { waist:{x:0,y:0,z:0}, body:{x:0,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0,y:0,z:0},
+    leftShoulder:{x:0,y:0,z:0.1}, leftArm:{x:0,y:0,z:0}, leftForearm:{x:0,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:0,y:0,z:-0.1}, rightArm:{x:0,y:0,z:0}, rightForearm:{x:0,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:0,y:0,z:0.05}, leftShin:{x:0,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:0,y:0,z:-0.05}, rightShin:{x:0,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  sit: { waist:{x:0,y:0,z:0}, body:{x:0.1,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0,y:0,z:0},
+    leftShoulder:{x:0.1,y:0,z:0.2}, leftArm:{x:-0.2,y:0,z:0}, leftForearm:{x:-1.2,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:0.1,y:0,z:-0.2}, rightArm:{x:-0.2,y:0,z:0}, rightForearm:{x:-1.2,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-1.4,y:0,z:0.1}, leftShin:{x:1.3,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-1.4,y:0,z:-0.1}, rightShin:{x:1.3,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  squat: { waist:{x:0,y:0,z:0}, body:{x:0.2,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0,y:0,z:0},
+    leftShoulder:{x:0.3,y:0,z:0.3}, leftArm:{x:-0.3,y:0,z:0}, leftForearm:{x:-0.8,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:0.3,y:0,z:-0.3}, rightArm:{x:-0.3,y:0,z:0}, rightForearm:{x:-0.8,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-1.8,y:0,z:0.1}, leftShin:{x:2.0,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-1.8,y:0,z:-0.1}, rightShin:{x:2.0,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  jump: { waist:{x:0,y:0,z:0}, body:{x:-0.15,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0.1,y:0,z:0},
+    leftShoulder:{x:-0.5,y:0,z:0.6}, leftArm:{x:-0.2,y:0,z:0}, leftForearm:{x:-0.3,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-0.5,y:0,z:-0.6}, rightArm:{x:-0.2,y:0,z:0}, rightForearm:{x:-0.3,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-0.8,y:0,z:0.2}, leftShin:{x:-0.6,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-0.6,y:0,z:-0.2}, rightShin:{x:-0.4,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  cast: { waist:{x:0,y:0,z:0}, body:{x:0.05,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0,y:0,z:0},
+    leftShoulder:{x:-1.2,y:0,z:0.5}, leftArm:{x:-0.1,y:0,z:0}, leftForearm:{x:-0.2,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-1.4,y:0,z:-0.4}, rightArm:{x:-0.1,y:0,z:0}, rightForearm:{x:-0.1,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:0.1,y:0,z:0.15}, leftShin:{x:0,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-0.1,y:0,z:-0.15}, rightShin:{x:0,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  attack: { waist:{x:0,y:0,z:0}, body:{x:0.15,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0,y:0,z:0},
+    leftShoulder:{x:-0.3,y:0,z:0.5}, leftArm:{x:-0.2,y:0,z:0}, leftForearm:{x:-1.0,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-1.0,y:0,z:-0.6}, rightArm:{x:-0.3,y:0,z:0}, rightForearm:{x:-0.2,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-0.3,y:0,z:0.2}, leftShin:{x:0.1,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:0.4,y:0,z:-0.2}, rightShin:{x:0,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  defend: { waist:{x:0,y:0,z:0}, body:{x:0.2,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0,y:0,z:0},
+    leftShoulder:{x:-0.8,y:0,z:0.7}, leftArm:{x:-0.5,y:0,z:0}, leftForearm:{x:-1.0,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-0.6,y:0,z:-0.5}, rightArm:{x:-0.4,y:0,z:0}, rightForearm:{x:-0.8,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-0.5,y:0,z:0.2}, leftShin:{x:0.3,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-0.3,y:0,z:-0.2}, rightShin:{x:0.2,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  cheer: { waist:{x:0,y:0,z:0}, body:{x:-0.1,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0.15,y:0,z:0},
+    leftShoulder:{x:-1.8,y:0,z:0.4}, leftArm:{x:-0.1,y:0,z:0}, leftForearm:{x:-0.2,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-1.8,y:0,z:-0.4}, rightArm:{x:-0.1,y:0,z:0}, rightForearm:{x:-0.2,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:0.1,y:0,z:0.15}, leftShin:{x:0,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-0.1,y:0,z:-0.15}, rightShin:{x:0,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  think: { waist:{x:0,y:0,z:0}, body:{x:0.05,y:0,z:0}, neck:{x:0.1,y:0,z:0}, head:{x:0.2,y:0.1,z:0},
+    leftShoulder:{x:-0.2,y:0,z:0.3}, leftArm:{x:-0.5,y:0,z:0}, leftForearm:{x:-1.5,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:0,y:0,z:-0.2}, rightArm:{x:0,y:0,z:0}, rightForearm:{x:0,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:0,y:0,z:0.1}, leftShin:{x:0,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:0,y:0,z:-0.1}, rightShin:{x:0,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  point: { waist:{x:0,y:0,z:0}, body:{x:0,y:0.1,z:0}, neck:{x:0,y:0.1,z:0}, head:{x:0,y:0.2,z:0},
+    leftShoulder:{x:0,y:0,z:0.2}, leftArm:{x:0,y:0,z:0}, leftForearm:{x:0,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-0.1,y:0,z:-0.8}, rightArm:{x:0,y:0,z:0}, rightForearm:{x:0,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:0,y:0,z:0.15}, leftShin:{x:0,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:0,y:0,z:-0.15}, rightShin:{x:0,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  wave: { waist:{x:0,y:0,z:0}, body:{x:0,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0,y:0,z:0},
+    leftShoulder:{x:-1.5,y:0,z:0.5}, leftArm:{x:-0.2,y:0,z:0}, leftForearm:{x:-0.3,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:0,y:0,z:-0.2}, rightArm:{x:0,y:0,z:0}, rightForearm:{x:0,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:0,y:0,z:0.1}, leftShin:{x:0,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:0,y:0,z:-0.1}, rightShin:{x:0,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  bow: { waist:{x:0,y:0,z:0}, body:{x:0.6,y:0,z:0}, neck:{x:0.3,y:0,z:0}, head:{x:0.4,y:0,z:0},
+    leftShoulder:{x:0.2,y:0,z:0.3}, leftArm:{x:-0.1,y:0,z:0}, leftForearm:{x:-0.8,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:0.2,y:0,z:-0.3}, rightArm:{x:-0.1,y:0,z:0}, rightForearm:{x:-0.8,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:0,y:0,z:0.1}, leftShin:{x:0,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:0,y:0,z:-0.1}, rightShin:{x:0,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  // ===== 战斗类 =====
+  kick: { waist:{x:0,y:0,z:0}, body:{x:0.1,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0,y:0,z:0},
+    leftShoulder:{x:-0.3,y:0,z:0.5}, leftArm:{x:-0.2,y:0,z:0}, leftForearm:{x:-0.5,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-0.3,y:0,z:-0.5}, rightArm:{x:-0.2,y:0,z:0}, rightForearm:{x:-0.5,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-1.8,y:0,z:0.1}, leftShin:{x:-0.3,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:0.2,y:0,z:-0.1}, rightShin:{x:0,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  punch: { waist:{x:0,y:0,z:0}, body:{x:0.1,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0,y:0,z:0},
+    leftShoulder:{x:-0.2,y:0,z:0.4}, leftArm:{x:-0.1,y:0,z:0}, leftForearm:{x:-0.3,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-0.8,y:0,z:-0.6}, rightArm:{x:-0.1,y:0,z:0}, rightForearm:{x:-0.1,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-0.2,y:0,z:0.2}, leftShin:{x:0.1,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:0.3,y:0,z:-0.2}, rightShin:{x:0,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  dodge: { waist:{x:0,y:0,z:0}, body:{x:0.3,y:0,z:0}, neck:{x:0.1,y:0,z:0}, head:{x:0.1,y:0,z:0},
+    leftShoulder:{x:-0.5,y:0,z:0.6}, leftArm:{x:-0.3,y:0,z:0}, leftForearm:{x:-0.6,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-0.5,y:0,z:-0.6}, rightArm:{x:-0.3,y:0,z:0}, rightForearm:{x:-0.6,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-0.8,y:0,z:0.3}, leftShin:{x:0.5,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-0.6,y:0,z:-0.3}, rightShin:{x:0.4,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  hurt: { waist:{x:0,y:0,z:0}, body:{x:0.3,y:0,z:0}, neck:{x:0.2,y:0,z:0}, head:{x:0.3,y:0,z:0},
+    leftShoulder:{x:-0.4,y:0,z:0.4}, leftArm:{x:-0.3,y:0,z:0}, leftForearm:{x:-0.8,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-0.4,y:0,z:-0.4}, rightArm:{x:-0.3,y:0,z:0}, rightForearm:{x:-0.8,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-0.3,y:0,z:0.2}, leftShin:{x:0.3,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-0.3,y:0,z:-0.2}, rightShin:{x:0.3,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  // ===== 幻想类 =====
+  summon: { waist:{x:0,y:0,z:0}, body:{x:-0.1,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0.1,y:0,z:0},
+    leftShoulder:{x:-1.5,y:0,z:0.6}, leftArm:{x:-0.1,y:0,z:0}, leftForearm:{x:-0.2,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-1.5,y:0,z:-0.6}, rightArm:{x:-0.1,y:0,z:0}, rightForearm:{x:-0.2,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:0.1,y:0,z:0.15}, leftShin:{x:0,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-0.1,y:0,z:-0.15}, rightShin:{x:0,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  fly: { waist:{x:0,y:0,z:0}, body:{x:-0.2,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0.15,y:0,z:0},
+    leftShoulder:{x:-1.0,y:0,z:0.8}, leftArm:{x:-0.1,y:0,z:0}, leftForearm:{x:-0.1,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-1.0,y:0,z:-0.8}, rightArm:{x:-0.1,y:0,z:0}, rightForearm:{x:-0.1,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-0.5,y:0,z:0.2}, leftShin:{x:-0.3,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-0.5,y:0,z:-0.2}, rightShin:{x:-0.3,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  // ===== 日常类 =====
+  kneel: { waist:{x:0,y:0,z:0}, body:{x:0.15,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0,y:0,z:0},
+    leftShoulder:{x:0.1,y:0,z:0.3}, leftArm:{x:-0.2,y:0,z:0}, leftForearm:{x:-1.0,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:0.1,y:0,z:-0.3}, rightArm:{x:-0.2,y:0,z:0}, rightForearm:{x:-1.0,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-1.5,y:0,z:0.1}, leftShin:{x:1.5,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-0.8,y:0,z:-0.1}, rightShin:{x:0.8,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  lie: { waist:{x:0,y:0,z:0}, body:{x:1.4,y:0,z:0}, neck:{x:0.5,y:0,z:0}, head:{x:0.3,y:0,z:0},
+    leftShoulder:{x:0.2,y:0,z:0.3}, leftArm:{x:-0.1,y:0,z:0}, leftForearm:{x:-0.3,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:0.2,y:0,z:-0.3}, rightArm:{x:-0.1,y:0,z:0}, rightForearm:{x:-0.3,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-0.2,y:0,z:0.1}, leftShin:{x:0.1,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-0.2,y:0,z:-0.1}, rightShin:{x:0.1,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  // ===== 社交类 =====
+  salute: { waist:{x:0,y:0,z:0}, body:{x:0,y:0,z:0}, neck:{x:0,y:0,z:0}, head:{x:0,y:0,z:0},
+    leftShoulder:{x:0,y:0,z:0.2}, leftArm:{x:0,y:0,z:0}, leftForearm:{x:0,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-1.2,y:0,z:-0.5}, rightArm:{x:-0.1,y:0,z:0}, rightForearm:{x:-1.8,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:0,y:0,z:0.1}, leftShin:{x:0,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:0,y:0,z:-0.1}, rightShin:{x:0,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  // ===== 情绪类 =====
+  surprise: { waist:{x:0,y:0,z:0}, body:{x:-0.15,y:0,z:0}, neck:{x:-0.1,y:0,z:0}, head:{x:-0.2,y:0,z:0},
+    leftShoulder:{x:-1.0,y:0,z:0.5}, leftArm:{x:-0.1,y:0,z:0}, leftForearm:{x:-0.5,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-1.0,y:0,z:-0.5}, rightArm:{x:-0.1,y:0,z:0}, rightForearm:{x:-0.5,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-0.3,y:0,z:0.2}, leftShin:{x:0.2,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-0.3,y:0,z:-0.2}, rightShin:{x:0.2,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} },
+  angry: { waist:{x:0,y:0,z:0}, body:{x:0.2,y:0,z:0}, neck:{x:0.15,y:0,z:0}, head:{x:0.2,y:0,z:0},
+    leftShoulder:{x:-0.5,y:0,z:0.6}, leftArm:{x:-0.3,y:0,z:0}, leftForearm:{x:-1.0,y:0,z:0}, leftWrist:{x:0,y:0,z:0},
+    rightShoulder:{x:-0.5,y:0,z:-0.6}, rightArm:{x:-0.3,y:0,z:0}, rightForearm:{x:-1.0,y:0,z:0}, rightWrist:{x:0,y:0,z:0},
+    leftLeg:{x:-0.2,y:0,z:0.2}, leftShin:{x:0.1,y:0,z:0}, leftAnkle:{x:0,y:0,z:0},
+    rightLeg:{x:-0.2,y:0,z:-0.2}, rightShin:{x:0.1,y:0,z:0}, rightAnkle:{x:0,y:0,z:0} }
+};
+
+const presetPoseSelect = document.getElementById('presetPoseSelect');
+if (presetPoseSelect) {
+  presetPoseSelect.addEventListener('change', () => {
+    const poseName = presetPoseSelect.value;
+    if (!poseName) return;
+    const joints = PRESET_POSES[poseName];
+    if (joints && posePreview) {
+      posePreview.applyPose(joints);
+      // 更新宏语言
+      const macro = {
+        character: {
+          id: 'a',
+          actions: [{ type: 'character_pose', time: 0, duration: 3, joints: joints }]
+        },
+        meta: { poseMode: true, source: 'preset', presetName: poseName, jointCount: 18 }
+      };
+      macroOutput.value = JSON.stringify(macro, null, 2);
+      copyBtn.disabled = false;
+      exportStudioBtn.disabled = false;
+      tweakPoseBtn.disabled = false;
+      applyBtn.disabled = false;
+      savePoseBtn.disabled = false;
+      setStatus('✅ 已应用预设姿态: ' + presetPoseSelect.options[presetPoseSelect.selectedIndex].text, 'success');
+    }
+  });
+}
+
+// ===== 自定义姿态保存/加载 =====
+const CUSTOM_POSES_KEY = 'pixel_voxel_custom_poses';
+const CUSTOM_SEQUENCES_KEY = 'pixel_voxel_custom_sequences';
+
+function loadCustomPoses() {
+  try {
+    return JSON.parse(localStorage.getItem(CUSTOM_POSES_KEY) || '{}');
+  } catch(e) {
+    return {};
+  }
+}
+
+function saveCustomPose(name, joints) {
+  const poses = loadCustomPoses();
+  poses[name] = { joints: joints, savedAt: Date.now() };
+  localStorage.setItem(CUSTOM_POSES_KEY, JSON.stringify(poses));
+  refreshPresetOptions();
+}
+
+// ===== 自定义序列保存/加载 =====
+function loadCustomSequences() {
+  try {
+    return JSON.parse(localStorage.getItem(CUSTOM_SEQUENCES_KEY) || '{}');
+  } catch(e) {
+    return {};
+  }
+}
+
+function saveCustomSequence(name, sequence) {
+  const seqs = loadCustomSequences();
+  seqs[name] = { keyframes: sequence, savedAt: Date.now() };
+  localStorage.setItem(CUSTOM_SEQUENCES_KEY, JSON.stringify(seqs));
+}
+
+function deleteCustomSequence(name) {
+  const seqs = loadCustomSequences();
+  delete seqs[name];
+  localStorage.setItem(CUSTOM_SEQUENCES_KEY, JSON.stringify(seqs));
+}
+
+function refreshSequenceOptions() {
+  const sel = document.getElementById('loadSequenceSelect');
+  if (!sel) return;
+  const seqs = loadCustomSequences();
+  const currentValue = sel.value;
+  sel.innerHTML = '<option value="">📂 加载序列...</option>';
+  Object.entries(seqs).forEach(([name, data]) => {
+    const opt = document.createElement('option');
+    opt.value = name;
+    opt.textContent = name + ' (' + data.keyframes.length + '帧)';
+    sel.appendChild(opt);
+  });
+  sel.value = currentValue;
+  const delBtn = document.getElementById('deleteSequenceBtn');
+  if (delBtn) delBtn.disabled = !sel.value;
+}
+
+function deleteCustomPose(name) {
+  const poses = loadCustomPoses();
+  delete poses[name];
+  localStorage.setItem(CUSTOM_POSES_KEY, JSON.stringify(poses));
+  refreshPresetOptions();
+}
+
+function refreshPresetOptions() {
+  const sel = document.getElementById('presetPoseSelect');
+  if (!sel) return;
+  // 保留内置选项（前13个）
+  const builtIn = Array.from(sel.options).slice(0, 13);
+  sel.innerHTML = '';
+  builtIn.forEach(opt => sel.appendChild(opt));
+  // 添加自定义姿态分组
+  const customPoses = loadCustomPoses();
+  const customNames = Object.keys(customPoses);
+  if (customNames.length > 0) {
+    const group = document.createElement('optgroup');
+    group.label = '📁 我的姿态';
+    customNames.forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = 'custom:' + name;
+      opt.textContent = '⭐ ' + name;
+      group.appendChild(opt);
+    });
+    sel.appendChild(group);
+  }
+}
+
+// 保存按钮
+const savePoseBtn = document.getElementById('savePoseBtn');
+if (savePoseBtn) {
+  savePoseBtn.addEventListener('click', () => {
+    try {
+      const macro = JSON.parse(macroOutput.value);
+      const actions = macro.character ? macro.character.actions : [];
+      const poseAction = actions.find(a => a.type === 'character_pose' || a.type === 'pose');
+      if (poseAction && poseAction.joints) {
+        const name = prompt('请输入姿态名称：', '我的姿态_' + new Date().toLocaleDateString());
+        if (name && name.trim()) {
+          saveCustomPose(name.trim(), poseAction.joints);
+          setStatus('✅ 姿态已保存: ' + name, 'success');
+        }
+      } else {
+        setStatus('❌ 当前没有可保存的姿态数据', 'error');
+      }
+    } catch(e) {
+      setStatus('❌ 保存失败: ' + e.message, 'error');
+    }
+  });
+}
+
+// 管理按钮
+const managePosesBtn = document.getElementById('managePosesBtn');
+if (managePosesBtn) {
+  managePosesBtn.addEventListener('click', () => {
+    const customPoses = loadCustomPoses();
+    const names = Object.keys(customPoses);
+    if (names.length === 0) {
+      setStatus('📂 暂无自定义姿态', 'info');
+      return;
+    }
+    let msg = '已保存的自定义姿态：\n\n';
+    names.forEach((name, i) => {
+      msg += (i+1) + '. ' + name + '\n';
+    });
+    msg += '\n输入要删除的序号（留空取消）：';
+    const input = prompt(msg, '');
+    if (input && input.trim()) {
+      const idx = parseInt(input) - 1;
+      if (idx >= 0 && idx < names.length) {
+        if (confirm('确定删除姿态 "' + names[idx] + '" 吗？')) {
+          deleteCustomPose(names[idx]);
+          setStatus('✅ 已删除: ' + names[idx], 'success');
+        }
+      } else {
+        setStatus('❌ 无效的序号', 'error');
+      }
+    }
+  });
+}
+
+// 修改预设选择器的change事件，支持自定义姿态
+const originalPresetChange = presetPoseSelect.onchange;
+presetPoseSelect.addEventListener('change', () => {
+  const val = presetPoseSelect.value;
+  if (val && val.startsWith('custom:')) {
+    const name = val.substring(7);
+    const customPoses = loadCustomPoses();
+    if (customPoses[name] && customPoses[name].joints) {
+      const joints = customPoses[name].joints;
+      if (posePreview) {
+        posePreview.applyPose(joints);
+        const macro = {
+          character: { id: 'a', actions: [{ type: 'character_pose', time: 0, duration: 3, joints: joints }] },
+          meta: { poseMode: true, source: 'custom', presetName: name, jointCount: 18 }
+        };
+        macroOutput.value = JSON.stringify(macro, null, 2);
+        copyBtn.disabled = false;
+        exportStudioBtn.disabled = false;
+        tweakPoseBtn.disabled = false;
+        applyBtn.disabled = false;
+        savePoseBtn.disabled = false;
+        setStatus('✅ 已应用自定义姿态: ' + name, 'success');
+      }
+    }
+  }
+});
+
+// 页面加载时刷新自定义姿态选项
+refreshPresetOptions();
+
+// 暴露到window方便调试和测试
+window._saveCustomPose = saveCustomPose;
+window._loadCustomPoses = loadCustomPoses;
+window._deleteCustomPose = deleteCustomPose;
+window._refreshPresetOptions = refreshPresetOptions;
+
+// ===== 应用到影棚 =====
+
+applyBtn.addEventListener('click', () => {
+  let macroData = macroOutput.value;
+  const multiMacro = generateMultiCharacterMacro();
+  if (multiMacro && multiMacro.characters && multiMacro.characters.length > 1) {
+    macroData = JSON.stringify(multiMacro);
+  }
+  if (macroData && macroData.length > 10) {
+    sessionStorage.setItem('pendingPoseAction', macroData);
+    setStatus('✅ 动作数据已准备，跳转到影棚...', 'success');
+    setTimeout(() => { window.location.href = '/?pose=apply'; }, 800);
+  } else {
+    setStatus('❌ 请先识别动作或选择预设姿态', 'error');
+  }
+});
+
+// ===== 多角色姿态管理 =====
+const characterPoses = { A: null, B: null, C: null };
+let currentCharacter = 'A';
+
+const characterSelect = document.getElementById('characterSelect');
+const charPoseStatus = document.getElementById('charPoseStatus');
+
+function updateCharPoseStatus() {
+  if (!charPoseStatus) return;
+  const hasPose = characterPoses[currentCharacter] !== null;
+  charPoseStatus.textContent = hasPose ? '✓ 已设置' : '无姿态';
+  charPoseStatus.style.color = hasPose ? '#10b981' : '#64748b';
+}
+
+function applyJointsToPreview(joints) {
+  if (posePreview && joints) {
+    posePreview.applyPose(joints);
+  }
+}
+
+function saveCurrentCharacterPose(joints) {
+  characterPoses[currentCharacter] = joints ? JSON.parse(JSON.stringify(joints)) : null;
+  updateCharPoseStatus();
+}
+
+function switchCharacter(charId) {
+  // 保存当前角色的姿态（从macroOutput中提取）
+  try {
+    const macro = JSON.parse(macroOutput.value);
+    const actions = macro.character ? macro.character.actions : [];
+    const poseAction = actions.find(a => a.type === 'character_pose' || a.type === 'pose');
+    if (poseAction && poseAction.joints) {
+      characterPoses[currentCharacter] = JSON.parse(JSON.stringify(poseAction.joints));
+    }
+  } catch(e) {}
+
+  currentCharacter = charId;
+  updateCharPoseStatus();
+
+  // 加载新角色的姿态
+  const joints = characterPoses[charId];
+  if (joints) {
+    applyJointsToPreview(joints);
+    const macro = {
+      character: { id: charId.toLowerCase(), actions: [{ type: 'character_pose', time: 0, duration: 3, joints: joints }] },
+      meta: { poseMode: true, source: 'character', character: charId, jointCount: 18 }
+    };
+    macroOutput.value = JSON.stringify(macro, null, 2);
+    copyBtn.disabled = false;
+    exportStudioBtn.disabled = false;
+    tweakPoseBtn.disabled = false;
+    applyBtn.disabled = false;
+    savePoseBtn.disabled = false;
+    setStatus('已切换到人物' + charId + '，加载已保存的姿态', 'info');
+  } else {
+    // 清除预览和宏语言
+    if (posePreview) posePreview.clearPose();
+    macroOutput.value = '';
+    copyBtn.disabled = true;
+    exportStudioBtn.disabled = true;
+    tweakPoseBtn.disabled = true;
+    applyBtn.disabled = true;
+    savePoseBtn.disabled = true;
+    setStatus('已切换到人物' + charId + '，暂无姿态', 'info');
+  }
+}
+
+if (characterSelect) {
+  characterSelect.addEventListener('change', () => {
+    switchCharacter(characterSelect.value);
+  });
+}
+
+// 复制姿态到其他角色
+['A', 'B', 'C'].forEach(targetChar => {
+  const btn = document.getElementById('copyPoseTo' + targetChar);
+  if (btn) {
+    btn.addEventListener('click', () => {
+      try {
+        const macro = JSON.parse(macroOutput.value);
+        const actions = macro.character ? macro.character.actions : [];
+        const poseAction = actions.find(a => a.type === 'character_pose' || a.type === 'pose');
+        if (poseAction && poseAction.joints) {
+          characterPoses[targetChar] = JSON.parse(JSON.stringify(poseAction.joints));
+          setStatus('✅ 已复制当前姿态到人物' + targetChar, 'success');
+          if (targetChar === currentCharacter) updateCharPoseStatus();
+        } else {
+          setStatus('❌ 当前没有可复制的姿态', 'error');
+        }
+      } catch(e) {
+        setStatus('❌ 复制失败: ' + e.message, 'error');
+      }
+    });
+  }
+});
+
+// 清除当前角色姿态
+const clearCharPoseBtn = document.getElementById('clearCharPose');
+if (clearCharPoseBtn) {
+  clearCharPoseBtn.addEventListener('click', () => {
+    characterPoses[currentCharacter] = null;
+    if (posePreview) posePreview.clearPose();
+    macroOutput.value = '';
+    copyBtn.disabled = true;
+    exportStudioBtn.disabled = true;
+    tweakPoseBtn.disabled = true;
+    applyBtn.disabled = true;
+    savePoseBtn.disabled = true;
+    updateCharPoseStatus();
+    setStatus('已清除人物' + currentCharacter + '的姿态', 'info');
+  });
+}
+
+// 生成多角色宏语言
+function generateMultiCharacterMacro() {
+  const characters = [];
+  ['A', 'B', 'C'].forEach(charId => {
+    if (characterPoses[charId]) {
+      characters.push({
+        id: charId.toLowerCase(),
+        actions: [{ type: 'character_pose', time: 0, duration: 3, joints: characterPoses[charId] }]
+      });
+    }
+  });
+  if (characters.length === 0) return null;
+  return {
+    characters: characters,
+    meta: { poseMode: true, multiCharacter: true, characterCount: characters.length }
+  };
+}
+
+// 暴露到window
+window._characterPoses = characterPoses;
+window._switchCharacter = switchCharacter;
+window._generateMultiCharacterMacro = generateMultiCharacterMacro;
+
+// ===== 姿态序列（关键帧动画）=====
+const keyframes = []; // {time, character, joints, label}
+let isPlaying = false;
+let playbackTimer = null;
+let playbackStartTime = 0;
+let playbackSequence = [];
+
+function renderKeyframesList() {
+  const list = document.getElementById('keyframesList');
+  const countEl = document.getElementById('sequenceCount');
+  if (!list || !countEl) return;
+  
+  countEl.textContent = keyframes.length + '帧';
+  
+  if (keyframes.length === 0) {
+    list.innerHTML = '<div style="text-align:center; padding:8px; color:#475569;">暂无关键帧</div>';
+    document.getElementById('exportSequenceBtn').disabled = true;
+    document.getElementById('applySequenceBtn').disabled = true;
+    return;
+  }
+  
+  document.getElementById('exportSequenceBtn').disabled = false;
+  document.getElementById('applySequenceBtn').disabled = false;
+  const playBtn = document.getElementById('playSequenceBtn');
+  const stopBtn = document.getElementById('stopSequenceBtn');
+  if (playBtn) playBtn.disabled = false;
+  if (stopBtn && !isPlaying) stopBtn.disabled = true;
+  const saveSeqBtn = document.getElementById('saveSequenceBtn');
+  if (saveSeqBtn) saveSeqBtn.disabled = false;
+  
+  // 更新可视化时间轴
+  updateTimeline();
+  
+  list.innerHTML = '';
+  keyframes.forEach((kf, idx) => {
+    const item = document.createElement('div');
+    item.style.cssText = 'display:flex; align-items:center; gap:4px; padding:3px 4px; border-bottom:1px solid #334155;';
+    item.innerHTML = '<span style="color:#a78bfa; font-weight:bold;">#' + (idx+1) + '</span>' +
+      '<span style="color:#10b981;">' + kf.time + 's</span>' +
+      '<span style="color:#fbbf24;">人物' + kf.character + '</span>' +
+      '<span style="flex:1; color:#94a3b8; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + (kf.label || '姿态') + '</span>' +
+      '<button class="del-kf" data-idx="' + idx + '" style="background:none; border:none; color:#ef4444; cursor:pointer; padding:0 4px;">✕</button>';
+    list.appendChild(item);
+  });
+  
+  // 绑定删除按钮
+  list.querySelectorAll('.del-kf').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.idx);
+      keyframes.splice(idx, 1);
+      renderKeyframesList();
+      setStatus('已删除第' + (idx+1) + '帧', 'info');
+    });
+  });
+}
+
+function addCurrentPoseAsKeyframe() {
+  try {
+    const macro = JSON.parse(macroOutput.value);
+    const actions = macro.character ? macro.character.actions : [];
+    const poseAction = actions.find(a => a.type === 'character_pose' || a.type === 'pose');
+    if (poseAction && poseAction.joints) {
+      // 计算时间：最后一帧时间+3秒，或0
+      const lastTime = keyframes.length > 0 ? keyframes[keyframes.length-1].time : -3;
+      const newTime = lastTime + 3;
+      keyframes.push({
+        time: newTime,
+        character: currentCharacter,
+        joints: JSON.parse(JSON.stringify(poseAction.joints)),
+        label: '人物' + currentCharacter + '@' + newTime + 's'
+      });
+      // 按时间排序
+      keyframes.sort((a, b) => a.time - b.time);
+      renderKeyframesList();
+      setStatus('✅ 已添加关键帧（' + newTime + 's，人物' + currentCharacter + '）', 'success');
+    } else {
+      setStatus('❌ 当前没有可添加的姿态', 'error');
+    }
+  } catch(e) {
+    setStatus('❌ 添加关键帧失败: ' + e.message, 'error');
+  }
+}
+
+// ===== 姿态插值 =====
+function interpolateJoints(joints1, joints2, t) {
+  // t: 0-1, 0=joints1, 1=joints2
+  const result = {};
+  const jointNames = ['waist','body','neck','head',
+    'leftShoulder','leftArm','leftForearm','leftWrist',
+    'rightShoulder','rightArm','rightForearm','rightWrist',
+    'leftLeg','leftShin','leftAnkle',
+    'rightLeg','rightShin','rightAnkle'];
+  
+  jointNames.forEach(name => {
+    const j1 = joints1[name] || {x:0, y:0, z:0};
+    const j2 = joints2[name] || {x:0, y:0, z:0};
+    result[name] = {
+      x: j1.x + (j2.x - j1.x) * t,
+      y: j1.y + (j2.y - j1.y) * t,
+      z: j1.z + (j2.z - j1.z) * t
+    };
+  });
+  
+  return result;
+}
+
+function generateInterpolatedSequence() {
+  const useInterp = document.getElementById('interpolationCheck');
+  const interpEnabled = useInterp ? useInterp.checked : false;
+  const intervalSel = document.getElementById('interpInterval');
+  const interval = intervalSel ? parseFloat(intervalSel.value) : 1;
+  
+  if (!interpEnabled || keyframes.length < 2) {
+    return keyframes.slice();
+  }
+  
+  const result = [];
+  
+  for (let i = 0; i < keyframes.length - 1; i++) {
+    const kf1 = keyframes[i];
+    const kf2 = keyframes[i + 1];
+    
+    // 只对同一角色的关键帧进行插值
+    if (kf1.character !== kf2.character) {
+      result.push(kf1);
+      continue;
+    }
+    
+    const timeDiff = kf2.time - kf1.time;
+    const steps = Math.max(1, Math.floor(timeDiff / interval));
+    
+    result.push(kf1);
+    
+    for (let s = 1; s < steps; s++) {
+      const t = s / steps;
+      const interpJoints = interpolateJoints(kf1.joints, kf2.joints, t);
+      result.push({
+        time: kf1.time + timeDiff * t,
+        character: kf1.character,
+        joints: interpJoints,
+        label: `插值 ${kf1.character} @${(kf1.time + timeDiff * t).toFixed(1)}s`
+      });
+    }
+  }
+  
+  // 添加最后一个关键帧
+  result.push(keyframes[keyframes.length - 1]);
+  
+  return result;
+}
+
+// 暴露插值函数到window（调试用）
+window._interpolateJoints = interpolateJoints;
+window._generateInterpolatedSequence = generateInterpolatedSequence;
+
+function generateSequenceMacro() {
+  if (keyframes.length === 0) return null;
+  
+  // 使用插值后的序列
+  const sequence = generateInterpolatedSequence();
+  
+  // 按角色分组
+  const byCharacter = {};
+  sequence.forEach(kf => {
+    if (!byCharacter[kf.character]) byCharacter[kf.character] = [];
+    byCharacter[kf.character].push(kf);
+  });
+  
+  const characters = [];
+  Object.entries(byCharacter).forEach(([charId, kfs]) => {
+    const actions = kfs.map(kf => ({
+      type: 'character_pose',
+      time: kf.time,
+      duration: 2.5,
+      joints: kf.joints
+    }));
+    characters.push({ id: charId.toLowerCase(), actions: actions });
+  });
+  
+  return {
+    characters: characters,
+    meta: { poseMode: true, sequence: true, keyframeCount: keyframes.length }
+  };
+}
+
+function exportSequenceToStudio() {
+  const macro = generateSequenceMacro();
+  if (!macro) return;
+  
+  const lines = [];
+  lines.push('[场景]');
+  lines.push('type=plains time=day');
+  lines.push('');
+  
+  macro.characters.forEach((char, idx) => {
+    const label = idx === 0 ? 'A' : (idx === 1 ? 'B' : String.fromCharCode(65 + idx));
+    lines.push('[人物' + label + ']');
+    lines.push('skin=hero pos=' + (idx*5) + ',0,0');
+    char.actions.forEach(act => {
+      lines.push(act.time + ': pose dur=' + act.duration + ' joints=' + JSON.stringify(act.joints));
+    });
+    lines.push('');
+  });
+  
+  macroOutput.value = lines.join('\n');
+  macroOutput.select();
+  document.execCommand('copy');
+  setStatus('✅ 姿态序列已导出并复制（' + keyframes.length + '帧）', 'success');
+}
+
+function applySequenceToStudio() {
+  const macro = generateSequenceMacro();
+  if (!macro) return;
+  
+  sessionStorage.setItem('pendingPoseAction', JSON.stringify(macro));
+  setStatus('✅ 姿态序列已准备，跳转到影棚...', 'success');
+  setTimeout(() => { window.location.href = '/?pose=apply'; }, 800);
+}
+
+// 绑定事件
+const addKeyframeBtn = document.getElementById('addKeyframeBtn');
+if (addKeyframeBtn) addKeyframeBtn.addEventListener('click', addCurrentPoseAsKeyframe);
+
+const clearSequenceBtn = document.getElementById('clearSequenceBtn');
+if (clearSequenceBtn) {
+  clearSequenceBtn.addEventListener('click', () => {
+    stopSequencePlayback();
+    keyframes.length = 0;
+    renderKeyframesList();
+    // 隐藏时间轴
+    const tc = document.getElementById('timelineContainer');
+    if (tc) tc.style.display = 'none';
+    setStatus('已清空姿态序列', 'info');
+  });
+}
+
+const exportSequenceBtn = document.getElementById('exportSequenceBtn');
+if (exportSequenceBtn) exportSequenceBtn.addEventListener('click', exportSequenceToStudio);
+
+// ===== 序列播放 =====
+function playSequencePlayback() {
+  if (keyframes.length === 0) return;
+  
+  stopSequencePlayback(); // 先停止之前的播放
+  
+  playbackSequence = generateInterpolatedSequence();
+  if (playbackSequence.length === 0) return;
+  
+  isPlaying = true;
+  playbackStartTime = performance.now();
+  
+  const playBtn = document.getElementById('playSequenceBtn');
+  const stopBtn = document.getElementById('stopSequenceBtn');
+  if (playBtn) playBtn.disabled = true;
+  if (stopBtn) stopBtn.disabled = false;
+  
+  setStatus('▶ 正在播放姿态序列...', 'info');
+  
+  // 计算总时长
+  const totalTime = playbackSequence[playbackSequence.length - 1].time + 2;
+  
+  function tick() {
+    if (!isPlaying) return;
+    
+    const elapsed = (performance.now() - playbackStartTime) / 1000;
+    
+    if (elapsed >= totalTime) {
+      stopSequencePlayback();
+      setStatus('✅ 姿态序列播放完成', 'success');
+      return;
+    }
+    
+    // 找到当前时间点应该显示的姿态（对每个角色取最近的关键帧）
+    const byCharacter = {};
+    playbackSequence.forEach(kf => {
+      if (kf.time <= elapsed) {
+        byCharacter[kf.character] = kf;
+      }
+    });
+    
+    // 应用第一个有姿态的角色（或者当前选中的角色）
+    const currentChar = document.getElementById('characterSelect').value;
+    const targetKf = byCharacter[currentChar] || Object.values(byCharacter)[0];
+    
+    if (targetKf && posePreview) {
+      posePreview.applyPose(targetKf.joints);
+    }
+    
+    // 更新时间轴进度
+    const progress = document.getElementById('timelineProgress');
+    if (progress) {
+      const maxTime = playbackSequence[playbackSequence.length - 1].time + 2;
+      progress.style.width = Math.min(100, (elapsed / maxTime) * 100) + '%';
+    }
+    
+    playbackTimer = requestAnimationFrame(tick);
+  }
+  
+  tick();
+}
+
+function stopSequencePlayback() {
+  isPlaying = false;
+  if (playbackTimer) {
+    cancelAnimationFrame(playbackTimer);
+    playbackTimer = null;
+  }
+  
+  const playBtn = document.getElementById('playSequenceBtn');
+  const stopBtn = document.getElementById('stopSequenceBtn');
+  if (playBtn && keyframes.length > 0) playBtn.disabled = false;
+  if (stopBtn) stopBtn.disabled = true;
+  
+  // 重置时间轴进度
+  const progress = document.getElementById('timelineProgress');
+  if (progress) progress.style.width = '0%';
+}
+
+// 暴露到window
+window._playSequencePlayback = playSequencePlayback;
+window._stopSequencePlayback = stopSequencePlayback;
+
+const playSequenceBtn = document.getElementById('playSequenceBtn');
+if (playSequenceBtn) playSequenceBtn.addEventListener('click', playSequencePlayback);
+
+const stopSequenceBtn = document.getElementById('stopSequenceBtn');
+if (stopSequenceBtn) stopSequenceBtn.addEventListener('click', stopSequencePlayback);
+
+// 序列保存/加载
+const saveSequenceBtn = document.getElementById('saveSequenceBtn');
+if (saveSequenceBtn) saveSequenceBtn.addEventListener('click', () => {
+  if (keyframes.length === 0) return;
+  const name = prompt('请输入序列名称：', '序列' + (Object.keys(loadCustomSequences()).length + 1));
+  if (name && name.trim()) {
+    saveCustomSequence(name.trim(), keyframes.slice());
+    refreshSequenceOptions();
+    setStatus('✅ 序列已保存: ' + name, 'success');
+  }
+});
+
+const loadSequenceSelect = document.getElementById('loadSequenceSelect');
+if (loadSequenceSelect) {
+  loadSequenceSelect.addEventListener('change', () => {
+    const name = loadSequenceSelect.value;
+    if (!name) return;
+    const seqs = loadCustomSequences();
+    if (seqs[name]) {
+      stopSequencePlayback();
+      keyframes.length = 0;
+      seqs[name].keyframes.forEach(kf => keyframes.push({...kf}));
+      renderKeyframesList();
+      setStatus('✅ 已加载序列: ' + name + ' (' + keyframes.length + '帧)', 'success');
+    }
+    const delBtn = document.getElementById('deleteSequenceBtn');
+    if (delBtn) delBtn.disabled = !name;
+  });
+}
+
+const deleteSequenceBtn = document.getElementById('deleteSequenceBtn');
+if (deleteSequenceBtn) deleteSequenceBtn.addEventListener('click', () => {
+  const name = loadSequenceSelect.value;
+  if (!name) return;
+  if (confirm('确定删除序列 "' + name + '" 吗？')) {
+    deleteCustomSequence(name);
+    refreshSequenceOptions();
+    setStatus('已删除序列: ' + name, 'info');
+  }
+});
+
+// 页面加载时刷新序列选项
+refreshSequenceOptions();
+
+// 暴露到window
+window._saveCustomSequence = saveCustomSequence;
+window._loadCustomSequences = loadCustomSequences;
+window._deleteCustomSequence = deleteCustomSequence;
+window._refreshSequenceOptions = refreshSequenceOptions;
+
+const applySequenceBtn = document.getElementById('applySequenceBtn');
+if (applySequenceBtn) applySequenceBtn.addEventListener('click', applySequenceToStudio);
+
+// 暴露到window
+window._keyframes = keyframes;
+window._addCurrentPoseAsKeyframe = addCurrentPoseAsKeyframe;
+window._generateSequenceMacro = generateSequenceMacro;
+
+// ===== 可视化时间轴渲染 =====
+function updateTimeline() {
+  const container = document.getElementById('timelineContainer');
+  const markers = document.getElementById('timelineMarkers');
+  const maxTimeEl = document.getElementById('timelineMaxTime');
+  if (!container || !markers || !maxTimeEl) return;
+  
+  if (keyframes.length === 0) {
+    container.style.display = 'none';
+    return;
+  }
+  
+  container.style.display = 'block';
+  
+  // 计算最大时间（最后一帧+3秒，至少10秒）
+  const lastTime = keyframes[keyframes.length - 1].time;
+  const maxTime = Math.max(lastTime + 3, 10);
+  maxTimeEl.textContent = maxTime + 's';
+  
+  // 清空标记
+  markers.innerHTML = '';
+  
+  // 角色颜色映射
+  const charColors = { A: '#3b82f6', B: '#10b981', C: '#f59e0b' };
+  
+  // 渲染每个关键帧标记
+  keyframes.forEach((kf, idx) => {
+    const marker = document.createElement('div');
+    const percent = (kf.time / maxTime) * 100;
+    const color = charColors[kf.character] || '#94a3b8';
+    
+    marker.style.cssText = `position:absolute; left:${percent}%; top:3px; bottom:3px; width:4px; background:${color}; border-radius:2px; cursor:pointer; transform:translateX(-50%);`;
+    marker.title = `#${idx+1} 人物${kf.character} @ ${kf.time}s (点击预览)`;
+    marker.dataset.idx = idx;
+    
+    // 点击标记预览对应姿态
+    marker.addEventListener('click', () => {
+      if (kf.joints && posePreview) {
+        posePreview.applyPose(kf.joints);
+        // 更新宏语言为单姿态预览
+        const macro = {
+          character: { id: kf.character.toLowerCase(), actions: [{ type: 'character_pose', time: 0, duration: 3, joints: kf.joints }] },
+          meta: { poseMode: true, source: 'timeline_preview', keyframe: idx+1, jointCount: 18 }
+        };
+        macroOutput.value = JSON.stringify(macro, null, 2);
+        copyBtn.disabled = false;
+        exportStudioBtn.disabled = false;
+        tweakPoseBtn.disabled = false;
+        applyBtn.disabled = false;
+        setStatus(`⏱ 预览关键帧 #${idx+1} (人物${kf.character} @ ${kf.time}s)`, 'info');
+      }
+    });
+    
+    markers.appendChild(marker);
+  });
+}
+
+// ===== 随机姿态生成 =====
+
+function generateRandomPose() {
+  const rand = (min, max) => Math.random() * (max - min) + min;
+  const randInt = (min, max) => Math.floor(rand(min, max + 1));
+  
+  // 随机选择一种姿态类型
+  const poseTypes = ['standing', 'thinking', 'reaching', 'defensive', 'dramatic', 'tired'];
+  const type = poseTypes[randInt(0, poseTypes.length - 1)];
+  
+  let pose = {
+    waist: {x: 0, y: 0, z: 0},
+    body: {x: 0, y: 0, z: 0},
+    neck: {x: 0, y: 0, z: 0},
+    head: {x: 0, y: 0, z: 0},
+    leftShoulder: {x: 0, y: 0, z: 0},
+    leftArm: {x: 0, y: 0, z: 0},
+    leftForearm: {x: 0, y: 0, z: 0},
+    leftWrist: {x: 0, y: 0, z: 0},
+    rightShoulder: {x: 0, y: 0, z: 0},
+    rightArm: {x: 0, y: 0, z: 0},
+    rightForearm: {x: 0, y: 0, z: 0},
+    rightWrist: {x: 0, y: 0, z: 0},
+    leftLeg: {x: 0, y: 0, z: 0},
+    leftShin: {x: 0, y: 0, z: 0},
+    leftAnkle: {x: 0, y: 0, z: 0},
+    rightLeg: {x: 0, y: 0, z: 0},
+    rightShin: {x: 0, y: 0, z: 0},
+    rightAnkle: {x: 0, y: 0, z: 0}
+  };
+  
+  switch(type) {
+    case 'standing':
+      // 自然站立，手臂微张
+      pose.body.x = rand(-0.1, 0.1);
+      pose.head.x = rand(-0.1, 0.1);
+      pose.head.y = rand(-0.2, 0.2);
+      pose.leftShoulder.x = rand(-0.3, 0.1);
+      pose.leftShoulder.z = rand(0.2, 0.5);
+      pose.leftArm.x = rand(-0.3, 0);
+      pose.leftForearm.x = rand(-0.5, -0.2);
+      pose.rightShoulder.x = rand(-0.3, 0.1);
+      pose.rightShoulder.z = rand(-0.5, -0.2);
+      pose.rightArm.x = rand(-0.3, 0);
+      pose.rightForearm.x = rand(-0.5, -0.2);
+      break;
+      
+    case 'thinking':
+      // 思考姿势，一只手托下巴
+      pose.body.x = rand(0, 0.15);
+      pose.head.x = rand(0.1, 0.25);
+      pose.head.y = rand(-0.1, 0.1);
+      pose.leftShoulder.x = rand(-0.8, -0.5);
+      pose.leftShoulder.z = rand(0.3, 0.6);
+      pose.leftArm.x = rand(-0.5, -0.3);
+      pose.leftForearm.x = rand(-1.5, -1.2);
+      pose.rightShoulder.x = rand(-0.2, 0.1);
+      pose.rightShoulder.z = rand(-0.3, -0.1);
+      pose.rightArm.x = rand(-0.2, 0);
+      pose.rightForearm.x = rand(-0.3, -0.1);
+      break;
+      
+    case 'reaching':
+      // 伸手姿势，一只手向前伸
+      pose.body.x = rand(-0.15, -0.05);
+      pose.head.x = rand(-0.1, 0.1);
+      pose.leftShoulder.x = rand(-1.0, -0.7);
+      pose.leftShoulder.z = rand(0.4, 0.7);
+      pose.leftArm.x = rand(-0.2, -0.05);
+      pose.leftForearm.x = rand(-0.2, -0.05);
+      pose.rightShoulder.x = rand(-0.3, 0);
+      pose.rightShoulder.z = rand(-0.4, -0.2);
+      pose.rightArm.x = rand(-0.2, 0);
+      pose.rightForearm.x = rand(-0.4, -0.2);
+      pose.leftLeg.x = rand(-0.2, 0.1);
+      pose.rightLeg.x = rand(0.1, 0.4);
+      break;
+      
+    case 'defensive':
+      // 防御姿势，双手在身前
+      pose.body.x = rand(0.15, 0.3);
+      pose.head.x = rand(0.1, 0.2);
+      pose.leftShoulder.x = rand(-0.8, -0.5);
+      pose.leftShoulder.z = rand(0.5, 0.8);
+      pose.leftArm.x = rand(-0.5, -0.3);
+      pose.leftForearm.x = rand(-1.0, -0.7);
+      pose.rightShoulder.x = rand(-0.7, -0.4);
+      pose.rightShoulder.z = rand(-0.8, -0.5);
+      pose.rightArm.x = rand(-0.5, -0.3);
+      pose.rightForearm.x = rand(-0.9, -0.6);
+      pose.leftLeg.x = rand(-0.5, -0.3);
+      pose.leftShin.x = rand(0.2, 0.4);
+      pose.rightLeg.x = rand(-0.3, -0.1);
+      pose.rightShin.x = rand(0.1, 0.3);
+      break;
+      
+    case 'dramatic':
+      // 戏剧性姿势，双臂张开
+      pose.body.x = rand(-0.2, -0.1);
+      pose.head.x = rand(0.1, 0.25);
+      pose.leftShoulder.x = rand(-1.8, -1.4);
+      pose.leftShoulder.z = rand(0.5, 0.8);
+      pose.leftArm.x = rand(-0.2, -0.05);
+      pose.leftForearm.x = rand(-0.3, -0.1);
+      pose.rightShoulder.x = rand(-1.8, -1.4);
+      pose.rightShoulder.z = rand(-0.8, -0.5);
+      pose.rightArm.x = rand(-0.2, -0.05);
+      pose.rightForearm.x = rand(-0.3, -0.1);
+      pose.leftLeg.x = rand(-0.3, 0);
+      pose.rightLeg.x = rand(0, 0.3);
+      break;
+      
+    case 'tired':
+      // 疲惫姿势，身体前倾，手臂下垂
+      pose.body.x = rand(0.3, 0.5);
+      pose.head.x = rand(0.2, 0.4);
+      pose.leftShoulder.x = rand(0.1, 0.3);
+      pose.leftShoulder.z = rand(0.2, 0.4);
+      pose.leftArm.x = rand(-0.1, 0.1);
+      pose.leftForearm.x = rand(-0.3, -0.1);
+      pose.rightShoulder.x = rand(0.1, 0.3);
+      pose.rightShoulder.z = rand(-0.4, -0.2);
+      pose.rightArm.x = rand(-0.1, 0.1);
+      pose.rightForearm.x = rand(-0.3, -0.1);
+      pose.leftLeg.x = rand(-0.3, -0.1);
+      pose.leftShin.x = rand(0.2, 0.4);
+      pose.rightLeg.x = rand(-0.2, 0);
+      pose.rightShin.x = rand(0.1, 0.3);
+      break;
+  }
+  
+  return { pose: pose, type: type };
+}
+
+function applyRandomPose() {
+  const result = generateRandomPose();
+  const joints = result.pose;
+  
+  if (posePreview) {
+    posePreview.applyPose(joints);
+  }
+  
+  // 更新宏语言
+  const macro = {
+    character: {
+      id: currentCharacter.toLowerCase(),
+      actions: [{ type: 'character_pose', time: 0, duration: 3, joints: joints }]
+    },
+    meta: { poseMode: true, source: 'random', randomType: result.type, jointCount: 18 }
+  };
+  macroOutput.value = JSON.stringify(macro, null, 2);
+  
+  // 启用按钮
+  copyBtn.disabled = false;
+  exportStudioBtn.disabled = false;
+  tweakPoseBtn.disabled = false;
+  applyBtn.disabled = false;
+  savePoseBtn.disabled = false;
+  
+  // 保存到当前角色
+  characterPoses[currentCharacter] = JSON.parse(JSON.stringify(joints));
+  updateCharPoseStatus();
+  
+  const typeNames = {
+    standing: '自然站立',
+    thinking: '思考',
+    reaching: '伸手',
+    defensive: '防御',
+    dramatic: '戏剧性',
+    tired: '疲惫'
+  };
+  setStatus('🎲 已生成随机姿态: ' + (typeNames[result.type] || result.type), 'success');
+}
+
+const randomPoseBtn = document.getElementById('randomPoseBtn');
+if (randomPoseBtn) {
+  randomPoseBtn.addEventListener('click', applyRandomPose);
+}
+
+// ===== 工具函数 =====
+
+
+
+function setStatus(text, type) {
+  statusEl.textContent = '状态：' + text;
+  statusEl.className = 'status' + (type ? ' ' + type : '');
+  if (type === 'loading') {
+    statusEl.innerHTML = '<span class="loading-spinner"></span>' + statusEl.textContent;
+  }
+}
+
+// 窗口大小变化时调整3D预览
+window.addEventListener('resize', () => {
+  if (posePreview) {
+    const container = document.getElementById('preview3d');
+    posePreview.resize(container.clientWidth, container.clientHeight);
+  }
+});
+</script>
+
+<!-- 关节微调面板 -->
+<div id="tweakPanel" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:360px; max-height:85vh; overflow-y:auto; background:rgba(15,23,42,0.98); border:1px solid #475569; border-radius:10px; padding:16px; z-index:1000; box-shadow:0 10px 40px rgba(0,0,0,0.5);">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #334155;">
+    <span style="font-weight:bold; color:#e2e8f0; font-size:14px;">🎛️ 关节微调（实时预览）</span>
+    <button id="closeTweakBtn" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:18px; padding:0 4px;">✕</button>
+  </div>
+  <div id="tweakControls" style="font-size:12px;"></div>
+  <div style="display:flex; gap:8px; margin-top:14px; padding-top:10px; border-top:1px solid #334155;">
+    <button id="resetTweakBtn" style="flex:1; padding:8px; background:#475569; color:#e2e8f0; border:none; border-radius:5px; cursor:pointer; font-size:12px;">重置</button>
+    <button id="applyTweakBtn" style="flex:1; padding:8px; background:#059669; color:#fff; border:none; border-radius:5px; cursor:pointer; font-size:12px;">✅ 确认应用</button>
+  </div>
+</div>
+<script type="module" src="js/i18n/ui-i18n.mjs?v=202612311600"></script>
+</body>
+</html>

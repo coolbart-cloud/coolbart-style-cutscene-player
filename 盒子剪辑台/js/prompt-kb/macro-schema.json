@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MacroLanguageOutput",
+  "_fileStatus": "已废弃（第184轮·方向E 裁决）",
+  "_statusDate": "2026-10-12",
+  "_statusNote": "【第184轮裁决】本 Schema 与生产宏语言存在三处字段分叉，且唯一消费者 validateMacroSchema() 全项目零调用（准孤岛）。按「不发明、不保底」原则，本文件标注为**已废弃**，不投入同步维护。权威来源：① node 合法值 → js/node-registry.js（31 动作 + 8 镜头 + 20 rig + 五张枚举）；② 宏语言语法 → js/macro-system.js + 六方对比认知库/CLI手册/9-宏语言完整语法规范.md。",
+  "_divergenceFromProduction": [
+    "① 动作 enum 仅 24 个（缺 fly/leap_fwd/leap_back/slide/pose/look_at/remove 共 7 个），而核心引擎 ACTION_EVENT_MAP 有 31 个",
+    "② intensity 上限写死 1.5，而核心引擎与白名单口径为 0~2（夸张动作靠 >1 实现）",
+    "③ speed 限定 7 档枚举，而核心引擎 buildMacro 由 path 长度与 duration 反推，无档位约束"
+  ],
+  "_originalStatus": "准孤岛/零调用函数开关（2026-09-17）：被output-validator.js加载，但仅作validateMacroSchema()的存在性开关；该函数全项目零调用方。本Schema为前瞻定义，当前生产环境仍以文本宏语言为主。如需启用应在server.mjs或game.js中调用validateMacroSchema进行JSON格式校验。",
+  "description": "【已废弃】像素方块世界宏语言 JSON 结构的前瞻定义。生产环境以文本宏语言为准，权威 node 合法值见 js/node-registry.js。",
+  "type": "object",
+  "required": ["scene", "characters"],
+  "properties": {
+    "scene": {
+      "type": "object",
+      "required": ["name", "atmosphere"],
+      "properties": {
+        "name": { "type": "string", "description": "场景类型名，如 greeting/fight/celebration/conversation/explore/narrative" },
+        "atmosphere": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "氛围关键词数组，如 [黄昏, 薄雾, 萤火虫]"
+        }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "actions"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Z]$",
+            "description": "角色单字母ID，如 A / B"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["time", "action"],
+              "properties": {
+                "time": { "type": "number", "minimum": 0, "description": "动作起始时间（秒），同一角色内必须升序" },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "idle", "walk", "run", "jump",
+                    "sit", "stand", "wave", "attack",
+                    "cast", "point", "cheer", "nod",
+                    "shake_head", "look_around", "bow", "hit",
+                    "dodge", "face", "stop", "shrug",
+                    "kick", "uppercut", "backstep", "stretch"
+                  ],
+                  "description": "24个合法动作（含2个辅助命令face/stop）"
+                },
+                "duration": { "type": "number", "minimum": 0.1, "description": "动作时长（秒）" },
+                "intensity": { "type": "number", "minimum": 0, "maximum": 1.5, "description": "动作强度，全局硬上限1.5" },
+                "speed": {
+                  "type": "number",
+                  "enum": [1.2, 2.0, 2.5, 3.0, 3.5, 5.0, 6.0],
+                  "description": "walk/run速度，仅允许7档"
+                },
+                "target": { "type": "string", "description": "面向目标（角色ID或方向词），如 A/B/exit" },
+                "blend2d": { "type": "string", "description": "2D混合坐标串，如 'x,y'" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cameras": {
+      "type": "array",
+      "description": "镜头序列，可选块",
+      "items": {
+        "type": "object",
+        "required": ["time", "shot"],
+        "properties": {
+          "time": { "type": "number", "minimum": 0 },
+          "shot": { "type": "string", "description": "景别，如 远景/中景/近景/特写" },
+          "angle": { "type": "string", "description": "视角，如 平视/俯视/仰视" },
+          "motion": { "type": "string", "description": "镜头运动，如 推镜/拉镜/环绕/固定机位" }
+        }
+      }
+    },
+    "subtitles": {
+      "type": "array",
+      "description": "字幕序列，可选块",
+      "items": {
+        "type": "object",
+        "required": ["time", "text"],
+        "properties": {
+          "time": { "type": "number", "minimum": 0 },
+          "text": { "type": "string" },
+          "speaker": { "type": "string", "description": "说话人角色ID" }
+        }
+      }
+    }
+  }
+}

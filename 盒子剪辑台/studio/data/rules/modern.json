@@ -1,0 +1,626 @@
+{
+  "version": "1.0",
+  "type": "modern",
+  "description": "Box-Split Grammars 现代建筑规则表（平屋顶+玻璃幕墙+多层重复+开放平面）",
+  "maxDepth": 20,
+  "terminals": [
+    "wall",
+    "floor",
+    "ceiling",
+    "door",
+    "window",
+    "stairs",
+    "roof_flat",
+    "roof_gabled",
+    "roof_hip",
+    "pillar",
+    "fill",
+    "air",
+    "roof_gable_advanced",
+    "roof_hip_advanced",
+    "roof_flat_advanced",
+    "roof_pyramid_advanced",
+    "roof_tower_advanced"
+  ],
+  "rules": {
+    "modern": [
+      {
+        "name": "多层现代楼：基座+楼体+屋顶露台",
+        "constraint": { "dy>=8": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 2],
+        "children": ["foundation", "tower_body", "roof_terrace"]
+      },
+      {
+        "name": "单层现代亭：基座+亭体",
+        "constraint": { "dy<8": true },
+        "weight": 0.6,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["foundation", "pavilion_body"]
+      }
+    ],
+    "foundation": [
+      {
+        "name": "混凝土基座",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 3
+      },
+      {
+        "name": "石砖基座变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.4,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 19
+      }
+    ],
+    "tower_body": [
+      {
+        "name": "三层标准层重复",
+        "constraint": { "dy>=9": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "y",
+        "count": 3,
+        "child": "modern_floor"
+      },
+      {
+        "name": "两层标准层",
+        "constraint": {
+          "all": [{ "dy>=6": true }, { "dy<9": true }]
+        },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "y",
+        "count": 2,
+        "child": "modern_floor"
+      },
+      {
+        "name": "单层楼体",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "modern_floor"
+      }
+    ],
+    "modern_floor": [
+      {
+        "name": "标准层：楼板+空间",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["floor_slab", "floor_space"]
+      },
+      {
+        "name": "标准层带吊顶",
+        "constraint": { "dy>=5": true },
+        "weight": 0.3,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 1],
+        "children": ["floor_slab", "floor_space", "floor_ceiling"]
+      }
+    ],
+    "floor_slab": [
+      {
+        "name": "混凝土楼板",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 3
+      },
+      {
+        "name": "石砖楼板变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 19
+      }
+    ],
+    "floor_ceiling": [
+      {
+        "name": "混凝土吊顶",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 3
+      },
+      {
+        "name": "石砖吊顶变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 19
+      }
+    ],
+    "floor_space": [
+      {
+        "name": "楼层空间切左右幕墙",
+        "constraint": { "dx>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["curtain_wall_left", "interior", "curtain_wall_right"]
+      },
+      {
+        "name": "窄楼层直接为开放空间",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "rename",
+        "to": "open_space"
+      },
+      {
+        "name": "楼层空间作为房间(家具支持)",
+        "constraint": { "dy>=2": true },
+        "weight": 2.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1],
+        "children": ["room"]
+      }
+    ],
+    "interior": [
+      {
+        "name": "内部空间切前后幕墙",
+        "constraint": { "dz>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -1, 1],
+        "children": ["curtain_wall_front", "open_space", "curtain_wall_back"]
+      },
+      {
+        "name": "短内部直接为开放空间",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "rename",
+        "to": "open_space"
+      }
+    ],
+    "open_space": [
+      {
+        "name": "现代开放空间",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      },
+      {
+        "name": "开放空间带照明",
+        "constraint": { "ELSE": true },
+        "weight": 0.25,
+        "action": "terminal",
+        "terminal": "air",
+        "params": { "lit": true }
+      },
+      {
+        "name": "开放空间作为房间(家具支持)",
+        "constraint": { "ELSE": true },
+        "weight": 2.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1],
+        "children": ["room"]
+      }
+    ],
+    "curtain_wall_left": [
+      {
+        "name": "左幕墙三段玻璃",
+        "constraint": { "dz>=6": true },
+        "weight": 0.7,
+        "action": "repeat",
+        "axis": "z",
+        "count": 3,
+        "child": "glass_panel"
+      },
+      {
+        "name": "左幕墙柱+玻璃",
+        "constraint": { "dz>=7": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -2, 1, -2, 1],
+        "children": ["concrete_pillar", "glass_panel", "concrete_pillar", "glass_panel", "concrete_pillar"]
+      },
+      {
+        "name": "左幕墙实墙变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 3
+      }
+    ],
+    "curtain_wall_right": [
+      {
+        "name": "右幕墙三段玻璃",
+        "constraint": { "dz>=6": true },
+        "weight": 0.7,
+        "action": "repeat",
+        "axis": "z",
+        "count": 3,
+        "child": "glass_panel"
+      },
+      {
+        "name": "右幕墙柱+玻璃",
+        "constraint": { "dz>=7": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -2, 1, -2, 1],
+        "children": ["concrete_pillar", "glass_panel", "concrete_pillar", "glass_panel", "concrete_pillar"]
+      },
+      {
+        "name": "右幕墙实墙变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 3
+      }
+    ],
+    "curtain_wall_front": [
+      {
+        "name": "前幕墙三段玻璃",
+        "constraint": { "dx>=6": true },
+        "weight": 0.7,
+        "action": "repeat",
+        "axis": "x",
+        "count": 3,
+        "child": "glass_panel"
+      },
+      {
+        "name": "前幕墙柱+玻璃",
+        "constraint": { "dx>=7": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -2, 1, -2, 1],
+        "children": ["concrete_pillar", "glass_panel", "concrete_pillar", "glass_panel", "concrete_pillar"]
+      },
+      {
+        "name": "前幕墙入口门",
+        "constraint": { "dx>=6": true },
+        "weight": 0.3,
+        "action": "split",
+        "axis": "x",
+        "sizes": [-1, 2, -1],
+        "children": ["glass_panel", "entrance_door", "glass_panel"]
+      },
+      {
+        "name": "前幕墙实墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 3
+      }
+    ],
+    "curtain_wall_back": [
+      {
+        "name": "后幕墙三段玻璃",
+        "constraint": { "dx>=6": true },
+        "weight": 0.7,
+        "action": "repeat",
+        "axis": "x",
+        "count": 3,
+        "child": "glass_panel"
+      },
+      {
+        "name": "后幕墙柱+玻璃",
+        "constraint": { "dx>=7": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -2, 1, -2, 1],
+        "children": ["concrete_pillar", "glass_panel", "concrete_pillar", "glass_panel", "concrete_pillar"]
+      },
+      {
+        "name": "后幕墙实墙变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.35,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 3
+      }
+    ],
+    "glass_panel": [
+      {
+        "name": "大玻璃面板",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "window"
+      },
+      {
+        "name": "反光玻璃变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "window",
+        "params": { "reflective": true }
+      }
+    ],
+    "concrete_pillar": [
+      {
+        "name": "混凝土柱",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "pillar",
+        "material": 3
+      },
+      {
+        "name": "钢柱变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "pillar",
+        "material": 19
+      }
+    ],
+    "entrance_door": [
+      {
+        "name": "现代玻璃门",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "door"
+      },
+      {
+        "name": "旋转门变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "door",
+        "params": { "revolving": true }
+      }
+    ],
+    "pavilion_body": [
+      {
+        "name": "现代亭：楼板+开放空间+平顶",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 1],
+        "children": ["floor_slab", "pavilion_space", "flat_roof"]
+      },
+      {
+        "name": "现代亭带吊顶",
+        "constraint": { "dy>=6": true },
+        "weight": 0.3,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 1],
+        "children": ["floor_slab", "pavilion_space", "flat_roof"]
+      }
+    ],
+    "pavilion_space": [
+      {
+        "name": "亭空间切左右柱",
+        "constraint": { "dx>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["concrete_pillar", "open_area", "concrete_pillar"]
+      },
+      {
+        "name": "窄亭直接为空气",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "rename",
+        "to": "air_void"
+      }
+    ],
+    "open_area": [
+      {
+        "name": "亭开放区切前后柱",
+        "constraint": { "dz>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -1, 1],
+        "children": ["concrete_pillar", "air_void", "concrete_pillar"]
+      },
+      {
+        "name": "短开放区直接空气",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "rename",
+        "to": "air_void"
+      }
+    ],
+    "air_void": [
+      {
+        "name": "亭内开放空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      },
+      {
+        "name": "亭内带照明",
+        "constraint": { "ELSE": true },
+        "weight": 0.25,
+        "action": "terminal",
+        "terminal": "air",
+        "params": { "lit": true }
+      }
+    ],
+    "flat_roof": [
+      {
+        "name": "大挑檐平顶",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "roof_flat"
+      },
+      {
+        "name": "平顶变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "roof_flat",
+        "params": { "overhang": true }
+      },
+      {
+        "name": "现代平顶(advanced)",
+        "constraint": { "ELSE": true },
+        "weight": 3.0,
+        "action": "terminal",
+        "terminal": "roof_flat_advanced"
+      }
+    ],
+    "roof_terrace": [
+      {
+        "name": "屋顶露台：楼板+女儿墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.6,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["roof_slab", "railing_zone"]
+      },
+      {
+        "name": "简化平顶",
+        "constraint": { "ELSE": true },
+        "weight": 0.4,
+        "action": "terminal",
+        "terminal": "roof_flat"
+      },
+      {
+        "name": "屋顶露台简化平顶(advanced)",
+        "constraint": { "ELSE": true },
+        "weight": 2.0,
+        "action": "terminal",
+        "terminal": "roof_flat_advanced"
+      }
+    ],
+    "roof_slab": [
+      {
+        "name": "屋顶混凝土板",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 3
+      },
+      {
+        "name": "屋顶石砖板",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 19
+      }
+    ],
+    "railing_zone": [
+      {
+        "name": "女儿墙切左右",
+        "constraint": { "dx>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["railing", "roof_air", "railing"]
+      },
+      {
+        "name": "窄屋顶全栏杆",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 3
+      }
+    ],
+    "roof_air": [
+      {
+        "name": "屋顶露台切前后栏杆",
+        "constraint": { "dz>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -1, 1],
+        "children": ["railing", "air_center", "railing"]
+      },
+      {
+        "name": "短屋顶直接为空气",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "rename",
+        "to": "air_center"
+      }
+    ],
+    "railing": [
+      {
+        "name": "混凝土女儿墙",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 3
+      },
+      {
+        "name": "石砖女儿墙",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "air_center": [
+      {
+        "name": "露台中央空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      },
+      {
+        "name": "露台带照明",
+        "constraint": { "ELSE": true },
+        "weight": 0.2,
+        "action": "terminal",
+        "terminal": "air",
+        "params": { "lit": true }
+      }
+    ],
+    "room": [
+      {
+        "name": "房间楼板加空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["floor_slab", "room_void"]
+      }
+    ],
+    "room_void": [
+      {
+        "name": "房间内部空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      }
+    ]
+  }
+}

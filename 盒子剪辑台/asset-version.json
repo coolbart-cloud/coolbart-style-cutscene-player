@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "v": "202612292140",
+  "updated": "2026-12-29",
+  "rule": [
+    "全站唯一模块版本戳。所有 html / js / mjs 对本地 .js/.mjs/.css 的引用一律写成 ?v=<本值>，不许出现第二种取值。",
+    "改完任何被引用的模块后：node 工具/升版.mjs --bump（生成新戳 + 全站改写），或手改本文件 v 再 node 工具/升版.mjs。",
+    "必须是纯数字：判据 P-combo-overlap-duration H2 断言 /import\\('\\.\\/js\\/combo-presets\\.mjs\\?v=\\d+'\\)/，带字母或横线即红。",
+    "ES 模块按解析后的 URL 去重（含 query）：同一模块在两处引用必须戳值相同，否则是两个实例。这是 P-card-form L34 踩过的坑，不许再靠「都不带版本」来躲。",
+    "Node 侧（cli.mjs / lib/** / 判据/** / 工具/**）静态 import 与浏览器模块引用统一带本戳；判据里的静态源码断言必须允许可选 ?v=，不要写死旧戳。",
+    "判据动态加载项目内 .js/.mjs 时优先复用 lib/asset-version-url.mjs 的 withAssetVersion()/versionedFileUrl()/importVersioned()；CJS 判据至少从本文件读 v 再拼 ?v=，不要各自复制样板。",
+    "新鲜度由 server 的 Cache-Control: no-cache + ETag(mtime+size) 保证；版本戳管的是「跨页面一致」与「排查线索」，不要把它当成唯一防线。"
+  ]
+}

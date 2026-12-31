@@ -1,0 +1,328 @@
+{
+  "_meta": {
+    "version": "1.2.0",
+    "note": "场景级动作序列骨架模板。告诉API这个场景的动作序列应该遵循的节拍骨架，只需在每个节拍上填充具体动作和参数。数值已对齐SINGLE_SOURCE_OF_TRUTH.md v1.0。1.2.0: 每beat新增function/allowedActions/suggestedDuration/suggestedIntensity，新增顶层actionChains。"
+  },
+
+  "_modificationLog": [
+    {"field": "templates存在性", "old": "6个模板", "new": "6个模板均存在", "reason": "确认greeting_standard/fight_standard/conversation_standard/celebration_standard/explore_standard/narrative_standard全部存在（SOT §6.1）", "risk": "无", "blindspot": "SOT §6.1注：TPL文档另写8套模板含farewell/fight_25/30/30三档，与JSON实际6个不一致，以JSON为准"},
+    {"field": "greeting_standard.B回应晚时", "old": "晚0.2-0.5s", "new": "晚0.2-0.4s", "reason": "对齐rules.json turnTaking.offsetRange=[0.2,0.4]，原上界0.5越界", "risk": "B回应窗口收窄0.1s", "blindspot": "无"},
+    {"field": "celebration_standard.A爆发intensity", "old": "1.5-2.0", "new": "0.8-1.0", "reason": "对齐SOT §2.3 cheer混合空间范围[0.3,1.0]；原1.5-2.0突破全局clamp 1.5且与cheer混合空间顶点1.0矛盾", "risk": "庆祝高潮强度下调，情绪爆发力视觉减弱", "blindspot": "SOT §6.1表格仍写celebration intensity 1.5-2.0，与§2.3冲突；此处以§2.3强度规范为准"},
+    {"field": "explore_standard.发现指向intensity", "old": "0.8-1.2", "new": "0.8-1.0", "reason": "对齐SOT §2.2 social≤1.0与actions.json point[0.3,1.0]；原1.2突破social上限", "risk": "point强度上限从1.2降到1.0", "blindspot": "无"},
+    {"field": "greeting.A主动问候intensity 0.5-0.9", "old": "0.5-0.9", "new": "0.5-0.9（保留）", "reason": "经核对落在wave[0.4,1.0]/bow[0.3,1.0]/nod[0.3,1.0]范围内，无需修改", "risk": "无", "blindspot": "无"},
+    {"field": "responseMap对齐(bow/kick)", "old": "rules.json bow→wave / kick→dodge", "new": "rules.json bow→nod / kick→hit", "reason": "对齐模板turnPairs：greeting模板A bow→B nod（非bow→wave），fight模板A kick→B hit（非kick→dodge）；按任务D4以模板实际使用为准修正rules.json responseMap", "risk": "bow/kick的默认回应改变，可能影响未命中模板时的回合制配对", "blindspot": "wave→bow(与greeting一致)、attack→dodge(与fight一致)、wave→bow均与模板一致，未改；conversation模板A wave→B wave与rules wave→bow存在场景级差异，属模板覆盖全局responseMap，未强行统一"},
+    {"field": "每beat增强字段", "old": "beat仅含time/action/note/camera", "new": "每beat新增function/allowedActions/suggestedDuration/suggestedIntensity", "reason": "阶段2任务2.2A：为模型提供每beat的功能描述、允许动作池与建议参数范围，约束生成", "risk": "动作池为人工枚举，可能漏掉故事需要的合理动作；suggestedIntensity需服从SOT §2.3各动作intensity范围", "blindspot": "动作池未与scenes.json allowedActions做自动交叉校验；suggestedDuration为beat级区间，与动作自带duration默认值是两层口径"},
+    {"field": "新增顶层actionChains", "old": "无", "new": "5个预制动作链:greeting_chain/farewell_chain/attack_chain/combo_chain/dialogue_chain", "reason": "阶段2任务2.2A：高频动作序列预制，模型可直接套用；turn非24合法动作已用face替代", "risk": "动作链含combat/social动作，套用场景时仍须服从场景allowedActions与forbiddenInBeats", "blindspot": "动作链未校验每步是否落在各beat动作池内；idle在dialogue链出现两次但suggestedParams只定义一份(idle无参数)"},
+    {"field": "buildTemplateLayer注入动作池与动作链", "old": "模板层仅输出beats文本", "new": "输出每beat动作池+建议参数，并按triggerScenes筛选注入相关动作链", "reason": "阶段2任务2.2B：让模型在编排时受动作池与建议参数约束", "risk": "模板层token增加，但保持简洁", "blindspot": "无"},
+    {"field": "actionChains扩充(5→16)", "old": "5个动作链:greeting_chain/farewell_chain/attack_chain/combo_chain/dialogue_chain", "new": "新增11个:dodge_counter_chain/flurry_chain/defend_counter_chain/cast_chain/handshake_chain/embrace_chain/thanks_chain/surprise_chain/anger_chain/entrance_chain/exit_chain", "reason": "任务：动作链模板扩充，覆盖战斗/社交/情绪/移动四类场景；所有动作均为24合法动作之一，无对应动作(turn/hug/handshake/surprise/anger)已用现有动作组合替代并在description标注", "risk": "动作链为建议非强制，套用时仍须服从场景allowedActions/forbiddenInBeats；fight场景相关动作链累积较多(dodge_counter/flurry/defend_counter/cast/attack/combo=6条)，buildTemplateLayer注入时可能需按场景筛选", "blindspot": "拥抱用cheer+wave、惊讶用look_around+point、愤怒用shake_head+point均为动作库限制下的近似表达，视觉效果与真实情绪动作存在差异；anger_chain在peace类场景intensity 0.9/1.0可能偏高，由场景约束处理；未对每步动作做beat动作池交叉校验"}
+  ],
+
+  "greeting_standard": {
+    "description": "标准问候：A主动，B回应，回合制错位0.2-0.4s",
+    "beats": [
+      {"time": "0.0-1.0", "action": "入场", "function": "双方入场，A从远处走来，B原地或歇息", "note": "双方从两侧走入，A从远处走来，B原地或歇息", "camera": "远景·俯视 → 推镜", "allowedActions": ["walk", "stop", "face", "idle", "look_around"], "suggestedDuration": "1.0", "suggestedIntensity": "0.8-1.0"},
+      {"time": "1.0-2.0", "action": "定位", "function": "走到对话距离停下，face对方，B辨认", "note": "走到对话距离，stop，face对方，B环顾辨认", "camera": "中景·平视 → 固定机位", "allowedActions": ["stop", "face", "idle", "look_around"], "suggestedDuration": "1.0", "suggestedIntensity": "0.8-1.0"},
+      {"time": "2.0-4.0", "action": "A主动问候", "function": "A发起问候礼仪，先face再动作", "note": "wave/bow/nod，intensity 0.5-0.9，先face再动作", "camera": "过肩·平视 → 固定机位", "allowedActions": ["wave", "bow", "nod", "face"], "suggestedDuration": "1.5-2.5", "suggestedIntensity": "0.5-0.9"},
+      {"time": "2.5-4.5", "action": "B回应", "function": "B回应问候，比A晚0.2-0.4s", "note": "bow/wave/nod，比A晚0.2-0.4s，intensity略高或相当", "camera": "中景·平视 → 环绕60°", "allowedActions": ["bow", "wave", "nod", "face"], "suggestedDuration": "1.5-2.5", "suggestedIntensity": "0.6-1.0"},
+      {"time": "4.0-6.0", "action": "互动细节", "function": "A指向说明，B口头回应或环顾确认", "note": "A point说明，B shake_head/shrug回应，或look_around确认", "camera": "近景·平视 → 固定机位", "allowedActions": ["point", "shake_head", "shrug", "look_around", "face"], "suggestedDuration": "1.5-2.0", "suggestedIntensity": "0.6-0.9"},
+      {"time": "6.0-7.0", "action": "告别", "function": "双方告别致意，A确认方向", "note": "双方nod/wave告别，A环顾确认方向", "camera": "中景·仰视 → 固定机位", "allowedActions": ["nod", "wave", "look_around", "face"], "suggestedDuration": "0.8-1.2", "suggestedIntensity": "0.6-0.9"},
+      {"time": "7.0-9.0", "action": "收尾", "function": "A转身walk离去，B目送，归于idle", "note": "A转身walk离去，B wave目送，双方idle", "camera": "远景·俯视 → 拉镜升高", "allowedActions": ["walk", "wave", "idle"], "suggestedDuration": "1.5-2.0", "suggestedIntensity": "0.7-0.9"}
+    ],
+    "turnPairs": "A wave→B bow；A bow→B nod；A point→B look_around；A nod→B nod",
+    "forbiddenInBeats": ["任何combat类动作", "sit（除非故事明确）", "run（除非故事明确）"]
+  },
+
+  "fight_standard": {
+    "description": "标准战斗：回合制交锋，A攻击B闪避反击，节奏fast avg3.0s",
+    "beats": [
+      {"time": "0.0-1.0", "action": "入场", "function": "双方逼近战斗距离，face对方", "note": "双方从两侧walk/run逼近战斗距离，face对方", "camera": "远景·俯视 → 推镜", "allowedActions": ["walk", "run", "stop", "face"], "suggestedDuration": "1.0", "suggestedIntensity": "1.0-1.5"},
+      {"time": "1.0-2.0", "action": "对峙", "function": "双方停下蓄势对峙，低角度仰视", "note": "双方stop，stretch蓄势或idle对峙，face对方，低角度仰视", "camera": "过肩·仰视 → 正反打", "allowedActions": ["stop", "idle", "stretch", "face"], "suggestedDuration": "1.0", "suggestedIntensity": "0.8-1.2"},
+      {"time": "2.0-3.5", "action": "第一回合试探", "function": "A攻击，B闪避后反击，错位0.2s", "note": "A attack，B dodge（错位0.2s），B反击kick/attack，A backstep/dodge", "camera": "全景·仰视 → 环绕180°", "allowedActions": ["attack", "dodge", "kick", "backstep", "face"], "suggestedDuration": "1.2-1.8", "suggestedIntensity": "0.9-1.3"},
+      {"time": "3.5-5.0", "action": "交锋加速", "function": "连续交锋，受击可抢拍", "note": "连续攻击/连闪，每招间隔约1.0s，A uppercut，B hit（受击可抢拍）", "camera": "近景·平视 → 快速推近再拉远", "allowedActions": ["attack", "uppercut", "hit", "dodge", "kick"], "suggestedDuration": "1.2-1.8", "suggestedIntensity": "1.0-1.4"},
+      {"time": "5.0-6.5", "action": "高潮对决", "function": "高强度决胜招式", "note": "A jump跃起重劈或cast施法，B hit/backstep，高强度动作", "camera": "全景·仰视 → 环绕270°", "allowedActions": ["jump", "cast", "hit", "backstep", "attack"], "suggestedDuration": "1.2-1.8", "suggestedIntensity": "1.1-1.5"},
+      {"time": "6.5-7.5", "action": "决胜", "function": "决定性一击与倒地收招", "note": "决定性一击，B hit受击，B backstep/sit倒地，A收招", "camera": "中景·俯视 → 升降", "allowedActions": ["hit", "backstep", "sit", "idle"], "suggestedDuration": "0.8-1.2", "suggestedIntensity": "1.0-1.5"},
+      {"time": "7.5-9.0", "action": "收束", "function": "拉开距离恢复，收束时可社交致意", "note": "双方拉开距离，idle伫立，A环顾确认，B恢复（收束时可wave/nod）", "camera": "全景·俯视 → 拉镜升高", "allowedActions": ["idle", "look_around", "wave", "nod"], "suggestedDuration": "1.2-1.5", "suggestedIntensity": "0.6-0.9"}
+    ],
+    "turnPairs": "A attack→B dodge；B attack→A backstep；A uppercut→B hit；A kick→B hit；A jump→B hit；B hit→B backstep",
+    "forbiddenInBeats": ["wave/bow/cheer等社交情绪动作（收束时除外）", "attack→attack→attack无喘息连发", "sit（除非倒地收束）"],
+    "recoveryRule": "高强度动作(uppercut/jump/cast)后必须跟idle/backstep恢复拍"
+  },
+
+  "conversation_standard": {
+    "description": "标准对话：正反打交替，说话人动作幅度大，听话人只做nod/shake/look_around",
+    "beats": [
+      {"time": "0.0-1.5", "action": "入场", "function": "两人步入，停下面对面", "note": "两人从两侧walk步入，stop，face对方", "camera": "远景·俯视 → 推镜", "allowedActions": ["walk", "stop", "face"], "suggestedDuration": "1.5", "suggestedIntensity": "0.8-1.0"},
+      {"time": "1.5-3.0", "action": "开场", "function": "开场招呼，引入话题", "note": "A nod招呼，B nod回应，或A point引入话题", "camera": "中景·平视 → 固定机位", "allowedActions": ["nod", "point", "face"], "suggestedDuration": "1.2-1.8", "suggestedIntensity": "0.6-0.9"},
+      {"time": "3.0-5.0", "action": "A说话第一轮", "function": "A表达，B face倾听", "note": "A point/shrug辅助表达，intensity适中，B face倾听", "camera": "过肩·平视（从B肩后拍A）→ 固定机位", "allowedActions": ["point", "shrug", "face"], "suggestedDuration": "1.5-2.0", "suggestedIntensity": "0.6-0.9"},
+      {"time": "5.0-7.0", "action": "B反应第一轮", "function": "B表态同意/否定/思考", "note": "B nod同意或shake_head否定，look_around思考，shrug无奈", "camera": "过肩·平视（从A肩后拍B）→ 固定机位", "allowedActions": ["nod", "shake_head", "look_around", "shrug", "face"], "suggestedDuration": "1.5-2.0", "suggestedIntensity": "0.6-0.9"},
+      {"time": "7.0-9.0", "action": "A说话第二轮", "function": "A继续表达或凑近", "note": "A继续point说明，或look_around后压低声音凑近", "camera": "近景·平视 → 微推", "allowedActions": ["point", "look_around", "face"], "suggestedDuration": "1.5-2.0", "suggestedIntensity": "0.6-0.9"},
+      {"time": "9.0-11.0", "action": "B反应第二轮", "function": "B二次反应：惊讶/会意/叹气", "note": "B惊讶look_around，nod会心一笑，或shake_head叹气", "camera": "近景·平视 → 微推", "allowedActions": ["look_around", "nod", "shake_head", "face"], "suggestedDuration": "1.5-2.0", "suggestedIntensity": "0.6-0.9"},
+      {"time": "11.0-12.0", "action": "收束", "function": "相视告别，各自walk离去", "note": "两人相视nod，wave告别，各自walk离去", "camera": "中景·俯视 → 环绕180°", "allowedActions": ["nod", "wave", "walk", "face"], "suggestedDuration": "0.8-1.2", "suggestedIntensity": "0.6-0.9"},
+      {"time": "12.0-14.0", "action": "收尾", "function": "远景离去，环境静谧", "note": "远景，两人各自离去，环境静谧", "camera": "远景·俯视 → 拉镜升高", "allowedActions": ["walk", "idle"], "suggestedDuration": "1.5-2.0", "suggestedIntensity": "0.6-0.8"}
+    ],
+    "turnPairs": "A point→B look_around；A nod→B nod；A shrug→B nod；A wave→B wave（错位0.3s）",
+    "forbiddenInBeats": ["任何combat类动作", "cheer（除非故事明确）", "run（除非故事明确）"],
+    "speakerRule": "说话人可以用point/shrug/look_around，听话人只用nod/shake_head/look_around"
+  },
+
+  "celebration_standard": {
+    "description": "标准庆祝：单人爆发→第二人加入→并肩→双人高潮→挥手收束",
+    "beats": [
+      {"time": "0.0-1.5", "action": "单人建立", "function": "A独自建立环境氛围", "note": "A独自立于开阔处，idle或look_around，环境氛围", "camera": "远景·俯视 → 推镜", "allowedActions": ["idle", "look_around"], "suggestedDuration": "1.5", "suggestedIntensity": "0.4-0.7"},
+      {"time": "1.5-3.5", "action": "A爆发", "function": "A欢呼爆发，仰首长啸", "note": "A cheer高举双臂欢呼，仰首长啸，intensity 0.8-1.0", "camera": "近景·仰视 → 微环绕", "allowedActions": ["cheer", "stretch", "face"], "suggestedDuration": "1.8-2.2", "suggestedIntensity": "0.8-1.0"},
+      {"time": "3.5-5.0", "action": "B加入", "function": "B奔来跃至A身旁", "note": "B run奔来，跃至A身旁，stop，face A", "camera": "中景·平视 → 跟移B", "allowedActions": ["run", "stop", "face", "jump"], "suggestedDuration": "1.2-1.8", "suggestedIntensity": "1.0-1.3"},
+      {"time": "5.0-7.0", "action": "并肩互动", "function": "并肩舒展与赞许互动", "note": "两人并肩，A stretch舒展，B nod赞许，或A point指向远方", "camera": "中景·仰视 → 环绕120°", "allowedActions": ["stretch", "nod", "point", "face"], "suggestedDuration": "1.5-2.0", "suggestedIntensity": "0.7-1.0"},
+      {"time": "7.0-9.0", "action": "双人高潮", "function": "双人同步欢呼共振（唯一错位例外）", "note": "A jump跃起欢呼，B cheer振臂应和（同步，情绪共振例外）", "camera": "近景·仰视 → 微环绕60°", "allowedActions": ["jump", "cheer", "face"], "suggestedDuration": "1.5-2.0", "suggestedIntensity": "0.9-1.0"},
+      {"time": "9.0-11.0", "action": "收束", "function": "挥手致意，归于idle", "note": "两人面向远方wave挥手致意，idle伫立，余晖映身", "camera": "全景·俯视 → 环绕180°+拉镜", "allowedActions": ["wave", "idle"], "suggestedDuration": "1.8-2.2", "suggestedIntensity": "0.7-1.0"}
+    ],
+    "turnPairs": "A cheer→B cheer（同步，情绪共振）；A stretch→B nod；A wave→B wave",
+    "forbiddenInBeats": ["任何combat类动作", "shake_head/shrug（负面情绪）", "sit（除非故事明确）"],
+    "exception": "高潮节拍允许双人同步cheer，这是回合制错位规则的唯一例外"
+  },
+
+  "explore_standard": {
+    "description": "标准探索：走入场景→停下环顾→发现并指向→走近查看→近景确认（单人，无回合制）",
+    "beats": [
+      {"time": "0.0-2.0", "action": "走入", "function": "A走入开阔场景，由远及近", "note": "A walk走入开阔场景，脚步由远及近", "camera": "远景·俯视 → 推镜", "allowedActions": ["walk", "stop"], "suggestedDuration": "2.0", "suggestedIntensity": "0.8-1.0"},
+      {"time": "2.0-4.0", "action": "停步环顾", "function": "停步环顾四周打量环境", "note": "A stop，look_around四周打量环境，intensity 0.4-0.8", "camera": "中景·平视 → 固定机位", "allowedActions": ["stop", "look_around", "idle"], "suggestedDuration": "1.8-2.2", "suggestedIntensity": "0.4-0.8"},
+      {"time": "4.0-6.0", "action": "发现指向", "function": "发现并指向某处", "note": "A point指向某处，似乎发现了什么，intensity 0.8-1.0", "camera": "近景·平视 → 微推", "allowedActions": ["point", "face"], "suggestedDuration": "1.8-2.2", "suggestedIntensity": "0.8-1.0"},
+      {"time": "6.0-8.0", "action": "走近查看", "function": "快步走近目标细看", "note": "A walk快步走近目标，stop细看，face目标", "camera": "中景·平视 → 跟移A", "allowedActions": ["walk", "stop", "face"], "suggestedDuration": "1.8-2.2", "suggestedIntensity": "0.8-1.0"},
+      {"time": "8.0-10.0", "action": "伫立确认", "function": "伫立查看确认，环境静谧", "note": "A idle伫立查看，look_around确认，环境静谧", "camera": "远景·俯视 → 拉镜", "allowedActions": ["idle", "look_around"], "suggestedDuration": "1.8-2.2", "suggestedIntensity": "0.5-0.8"}
+    ],
+    "turnPairs": "（单人场景，无回合制配对）",
+    "forbiddenInBeats": ["任何combat类动作", "任何social互动动作（wave/bow/nod等）", "cheer（除非发现后庆祝）"],
+    "note": "单人场景，节奏slow avg6.0s，无回合制"
+  },
+
+  "narrative_standard": {
+    "description": "通用叙事骨架：建立→推进→细节→收束，按故事内容灵活编排",
+    "beats": [
+      {"time": "0.0-2.0", "action": "建立", "function": "建立场景与空间关系，角色入场", "note": "建立场景与空间关系，角色入场", "camera": "远景·俯视 → 推镜", "allowedActions": ["walk", "idle", "stop", "face"], "suggestedDuration": "1.8-2.2", "suggestedIntensity": "0.6-0.9"},
+      {"time": "2.0-5.0", "action": "推进", "function": "主要角色行动/互动", "note": "主要角色行动/互动，按故事内容编排", "camera": "中景·平视 → 固定机位", "allowedActions": ["walk", "idle", "point", "nod", "face"], "suggestedDuration": "2.5-3.0", "suggestedIntensity": "0.6-1.0"},
+      {"time": "5.0-7.0", "action": "细节", "function": "关键细节/反应，近景强调", "note": "关键细节/反应，近景强调", "camera": "近景·平视 → 微推", "allowedActions": ["look_around", "point", "shake_head", "shrug", "face"], "suggestedDuration": "1.5-2.0", "suggestedIntensity": "0.6-0.9"},
+      {"time": "7.0-10.0", "action": "收束", "function": "情节推进或收束，归于静谧", "note": "情节推进或收束，环境归于静谧", "camera": "远景·俯视 → 拉镜升高", "allowedActions": ["idle", "walk", "look_around"], "suggestedDuration": "2.5-3.0", "suggestedIntensity": "0.5-0.8"}
+    ],
+    "turnPairs": "（通用场景，按故事内容灵活应用回合制）",
+    "forbiddenInBeats": ["除非故事明确描述战斗，否则不要使用combat类动作"],
+    "note": "默认兜底模板，节奏slow avg5.0s，优先使用locomotion和social类动作"
+  },
+
+  "actionChains": {
+    "greeting_chain": {
+      "name": "问候链",
+      "triggerScenes": ["greeting", "conversation"],
+      "sequence": ["walk", "stop", "face", "wave", "idle"],
+      "suggestedParams": {
+        "walk": {"speed": 3, "intensity": 1.0},
+        "stop": {"dur": 0.3, "intensity": 1.0},
+        "face": {"intensity": 1.0},
+        "wave": {"dur": 2.0, "intensity": 0.8},
+        "idle": {}
+      },
+      "transitionMode": "walk→stop用at_end, 其余用默认过渡",
+      "description": "角色走近→停下→转身面对→挥手→回到idle"
+    },
+    "farewell_chain": {
+      "name": "告别链",
+      "triggerScenes": ["greeting", "narrative"],
+      "sequence": ["wave", "face", "walk", "idle"],
+      "suggestedParams": {
+        "wave": {"dur": 1.5, "intensity": 0.7},
+        "face": {"intensity": 1.0},
+        "walk": {"speed": 3, "intensity": 1.0},
+        "idle": {}
+      },
+      "transitionMode": "wave退出用at_end, walk启动用默认过渡",
+      "description": "挥手告别→转身面对离去方向→walk离开→远景idle（turn非合法动作，已用face替代）"
+    },
+    "attack_chain": {
+      "name": "攻击链",
+      "triggerScenes": ["fight"],
+      "sequence": ["face", "attack", "hit", "idle"],
+      "suggestedParams": {
+        "face": {"intensity": 1.0},
+        "attack": {"dur": 1.0, "intensity": 1.2},
+        "hit": {"dur": 0.5, "intensity": 1.1},
+        "idle": {}
+      },
+      "transitionMode": "attack→hit/hit→idle用at_end, 其余默认",
+      "description": "面对目标→出拳攻击→对手受击反应→收招idle"
+    },
+    "combo_chain": {
+      "name": "连击链",
+      "triggerScenes": ["fight"],
+      "sequence": ["attack", "kick", "uppercut", "dodge", "idle"],
+      "suggestedParams": {
+        "attack": {"dur": 1.0, "intensity": 1.2},
+        "kick": {"dur": 0.8, "intensity": 1.2},
+        "uppercut": {"dur": 1.0, "intensity": 1.3},
+        "dodge": {"dur": 0.6, "intensity": 0.9},
+        "idle": {}
+      },
+      "transitionMode": "每招间隔约1.0s, 各one-shot退出用at_end",
+      "description": "拳击→踢腿→上勾拳→闪避→恢复idle"
+    },
+    "dialogue_chain": {
+      "name": "对话链",
+      "triggerScenes": ["conversation", "narrative"],
+      "sequence": ["face", "nod", "idle", "shake_head", "idle"],
+      "suggestedParams": {
+        "face": {"intensity": 1.0},
+        "nod": {"dur": 1.0, "intensity": 0.7},
+        "shake_head": {"dur": 1.0, "intensity": 0.8},
+        "idle": {}
+      },
+      "transitionMode": "各one-shot退出用at_end, 其余默认",
+      "description": "面对对方→点头同意→idle停顿→摇头否定→idle"
+    },
+    "dodge_counter_chain": {
+      "name": "闪避反击链",
+      "triggerScenes": ["fight"],
+      "sequence": ["face", "dodge", "kick", "idle"],
+      "suggestedParams": {
+        "face": {"intensity": 1.0},
+        "dodge": {"dur": 0.6, "intensity": 0.9},
+        "kick": {"dur": 0.8, "intensity": 1.0},
+        "idle": {}
+      },
+      "transitionMode": "dodge→kick用at_end(闪避结束立即踢反击), 其余默认",
+      "description": "面对对手→闪避→踢反击→回到戒备idle"
+    },
+    "flurry_chain": {
+      "name": "连续技链",
+      "triggerScenes": ["fight"],
+      "sequence": ["attack", "kick", "uppercut", "backstep", "idle"],
+      "suggestedParams": {
+        "attack": {"dur": 1.0, "intensity": 1.0},
+        "kick": {"dur": 0.8, "intensity": 1.1},
+        "uppercut": {"dur": 1.0, "intensity": 1.3},
+        "backstep": {"dur": 0.7, "intensity": 0.9},
+        "idle": {}
+      },
+      "transitionMode": "combat内部(attack/kick/uppercut)用默认过渡保持连击节奏, backstep用at_end(三连击结束才后撤)",
+      "description": "拳击→踢腿→上勾拳三连击→后撤拉开距离→回到idle"
+    },
+    "defend_counter_chain": {
+      "name": "防御反击链",
+      "triggerScenes": ["fight"],
+      "sequence": ["backstep", "dodge", "attack", "hit", "idle"],
+      "suggestedParams": {
+        "backstep": {"dur": 0.7, "intensity": 0.8},
+        "dodge": {"dur": 0.6, "intensity": 0.9},
+        "attack": {"dur": 1.0, "intensity": 1.0},
+        "hit": {"dur": 0.5, "intensity": 1.1},
+        "idle": {}
+      },
+      "transitionMode": "backstep→dodge用at_end(后撤到位才闪避), 其余combat默认过渡",
+      "description": "后撤拉开→闪避来招→反击出拳→对手受击→收招idle"
+    },
+    "cast_chain": {
+      "name": "施法链",
+      "triggerScenes": ["fight", "narrative"],
+      "sequence": ["face", "cast", "hit", "idle"],
+      "suggestedParams": {
+        "face": {"intensity": 1.0},
+        "cast": {"dur": 2.0, "intensity": 1.0},
+        "hit": {"dur": 0.5, "intensity": 1.1},
+        "idle": {}
+      },
+      "transitionMode": "cast→hit用at_end(施法完成才触发命中), 其余默认",
+      "description": "面对目标→施法蓄势→命中效果(hit)→收招idle"
+    },
+    "handshake_chain": {
+      "name": "握手链",
+      "triggerScenes": ["greeting", "conversation"],
+      "sequence": ["walk", "stop", "face", "wave", "nod", "idle"],
+      "suggestedParams": {
+        "walk": {"speed": 3, "intensity": 1.0},
+        "stop": {"dur": 0.3, "intensity": 1.0},
+        "face": {"intensity": 1.0},
+        "wave": {"dur": 2.0, "intensity": 0.7},
+        "nod": {"dur": 1.0, "intensity": 0.7},
+        "idle": {}
+      },
+      "transitionMode": "walk→stop用at_end(走近停下才伸手), 其余默认",
+      "description": "走近→停下→面对→伸手(wave替代握手动作)→握手点头(nod)→收回idle（handshake无对应动作，用wave+nod组合表达）"
+    },
+    "embrace_chain": {
+      "name": "拥抱链",
+      "triggerScenes": ["greeting", "celebration"],
+      "sequence": ["walk", "stop", "face", "cheer", "wave", "idle"],
+      "suggestedParams": {
+        "walk": {"speed": 3, "intensity": 1.0},
+        "stop": {"dur": 0.3, "intensity": 1.0},
+        "face": {"intensity": 1.0},
+        "cheer": {"dur": 2.0, "intensity": 0.9},
+        "wave": {"dur": 2.0, "intensity": 0.8},
+        "idle": {}
+      },
+      "transitionMode": "walk→stop用at_end, 其余默认",
+      "description": "走近→停下→面对→欢呼(cheer替代拥抱)→挥手→收回idle（hug无对应动作，用cheer+wave组合表达拥抱的热烈致意）"
+    },
+    "thanks_chain": {
+      "name": "致谢链",
+      "triggerScenes": ["conversation", "narrative"],
+      "sequence": ["face", "bow", "nod", "idle"],
+      "suggestedParams": {
+        "face": {"intensity": 1.0},
+        "bow": {"dur": 1.5, "intensity": 0.8},
+        "nod": {"dur": 1.0, "intensity": 0.7},
+        "idle": {}
+      },
+      "transitionMode": "bow→nod用默认过渡(鞠躬起身自然衔接点头), 其余默认",
+      "description": "面对→鞠躬致谢→点头回礼→回到常态idle"
+    },
+    "surprise_chain": {
+      "name": "惊讶链",
+      "triggerScenes": ["narrative", "conversation"],
+      "sequence": ["idle", "look_around", "point", "idle"],
+      "suggestedParams": {
+        "idle": {},
+        "look_around": {"dur": 3.0, "intensity": 0.7},
+        "point": {"dur": 2.0, "intensity": 0.9},
+        "idle": {}
+      },
+      "transitionMode": "look_around→point用at_end(环顾锁定目标才指向), 其余默认",
+      "description": "常态idle→环顾四周(惊讶张望)→指向某物(惊讶指向)→回到常态idle（surprise无对应动作，用look_around+point组合表达惊讶情绪）"
+    },
+    "anger_chain": {
+      "name": "愤怒链",
+      "triggerScenes": ["conversation", "fight", "narrative"],
+      "sequence": ["face", "shake_head", "point", "idle"],
+      "suggestedParams": {
+        "face": {"intensity": 1.0},
+        "shake_head": {"dur": 1.0, "intensity": 0.9},
+        "point": {"dur": 2.0, "intensity": 1.0},
+        "idle": {}
+      },
+      "transitionMode": "shake_head→point用默认过渡(摇头否定后顺势指向指责), 其余默认",
+      "description": "面对→摇头(愤怒否定)→指向(愤怒指责)→回到idle（anger无对应动作，用shake_head+point组合表达愤怒情绪；intensity 0.9/1.0落在social区间[0.3,1.5]内）"
+    },
+    "entrance_chain": {
+      "name": "入场链",
+      "triggerScenes": ["greeting", "celebration", "narrative"],
+      "sequence": ["walk", "stop", "face", "idle"],
+      "suggestedParams": {
+        "walk": {"speed": 3, "intensity": 1.0},
+        "stop": {"dur": 0.3, "intensity": 1.0},
+        "face": {"intensity": 1.0},
+        "idle": {}
+      },
+      "transitionMode": "walk→stop用at_end(走到位才停下), 其余默认",
+      "description": "走入场景→停下→面对观众/对手→站定idle"
+    },
+    "exit_chain": {
+      "name": "退场链",
+      "triggerScenes": ["narrative", "greeting", "celebration"],
+      "sequence": ["wave", "face", "walk", "idle"],
+      "suggestedParams": {
+        "wave": {"dur": 2.0, "intensity": 0.8},
+        "face": {"intensity": 1.0},
+        "walk": {"speed": 3, "intensity": 1.0},
+        "idle": {}
+      },
+      "transitionMode": "wave→face用at_end(挥手结束才转身), face→walk用默认过渡",
+      "description": "挥手告别→转身面对离开方向(face替代turn)→走离→远景idle（turn无对应动作，用face替代面对离开方向）"
+    }
+  }
+}

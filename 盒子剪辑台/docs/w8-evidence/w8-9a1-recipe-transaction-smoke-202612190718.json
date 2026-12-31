@@ -1,0 +1,91 @@
+{
+  "schema": "voxel.w8-browser-smoke/v1",
+  "ticket": "W8-9a1",
+  "version": "202612190718",
+  "url": "http://localhost:5010/cut-player.html?probe=w8-9a1-final&v=202612190718",
+  "date": "2026-12-19",
+  "scenario": {
+    "fixture": "manual deterministic A/B dual-shot flat scene",
+    "convergeId": "g1",
+    "recipeId": "reverse_close",
+    "initialPositions": {
+      "A": [-4, 0, 0],
+      "B": [4, 0, 0]
+    },
+    "nodes": {
+      "faceA": 1,
+      "reactB": 1,
+      "afterA": 8,
+      "group": 1,
+      "groupDuration": 4
+    },
+    "dependencies": ["faceA->reactB", "reactB->afterA"],
+    "confirmRipple": true
+  },
+  "result": {
+    "consoleErrors": [],
+    "confirmCount": 1,
+    "initial": {
+      "afterATime": 8,
+      "groupTime": 1,
+      "cameraCount": 1,
+      "recipeCameraCount": 0,
+      "walkCount": 0,
+      "undoDisabled": true,
+      "redoDisabled": true
+    },
+    "committed": {
+      "afterATime": 10,
+      "groupTime": 3,
+      "cameraCount": 5,
+      "recipeCameraCount": 4,
+      "walkCount": 1,
+      "walk": {
+        "time": 0,
+        "duration": 2.75,
+        "path": [[-4, 0, 0], [1.5, 0, 0]],
+        "targetKey": "w8-target:g1:A:reverse_close:step-0:lane-0:t-1"
+      },
+      "undoDisabled": false,
+      "redoDisabled": true,
+      "hint": "W8 事务完成：ripple +2s，walk=inserted，新建 4 / 跳过 0 / 失败 0；可用顶栏“撤销调度”整组回退。"
+    },
+    "undone": {
+      "afterATime": 8,
+      "groupTime": 1,
+      "cameraCount": 1,
+      "recipeCameraCount": 0,
+      "walkCount": 0,
+      "undoDisabled": true,
+      "redoDisabled": false
+    },
+    "redone": {
+      "afterATime": 10,
+      "groupTime": 3,
+      "cameraCount": 5,
+      "recipeCameraCount": 4,
+      "walkCount": 1,
+      "walk": {
+        "time": 0,
+        "duration": 2.75,
+        "path": [[-4, 0, 0], [1.5, 0, 0]],
+        "targetKey": "w8-target:g1:A:reverse_close:step-0:lane-0:t-1"
+      },
+      "undoDisabled": false,
+      "redoDisabled": true
+    }
+  },
+  "regression": {
+    "P-w8-recipe-button-wiring": "22/0",
+    "P-w8-page-adapter": "23/0",
+    "P-w8-recipe-flow": "10/0",
+    "P-w8-project-persistence": "39/0",
+    "P-w8-timeline-transaction": "67/0",
+    "check": "24/0/0",
+    "offlineFull": "253 green / 0 red / 0 suspicious / 0 skipped"
+  },
+  "bugFoundAndFixed": {
+    "symptom": "Real recipe click rejected as ReferenceError: isMoveType is not defined at the W8 page adapter request construction.",
+    "fix": "Pass host predicate explicitly as isMoveType: isMovementType; added static regression assertions D9/D10."
+  }
+}

@@ -1,0 +1,540 @@
+{
+  "version": "1.0",
+  "type": "house",
+  "description": "Box-Split Grammars 房屋建筑规则表",
+  "maxDepth": 25,
+  "terminals": [
+    "wall",
+    "ceiling",
+    "door",
+    "window",
+    "stairs",
+    "roof_flat",
+    "roof_gabled",
+    "roof_hip",
+    "roof_gable_advanced",
+    "roof_hip_advanced",
+    "roof_flat_advanced",
+    "pillar",
+    "fill",
+    "air"
+  ],
+  "rules": {
+    "house": [
+      {
+        "name": "基座+主体+屋顶三层分割",
+        "constraint": { "dy>=6": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 2],
+        "children": ["foundation", "body", "roof"]
+      },
+      {
+        "name": "低矮房屋无独立屋顶层",
+        "constraint": { "ELSE": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["foundation", "body"]
+      }
+    ],
+    "foundation": [
+      {
+        "name": "圆石基座",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 18
+      },
+      {
+        "name": "石头基座变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.4,
+        "action": "terminal",
+        "terminal": "fill",
+        "material": 3
+      }
+    ],
+    "body": [
+      {
+        "name": "双层楼层分割",
+        "constraint": { "dy>=8": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [-1, -1],
+        "children": ["floor", "floor"]
+      },
+      {
+        "name": "单层楼层",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "floor"
+      }
+    ],
+    "floor": [
+      {
+        "name": "沿x切出东西墙",
+        "constraint": { "dx>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["west_wall", "floor_core", "east_wall"]
+      },
+      {
+        "name": "窄面沿z切出南北墙",
+        "constraint": { "dx<4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -1, 1],
+        "children": ["north_wall", "floor_core", "south_wall"]
+      }
+    ],
+    "floor_core": [
+      {
+        "name": "沿z切出南北墙",
+        "constraint": { "dz>=4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, -1, 1],
+        "children": ["north_wall", "interior", "south_wall"]
+      },
+      {
+        "name": "窄面沿x切出东西墙",
+        "constraint": { "dz<4": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, -1, 1],
+        "children": ["west_wall", "interior", "east_wall"]
+      }
+    ],
+    "interior": [
+      {
+        "name": "沿x分起居翼和服务翼",
+        "constraint": { "dx>=8": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [-2, -1],
+        "children": ["living_wing", "service_wing"]
+      },
+      {
+        "name": "沿z分起居翼和服务翼",
+        "constraint": {
+          "all": [{ "dx<8": true }, { "dz>=8": true }]
+        },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [-2, -1],
+        "children": ["living_wing", "service_wing"]
+      },
+      {
+        "name": "等分两翼",
+        "constraint": { "ELSE": true },
+        "weight": 0.8,
+        "action": "split",
+        "axis": "x",
+        "sizes": [-1, -1],
+        "children": ["wing_a", "wing_b"]
+      },
+      {
+        "name": "分房间区和楼梯井",
+        "constraint": { "dx>=7": true },
+        "weight": 0.4,
+        "action": "split",
+        "axis": "x",
+        "sizes": [-1, 2],
+        "children": ["rooms_area", "stairs_well"]
+      }
+    ],
+    "rooms_area": [
+      {
+        "name": "房间区沿x分翼",
+        "constraint": { "dx>=8": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [-2, -1],
+        "children": ["living_wing", "service_wing"]
+      },
+      {
+        "name": "房间区沿z分翼",
+        "constraint": {
+          "all": [{ "dx<8": true }, { "dz>=8": true }]
+        },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [-2, -1],
+        "children": ["living_wing", "service_wing"]
+      },
+      {
+        "name": "房间区等分",
+        "constraint": { "ELSE": true },
+        "weight": 0.8,
+        "action": "split",
+        "axis": "x",
+        "sizes": [-1, -1],
+        "children": ["wing_a", "wing_b"]
+      }
+    ],
+    "living_wing": [
+      {
+        "name": "沿z分两个房间",
+        "constraint": { "dz>=6": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [-1, -1],
+        "children": ["room", "room"]
+      },
+      {
+        "name": "单房间",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "room"
+      }
+    ],
+    "service_wing": [
+      {
+        "name": "沿z分两个房间",
+        "constraint": { "dz>=5": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [-1, -1],
+        "children": ["room", "room"]
+      },
+      {
+        "name": "单房间",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "room"
+      }
+    ],
+    "wing_a": [
+      {
+        "name": "翼A沿z分两房间",
+        "constraint": { "dz>=6": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [-1, -1],
+        "children": ["room", "room"]
+      },
+      {
+        "name": "翼A单房间",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "room"
+      }
+    ],
+    "wing_b": [
+      {
+        "name": "翼B沿z分两房间",
+        "constraint": { "dz>=6": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [-1, -1],
+        "children": ["room", "room"]
+      },
+      {
+        "name": "翼B单房间",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "room"
+      }
+    ],
+    "room": [
+      {
+        "name": "房间楼板加空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1],
+        "children": ["floor_slab", "room_void"]
+      },
+      {
+        "name": "房间有天花板",
+        "constraint": { "dy>=4": true },
+        "weight": 0.3,
+        "action": "split",
+        "axis": "y",
+        "sizes": [1, -1, 1],
+        "children": ["floor_slab", "room_void", "ceiling"]
+      }
+    ],
+    "floor_slab": [
+      {
+        "name": "木板楼板",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 31
+      },
+      {
+        "name": "石砖楼板变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "floor",
+        "material": 19
+      }
+    ],
+    "room_void": [
+      {
+        "name": "房间内部空气",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "air"
+      },
+      {
+        "name": "房间内部带照明",
+        "constraint": { "ELSE": true },
+        "weight": 0.2,
+        "action": "terminal",
+        "terminal": "air",
+        "params": { "lit": true }
+      }
+    ],
+    "west_wall": [
+      {
+        "name": "西墙分三段",
+        "constraint": { "dz>=9": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 3,
+        "child": "wall_segment"
+      },
+      {
+        "name": "西墙分两段",
+        "constraint": {
+          "all": [{ "dz>=6": true }, { "dz<9": true }]
+        },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 2,
+        "child": "wall_segment"
+      },
+      {
+        "name": "西墙整段",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "wall_segment"
+      }
+    ],
+    "east_wall": [
+      {
+        "name": "东墙分三段",
+        "constraint": { "dz>=9": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 3,
+        "child": "wall_segment"
+      },
+      {
+        "name": "东墙分两段",
+        "constraint": {
+          "all": [{ "dz>=6": true }, { "dz<9": true }]
+        },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "z",
+        "count": 2,
+        "child": "wall_segment"
+      },
+      {
+        "name": "东墙整段",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "wall_segment"
+      }
+    ],
+    "north_wall": [
+      {
+        "name": "北墙分三段",
+        "constraint": { "dx>=9": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "x",
+        "count": 3,
+        "child": "wall_segment"
+      },
+      {
+        "name": "北墙分两段",
+        "constraint": {
+          "all": [{ "dx>=6": true }, { "dx<9": true }]
+        },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "x",
+        "count": 2,
+        "child": "wall_segment"
+      },
+      {
+        "name": "北墙整段",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "wall_segment"
+      }
+    ],
+    "south_wall": [
+      {
+        "name": "南墙分三段",
+        "constraint": { "dx>=9": true },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "x",
+        "count": 3,
+        "child": "wall_segment"
+      },
+      {
+        "name": "南墙分两段",
+        "constraint": {
+          "all": [{ "dx>=6": true }, { "dx<9": true }]
+        },
+        "weight": 1.0,
+        "action": "repeat",
+        "axis": "x",
+        "count": 2,
+        "child": "wall_segment"
+      },
+      {
+        "name": "南墙整段",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "rename",
+        "to": "wall_segment"
+      }
+    ],
+    "wall_segment": [
+      {
+        "name": "东西向墙段开窗",
+        "constraint": { "dx>=5": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "x",
+        "sizes": [2, -1, 2],
+        "children": ["window", "wall_pier", "window"]
+      },
+      {
+        "name": "南北向墙段开窗",
+        "constraint": { "dz>=5": true },
+        "weight": 1.0,
+        "action": "split",
+        "axis": "z",
+        "sizes": [2, -1, 2],
+        "children": ["window", "wall_pier", "window"]
+      },
+      {
+        "name": "东西向墙段开门",
+        "constraint": { "dx>=4": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "x",
+        "sizes": [1, 2, -1],
+        "children": ["wall_pier", "door", "wall_pier"]
+      },
+      {
+        "name": "南北向墙段开门",
+        "constraint": { "dz>=4": true },
+        "weight": 0.5,
+        "action": "split",
+        "axis": "z",
+        "sizes": [1, 2, -1],
+        "children": ["wall_pier", "door", "wall_pier"]
+      },
+      {
+        "name": "实墙段",
+        "constraint": { "ELSE": true },
+        "weight": 0.8,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 3
+      }
+    ],
+    "wall_pier": [
+      {
+        "name": "石墙垛",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 3
+      },
+      {
+        "name": "石砖墙垛变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "wall",
+        "material": 19
+      }
+    ],
+    "stairs_well": [
+      {
+        "name": "楼梯井",
+        "constraint": { "ELSE": true },
+        "weight": 1.0,
+        "action": "terminal",
+        "terminal": "stairs"
+      },
+      {
+        "name": "螺旋楼梯变体",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "stairs",
+        "params": { "style": "spiral" }
+      }
+    ],
+    "roof": [
+      {
+        "name": "双坡屋顶",
+        "constraint": { "dy>=2": true },
+        "weight": 0.7,
+        "action": "terminal",
+        "terminal": "roof_gable_advanced"
+      },
+      {
+        "name": "平屋顶",
+        "constraint": { "ELSE": true },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "roof_flat_advanced"
+      },
+      {
+        "name": "四坡屋顶",
+        "constraint": {
+          "all": [{ "dy>=2": true }, { "dx>=4": true }, { "dz>=4": true }]
+        },
+        "weight": 0.3,
+        "action": "terminal",
+        "terminal": "roof_hip_advanced"
+      }
+    ]
+  }
+}

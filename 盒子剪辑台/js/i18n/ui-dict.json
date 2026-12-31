@@ -1,0 +1,5471 @@
+{
+  "version": 1,
+  "entries": {
+    "common.cancel": {
+      "zh": "取消",
+      "en": "Cancel"
+    },
+    "common.confirm": {
+      "zh": "确认",
+      "en": "Confirm"
+    },
+    "common.close": {
+      "zh": "关闭",
+      "en": "Close"
+    },
+    "common.apply": {
+      "zh": "应用",
+      "en": "Apply"
+    },
+    "common.reset": {
+      "zh": "重置",
+      "en": "Reset"
+    },
+    "common.play": {
+      "zh": "播放",
+      "en": "Play"
+    },
+    "common.stop": {
+      "zh": "停止",
+      "en": "Stop"
+    },
+    "common.pause": {
+      "zh": "暂停",
+      "en": "Pause"
+    },
+    "common.delete": {
+      "zh": "删除",
+      "en": "Delete"
+    },
+    "common.save": {
+      "zh": "保存",
+      "en": "Save"
+    },
+    "common.clear": {
+      "zh": "清除",
+      "en": "Clear"
+    },
+    "common.none": {
+      "zh": "无",
+      "en": "None"
+    },
+    "common.auto": {
+      "zh": "自动",
+      "en": "Auto"
+    },
+    "common.recording": {
+      "zh": "⏺ 录制",
+      "en": "⏺ Record"
+    },
+    "common.stopped": {
+      "zh": "⏹ 停止",
+      "en": "⏹ Stop"
+    },
+    "common.redo": {
+      "zh": "↪ 重做",
+      "en": "↪ Redo"
+    },
+    "home.title": {
+      "zh": "像素方块过场动画引擎",
+      "en": "Voxel Cutscene Engine"
+    },
+    "home.apiSettings": {
+      "zh": "API 设置",
+      "en": "API Settings"
+    },
+    "home.subtitle": {
+      "zh": "三级创作界面：故事 → 分镜 → 宏语言（可双向互转）",
+      "en": "Three-stage workspace: Story → Storyboard → Macro (two-way conversion)"
+    },
+    "home.studio": {
+      "zh": "影棚",
+      "en": "Studio"
+    },
+    "home.poseDemo": {
+      "zh": "动作插帧功能演示",
+      "en": "Pose Inbetweening Demo"
+    },
+    "home.macroGuide": {
+      "zh": "宏语言作者指南",
+      "en": "Macro Author Guide"
+    },
+    "home.reverseScript": {
+      "zh": "倒推剧本",
+      "en": "Reverse Script"
+    },
+    "home.reverseEmpty": {
+      "zh": "（逆向转换产物写入此处）",
+      "en": "(Reverse-conversion output will appear here)"
+    },
+    "home.storyTitle": {
+      "zh": "故事描述",
+      "en": "Story"
+    },
+    "home.apiAlgo": {
+      "zh": "API算法",
+      "en": "API mode"
+    },
+    "home.convert12": {
+      "zh": "↓ 转为分镜 ↓（本地算法）",
+      "en": "↓ To Storyboard ↓ (local)"
+    },
+    "home.convert13": {
+      "zh": "↓↓ 转为宏语言 ↓↓（本地算法）",
+      "en": "↓↓ To Macro ↓↓ (local)"
+    },
+    "home.sceneConfig": {
+      "zh": "场景配置",
+      "en": "Scene Settings"
+    },
+    "home.studioCode": {
+      "zh": "影棚预读代码",
+      "en": "Studio Pre-read Code"
+    },
+    "home.readonly": {
+      "zh": "只读 · 读取自影棚存档",
+      "en": "Read-only · from Studio save"
+    },
+    "home.reload": {
+      "zh": "↻ 重读",
+      "en": "↻ Reload"
+    },
+    "home.enableStudio": {
+      "zh": "启用影棚布景介入播放",
+      "en": "Use studio set in playback"
+    },
+    "home.useSceneToCut": {
+      "zh": "🎬 使用场景去剪辑台",
+      "en": "🎬 Open Scene in Cut"
+    },
+    "home.weather": {
+      "zh": "天气",
+      "en": "Weather"
+    },
+    "home.weatherClear": {
+      "zh": "晴朗",
+      "en": "Clear"
+    },
+    "home.weatherRain": {
+      "zh": "雨",
+      "en": "Rain"
+    },
+    "home.weatherSnow": {
+      "zh": "雪",
+      "en": "Snow"
+    },
+    "home.weatherFog": {
+      "zh": "雾",
+      "en": "Fog"
+    },
+    "home.weatherOvercast": {
+      "zh": "阴",
+      "en": "Overcast"
+    },
+    "home.weatherStorm": {
+      "zh": "暴风",
+      "en": "Storm"
+    },
+    "home.weatherDisabled": {
+      "zh": "🚫 禁用天气",
+      "en": "🚫 Weather Off"
+    },
+    "home.weatherNone": {
+      "zh": "未选择天气（默认不启用）",
+      "en": "No weather selected (off by default)"
+    },
+    "home.studioReading": {
+      "zh": "正在预读影棚存档…",
+      "en": "Reading studio save…"
+    },
+    "home.aiScene": {
+      "zh": "✨ 一句话生成场景建筑（可选）",
+      "en": "✨ Generate a scene from one sentence (optional)"
+    },
+    "home.aiSceneBtn": {
+      "zh": "✨ 生成到影棚",
+      "en": "✨ Generate to Studio"
+    },
+    "home.storyboardTitle": {
+      "zh": "分镜脚本",
+      "en": "Storyboard"
+    },
+    "home.convert21": {
+      "zh": "↑ 转为剧本项 ↑（本地算法）",
+      "en": "↑ To Story ↑ (local)"
+    },
+    "home.convert23": {
+      "zh": "↓ 转为宏语言 ↓（本地算法）",
+      "en": "↓ To Macro ↓ (local)"
+    },
+    "home.macroTitle": {
+      "zh": "宏语言",
+      "en": "Macro"
+    },
+    "home.convert32": {
+      "zh": "↑ 转为分镜 ↑（本地算法）",
+      "en": "↑ To Storyboard ↑ (local)"
+    },
+    "home.convert31": {
+      "zh": "↑↑ 转为剧本项 ↑↑（本地算法）",
+      "en": "↑↑ To Story ↑↑ (local)"
+    },
+    "home.play": {
+      "zh": "🎬 播放",
+      "en": "🎬 Play"
+    },
+    "home.reasoning": {
+      "zh": "推理过程",
+      "en": "Reasoning"
+    },
+    "home.apiPanelTitle": {
+      "zh": "⚙ API 与部署设置",
+      "en": "⚙ API & Deployment Settings"
+    },
+    "home.apiSectionModel": {
+      "zh": "模型与连接",
+      "en": "Model & Connection"
+    },
+    "home.apiEndpoint": {
+      "zh": "API 端点（OpenAI 兼容，需完整 /chat/completions）",
+      "en": "API endpoint (OpenAI-compatible; full /chat/completions path)"
+    },
+    "home.apiKeyHint": {
+      "zh": "（留空保持不变，不写回 localStorage）",
+      "en": "(Leave blank to keep unchanged; never written back to localStorage)"
+    },
+    "home.saveTest": {
+      "zh": "保存并测试连接",
+      "en": "Save & Test Connection"
+    },
+    "home.test": {
+      "zh": "测试连接",
+      "en": "Test Connection"
+    },
+    "home.streamTest": {
+      "zh": "流式测试",
+      "en": "Streaming Test"
+    },
+    "home.stopRequest": {
+      "zh": "停止请求",
+      "en": "Stop Request"
+    },
+    "home.connStatus": {
+      "zh": "连接状态",
+      "en": "Connection Status"
+    },
+    "home.checking": {
+      "zh": "检测中...",
+      "en": "Checking…"
+    },
+    "home.apiMonitor": {
+      "zh": "API 调用监控",
+      "en": "API Monitor"
+    },
+    "home.idle": {
+      "zh": "空闲",
+      "en": "Idle"
+    },
+    "home.deployNotes": {
+      "zh": "部署策略说明",
+      "en": "Deployment Notes"
+    },
+    "home.deployDev": {
+      "zh": "开发环境：LLM 通过 coze-coding-dev-sdk 调用（沙箱内置）",
+      "en": "Development: LLM is called through coze-coding-dev-sdk (built into the sandbox)."
+    },
+    "home.deployProd": {
+      "zh": "生产环境：同上，余额不足时自动降级到确定性推理",
+      "en": "Production: same as above; falls back to deterministic reasoning when balance is insufficient."
+    },
+    "home.currentBackend": {
+      "zh": "当前后端：",
+      "en": "Current backend:"
+    },
+    "home.fillPreset": {
+      "zh": "一键填充预设：",
+      "en": "Quick-fill presets:"
+    },
+    "home.cinematicPresets": {
+      "zh": "电影级预设：",
+      "en": "Cinematic presets:"
+    },
+    "home.cut": {
+      "zh": "剪辑台",
+      "en": "Cut Editor"
+    },
+    "home.startPlayback": {
+      "zh": "开始播放",
+      "en": "Start Playback"
+    },
+    "home.charPanel": {
+      "zh": "主角换装",
+      "en": "Lead Outfit"
+    },
+    "home.camPanel": {
+      "zh": "镜头控制",
+      "en": "Camera Control"
+    },
+    "home.tabMulticam": {
+      "zh": "多机位",
+      "en": "Multi-cam"
+    },
+    "home.tabTimeline": {
+      "zh": "时间线",
+      "en": "Timeline"
+    },
+    "home.tabMacro": {
+      "zh": "宏命令",
+      "en": "Macros"
+    },
+    "home.tabGuide": {
+      "zh": "指南",
+      "en": "Guide"
+    },
+    "home.tracks4": {
+      "zh": "4机位轨道",
+      "en": "4-Camera Tracks"
+    },
+    "home.autoAssign": {
+      "zh": "自动分配",
+      "en": "Auto Assign"
+    },
+    "home.cam1": {
+      "zh": "机位1·主",
+      "en": "Cam 1 · Main"
+    },
+    "home.cam2": {
+      "zh": "机位2·近",
+      "en": "Cam 2 · Close"
+    },
+    "home.cam3": {
+      "zh": "机位3·反",
+      "en": "Cam 3 · Reverse"
+    },
+    "home.cam4": {
+      "zh": "机位4·环",
+      "en": "Cam 4 · Orbit"
+    },
+    "home.waitingPlay": {
+      "zh": "等待播放...",
+      "en": "Waiting for playback…"
+    },
+    "home.switchMode": {
+      "zh": "切换方式",
+      "en": "Cut Style"
+    },
+    "home.hardCut": {
+      "zh": "硬切",
+      "en": "Hard Cut"
+    },
+    "home.fade": {
+      "zh": "淡入淡出",
+      "en": "Fade"
+    },
+    "home.smooth": {
+      "zh": "平滑",
+      "en": "Smooth"
+    },
+    "home.camTimeline": {
+      "zh": "镜头时间线",
+      "en": "Camera Timeline"
+    },
+    "home.autoGenerate": {
+      "zh": "自动生成",
+      "en": "Auto Generate"
+    },
+    "home.viewMode": {
+      "zh": "视角模式",
+      "en": "View Mode"
+    },
+    "home.viewTop": {
+      "zh": "俯视",
+      "en": "Top"
+    },
+    "home.viewSide": {
+      "zh": "侧视",
+      "en": "Side"
+    },
+    "home.viewFirst": {
+      "zh": "第一人称",
+      "en": "First-person"
+    },
+    "home.distance": {
+      "zh": "距离",
+      "en": "Distance"
+    },
+    "home.pitch": {
+      "zh": "仰角",
+      "en": "Elevation"
+    },
+    "home.azimuth": {
+      "zh": "方位角",
+      "en": "Azimuth"
+    },
+    "home.lookHeight": {
+      "zh": "注视高度",
+      "en": "Look Height"
+    },
+    "home.orbitMode": {
+      "zh": "环绕模式",
+      "en": "Orbit Mode"
+    },
+    "home.fixedView": {
+      "zh": "固定视角",
+      "en": "Fixed"
+    },
+    "home.circleOrbit": {
+      "zh": "圆形环绕",
+      "en": "Circle Orbit"
+    },
+    "home.ellipseOrbit": {
+      "zh": "椭圆环绕",
+      "en": "Ellipse Orbit"
+    },
+    "home.verticalOrbit": {
+      "zh": "垂直环绕",
+      "en": "Vertical Orbit"
+    },
+    "home.hRadius": {
+      "zh": "水平半径",
+      "en": "Horizontal Radius"
+    },
+    "home.zRadius": {
+      "zh": "纵深半径",
+      "en": "Depth Radius"
+    },
+    "home.orbitPeriod": {
+      "zh": "环绕周期",
+      "en": "Orbit Period"
+    },
+    "home.applyCam": {
+      "zh": "应用镜头",
+      "en": "Apply Camera"
+    },
+    "home.camMacros": {
+      "zh": "镜头控制宏命令",
+      "en": "Camera Macros"
+    },
+    "home.parse": {
+      "zh": "解析",
+      "en": "Parse"
+    },
+    "home.generate": {
+      "zh": "生成",
+      "en": "Generate"
+    },
+    "home.preset.cliff": {
+      "zh": "断崖试剑",
+      "en": "Cliff Trial"
+    },
+    "home.preset.arena": {
+      "zh": "沙场终局",
+      "en": "Arena Finale"
+    },
+    "home.preset.hall": {
+      "zh": "夜厅比剑",
+      "en": "Hall Duel"
+    },
+    "home.preset.dusk": {
+      "zh": "暮色压迫",
+      "en": "Dusk Pressure"
+    },
+    "home.preset.storehouse": {
+      "zh": "暗仓静斗",
+      "en": "Dark Storehouse"
+    },
+    "home.preset.rainLane": {
+      "zh": "雨巷迫战",
+      "en": "Rain Alley"
+    },
+    "home.preset.corridor": {
+      "zh": "暗廊夹击",
+      "en": "Corridor Ambush"
+    },
+    "home.preset.snowRidge": {
+      "zh": "雪岭飞刃",
+      "en": "Snow Ridge Blade"
+    },
+    "home.preset.mud": {
+      "zh": "泥地试炼",
+      "en": "Mud Trial"
+    },
+    "home.preset.snowPlatform": {
+      "zh": "雪夜月台",
+      "en": "Snow Platform"
+    },
+    "home.preset.rainGrove": {
+      "zh": "雨林三说",
+      "en": "Rainforest Testimonies"
+    },
+    "home.preset.rainDuel": {
+      "zh": "雨中静斗",
+      "en": "Duel in Rain"
+    },
+    "home.placeholder.model": {
+      "zh": "从后端配置读取模型名",
+      "en": "Loaded from backend configuration"
+    },
+    "home.placeholder.apiKey": {
+      "zh": "已配置（留空保持不变）",
+      "en": "Configured (leave blank to keep)"
+    },
+    "home.placeholder.apiKeyEmpty": {
+      "zh": "请输入 API Key",
+      "en": "Enter API Key"
+    },
+    "home.title.langToggle": {
+      "zh": "切换界面语言：勾选=English，不勾=中文",
+      "en": "Switch interface language: checked = English, unchecked = Chinese"
+    },
+    "home.title.studioEntry": {
+      "zh": "进入影棚系统 - 建造布景世界",
+      "en": "Open Studio — build the set"
+    },
+    "home.title.poseEntry": {
+      "zh": "动作捕捉与对齐 - 图片识别→宏语言",
+      "en": "Motion capture & alignment — images to macro language"
+    },
+    "home.title.macroGuide": {
+      "zh": "宏语言作者指南与底座映照日志（12 预设实战演练 · 作者经验 × 底座日志）",
+      "en": "Macro author guide and engine notes (12 preset walkthroughs · author notes × engine logs)"
+    },
+    "home.title.collapseScript": {
+      "zh": "点击展开/收起倒推剧本",
+      "en": "Click to expand/collapse Reverse Script"
+    },
+    "home.title.collapseScene": {
+      "zh": "点击展开/收起场景配置",
+      "en": "Click to expand/collapse Scene Settings"
+    },
+    "home.title.playMacro": {
+      "zh": "把窗口3的宏语言原样传到剪辑台播放；不读取场景配置里的影棚布景与天气",
+      "en": "Send Window 3 macro text unchanged to Cut and play; ignores studio set and weather in Scene Settings"
+    },
+    "home.title.startPlayback": {
+      "zh": "以纯播放态开始播放：读取场景配置里的影棚布景勾选与天气勾选（叠加到本次播放，不改写窗口3的宏）；只保留画面、进度条与右上角返回主页面/回到影棚/回到剪辑台",
+      "en": "Start in pure playback: applies studio set and weather from Scene Settings for this run without rewriting Window 3; keeps only the view, progress bar and top-right Home/Studio/Cut controls"
+    },
+    "home.studio.buildMode": {
+      "zh": "建造模式",
+      "en": "Build Mode"
+    },
+    "home.studio.confirmPlace": {
+      "zh": "确认放置",
+      "en": "Confirm Placement"
+    },
+    "home.alert.macroEmpty": {
+      "zh": "宏语言为空，无法播放。\n请先在窗口3填写宏语言，或先完成「故事/分镜 → 宏语言」转换，或选择一个预设。",
+      "en": "Macro is empty. Enter macro text in Window 3, run Story/Storyboard → Macro first, or choose a preset."
+    },
+    "home.alert.macroEmptyShort": {
+      "zh": "宏语言为空，无法播放。\n请先在窗口3填写宏语言，或先完成「故事/分镜 → 宏语言」转换。",
+      "en": "Macro is empty. Enter macro text in Window 3, or run Story/Storyboard → Macro first."
+    },
+    "home.synth.title": {
+      "zh": "场景合成中",
+      "en": "Compositing scene…"
+    },
+    "home.status.waitFirst": {
+      "zh": "等待首包 → 连接中...",
+      "en": "Waiting for first chunk → connecting…"
+    },
+    "home.status.reasoning": {
+      "zh": "… 推理中 …",
+      "en": "… Reasoning …"
+    },
+    "cut.title": {
+      "zh": "🎬 Coolbart式过场动画播放器",
+      "en": "🎬 Coolbart-style Cutscene Player"
+    },
+    "cut.play": {
+      "zh": "▶ 播放",
+      "en": "▶ Play"
+    },
+    "cut.pause": {
+      "zh": "⏸ 暂停",
+      "en": "⏸ Pause"
+    },
+    "cut.stop": {
+      "zh": "⏹ 停止",
+      "en": "⏹ Stop"
+    },
+    "cut.batchExport": {
+      "zh": "📦 批量导出",
+      "en": "📦 Batch Export"
+    },
+    "cut.addChar": {
+      "zh": "➕ 添加角色",
+      "en": "➕ Add Character"
+    },
+    "cut.exportMacro": {
+      "zh": "📄 导出宏语言",
+      "en": "📄 Export Macro"
+    },
+    "cut.importMacro": {
+      "zh": "📥 导入宏语言",
+      "en": "📥 Import Macro"
+    },
+    "cut.reverseDemo": {
+      "zh": "🎭 正反打示例",
+      "en": "🎭 Shot/Reverse Demo"
+    },
+    "cut.saveProject": {
+      "zh": "💾 保存工程",
+      "en": "💾 Save Project"
+    },
+    "cut.openProject": {
+      "zh": "📂 打开工程",
+      "en": "📂 Open Project"
+    },
+    "cut.undoSchedule": {
+      "zh": "↩ 撤销调度",
+      "en": "↩ Undo Schedule"
+    },
+    "cut.redoSchedule": {
+      "zh": "↪ 重做调度",
+      "en": "↪ Redo Schedule"
+    },
+    "cut.home": {
+      "zh": "🏠 主页",
+      "en": "🏠 Home"
+    },
+    "cut.tail": {
+      "zh": "尾帧",
+      "en": "Tail"
+    },
+    "cut.tailAuto": {
+      "zh": "自动",
+      "en": "Auto"
+    },
+    "cut.rate": {
+      "zh": "倍率",
+      "en": "Rate"
+    },
+    "cut.draftCached": {
+      "zh": "草稿已缓存",
+      "en": "Draft cached"
+    },
+    "cut.camArea": {
+      "zh": "🎥 镜头功能区",
+      "en": "🎥 Camera Tools"
+    },
+    "cut.shotRef": {
+      "zh": "📋 镜头对照",
+      "en": "📋 Shot Reference"
+    },
+    "cut.charPos": {
+      "zh": "角色位置（spawn）",
+      "en": "Character Spawn Positions"
+    },
+    "cut.charPosHint": {
+      "zh": "坐标 X/Z（Y 贴地，由地表高度驱动），改后点空白或回车生效",
+      "en": "X/Z coordinates (Y follows ground height). Click blank space or press Enter to apply."
+    },
+    "cut.shotSize": {
+      "zh": "景别（硬切 cut）",
+      "en": "Shot Size (hard cut)"
+    },
+    "cut.attachHint": {
+      "zh": "点击时间线上的动作即可自动挂载镜头",
+      "en": "Click a timeline action to attach a camera automatically"
+    },
+    "cut.unattached": {
+      "zh": "未挂载镜头",
+      "en": "No camera attached"
+    },
+    "cut.restoreShot": {
+      "zh": "↩ 恢复该动作原始镜头设置",
+      "en": "↩ Restore Original Camera Settings"
+    },
+    "cut.scenePlains": {
+      "zh": "草原",
+      "en": "Plains"
+    },
+    "cut.sceneCastle": {
+      "zh": "城堡",
+      "en": "Castle"
+    },
+    "cut.sceneVillage": {
+      "zh": "村庄",
+      "en": "Village"
+    },
+    "cut.sceneForest": {
+      "zh": "森林",
+      "en": "Forest"
+    },
+    "cut.sceneMountain": {
+      "zh": "山脉",
+      "en": "Mountain"
+    },
+    "cut.sceneDojo": {
+      "zh": "日式道场",
+      "en": "Japanese Dojo"
+    },
+    "cut.sceneSnowyYard": {
+      "zh": "落雪庭院",
+      "en": "Snowy Yard"
+    },
+    "cut.sceneUnderground": {
+      "zh": "地底石桥",
+      "en": "Underground Bridge"
+    },
+    "cut.sceneThrone": {
+      "zh": "王座厅",
+      "en": "Throne Room"
+    },
+    "cut.sceneTemple": {
+      "zh": "寺庙",
+      "en": "Temple"
+    },
+    "cut.sceneStudio": {
+      "zh": "🎬 影棚场景",
+      "en": "🎬 Studio Scene"
+    },
+    "cut.aspect": {
+      "zh": "画幅 1.45",
+      "en": "Aspect 1.45"
+    },
+    "cut.tabLib": {
+      "zh": "🧩 动作库",
+      "en": "🧩 Action Library"
+    },
+    "cut.tabChain": {
+      "zh": "🔗 拼接视图",
+      "en": "🔗 Chain View"
+    },
+    "cut.tabOutfit": {
+      "zh": "👕 换装",
+      "en": "👕 Outfit"
+    },
+    "cut.undoMove": {
+      "zh": "↩ 撤销移动",
+      "en": "↩ Undo Move"
+    },
+    "cut.redoMove": {
+      "zh": "↪ 重做移动",
+      "en": "↪ Redo Move"
+    },
+    "cut.exportChanges": {
+      "zh": "本次更改",
+      "en": "Changes in This Export"
+    },
+    "cut.exportSub": {
+      "zh": "勾选 = 使用当前修改；不勾 = 使用预设原样。只列出宏语言能够表达的改动。",
+      "en": "Checked = use current edit; unchecked = keep preset. Only changes expressible in macro language are listed."
+    },
+    "cut.exportAll": {
+      "zh": "全选本次修改",
+      "en": "Select All Changes"
+    },
+    "cut.exportNone": {
+      "zh": "全部恢复预设",
+      "en": "Restore All Presets"
+    },
+    "cut.exportEmpty": {
+      "zh": "与进入时一致，没有需要选择的更改。",
+      "en": "No changes since entry; nothing to select."
+    },
+    "cut.exportConfirm": {
+      "zh": "确认导出",
+      "en": "Confirm Export"
+    },
+    "cut.draftTitle": {
+      "zh": "发现上次未导出的草稿",
+      "en": "Unsaved Draft Found"
+    },
+    "cut.draftDiscard": {
+      "zh": "丢弃草稿",
+      "en": "Discard Draft"
+    },
+    "cut.draftAccept": {
+      "zh": "恢复上次编辑",
+      "en": "Restore Last Edit"
+    },
+    "cut.pureBackHome": {
+      "zh": "返回主页面",
+      "en": "Back to Home"
+    },
+    "cut.pureBackStudio": {
+      "zh": "回到影棚",
+      "en": "Back to Studio"
+    },
+    "cut.pureBackEditor": {
+      "zh": "回到剪辑台",
+      "en": "Back to Cut Editor"
+    },
+    "cut.pureProgress": {
+      "zh": "播放进度，可拖动跳转",
+      "en": "Playback progress — drag to seek"
+    },
+    "cut.pureProgressAria": {
+      "zh": "播放进度",
+      "en": "Playback progress"
+    },
+    "cut.framePrev": {
+      "zh": "上一格",
+      "en": "Previous frame"
+    },
+    "cut.frameNext": {
+      "zh": "下一格",
+      "en": "Next frame"
+    },
+    "cut.frameSave": {
+      "zh": "存进截图库",
+      "en": "Save to Snapshot Library"
+    },
+    "cut.w9PanelAria": {
+      "zh": "对白时长适配",
+      "en": "Dialogue Timing Adaptation"
+    },
+    "cut.w11PanelAria": {
+      "zh": "动作播放方式",
+      "en": "Action Playback Mode"
+    },
+    "cut.recipeButton": {
+      "zh": "🎬 按配方出片",
+      "en": "🎬 Generate by Recipe"
+    },
+    "cut.recipeHint": {
+      "zh": "请先选中人物动作卡，再按配方出片（不要选已有镜头卡或汇流组卡）。",
+      "en": "Select a character action card first, then generate by recipe (not a camera card or convergence group)."
+    },
+    "cut.canvasHint": {
+      "zh": "（点这里一键生成 F1–F4 副本，生成后出现三个可拖动切分点）",
+      "en": "(Click to generate F1–F4 copies; three draggable cut points will appear.)"
+    },
+    "cut.appliedTimeline": {
+      "zh": "已应用 · 时间线已重建",
+      "en": "Applied · Timeline rebuilt"
+    },
+    "cut.reverseLoaded": {
+      "zh": "已载入正反打示例：A/B 对话 + 4 机位汇流。进小地图（编辑态）后点任一对话时间标签，即可打开四机位遮挡页。",
+      "en": "Shot/reverse demo loaded: A/B dialogue + 4-camera convergence. In the minimap (edit mode), click any dialogue time tag to open the 4-camera overlay."
+    },
+    "cut.convTitle": {
+      "zh": "汇流镜头 · F1–F4",
+      "en": "Convergence Shot · F1–F4"
+    },
+    "cut.convLoop": {
+      "zh": "循环播放汇流镜头 · ",
+      "en": "Loop convergence shot · "
+    },
+    "cut.synthTitle": {
+      "zh": "场景合成中",
+      "en": "Compositing scene…"
+    },
+    "cut.title.backHomeMini": {
+      "zh": "返回主页",
+      "en": "Back to Home"
+    },
+    "cut.title.playBtn": {
+      "zh": "播放",
+      "en": "Play"
+    },
+    "cut.title.pauseBtn": {
+      "zh": "暂停",
+      "en": "Pause"
+    },
+    "cut.title.stopBtn": {
+      "zh": "停止",
+      "en": "Stop"
+    },
+    "cut.title.langToggle": {
+      "zh": "切换悬停气泡语言：勾选=英文，不勾=中文",
+      "en": "Switch interface language: checked = English, unchecked = Chinese"
+    },
+    "cut.title.sceneSelect": {
+      "zh": "选择场景",
+      "en": "Select scene"
+    },
+    "cut.title.tail": {
+      "zh": "尾帧：手动指定总时长（秒）。设了之后轨道条以此为准，尾帧后禁止再插入内容。留空=按内容自动推算",
+      "en": "Tail: manually set total duration in seconds. The timeline follows this value and no content can be inserted after it. Blank = infer from content."
+    },
+    "cut.title.tailShort": {
+      "zh": "尾帧：手动指定总时长（秒），留空=按内容自动推算",
+      "en": "Tail: set total duration in seconds; blank = infer from content"
+    },
+    "cut.title.rate": {
+      "zh": "全局播放倍率：0.9=0.9倍速，1.0=原速。作用于整个时间线",
+      "en": "Global playback rate: 0.9 = 0.9×, 1.0 = normal speed. Applies to the whole timeline."
+    },
+    "cut.title.rateShort": {
+      "zh": "全局播放倍率（0.1~5），1.0=原速",
+      "en": "Global playback rate (0.1–5), 1.0 = normal speed"
+    },
+    "cut.title.seek": {
+      "zh": "拖动跳转时间点",
+      "en": "Drag to seek"
+    },
+    "cut.title.backHome": {
+      "zh": "返回主页（故事 → 分镜 → 宏语言 三级创作界面）",
+      "en": "Back to Home (Story → Storyboard → Macro workspace)"
+    },
+    "cut.title.shotRef": {
+      "zh": "查看 69 镜头对照表（调用独立文件）",
+      "en": "Open the 69-shot reference table (separate file)"
+    },
+    "cut.title.draftCached": {
+      "zh": "本机浏览器会自动缓存剪辑台草稿；刷新或关闭页面后可恢复。要带走文件请点「导出宏语言」或「保存工程」。",
+      "en": "This browser caches Cut drafts automatically; reload or reopen to restore. Use Export Macro or Save Project to keep a file."
+    },
+    "cut.title.frameZoomClose": {
+      "zh": "关闭",
+      "en": "Close"
+    },
+    "cut.title.frameZoomSave": {
+      "zh": "将当前格存入截图库",
+      "en": "Save this frame to the snapshot library"
+    },
+    "pose.pageTitle": {
+      "zh": "动作捕捉与对齐 — 像素方块世界",
+      "en": "Motion Capture & Alignment — Voxel World"
+    },
+    "pose.h1": {
+      "zh": "🎭 动作捕捉与对齐",
+      "en": "🎭 Motion Capture & Alignment"
+    },
+    "pose.clear": {
+      "zh": "清除",
+      "en": "Clear"
+    },
+    "pose.replaceImage": {
+      "zh": "更换图片",
+      "en": "Replace Image"
+    },
+    "pose.dwposeStart": {
+      "zh": "🧊 DWPose预检测(首帧)",
+      "en": "🧊 DWPose Precheck (Start Frame)"
+    },
+    "pose.dwposeEnd": {
+      "zh": "🧊 DWPose预检测(尾帧)",
+      "en": "🧊 DWPose Precheck (End Frame)"
+    },
+    "pose.apply": {
+      "zh": "应用",
+      "en": "Apply"
+    },
+    "pose.angleFront": {
+      "zh": "0°正面",
+      "en": "0° Front"
+    },
+    "pose.angleSide": {
+      "zh": "90°侧面",
+      "en": "90° Side"
+    },
+    "pose.angleBack": {
+      "zh": "180°背面",
+      "en": "180° Back"
+    },
+    "pose.orthoFront": {
+      "zh": "⬛正面(水平)",
+      "en": "⬛ Front (level)"
+    },
+    "pose.orthoTop": {
+      "zh": "⬆顶面(俯视)",
+      "en": "⬆ Top (down)"
+    },
+    "pose.orthoSide": {
+      "zh": "➡侧面(水平)",
+      "en": "➡ Side (level)"
+    },
+    "pose.fourView": {
+      "zh": "📸 四视角截图（原/正/顶/侧）",
+      "en": "📸 Four-view Capture (Original/Front/Top/Side)"
+    },
+    "pose.prop5": {
+      "zh": "5Q版",
+      "en": "5 Chibi"
+    },
+    "pose.prop6": {
+      "zh": "6儿童",
+      "en": "6 Child"
+    },
+    "pose.prop7": {
+      "zh": "7成人",
+      "en": "7 Adult"
+    },
+    "pose.prop8": {
+      "zh": "8动漫",
+      "en": "8 Anime"
+    },
+    "pose.prop9": {
+      "zh": "9超模",
+      "en": "9 Stylized"
+    },
+    "pose.skin": {
+      "zh": "👤 角色皮肤",
+      "en": "👤 Character Skin"
+    },
+    "pose.skinPickStart": {
+      "zh": "首帧先做三视图微调・尾帧同步",
+      "en": "Tweak start-frame 3-view first · end syncs"
+    },
+    "pose.skinPickEnd": {
+      "zh": "尾帧先做三视图微调・首帧同步",
+      "en": "Tweak end-frame 3-view first · start syncs"
+    },
+    "pose.skinHero": {
+      "zh": "英雄",
+      "en": "Hero"
+    },
+    "pose.skinKnight": {
+      "zh": "骑士",
+      "en": "Knight"
+    },
+    "pose.skinMage": {
+      "zh": "法师",
+      "en": "Mage"
+    },
+    "pose.skinVillager": {
+      "zh": "村民",
+      "en": "Villager"
+    },
+    "pose.skinMerchant": {
+      "zh": "商人",
+      "en": "Merchant"
+    },
+    "pose.skinHintStart": {
+      "zh": "首帧切换·尾帧同步",
+      "en": "Switch on start · end syncs"
+    },
+    "pose.skinHintEnd": {
+      "zh": "尾帧切换·首帧同步",
+      "en": "Switch on end · start syncs"
+    },
+    "pose.macroPlaceholderStart": {
+      "zh": "首帧识别后将在此显示宏语言JSON...",
+      "en": "Macro JSON will appear here after start-frame recognition…"
+    },
+    "pose.macroPlaceholderEnd": {
+      "zh": "尾帧识别后将在此显示宏语言JSON...",
+      "en": "Macro JSON will appear here after end-frame recognition…"
+    },
+    "pose.reset": {
+      "zh": "重置",
+      "en": "Reset"
+    },
+    "pose.confirmApply": {
+      "zh": "✅ 确认应用",
+      "en": "✅ Apply Changes"
+    },
+    "pose.generate": {
+      "zh": "⚡ 生成",
+      "en": "⚡ Generate"
+    },
+    "pose.aiAdvisor": {
+      "zh": "🤖 AI",
+      "en": "🤖 AI"
+    },
+    "pose.replaceTarget": {
+      "zh": "🎯 替换目标动作",
+      "en": "🎯 Replace Target Action"
+    },
+    "pose.seqLive": {
+      "zh": "实时渲染",
+      "en": "Live Preview"
+    },
+    "pose.seqStart": {
+      "zh": "首帧",
+      "en": "Start"
+    },
+    "pose.seqEnd": {
+      "zh": "尾帧",
+      "en": "End"
+    },
+    "pose.seqPlay": {
+      "zh": "▶ 播放",
+      "en": "▶ Play"
+    },
+    "pose.seqSpeed": {
+      "zh": "速度:",
+      "en": "Speed:"
+    },
+    "pose.seqLoop": {
+      "zh": "循环:",
+      "en": "Loop:"
+    },
+    "pose.seqInterp": {
+      "zh": "插值:",
+      "en": "Interpolation:"
+    },
+    "pose.seqDuration": {
+      "zh": "时长:",
+      "en": "Duration:"
+    },
+    "pose.seqInterval": {
+      "zh": "间隔:",
+      "en": "Interval:"
+    },
+    "pose.interpEaseInOut": {
+      "zh": "缓入缓出(推荐)",
+      "en": "Ease In-Out (Recommended)"
+    },
+    "pose.interpOvershoot": {
+      "zh": "过冲回收(肢体惯性)",
+      "en": "Overshoot Recovery (limb inertia)"
+    },
+    "pose.interpSnap": {
+      "zh": "快速蓄力(攻击/踢腿)",
+      "en": "Quick Charge (attack/kick)"
+    },
+    "pose.interpCubicOut": {
+      "zh": "三次方缓出",
+      "en": "Cubic Ease-Out"
+    },
+    "pose.interpElasticOut": {
+      "zh": "弹性缓出",
+      "en": "Elastic Ease-Out"
+    },
+    "pose.interpLinear": {
+      "zh": "线性",
+      "en": "Linear"
+    },
+    "pose.seqPlaceholder": {
+      "zh": "生成的姿态序列宏语言将显示在这里...",
+      "en": "Generated pose-sequence macro language will appear here…"
+    },
+    "pose.title.zoomIn": {
+      "zh": "放大",
+      "en": "Zoom in"
+    },
+    "pose.title.zoomOut": {
+      "zh": "缩小",
+      "en": "Zoom out"
+    },
+    "pose.title.resetView": {
+      "zh": "重置视角",
+      "en": "Reset view"
+    },
+    "pose.title.autoRotate": {
+      "zh": "自动旋转开关（默认关闭）",
+      "en": "Auto-rotate (off by default)"
+    },
+    "pose.title.screenshot": {
+      "zh": "截图（保存当前3D预览）",
+      "en": "Screenshot (save current 3D preview)"
+    },
+    "pose.title.angle": {
+      "zh": "人物角度（正面/45°/侧面/背面）",
+      "en": "Character angle (front/45°/side/back)"
+    },
+    "pose.title.proportion": {
+      "zh": "头身比（5/6/7/8/9头身）",
+      "en": "Head-to-body ratio (5/6/7/8/9 heads)"
+    },
+    "pose.title.torsoOnly": {
+      "zh": "只显示躯干（隐藏四肢）",
+      "en": "Show torso only (hide limbs)"
+    },
+    "pose.title.torsoOnlyOn": {
+      "zh": "显示全部（当前只显示躯干）",
+      "en": "Show all (currently torso only)"
+    },
+    "pose.title.torsoLine": {
+      "zh": "灰度图显示躯干线条",
+      "en": "Show torso line in grayscale view"
+    },
+    "pose.title.torsoLineOff": {
+      "zh": "隐藏灰度图躯干线条",
+      "en": "Hide torso line in grayscale view"
+    },
+    "pose.title.limbOverlay": {
+      "zh": "显示/隐藏四肢火柴人（主干调整完成后使用）",
+      "en": "Show/hide limb stick figure (use after torso tuning)"
+    },
+    "pose.title.limbOverlayOn": {
+      "zh": "隐藏四肢火柴人",
+      "en": "Hide limb stick figure"
+    },
+    "pose.title.limbOverlayOff": {
+      "zh": "显示四肢火柴人（主干调整完成后使用）",
+      "en": "Show limb stick figure (use after torso tuning)"
+    },
+    "pose.title.depthStandard": {
+      "zh": "深度图：标准模式",
+      "en": "Depth: Standard"
+    },
+    "pose.title.depthContrast": {
+      "zh": "深度图：高对比模式",
+      "en": "Depth: High Contrast"
+    },
+    "pose.title.depthLinear": {
+      "zh": "深度图：线性模式",
+      "en": "Depth: Linear"
+    },
+    "pose.title.clear": {
+      "zh": "清除所有姿态，回到起始预设",
+      "en": "Clear all poses and return to the initial preset"
+    },
+    "pose.title.seqExpand": {
+      "zh": "点击展开姿态序列合成",
+      "en": "Click to expand pose-sequence synthesis"
+    },
+    "pose.status.uploadStart": {
+      "zh": "请先上传首帧图片",
+      "en": "Upload the start-frame image first."
+    },
+    "pose.status.uploadImage": {
+      "zh": "请上传图片文件（JPG/PNG）",
+      "en": "Upload an image file (JPG/PNG)."
+    },
+    "pose.status.imageLoaded": {
+      "zh": "图片已加载，点击识别按钮开始分析",
+      "en": "Image loaded. Click recognition to start analysis."
+    },
+    "pose.status.loading": {
+      "zh": "正在加载DWPose模型并检测关键点（约15秒）...",
+      "en": "Loading DWPose model and detecting keypoints (~15s)…"
+    },
+    "pose.status.failed": {
+      "zh": "DWPose检测失败",
+      "en": "DWPose detection failed."
+    },
+    "pose.status.done": {
+      "zh": "DWPose检测完成，姿势已应用",
+      "en": "DWPose complete. Pose applied."
+    },
+    "pose.status.waitStart": {
+      "zh": "状态：等待上传首帧图片",
+      "en": "Status: waiting for start-frame image"
+    },
+    "pose.status.waitEnd": {
+      "zh": "状态：等待上传尾帧图片",
+      "en": "Status: waiting for end-frame image"
+    },
+    "pose.status.needDWPose": {
+      "zh": "请先执行DWPose检测生成3D角色",
+      "en": "Run DWPose detection first to generate the 3D character."
+    },
+    "pose.status.needDWPoseShort": {
+      "zh": "请先运行DWPose检测",
+      "en": "Run DWPose detection first."
+    },
+    "pose.status.fourViewDone": {
+      "zh": "四视角截图完成 ✓ （原视角已恢复）",
+      "en": "Four-view capture complete ✓ (original view restored)"
+    },
+    "pose.status.fourViewReady": {
+      "zh": "四视角截图完成，可用于后续API微调",
+      "en": "Four-view capture complete; ready for API tuning."
+    },
+    "pose.status.captureOriginal": {
+      "zh": "捕获原视角...",
+      "en": "Capturing original view…"
+    },
+    "pose.status.captureFront": {
+      "zh": "捕获正面 (身体主轴垂直)...",
+      "en": "Capturing front (body axis vertical)…"
+    },
+    "pose.status.captureTop": {
+      "zh": "捕获顶面 (身体主轴垂直)...",
+      "en": "Capturing top (body axis vertical)…"
+    },
+    "pose.status.captureSide": {
+      "zh": "捕获侧面 (身体主轴垂直)...",
+      "en": "Capturing side (body axis vertical)…"
+    },
+    "pose.alert.needDWPoseRatio": {
+      "zh": "请先运行DWPose检测，获取原图头身比",
+      "en": "Run DWPose detection first to get the source head-to-body ratio."
+    },
+    "pose.alert.needDWPoseKeypoints": {
+      "zh": "请先运行DWPose检测",
+      "en": "Run DWPose detection first."
+    },
+    "home.llmModel": {
+      "zh": "LLM 模型",
+      "en": "LLM Model"
+    },
+    "home.timeDefault": {
+      "zh": "时间（默认）",
+      "en": "Time (default)"
+    },
+    "home.dawn": {
+      "zh": "黎明",
+      "en": "Dawn"
+    },
+    "home.day": {
+      "zh": "白天",
+      "en": "Day"
+    },
+    "home.dusk": {
+      "zh": "黄昏",
+      "en": "Dusk"
+    },
+    "home.night": {
+      "zh": "夜晚",
+      "en": "Night"
+    },
+    "home.weatherDefault": {
+      "zh": "天气（默认）",
+      "en": "Weather (default)"
+    },
+    "home.thirdPerson": {
+      "zh": "第三人称",
+      "en": "Third-person"
+    },
+    "home.backEngine": {
+      "zh": "← 返回引擎",
+      "en": "← Back to Editor"
+    },
+    "studio.build": {
+      "zh": "🔨 建造",
+      "en": "🔨 Build"
+    },
+    "studio.break": {
+      "zh": "💥 破坏",
+      "en": "💥 Break"
+    },
+    "studio.seed": {
+      "zh": "🏔️ 种子",
+      "en": "🏔️ Seed"
+    },
+    "studio.setPiece": {
+      "zh": "🎬 布景",
+      "en": "🎬 Set"
+    },
+    "studio.equip": {
+      "zh": "👕 装备",
+      "en": "👕 Gear"
+    },
+    "studio.import": {
+      "zh": "📥 导入",
+      "en": "📥 Import"
+    },
+    "studio.save": {
+      "zh": "💾 保存",
+      "en": "💾 Save"
+    },
+    "studio.lockPrompt": {
+      "zh": "点击画面锁定鼠标开始建造（锁定不可用时：拖拽环视 · WASD 移动 · 点击准心建造）",
+      "en": "Click the view to lock the pointer and build (if lock is unavailable: drag to look · WASD to move · click crosshair to build)"
+    },
+    "studio.keyMove": {
+      "zh": "WASD - 移动",
+      "en": "WASD - Move"
+    },
+    "studio.keyJump": {
+      "zh": "空格 - 跳跃/上升",
+      "en": "Space - Jump/Up"
+    },
+    "studio.keyDown": {
+      "zh": "Shift - 下降",
+      "en": "Shift - Down"
+    },
+    "studio.keyPlace": {
+      "zh": "左键 - 放置",
+      "en": "Left click - Place"
+    },
+    "studio.keyBreak": {
+      "zh": "右键 - 破坏",
+      "en": "Right click - Break"
+    },
+    "studio.keyMode": {
+      "zh": "Q - 切换模式",
+      "en": "Q - Switch mode"
+    },
+    "studio.keyBlock": {
+      "zh": "1-9 - 选方块",
+      "en": "1-9 - Select block"
+    },
+    "studio.keyWheel": {
+      "zh": "滚轮 - 切换",
+      "en": "Wheel - Switch"
+    },
+    "studio.keyFly": {
+      "zh": "F - 飞行/落地",
+      "en": "F - Fly/Land"
+    },
+    "studio.keyView": {
+      "zh": "V - 切换视角",
+      "en": "V - Switch view"
+    },
+    "studio.keyUndo": {
+      "zh": "Ctrl+Z - 撤销",
+      "en": "Ctrl+Z - Undo"
+    },
+    "studio.keyEsc": {
+      "zh": "Esc - 释放鼠标",
+      "en": "Esc - Release pointer"
+    },
+    "studio.mouseMode": {
+      "zh": "鼠标模式：拖拽方块到快捷栏分配 | Esc再次退出影棚",
+      "en": "Mouse mode: drag blocks to the hotbar to assign | Esc exits Studio"
+    },
+    "studio.blockPanel": {
+      "zh": "🧱 方块选择",
+      "en": "🧱 Block Picker"
+    },
+    "studio.seedTitle": {
+      "zh": "🏔️ 种子地形",
+      "en": "🏔️ Seed Terrain"
+    },
+    "studio.setTitle": {
+      "zh": "🎬 布景道具",
+      "en": "🎬 Set Props"
+    },
+    "studio.equipTitle": {
+      "zh": "👕 服装装备",
+      "en": "👕 Outfit & Gear"
+    },
+    "studio.importTitle": {
+      "zh": "📥 导入Minecraft蓝图",
+      "en": "📥 Import Minecraft Blueprint"
+    },
+    "studio.fileTab": {
+      "zh": "📁 文件导入",
+      "en": "📁 File Import"
+    },
+    "studio.aiTab": {
+      "zh": "🤖 AI生成",
+      "en": "🤖 AI Generate"
+    },
+    "studio.chooseSchematic": {
+      "zh": "选择 .schematic 文件",
+      "en": "Choose .schematic file"
+    },
+    "studio.blueprintFmt": {
+      "zh": "📦 蓝图格式（选择后从资产库浏览）",
+      "en": "📦 Blueprint format (then browse the asset library)"
+    },
+    "studio.browseAssets": {
+      "zh": "📚 浏览资产库",
+      "en": "📚 Browse Assets"
+    },
+    "studio.loading": {
+      "zh": "加载中...",
+      "en": "Loading…"
+    },
+    "studio.origin": {
+      "zh": "导入原点坐标（左下角）",
+      "en": "Import origin (bottom-left)"
+    },
+    "studio.skipAir": {
+      "zh": "跳过空气方块",
+      "en": "Skip air blocks"
+    },
+    "studio.pickFileFirst": {
+      "zh": "请先选择文件",
+      "en": "Choose a file first"
+    },
+    "studio.supportFormats": {
+      "zh": "📋 支持格式（三种全支持）",
+      "en": "📋 Supported formats (all three)"
+    },
+    "studio.assetLib": {
+      "zh": "📚 资产库",
+      "en": "📚 Asset Library"
+    },
+    "studio.notes": {
+      "zh": "⚠️ 注意事项",
+      "en": "⚠️ Notes"
+    },
+    "studio.describeBuilding": {
+      "zh": "描述你想要的建筑",
+      "en": "Describe the building you want"
+    },
+    "studio.buildingScale": {
+      "zh": "建筑规模",
+      "en": "Building Scale"
+    },
+    "studio.genBuilding": {
+      "zh": "✨ 生成建筑",
+      "en": "✨ Generate Building"
+    },
+    "studio.quickExamples": {
+      "zh": "快捷示例（点击填入，按风格分类）：",
+      "en": "Quick examples (click to fill, grouped by style):"
+    },
+    "index.buildHint": {
+      "zh": "点击时间线上的动作并调整镜头参数",
+      "en": "Click a timeline action and adjust camera settings"
+    },
+    "home.studioExit": {
+      "zh": "退出影棚",
+      "en": "Exit Studio"
+    },
+    "home.studioMode": {
+      "zh": "建造模式",
+      "en": "Build Mode"
+    },
+    "cut.time": {
+      "zh": "时间",
+      "en": "Time"
+    },
+    "cut.subject": {
+      "zh": "主体",
+      "en": "Subject"
+    },
+    "cut.bothCenter": {
+      "zh": "双人中心",
+      "en": "Both Characters"
+    },
+    "cut.charA": {
+      "zh": "人物 A",
+      "en": "Character A"
+    },
+    "cut.charB": {
+      "zh": "人物 B",
+      "en": "Character B"
+    },
+    "cut.noAction": {
+      "zh": "⚠️ 未选动作",
+      "en": "⚠️ No action selected"
+    },
+    "cut.shotSizeShort": {
+      "zh": "景别",
+      "en": "Shot Size"
+    },
+    "cut.camDrift": {
+      "zh": "摄影机调度",
+      "en": "Camera Blocking"
+    },
+    "cut.anchor": {
+      "zh": "锚点",
+      "en": "Anchor"
+    },
+    "cut.anchorFull": {
+      "zh": "全身（默认）",
+      "en": "Full body (default)"
+    },
+    "cut.anchorEnd": {
+      "zh": "终点锚点",
+      "en": "End Anchor"
+    },
+    "cut.noSlide": {
+      "zh": "不滑动（单锚点）",
+      "en": "No slide (single anchor)"
+    },
+    "cut.lens": {
+      "zh": "焦段",
+      "en": "Focal Length"
+    },
+    "cut.lensDefault": {
+      "zh": "默认（55° 自然）",
+      "en": "Default (55° natural)"
+    },
+    "cut.texture": {
+      "zh": "质感",
+      "en": "Look"
+    },
+    "cut.addHardCut": {
+      "zh": "＋ 添加硬切",
+      "en": "＋ Add Hard Cut"
+    },
+    "cut.launchAngle": {
+      "zh": "发射角（相机相对人物）",
+      "en": "Launch Angle (camera relative to subject)"
+    },
+    "cut.launchHint": {
+      "zh": "⚠️ 未选动作：先点时间线动作再调发射角",
+      "en": "⚠️ No action selected: click a timeline action before adjusting launch angle"
+    },
+    "cut.mode": {
+      "zh": "模式",
+      "en": "Mode"
+    },
+    "cut.absAngle": {
+      "zh": "绝对方位角（世界固定）",
+      "en": "Absolute Azimuth (world-fixed)"
+    },
+    "cut.relAngle": {
+      "zh": "相对发射角（跟随人物）",
+      "en": "Relative Launch Angle (follows subject)"
+    },
+    "cut.azimuth": {
+      "zh": "方位",
+      "en": "Azimuth"
+    },
+    "cut.endAzimuth": {
+      "zh": "终点方位",
+      "en": "End Azimuth"
+    },
+    "cut.rel": {
+      "zh": "相对角",
+      "en": "Relative Angle"
+    },
+    "cut.endRel": {
+      "zh": "终点相对",
+      "en": "End Relative"
+    },
+    "cut.angleHelp": {
+      "zh": "0°=正前 · +90°=左 · −90°=右 · 180°=背后（相对人物朝向，人物转身时机位同步旋转）",
+      "en": "0° = front · +90° = left · −90° = right · 180° = back (relative to character facing; camera follows turns)"
+    },
+    "cut.freeCam": {
+      "zh": "自由机位（距离/俯仰/朝向）",
+      "en": "Free Camera (distance/elevation/facing)"
+    },
+    "cut.freeCamHint": {
+      "zh": "⚠️ 未选动作：先点时间线动作再调自由机位",
+      "en": "⚠️ No action selected: click a timeline action before adjusting free camera"
+    },
+    "cut.endDistance": {
+      "zh": "终点距离",
+      "en": "End Distance"
+    },
+    "cut.elevation": {
+      "zh": "俯仰",
+      "en": "Elevation"
+    },
+    "cut.endElevation": {
+      "zh": "终点俯仰",
+      "en": "End Elevation"
+    },
+    "cut.facing": {
+      "zh": "人物朝向",
+      "en": "Character Facing"
+    },
+    "cut.endFacing": {
+      "zh": "终点朝向",
+      "en": "End Facing"
+    },
+    "cut.moveStyle": {
+      "zh": "运镜手法",
+      "en": "Camera Move"
+    },
+    "cut.duration": {
+      "zh": "时长",
+      "en": "Duration"
+    },
+    "cut.amplitude": {
+      "zh": "幅度",
+      "en": "Amplitude"
+    },
+    "cut.addMove": {
+      "zh": "＋ 添加运镜动作",
+      "en": "＋ Add Camera Move"
+    },
+    "cut.twoShot": {
+      "zh": "两人对话 · 正反打",
+      "en": "Two-person Dialogue · Shot/Reverse"
+    },
+    "cut.twoShotHelp": {
+      "zh": "让两个人在同一时段做动作，点下面大按钮，自动出全景 + 4 个正反打机位。",
+      "en": "Put both actions in the same time range, then click the button below to generate a wide shot + 4 shot/reverse cameras."
+    },
+    "cut.frameDistance": {
+      "zh": "取景距离",
+      "en": "Framing Distance"
+    },
+    "cut.twoShotEmpty": {
+      "zh": "还没出片？先在两条人物轨上把两人动作放到同一时间段，再点上面大按钮。",
+      "en": "No cameras yet? Put both actions in the same time range on the two character tracks, then click the main button above."
+    },
+    "cut.manualCam": {
+      "zh": "高级：手动放镜头 / 精调机位",
+      "en": "Advanced: add/adjust cameras manually"
+    },
+    "cut.who": {
+      "zh": "拍谁",
+      "en": "Subject"
+    },
+    "cut.camHeight": {
+      "zh": "机位高低",
+      "en": "Camera Height"
+    },
+    "cut.camHeightHelp": {
+      "zh": "机位高低＝把相机抬高或压低一点（可负）。这些参数只影响手动放的镜头；自动生成用默认值。",
+      "en": "Camera height raises or lowers the camera (may be negative). These values only affect manually placed cameras; auto-generation uses defaults."
+    },
+    "cut.addCam": {
+      "zh": "＋ 手动放一个群体镜头",
+      "en": "＋ Add Group Camera"
+    },
+    "cut.camMotion": {
+      "zh": "镜头运动",
+      "en": "Camera Motion"
+    },
+    "cut.move": {
+      "zh": "移动",
+      "en": "Move"
+    },
+    "cut.orbit": {
+      "zh": "环绕",
+      "en": "Orbit"
+    },
+    "cut.follow": {
+      "zh": "跟随",
+      "en": "Follow"
+    },
+    "cut.start": {
+      "zh": "开始",
+      "en": "Start"
+    },
+    "cut.target": {
+      "zh": "目标",
+      "en": "Target"
+    },
+    "cut.subtitle": {
+      "zh": "字幕",
+      "en": "Subtitles"
+    },
+    "cut.addSubtitle": {
+      "zh": "＋ 添加字幕",
+      "en": "＋ Add Subtitle"
+    },
+    "cut.importSrt": {
+      "zh": "📥 导入 SRT 对白",
+      "en": "📥 Import SRT Dialogue"
+    },
+    "cut.srtImport": {
+      "zh": "SRT 导入",
+      "en": "SRT Import"
+    },
+    "cut.srtScope": {
+      "zh": "映射作用域",
+      "en": "Mapping Scope"
+    },
+    "cut.previewOnly": {
+      "zh": "仅预览",
+      "en": "Preview Only"
+    },
+    "cut.confirmImport": {
+      "zh": "确认导入",
+      "en": "Confirm Import"
+    },
+    "cut.dialogueTiming": {
+      "zh": "对白时长",
+      "en": "Dialogue Timing"
+    },
+    "cut.scope": {
+      "zh": "作用域",
+      "en": "Scope"
+    },
+    "cut.allowRipple": {
+      "zh": "允许区间联动后移（ripple）",
+      "en": "Allow range ripple"
+    },
+    "cut.allowOverride": {
+      "zh": "允许覆盖手动字幕/时长锁",
+      "en": "Allow overriding manual captions/duration locks"
+    },
+    "cut.allowFuzzy": {
+      "zh": "允许模糊身份候选（不推荐）",
+      "en": "Allow fuzzy speaker candidates (not recommended)"
+    },
+    "cut.manualLock": {
+      "zh": "手动锁",
+      "en": "Manual Lock"
+    },
+    "cut.lockHint": {
+      "zh": "锁定后自动计划不覆盖",
+      "en": "Auto plans will not override locked items"
+    },
+    "cut.shotCoverage": {
+      "zh": "镜头覆盖",
+      "en": "Shot Coverage"
+    },
+    "cut.blocking": {
+      "zh": "走位调度",
+      "en": "Blocking Schedule"
+    },
+    "cut.blockingMember": {
+      "zh": "走位成员",
+      "en": "Blocking Member"
+    },
+    "cut.targetMember": {
+      "zh": "目标成员",
+      "en": "Target Member"
+    },
+    "cut.rhythmPreview": {
+      "zh": "生成节奏预览",
+      "en": "Generate Rhythm Preview"
+    },
+    "cut.applySelected": {
+      "zh": "应用已选",
+      "en": "Apply Selected"
+    },
+    "cut.undoThis": {
+      "zh": "撤销本次",
+      "en": "Undo This"
+    },
+    "pose.track": {
+      "zh": "轨道",
+      "en": "Tracks"
+    },
+    "pose.backHome": {
+      "zh": "← 返回主页面",
+      "en": "← Back to Home"
+    },
+    "pose.importHeader": {
+      "zh": "📷 动作图片导入（首帧/尾帧）",
+      "en": "📷 Action Images (Start/End)"
+    },
+    "pose.uniformOutfit": {
+      "zh": "服饰统一",
+      "en": "Sync Outfit"
+    },
+    "pose.startFrame": {
+      "zh": "🎬 首帧（起始动作）",
+      "en": "🎬 Start Frame (initial pose)"
+    },
+    "pose.endFrame": {
+      "zh": "🎬 尾帧（结束动作）",
+      "en": "🎬 End Frame (final pose)"
+    },
+    "pose.uploadStartHint": {
+      "zh": "点击或拖拽上传首帧图片",
+      "en": "Click or drop the start-frame image"
+    },
+    "pose.uploadEndHint": {
+      "zh": "点击或拖拽上传尾帧图片",
+      "en": "Click or drop the end-frame image"
+    },
+    "pose.uploadSupport": {
+      "zh": "支持 JPG/PNG，建议全身、光线充足",
+      "en": "JPG/PNG supported; full body with good lighting recommended"
+    },
+    "pose.start3d": {
+      "zh": "🧍 首帧3D预览（起始动作）",
+      "en": "🧍 Start 3D Preview (initial pose)"
+    },
+    "pose.end3d": {
+      "zh": "🧍 尾帧3D预览（结束动作）",
+      "en": "🧍 End 3D Preview (final pose)"
+    },
+    "pose.3dPreview": {
+      "zh": "3D角色预览",
+      "en": "3D Character Preview"
+    },
+    "pose.rotateHint": {
+      "zh": "拖拽旋转 · 滚轮缩放",
+      "en": "Drag to rotate · wheel to zoom"
+    },
+    "pose.rotateHint2": {
+      "zh": "拖拽旋转 · 滚轮缩放 · 右键/双指也可",
+      "en": "Drag to rotate · wheel to zoom · right-drag/two-finger supported"
+    },
+    "pose.depth": {
+      "zh": "深度图 (近白远黑)",
+      "en": "Depth map (near white, far black)"
+    },
+    "pose.angleLabel": {
+      "zh": "人物角度（0°=正面，顺时针）",
+      "en": "Character angle (0° = front, clockwise)"
+    },
+    "pose.orthoLabel": {
+      "zh": "正交视角（身体主轴）",
+      "en": "Ortho view (body axis)"
+    },
+    "pose.proportionLabel": {
+      "zh": "头身比（头高占全身比例）",
+      "en": "Head-to-body ratio (head height / total height)"
+    },
+    "pose.heads": {
+      "zh": "头身",
+      "en": "heads"
+    },
+    "pose.originalView": {
+      "zh": "原视角",
+      "en": "Original"
+    },
+    "pose.frontView": {
+      "zh": "正面（身体主轴垂直）",
+      "en": "Front (body axis vertical)"
+    },
+    "pose.topView": {
+      "zh": "顶面（身体主轴垂直·俯视）",
+      "en": "Top (body axis vertical · looking down)"
+    },
+    "pose.sideView": {
+      "zh": "侧面（身体主轴垂直）",
+      "en": "Side (body axis vertical)"
+    },
+    "pose.fourViewHint": {
+      "zh": "点击\"四视角截图\"按钮开始捕获",
+      "en": "Click \"Four-view Capture\" to start"
+    },
+    "pose.macroStartTitle": {
+      "zh": "🎬 首帧宏语言输出",
+      "en": "🎬 Start-frame Macro Output"
+    },
+    "pose.macroEndTitle": {
+      "zh": "🎬 尾帧宏语言输出",
+      "en": "🎬 End-frame Macro Output"
+    },
+    "pose.jointTweak": {
+      "zh": "🎛️ 关节微调（实时预览）",
+      "en": "🎛️ Joint Tuning (live preview)"
+    },
+    "pose.seqTitle": {
+      "zh": "姿态序列合成（首帧→尾帧）",
+      "en": "Pose Sequence (Start → End)"
+    },
+    "pose.pendingGen": {
+      "zh": "待生成",
+      "en": "Not generated"
+    },
+    "pose.aiAdvisorTitle": {
+      "zh": "🤖 AI顾问",
+      "en": "🤖 AI Advisor"
+    },
+    "pose.applySlices": {
+      "zh": "🔄 应用切片",
+      "en": "🔄 Apply Slices"
+    },
+    "pose.export5010": {
+      "zh": "📤 导出5010",
+      "en": "📤 Export 5010"
+    },
+    "pose.importFlow": {
+      "zh": "📥 导入汇流图",
+      "en": "📥 Import to Convergence"
+    },
+    "pose.afterSeq": {
+      "zh": "生成序列后",
+      "en": "After generating a sequence"
+    },
+    "pose.clickPlay": {
+      "zh": "点击播放",
+      "en": "Click Play"
+    },
+    "pose.anticipation": {
+      "zh": "预备动作",
+      "en": "Anticipation"
+    },
+    "pose.followThrough": {
+      "zh": "跟随动作",
+      "en": "Follow-through"
+    },
+    "pose.spring": {
+      "zh": "弹簧物理",
+      "en": "Spring Physics"
+    },
+    "pose.needBoth": {
+      "zh": "请先完成首帧和尾帧的DWPose识别，然后点击\"生成\"按钮。",
+      "en": "Run DWPose on both start and end frames, then click \"Generate\"."
+    },
+    "pose.title.trackLamp": {
+      "zh": "轨道指示灯（预留接入主流程）",
+      "en": "Track indicator (reserved for main pipeline)"
+    },
+    "pose.title.personA": {
+      "zh": "人物A",
+      "en": "Character A"
+    },
+    "pose.title.personB": {
+      "zh": "人物B",
+      "en": "Character B"
+    },
+    "pose.title.personC": {
+      "zh": "人物C",
+      "en": "Character C"
+    },
+    "pose.alt.start": {
+      "zh": "首帧图片",
+      "en": "Start-frame image"
+    },
+    "pose.alt.end": {
+      "zh": "尾帧图片",
+      "en": "End-frame image"
+    },
+    "pose.alt.original": {
+      "zh": "原视角",
+      "en": "Original view"
+    },
+    "pose.alt.front": {
+      "zh": "正面",
+      "en": "Front"
+    },
+    "pose.alt.top": {
+      "zh": "顶面",
+      "en": "Top"
+    },
+    "pose.alt.side": {
+      "zh": "侧面",
+      "en": "Side"
+    },
+    "pose.title.aiTweak": {
+      "zh": "AI三视图微调（四视角后台截图+API分析+分层锁定应用）",
+      "en": "AI 3-view tuning (four-view capture + API analysis + layered locks)"
+    },
+    "pose.title.reproj": {
+      "zh": "骨骼长度约束反投影初始化（大臂/大腿3D方向闭式解）",
+      "en": "Bone-length constrained reprojection (closed-form upper-arm/thigh 3D direction)"
+    },
+    "pose.title.pitchTune": {
+      "zh": "根据头身比差异自动微调pitch（纵深）",
+      "en": "Auto-tune pitch from head-to-body ratio difference"
+    },
+    "pose.title.limbTune": {
+      "zh": "根据四肢角度差异自动微调关节（保持主干不变）",
+      "en": "Auto-tune limb joints from angle differences (keeps torso)"
+    },
+    "pose.title.abduction": {
+      "zh": "扩胸开胯精调（只调整肩部/胯部外展z轴，保持其他维度不变）",
+      "en": "Chest/hip abduction tuning (z-axis only; other axes unchanged)"
+    },
+    "pose.title.skinStart": {
+      "zh": "首帧识别后可切换皮肤，切换后尾帧自动同步；手动切换不影响API衣服识别",
+      "en": "Available after start-frame recognition; end frame syncs automatically; manual switches do not affect API clothing detection"
+    },
+    "pose.title.skinEnd": {
+      "zh": "尾帧识别后可切换皮肤，切换后首帧自动同步；手动切换不影响API衣服识别",
+      "en": "Available after end-frame recognition; start frame syncs automatically; manual switches do not affect API clothing detection"
+    },
+    "pose.title.midShot": {
+      "zh": "中段截图（截当前画面，playbackTime=duration/2）",
+      "en": "Midpoint screenshot (captures current view, playbackTime=duration/2)"
+    },
+    "pose.title.aiAdvisor": {
+      "zh": "调API判断首尾帧情景并设计中间过渡切片（建议模式，不自动替换序列）",
+      "en": "Call API to infer the transition and propose intermediate slices (suggestion mode; does not replace the sequence)"
+    },
+    "pose.title.applySlices": {
+      "zh": "把AI顾问给出的切片关键帧并入当前序列（本地限位+桥接平滑，首尾帧不变）",
+      "en": "Merge AI-proposed slice keyframes into the sequence (local limits + bridge smoothing; start/end unchanged)"
+    },
+    "pose.title.replaceTarget": {
+      "zh": "替换目标动作（功能待部署）",
+      "en": "Replace target action (not deployed yet)"
+    },
+    "pose.title.export5010": {
+      "zh": "通过渲染器中间层导出5010宏语言格式（干净帧→关键帧提取→位移识别）",
+      "en": "Export 5010 macro format through the renderer pipeline (clean frames → keyframes → motion detection)"
+    },
+    "pose.title.importFlow": {
+      "zh": "把当前姿态序列经遮挡悬浮页导入汇流图，替换目标动作节点（需从剪辑台汇流图的动作卡片进入本页）",
+      "en": "Import this pose sequence through the overlay into the convergence graph to replace a target action node (open from a Cut convergence action card)"
+    },
+    "pose.title.spring": {
+      "zh": "远端关节（前臂/手腕/头部/小腿/踝关节）惯性跟随效果",
+      "en": "Inertial follow-through for distal joints (forearms/wrists/head/calves/ankles)"
+    },
+    "home.apiBtnTitle": {
+      "zh": "API 与部署设置",
+      "en": "API & Deployment Settings"
+    },
+    "home.apiModeTitle": {
+      "zh": "勾选后，6 个转换按钮走 API（LLM）算法；取消勾选走本地算法",
+      "en": "Checked: the six conversion buttons use API (LLM) algorithms; unchecked: local algorithms"
+    },
+    "home.api12Title": {
+      "zh": "故事→分镜（API）：两阶段 IR 提问（①场景/角色/情感节拍 → ②镜头/动作/字幕）+ 归一化与时间/连续性硬门禁修复循环 + 本地分镜转宏复核出口",
+      "en": "Story → Storyboard (API): two-stage IR (1: scene/character/beat → 2: shot/action/subtitle) + normalization and continuity repair loop + local storyboard-to-macro check"
+    },
+    "home.api13Title": {
+      "zh": "故事→宏（API）：1→2 两阶段分镜 IR 管线产出分镜 → 2→3 字段抽取 IR（结构化交接与事实校验）→ 共享确定性后处理 + lint 门禁出口",
+      "en": "Story → Macro (API): 1→2 two-stage storyboard IR → 2→3 field-extraction IR (structured handoff + fact validation) → shared deterministic post-processing + lint gate"
+    },
+    "home.aiScenePlaceholder": {
+      "zh": "例如：一座带红色屋顶的小木屋，有烟囱和窗户，门前有小路",
+      "en": "e.g. a small wooden cabin with a red roof, chimney, windows and a path in front"
+    },
+    "home.api21Title": {
+      "zh": "分镜→文学剧本：散文体倒推（storyboard_to_story，无 ▲●■ 技术标注），写进剧本折叠页，storyInput 不动",
+      "en": "Storyboard → prose script: reverse to narrative (storyboard_to_story, no ▲●■ annotations) in the script fold; storyInput stays unchanged"
+    },
+    "home.api23Title": {
+      "zh": "分镜→宏（API）：宏 IR 字段抽取与定向修复（每话轮承载/机位参数/事实一致性门禁）+ 本地同源确定性后处理与战斗出口 + lint 门禁",
+      "en": "Storyboard → Macro (API): macro IR field extraction and targeted repair (per-turn, camera, consistency gates) + local deterministic post-processing and combat gate + lint"
+    },
+    "home.api32Title": {
+      "zh": "宏→分镜：对照表反向展开（分镜窗口更新）",
+      "en": "Macro → Storyboard: reverse-expand through the mapping table (updates Storyboard)"
+    },
+    "home.api31Title": {
+      "zh": "宏→故事：散文体倒推（macro_to_story，LLM 叙述层），中间分镜回填窗口2，产物写折叠页；工程台账线 macro_to_script 保留注册表旁路",
+      "en": "Macro → Story: prose reverse (macro_to_story, LLM narrative layer); fills Window 2 and writes the script fold; ledger route macro_to_script stays in the registry"
+    },
+    "home.cutEntryTitle": {
+      "zh": "打开剪辑台并使用当前宏/草稿；不读取场景配置里的影棚布景与天气",
+      "en": "Open Cut with the current macro/draft; ignores studio set and weather in Scene Settings"
+    },
+    "home.convert12Short": {
+      "zh": "↓ 转为分镜 ↓",
+      "en": "↓ To Storyboard ↓"
+    },
+    "home.convert13Short": {
+      "zh": "↓↓ 转为宏语言 ↓↓",
+      "en": "↓↓ To Macro ↓↓"
+    },
+    "home.convert21Short": {
+      "zh": "↑ 转为剧本项 ↑",
+      "en": "↑ To Story ↑"
+    },
+    "home.convert23Short": {
+      "zh": "↓ 转为宏语言 ↓",
+      "en": "↓ To Macro ↓"
+    },
+    "home.convert32Short": {
+      "zh": "↑ 转为分镜 ↑",
+      "en": "↑ To Storyboard ↑"
+    },
+    "home.convert31Short": {
+      "zh": "↑↑ 转为剧本项 ↑↑",
+      "en": "↑↑ To Story ↑↑"
+    },
+    "home.preset.cliff.tip": {
+      "zh": "断崖试剑：黎明悬崖双人拔剑对练（33s），移动防守、绕位周旋与力竭仰倒收束",
+      "en": "Cliff Trial: two duelists on a cliff at dawn (33s), moving defense, circling and an exhausted fall"
+    },
+    "home.preset.arena.tip": {
+      "zh": "沙场终局：黄昏竞技场双人剑斗（36s），高分担格挡、斜向追击与压剑决胜",
+      "en": "Arena Finale: two-duelist sword fight at dusk (36s), high-share parries, diagonal chase and a finishing bind"
+    },
+    "home.preset.hall.tip": {
+      "zh": "夜厅比剑：深夜厅堂剑对剑（34s），固定防守包络与侧后斜出移动防守、过肩正反打",
+      "en": "Hall Duel: late-night hall sword fight (34s), fixed-defense envelope, angled moving defense and shot/reverse coverage"
+    },
+    "home.preset.dusk.tip": {
+      "zh": "暮色压迫：暮色云中大厅双人攻防（30s），重压推进、斜后撤步与翻滚脱身、仰倒收束",
+      "en": "Dusk Pressure: two-person attack/defense in a cloud-lit hall (30s), heavy pressure, angled backsteps, roll escape and a fall"
+    },
+    "home.preset.storehouse.tip": {
+      "zh": "暗仓静斗：低照度暗仓双人克制决斗（38s），背对背对白后极简六拍交锋",
+      "en": "Dark Storehouse: restrained low-light duel (38s), back-to-back dialogue then six spare exchanges"
+    },
+    "home.preset.rainLane.tip": {
+      "zh": "雨巷迫战：雨夜窄巷双人近身短兵（35s），湿石后撤与侧闪、贴脸手持、崩刀倒落",
+      "en": "Rain Alley: close-quarters fight in a rainy narrow alley (35s), wet-stone backsteps, side dodges, handheld close shots and a dropped blade"
+    },
+    "home.preset.corridor.tip": {
+      "zh": "暗廊夹击：夜间室内三轨剑斗（41s），同刻夹击、高分担格挡与斜向追击",
+      "en": "Corridor Ambush: three-track indoor sword fight at night (41s), simultaneous pincer, high-share parries and diagonal chase"
+    },
+    "home.preset.snowRidge.tip": {
+      "zh": "雪岭飞刃：雪原山脊三人三轨对决（40s），接刃/侧闪/反掷与悬刃对峙",
+      "en": "Snow Ridge Blade: three-track duel on a snowy ridge (40s), blade catch, side dodge, return throw and suspended-blade standoff"
+    },
+    "home.preset.mud.tip": {
+      "zh": "泥地试炼：雨后村庄泥地试炼（36s），两次被打倒再站起，低机位贴泥地",
+      "en": "Mud Trial: muddy village trial after rain (36s), twice knocked down and rising, low ground-level camera"
+    },
+    "home.preset.snowPlatform.tip": {
+      "zh": "雪夜月台：雪夜旧站台双人短兵（35s），先礼后兵、边缘逼退与一击后静止倒落",
+      "en": "Snow Platform: two-person weapon duel on an old snowy platform (35s), courtesy first, edge pressure and a still fall after one strike"
+    },
+    "home.preset.rainGrove.tip": {
+      "zh": "雨林三说：暴雨雨林三人三轨（45s），三段证词重演同一场决斗",
+      "en": "Rainforest Testimonies: three-track rainforest duel in heavy rain (45s), three testimonies reenacting one fight"
+    },
+    "home.preset.rainDuel.tip": {
+      "zh": "雨中静斗：雨幕厅堂双人对决（40s），同一招突刺分三段重述，静—动—静",
+      "en": "Duel in Rain: two fighters in a rain-filled hall (40s), one thrust retold in three movements — still, motion, still"
+    },
+    "cut.charC": {
+      "zh": "人物 C",
+      "en": "Character C"
+    },
+    "cut.noActionCam": {
+      "zh": "⚠️ 未选动作：先点时间线动作（或点一下建模卡标题）再改下拉",
+      "en": "⚠️ No action selected: click a timeline action (or its card title) before changing the dropdown"
+    },
+    "cut.shot.empty": {
+      "zh": "⛔ 空",
+      "en": "⛔ Empty"
+    },
+    "cut.shot.wide": {
+      "zh": "🌍 全景",
+      "en": "🌍 Wide"
+    },
+    "cut.shot.medium": {
+      "zh": "🧍 中景",
+      "en": "🧍 Medium"
+    },
+    "cut.shot.mclose": {
+      "zh": "👤 中近景",
+      "en": "👤 Medium Close"
+    },
+    "cut.shot.close": {
+      "zh": "👁️ 特写",
+      "en": "👁️ Close-up"
+    },
+    "cut.shot.chest": {
+      "zh": "🫀 胸顶超近景",
+      "en": "🫀 Chest Extreme Close"
+    },
+    "cut.shot.long": {
+      "zh": "🏞️ 远景",
+      "en": "🏞️ Long Shot"
+    },
+    "cut.shot.ots": {
+      "zh": "🤝 过肩",
+      "en": "🤝 Over-the-shoulder"
+    },
+    "cut.shot.otsClose": {
+      "zh": "🤏 过肩近景",
+      "en": "🤏 OTS Close"
+    },
+    "cut.shot.otsWide": {
+      "zh": "🎬 过肩远景",
+      "en": "🎬 OTS Wide"
+    },
+    "cut.shot.low": {
+      "zh": "⬆️ 仰角",
+      "en": "⬆️ Low Angle"
+    },
+    "cut.shot.high": {
+      "zh": "⬇️ 俯角",
+      "en": "⬇️ High Angle"
+    },
+    "cut.shot.bird": {
+      "zh": "🦅 鸟瞰",
+      "en": "🦅 Bird’s-eye"
+    },
+    "cut.shot.mlong": {
+      "zh": "🏙️ 中远景",
+      "en": "🏙️ Medium Long"
+    },
+    "cut.shot.extreme": {
+      "zh": "👄 大特写",
+      "en": "👄 Extreme Close-up"
+    },
+    "cut.shot.pov": {
+      "zh": "🥽 主观视角",
+      "en": "🥽 POV"
+    },
+    "cut.shot.macro": {
+      "zh": "🔬 微距",
+      "en": "🔬 Macro"
+    },
+    "cut.shot.profile": {
+      "zh": "🗿 侧面",
+      "en": "🗿 Profile"
+    },
+    "cut.shot.insert": {
+      "zh": "📝 插入镜头",
+      "en": "📝 Insert"
+    },
+    "cut.role.guide": {
+      "zh": "引导",
+      "en": "Guide"
+    },
+    "cut.role.discover": {
+      "zh": "发现",
+      "en": "Discover"
+    },
+    "cut.role.wait": {
+      "zh": "静止守候",
+      "en": "Still Watch"
+    },
+    "cut.role.observe": {
+      "zh": "旁观",
+      "en": "Observer"
+    },
+    "cut.role.foreground": {
+      "zh": "前景遮挡",
+      "en": "Foreground Block"
+    },
+    "cut.noActionLaunch": {
+      "zh": "⚠️ 未选动作：先点时间线动作（或点一下建模卡标题）再调发射角",
+      "en": "⚠️ No action selected: click a timeline action (or its card title) before adjusting launch angle"
+    },
+    "cut.preset": {
+      "zh": "预设",
+      "en": "Preset"
+    },
+    "cut.front": {
+      "zh": "正前",
+      "en": "Front"
+    },
+    "cut.frontLeft": {
+      "zh": "左前",
+      "en": "Front Left"
+    },
+    "cut.left": {
+      "zh": "左侧",
+      "en": "Left"
+    },
+    "cut.backLeft": {
+      "zh": "左后",
+      "en": "Back Left"
+    },
+    "cut.back": {
+      "zh": "背后",
+      "en": "Back"
+    },
+    "cut.backRight": {
+      "zh": "右后",
+      "en": "Back Right"
+    },
+    "cut.right": {
+      "zh": "右侧",
+      "en": "Right"
+    },
+    "cut.frontRight": {
+      "zh": "右前",
+      "en": "Front Right"
+    },
+    "cut.noActionFree": {
+      "zh": "⚠️ 未选动作：先点时间线动作（或点一下建模卡标题）再调自由机位",
+      "en": "⚠️ No action selected: click a timeline action (or its card title) before adjusting free camera"
+    },
+    "cut.absCamNote": {
+      "zh": "环绕 / 移动 / 跟随为绝对坐标镜头：主画面正常播放，六方视图不显示机位轨迹",
+      "en": "Orbit / Move / Follow are absolute-coordinate cameras: main playback works, but the six-view overlay does not draw camera paths"
+    },
+    "cut.unset": {
+      "zh": "（未设）",
+      "en": "(Unset)"
+    },
+    "cut.camCoordNote": {
+      "zh": "距离=世界单位(格) · 俯仰=垂直角，+为俯视/−为仰视 · 朝向=人物面向，0°=+Z前",
+      "en": "Distance = world blocks · Elevation = vertical angle, + looks down / − looks up · Facing = character facing, 0° = +Z"
+    },
+    "cut.move.pan": {
+      "zh": "摇镜（机位不动·转朝向）",
+      "en": "Pan (camera fixed · rotate facing)"
+    },
+    "cut.move.panLeft": {
+      "zh": "左摇",
+      "en": "Pan Left"
+    },
+    "cut.move.panRight": {
+      "zh": "右摇",
+      "en": "Pan Right"
+    },
+    "cut.move.tiltUp": {
+      "zh": "仰摇",
+      "en": "Tilt Up"
+    },
+    "cut.move.tiltDown": {
+      "zh": "俯摇",
+      "en": "Tilt Down"
+    },
+    "cut.move.whip": {
+      "zh": "甩摇",
+      "en": "Whip Pan"
+    },
+    "cut.move.dolly": {
+      "zh": "移动（改机位位置）",
+      "en": "Move (change camera position)"
+    },
+    "cut.move.up": {
+      "zh": "升",
+      "en": "Up"
+    },
+    "cut.move.down": {
+      "zh": "降",
+      "en": "Down"
+    },
+    "cut.move.left": {
+      "zh": "左移",
+      "en": "Left"
+    },
+    "cut.move.right": {
+      "zh": "右移",
+      "en": "Right"
+    },
+    "cut.move.push": {
+      "zh": "推",
+      "en": "Push In"
+    },
+    "cut.move.pull": {
+      "zh": "拉",
+      "en": "Pull Out"
+    },
+    "cut.move.craneUp": {
+      "zh": "升降机升",
+      "en": "Crane Up"
+    },
+    "cut.move.reveal": {
+      "zh": "揭示",
+      "en": "Reveal"
+    },
+    "cut.move.orbit": {
+      "zh": "环绕（机位绕主体公转）",
+      "en": "Orbit (camera circles subject)"
+    },
+    "cut.move.arc": {
+      "zh": "弧线",
+      "en": "Arc"
+    },
+    "cut.move.spiral": {
+      "zh": "螺旋升",
+      "en": "Spiral Up"
+    },
+    "cut.move.zoom": {
+      "zh": "变焦（机位不动·改视野）",
+      "en": "Zoom (camera fixed · change FOV)"
+    },
+    "cut.move.zoomIn": {
+      "zh": "变焦推",
+      "en": "Zoom In"
+    },
+    "cut.move.zoomOut": {
+      "zh": "变焦拉",
+      "en": "Zoom Out"
+    },
+    "cut.move.rack": {
+      "zh": "移焦",
+      "en": "Rack Focus"
+    },
+    "cut.move.combo": {
+      "zh": "复合 / 特殊",
+      "en": "Combo / Special"
+    },
+    "cut.move.hitchcock": {
+      "zh": "希区柯克",
+      "en": "Hitchcock Zoom"
+    },
+    "cut.move.dutch": {
+      "zh": "斜角",
+      "en": "Dutch Angle"
+    },
+    "cut.camTheory": {
+      "zh": "摄影原理：向前推近 机位不动 = 脚架固定，只转镜头；机位运动 = 摄影机本身走位。",
+      "en": "Camera principle: pushing in with a fixed camera = tripod fixed, lens turns; camera movement = the camera body moves."
+    },
+    "pose.midShot": {
+      "zh": "中段",
+      "en": "Midpoint"
+    },
+    "pose.title.backTop": {
+      "zh": "双击回到顶部",
+      "en": "Double-click to return to top"
+    },
+    "pose.statusStateLoading": {
+      "zh": "状态：正在加载DWPose模型并检测关键点（约15秒）...",
+      "en": "Status: loading DWPose model and detecting keypoints (~15s)…"
+    },
+    "pose.statusStateFailed": {
+      "zh": "状态：DWPose检测失败",
+      "en": "Status: DWPose detection failed."
+    },
+    "pose.statusStateDone": {
+      "zh": "状态：DWPose检测完成，姿势已应用",
+      "en": "Status: DWPose complete. Pose applied."
+    },
+    "pose.statusLoadedClick": {
+      "zh": "图片已加载，点击识别按钮开始分析",
+      "en": "Image loaded. Click recognition to start analysis."
+    },
+    "pose.statusLoadedClickDWPose": {
+      "zh": "状态：图片已加载，点击DWPose按钮开始分析",
+      "en": "Status: image loaded; click DWPose to analyze"
+    },
+    "pose.statusKeypointLoading": {
+      "zh": "正在加载DWPose模型并检测关键点（约15秒）...",
+      "en": "Loading DWPose model and detecting keypoints (~15s)…"
+    },
+    "home.alert.needMacroOrPreset": {
+      "zh": "请先在宏语言窗口中输入内容，或选择一个预设！",
+      "en": "Enter macro text in Window 3 or choose a preset first."
+    },
+    "home.alert.needMacro": {
+      "zh": "请先加载或生成一个宏",
+      "en": "Load or generate a macro first."
+    },
+    "home.alert.needMacro3": {
+      "zh": "宏语言为空：请先在窗口3填写宏语言或选择预设，再使用场景去剪辑台。",
+      "en": "Macro is empty. Enter macro text in Window 3 or choose a preset before opening the scene in Cut."
+    },
+    "cut.alert.reverseDemoFailed": {
+      "zh": "载入正反打示例失败：",
+      "en": "Failed to load the shot/reverse demo: "
+    },
+    "cut.srt.dialogue": {
+      "zh": "对白时长",
+      "en": "Dialogue Timing"
+    },
+    "c2.rigFamily1": {
+      "zh": "「推」语义家族",
+      "en": "\"Push\" semantic family"
+    },
+    "c2.rigFamily2": {
+      "zh": "：机位",
+      "en": ": camera"
+    },
+    "c2.rigFamily3": {
+      "zh": "改变位置",
+      "en": "changes position"
+    },
+    "c2.rigFamily4": {
+      "zh": "，朝向锁主体",
+      "en": ", facing locked to subject"
+    },
+    "c2.applicTitle": {
+      "zh": "要素适用性（对当前运镜）",
+      "en": "Element applicability (for this camera move)"
+    },
+    "c2.yes": {
+      "zh": "✓ 生效",
+      "en": "✓ Active"
+    },
+    "c2.no": {
+      "zh": "✗ 不生效",
+      "en": "✗ Inactive"
+    },
+    "c2.applicSubject": {
+      "zh": "决定跟随谁",
+      "en": "Determines who to follow"
+    },
+    "c2.applicAnchor": {
+      "zh": "决定环绕中心点（头/手等部位），所有运镜均生效",
+      "en": "Sets the orbit center (head/hand, etc.); applies to all moves"
+    },
+    "c2.applicLens": {
+      "zh": "决定 FOV 基准（与运镜叠加，如 dolly+长焦压缩感）",
+      "en": "Sets the base FOV (combined with moves, e.g. dolly + telephoto compression)"
+    },
+    "c2.rig": {
+      "zh": "器械",
+      "en": "Rig"
+    },
+    "c2.applicRig": {
+      "zh": "承托/运动质感（手持晃动、轨道、稳定器）",
+      "en": "Support/motion feel (handheld shake, rails, gimbal)"
+    },
+    "c2.relation": {
+      "zh": "关系",
+      "en": "Relationship"
+    },
+    "c2.applicRelation": {
+      "zh": "主体关系（跟随/引导）仅在硬切/景别生效；运镜线由 subject+anchor 决定跟随目标",
+      "en": "Subject relationship (Follow/Guide) applies only to hard cuts/shot sizes; camera moves use subject+anchor to pick the follow target"
+    },
+    "c2.ampBase": {
+      "zh": "基准 0.50 倍/档",
+      "en": "Base 0.50× per step"
+    },
+    "c2.magnet": {
+      "zh": "磁力拉近",
+      "en": "Magnetic pull"
+    },
+    "c2.magnetHint": {
+      "zh": "先把播放头移到汇流镜头上，或直接选中汇流镜头（多个汇流镜头且都不在播放头时不猜）",
+      "en": "Move the playhead onto a converge shot, or select a converge shot directly (won't guess when several converge shots exist and none is under the playhead)"
+    },
+    "c2.scanConverge": {
+      "zh": "🎬 一键生成对话镜头",
+      "en": "🎬 Generate Dialogue Shots"
+    },
+    "c2.presetOther": {
+      "zh": "换个机位配方（可选）",
+      "en": "Or pick another camera recipe (optional)"
+    },
+    "c2.halfPlane": {
+      "zh": "⇄ 半平面",
+      "en": "⇄ Half-Plane"
+    },
+    "c2.allCharsTracks": {
+      "zh": "所有人物（全部轨道）",
+      "en": "All characters (all tracks)"
+    },
+    "c2.singleTune": {
+      "zh": "单机位精调",
+      "en": "Single-Camera Fine Tune"
+    },
+    "c2.copyHint": {
+      "zh": "先在时间线点选一段两人对话的动作，再单独加某个机位。",
+      "en": "Select a two-person dialogue action on the timeline first, then add a camera individually."
+    },
+    "c2.lensSupportNote": {
+      "zh": "焦段/器械适用；主体关系仅硬切/景别生效",
+      "en": "Applies to focal length/rig; subject relationship only affects hard cuts/shot sizes"
+    },
+    "c2.addMove": {
+      "zh": "＋ 添加镜头运动",
+      "en": "＋ Add Camera Move"
+    },
+    "c2.macroPreview": {
+      "zh": "镜头宏命令预览",
+      "en": "Camera Macro Preview"
+    },
+    "c2.noCamAdded": {
+      "zh": "（尚未添加镜头）",
+      "en": "(No cameras added yet)"
+    },
+    "c2.camNodes": {
+      "zh": "镜头节点（已添加）",
+      "en": "Camera Nodes (Added)"
+    },
+    "c2.noCamNodes": {
+      "zh": "暂无镜头节点",
+      "en": "No camera nodes yet"
+    },
+    "c2.viewportHint": {
+      "zh": "拖拽旋转 · 滚轮缩放 · 底部时间线为动作节点（片段）",
+      "en": "Drag to rotate · scroll to zoom · bottom timeline shows action nodes (clips)"
+    },
+    "c2.expandFlow": {
+      "zh": "▷ 展开汇流图",
+      "en": "▷ Expand Flow Graph"
+    },
+    "c2.openMinimap": {
+      "zh": "🗺️ 修改人物视角（小地图）",
+      "en": "🗺️ Edit Character View (Minimap)"
+    },
+    "c2.timelineLabel": {
+      "zh": "⏱ 时间线（拖拽动作块到轨道，节点间自动过渡）",
+      "en": "⏱ Timeline (drag action blocks onto tracks; transitions auto-fill between nodes)"
+    },
+    "c2.tlHint": {
+      "zh": "拖动动作库的动作到轨道插入",
+      "en": "Drag an action from the library onto a track to insert it"
+    },
+    "c2.camTrack": {
+      "zh": "🎥 相机轨（硬切/运镜/汇流组）",
+      "en": "🎥 Camera Track (hard cuts / moves / converge groups)"
+    },
+    "c2.delAction": {
+      "zh": "删除动作",
+      "en": "Delete Action"
+    },
+    "c2.delSelected": {
+      "zh": "删除选中",
+      "en": "Delete Selected"
+    },
+    "c2.moveCat": {
+      "zh": "移动动作（从一点到另一点）",
+      "en": "Movement Actions (point to point)"
+    },
+    "c2.stdCat": {
+      "zh": "标准动作（定点）",
+      "en": "Standard Actions (in place)"
+    },
+    "c2.exagCat": {
+      "zh": "夸张动作（intensity>1）",
+      "en": "Exaggerated Actions (intensity>1)"
+    },
+    "c2.poseCat": {
+      "zh": "pose 静态姿态（18关节）",
+      "en": "pose Static Poses (18 joints)"
+    },
+    "c2.atkCat": {
+      "zh": "武器攻击（默认带武器·掷出）",
+      "en": "Weapon Attacks (default weapon · thrown)"
+    },
+    "c2.defCat": {
+      "zh": "武器防守（应对来袭）",
+      "en": "Weapon Defense (against incoming)"
+    },
+    "c2.libTip": {
+      "zh": "提示：拖动动作到下方时间线对应轨道即可插入。",
+      "en": "Tip: drag an action onto its track in the timeline below to insert it."
+    },
+    "c2.hintMove1": {
+      "zh": "移动动作（行走/奔跑/飞行/前跃/后跃/落地滑行）可在小地图上拖「起止两点」，拖动时当前段与相邻路线保持直线并同步重接；",
+      "en": "Movement actions (Walk / Run / Fly / Leap Forward / Leap Back / Land & Slide): drag the start and end points on the minimap; while dragging, the segment stays collinear with adjacent paths and reconnects automatically;"
+    },
+    "c2.hintMove2": {
+      "zh": "其中飞行/前跃/后跃/落地滑行为",
+      "en": "Fly / Leap Forward / Leap Back / Land & Slide are"
+    },
+    "c2.hintMove3": {
+      "zh": "一次性移动",
+      "en": "one-shot moves"
+    },
+    "c2.hintMove4": {
+      "zh": "（动画播放一次、位移同步完成），可拆左右肢体变体；",
+      "en": "(the animation plays once while displacement completes), with left/right limb variants;"
+    },
+    "c2.hintMove5": {
+      "zh": "定点动作拖「发生点」。两节点之间的斜纹区为",
+      "en": "In-place actions are positioned by dragging their occurrence point. The hatched area between two nodes is"
+    },
+    "c2.hintMove6": {
+      "zh": "自动过渡补全",
+      "en": "auto-filled transition"
+    },
+    "c2.macroLang": {
+      "zh": "📜 宏语言",
+      "en": "📜 Macro Language"
+    },
+    "c2.liveSync": {
+      "zh": "实时同步时间线",
+      "en": "Live sync with timeline"
+    },
+    "c2.copy": {
+      "zh": "📋 复制",
+      "en": "📋 Copy"
+    },
+    "c2.applyText": {
+      "zh": "↩ 应用文本",
+      "en": "↩ Apply Text"
+    },
+    "c2.closeX": {
+      "zh": "✕ 关闭",
+      "en": "✕ Close"
+    },
+    "c2.minimapTitle": {
+      "zh": "🗺️ 场景小地图 · 行动轨迹",
+      "en": "🗺️ Scene Minimap · Motion Paths"
+    },
+    "c2.edit": {
+      "zh": "✏️ 编辑",
+      "en": "✏️ Edit"
+    },
+    "c2.viewMode": {
+      "zh": "👁 显示",
+      "en": "👁 View"
+    },
+    "c2.deploy": {
+      "zh": "⚡ 部署",
+      "en": "⚡ Deploy"
+    },
+    "c2.revert": {
+      "zh": "↺ 还原",
+      "en": "↺ Revert"
+    },
+    "c2.pipMain": {
+      "zh": "主画面实况",
+      "en": "Main View (Live)"
+    },
+    "c2.pipWheel": {
+      "zh": "滚轮：推进/后退",
+      "en": "Scroll: push in / back out"
+    },
+    "c2.pipCam": {
+      "zh": "镜头运动·第三人称",
+      "en": "Camera Move · Third Person"
+    },
+    "c2.pipCamHint": {
+      "zh": "拖拽：360°环绕 · 滚轮：推拉",
+      "en": "Drag: 360° orbit · scroll: dolly in/out"
+    },
+    "c2.curChar": {
+      "zh": "当前人物",
+      "en": "Current Character"
+    },
+    "c2.otherChars": {
+      "zh": "其他人物",
+      "en": "Other Characters"
+    },
+    "c2.paths": {
+      "zh": "移动路径",
+      "en": "Motion Paths"
+    },
+    "c2.camTrackLegend": {
+      "zh": "镜头轨迹",
+      "en": "Camera Path"
+    },
+    "c2.frustums": {
+      "zh": "机位/视锥",
+      "en": "Cameras / Frustums"
+    },
+    "c2.convergeRing": {
+      "zh": "汇流圈",
+      "en": "Converge Ring"
+    },
+    "c2.teleportLink": {
+      "zh": "瞬移衔接",
+      "en": "Teleport Link"
+    },
+    "c2.facingRing": {
+      "zh": "朝向提示环",
+      "en": "Facing Ring"
+    },
+    "c2.secCurChar": {
+      "zh": "秒数=当前人物",
+      "en": "Seconds = Current Character"
+    },
+    "c2.followToggle": {
+      "zh": "移动位置时联动对方朝向",
+      "en": "Sync the other character's facing when moving position"
+    },
+    "c2.navFollow": {
+      "zh": "全区 · 导航（跟随中）",
+      "en": "Full Map · Navigator (following)"
+    },
+    "c2.fullMap": {
+      "zh": "⌖ 全图",
+      "en": "⌖ Full Map"
+    },
+    "c2.buildTitle": {
+      "zh": "页面构建版本戳：每次改版递增。与你刷新后看到的值对照，即可确认浏览器是否拿到了最新代码（缓存诊断）",
+      "en": "Page build stamp: increments on every revision. Compare with the value after refresh to confirm the browser loaded the latest code (cache diagnostics)"
+    },
+    "c2.exportTitle": {
+      "zh": "批量导出汇流图所有卡片的三帧PNG（首/中/尾），自动植入动作描述+台词到iTXt",
+      "en": "Bulk-export first/mid/last frame PNGs for all converge-graph cards, embedding action descriptions and dialogue into iTXt"
+    },
+    "c2.loadReverseTitle": {
+      "zh": "载入内置双人对话正反打示例：A/B 两轨对话动作 + 汇流组 + F1–F4 四个机位，进入小地图编辑态后点对话时间标签即可打开四机位视图",
+      "en": "Load the built-in two-person dialogue shot/reverse demo: A/B dialogue tracks + converge group + F1–F4 cameras; enter minimap edit mode and click a dialogue time label to open the four-camera view"
+    },
+    "c2.saveProjectTitle": {
+      "zh": "保存版本化工程文件（.voxel.json）：含宏文本、画幅与调度扩展字段 sidecar；刷新/换机器后可完整恢复",
+      "en": "Save a versioned project file (.voxel.json) with macro text, aspect ratio and scheduling sidecar; fully restorable after refresh or on another machine"
+    },
+    "c2.openProjectTitle": {
+      "zh": "打开 .voxel.json 工程文件（宏文本 + 调度 sidecar）",
+      "en": "Open a .voxel.json project file (macro text + scheduling sidecar)"
+    },
+    "c2.nothingUndo": {
+      "zh": "暂无可撤销的 W8 调度事务",
+      "en": "No W8 scheduling transaction to undo"
+    },
+    "c2.nothingRedo": {
+      "zh": "暂无可重做的 W8 调度事务",
+      "en": "No W8 scheduling transaction to redo"
+    },
+    "c2.aspectTitle": {
+      "zh": "工程成片画幅；播放时按此比例居中 letterbox，并随 .voxel.json 保存",
+      "en": "Project output aspect ratio; playback is letterboxed at this ratio and saved with .voxel.json"
+    },
+    "c2.camSyncTitle": {
+      "zh": "左侧镜头下拉（锚点/焦段/器械/调度）的实时写回目标。改下拉会写进这个动作的挂载镜头",
+      "en": "Live write-back target for the shot dropdowns on the left (anchor / focal length / rig / blocking). Changing a dropdown writes to this action's attached camera"
+    },
+    "c2.shotEmptyTitle": {
+      "zh": "空景别：不插入镜头，正常播放动画",
+      "en": "Empty shot size: inserts no camera; animation plays normally"
+    },
+    "c2.batchEmptyTitle": {
+      "zh": "批量导出汇流图所有卡片的三帧PNG（首/中/尾），自动植入动作描述+台词到iTXt",
+      "en": "Bulk-export first/mid/last frame PNGs for all converge-graph cards, embedding action descriptions and dialogue into iTXt"
+    },
+    "c2.pullMembers": {
+      "zh": "把成员两两拉进半径：选中者不动，另一方被拉",
+      "en": "Pull members pairwise into radius: the selected member stays put and the other is pulled in"
+    },
+    "c2.comboGroupTitle": {
+      "zh": "在选中对话片段后，按所选配方生成对话机位（机位条数随配方变化）。",
+      "en": "After selecting a dialogue clip, generate dialogue cameras from the chosen recipe (camera count varies by recipe)."
+    },
+    "c2.presetTitle": {
+      "zh": "选择机位配方（选项内标明人数与机位条数）",
+      "en": "Choose a camera recipe (options list character count and camera count)"
+    },
+    "c2.applyPresetTitle": {
+      "zh": "按选中对话片段所属组生成该配方的机位；主入口默认正反打 4 条，条数随配方变化",
+      "en": "Generate cameras for the selected dialogue clip's group using this recipe; the main entry defaults to 4 shot/reverse cameras and count varies by recipe"
+    },
+    "c2.sideTitle": {
+      "zh": "翻转这场正反打的半平面：机位换到轴线另一侧，四条机位同时镜像。",
+      "en": "Flip the half-plane of this shot/reverse set: cameras move to the other side of the axis and all four mirror at once."
+    },
+    "c2.camGroupTitle": {
+      "zh": "Ctrl/⌘ 点选多个成员；「所有人物」= 全部轨道",
+      "en": "Ctrl/⌘-click to select multiple members; \"All characters\" = all tracks"
+    },
+    "c2.noDialogue": {
+      "zh": "当前没有可用的对话动作",
+      "en": "No dialogue actions available"
+    },
+    "c2.subSpeaker": {
+      "zh": "说话人",
+      "en": "Speaker"
+    },
+    "c2.subText": {
+      "zh": "字幕文本",
+      "en": "Subtitle text"
+    },
+    "c2.expandFlowTitle": {
+      "zh": "展开为汇流程图（节点图）",
+      "en": "Expand into a converge flow graph (node graph)"
+    },
+    "c2.openMinimapTitle": {
+      "zh": "修改人物视角（小地图）",
+      "en": "Edit character view (minimap)"
+    },
+    "c2.undoTlTitle": {
+      "zh": "暂无可撤销的对白批次或时间块拖动/标签起点移动",
+      "en": "No dialogue batch, time-block drag or label-start move to undo"
+    },
+    "c2.redoTlTitle": {
+      "zh": "暂无可重做的对白批次或时间块拖动/标签起点移动",
+      "en": "No dialogue batch, time-block drag or label-start move to redo"
+    },
+    "c2.hideChar": {
+      "zh": "点击隐藏该人物",
+      "en": "Click to hide this character"
+    },
+    "c2.addCutEmpty": {
+      "zh": "点击空白处：在相机轨新建一条独立硬切镜头（不依附任何动作）",
+      "en": "Click empty space to create an independent hard-cut camera on the camera track (not attached to any action)"
+    },
+    "c2.dragLocked": {
+      "zh": "拖动已锁定：点机位块进入小地图汇流镜头编辑；点击色块变成空心✓解锁拖动",
+      "en": "Drag locked: click the camera block to edit the converge shot in the minimap; click the colored block to toggle an empty ✓ and unlock dragging"
+    },
+    "c2.addCutF": {
+      "zh": "点击空白处：新建一条独立硬切（无 copyOf、不依附动作，不是正反打机位；要拍双人正反打请用上方「🎬 一键生成对话镜头」或「单机位精调」）",
+      "en": "Click empty space to create an independent hard cut (no copyOf, not attached to an action, not a shot/reverse camera; for two-person shot/reverse use \"🎬 Generate Dialogue Shots\" or \"Single-Camera Fine Tune\" above)"
+    },
+    "c2.tlToggleTitle": {
+      "zh": "收起时间线 (Esc)",
+      "en": "Collapse timeline (Esc)"
+    },
+    "c2.delActionTitle": {
+      "zh": "删除当前在时间线上选中的动作节点（连同其依赖边与机位副本）",
+      "en": "Delete the action node selected on the timeline (including its dependency edges and camera copies)"
+    },
+    "c2.pairTitle": {
+      "zh": "点击展开攻守配对卡片选框；拖出会同时生成攻击与防守两个卡片",
+      "en": "Click to expand the attack/defense pair selector; dragging out creates both attack and defense cards"
+    },
+    "c2.macroDrawerTip": {
+      "zh": "收起 (Esc)",
+      "en": "Collapse (Esc)"
+    },
+    "c2.macroCopyTip": {
+      "zh": "复制到剪贴板",
+      "en": "Copy to clipboard"
+    },
+    "c2.macroApplyTip": {
+      "zh": "将下方文本解析回时间线（等价导入）",
+      "en": "Parse the text below back into the timeline (equivalent to import)"
+    },
+    "c2.mmTlTrackTip": {
+      "zh": "按住拖动定位时间点（实时预览）· 点竖条跳到该动作起点 · 绿=移动动作 蓝=定点动作",
+      "en": "Hold and drag to scrub time (live preview) · click a bar to jump to that action start · green = movement action, blue = in-place action"
+    },
+    "c2.mmModeEditTip": {
+      "zh": "编辑模式：拖动点调整动作位置",
+      "en": "Edit mode: drag points to adjust action positions"
+    },
+    "c2.mmModeViewTip": {
+      "zh": "显示模式：只读查看轨迹",
+      "en": "View mode: read-only path inspection"
+    },
+    "c2.mmDeployTip": {
+      "zh": "把暂存的位置/朝向改动写回动作节点并刷新主页面",
+      "en": "Write pending position/facing edits back to action nodes and refresh the main view"
+    },
+    "c2.mmRevertTip": {
+      "zh": "丢弃暂存改动，回到打开时的状态",
+      "en": "Discard pending edits and return to the state when opened"
+    },
+    "c2.mmStatusTitle": {
+      "zh": "编辑 · 拖点调位置 · 点朝向环设朝向 · 双击时间标签 ±0.1s 直接生效 · 其余改动点「⚡部署」写回 · ESC 关闭",
+      "en": "Edit · drag points to move · drag facing ring to set facing · double-click time labels for direct ±0.1s changes · click \"⚡ Deploy\" to write other edits · ESC to close"
+    },
+    "c2.mmStatusTrunc": {
+      "zh": "编辑 · 拖点调位置 · 点朝向环设朝向 · 双击时间标签 ±0.1s 直接生…",
+      "en": "Edit · drag points to move · drag facing ring to set facing · double-click time labels for direct ±0.1s changes…"
+    },
+    "c2.mmLegendTip": {
+      "zh": "图层预设：点 1–4 切换；每次勾选自动记入当前预设，刷新后保留",
+      "en": "Layer presets: click 1–4 to switch; every checkbox change is saved to the current preset and kept after refresh"
+    },
+    "c2.presetBtn1": {
+      "zh": "预设 1（自动记忆）",
+      "en": "Preset 1 (auto-saved)"
+    },
+    "c2.presetBtn2": {
+      "zh": "预设 2（自动记忆）",
+      "en": "Preset 2 (auto-saved)"
+    },
+    "c2.presetBtn3": {
+      "zh": "预设 3（自动记忆）",
+      "en": "Preset 3 (auto-saved)"
+    },
+    "c2.presetBtn4": {
+      "zh": "预设 4（自动记忆）",
+      "en": "Preset 4 (auto-saved)"
+    },
+    "c2.hideLayer": {
+      "zh": "勾选显示 / 取消隐藏：当前人物",
+      "en": "Check to show / uncheck to hide: current character"
+    },
+    "c2.followToggleTitle": {
+      "zh": "勾选：小地图拖动一个角色位置点时，同一时间点以它为目标的角色视角实时跟随转向（只转视角、不动位置；显式调过的朝向仍优先）；取消勾选：只改位置、不联动朝向。仅小地图预览，不改底层播放语义。",
+      "en": "Checked: when dragging a character position point on the minimap, characters targeting it at the same time turn to follow in real time (facing only, position unchanged; explicit facings still win). Unchecked: position changes without facing sync. Minimap preview only; does not change playback semantics."
+    },
+    "c2.navReset": {
+      "zh": "复位视野（跟随演出内容）",
+      "en": "Reset view (follow performance content)"
+    },
+    "c2.roleHero": {
+      "zh": "人物 A·英雄",
+      "en": "Character A · Hero"
+    },
+    "c2.roleVillager": {
+      "zh": "人物 B·村民",
+      "en": "Character B · Villager"
+    },
+    "c2.roleMage": {
+      "zh": "人物 C·法师",
+      "en": "Character C · Mage"
+    },
+    "c2.triggerDep": {
+      "zh": "触发依赖",
+      "en": "Trigger Dependency"
+    },
+    "c2.triggerTiming": {
+      "zh": "触发时机",
+      "en": "Trigger Timing"
+    },
+    "c2.depComplete": {
+      "zh": "完成时 onComplete",
+      "en": "On Complete"
+    },
+    "c2.depStart": {
+      "zh": "开始时 onStart",
+      "en": "On Start"
+    },
+    "c2.delaySec": {
+      "zh": "延迟(秒)",
+      "en": "Delay (s)"
+    },
+    "c2.replaceMove": {
+      "zh": "🔄 替换为移动动作",
+      "en": "🔄 Replace with Movement Action"
+    },
+    "c2.applyReplace": {
+      "zh": "应用替换",
+      "en": "Apply Replacement"
+    },
+    "c2.inheritNote": {
+      "zh": "镜头·时间·依赖自动继承",
+      "en": "Camera, timing and dependencies are inherited automatically"
+    },
+    "c2.importHead": {
+      "zh": "导入前帧图",
+      "en": "Import First Frame"
+    },
+    "c2.importTail": {
+      "zh": "导入尾帧图",
+      "en": "Import Last Frame"
+    },
+    "c2.mocap": {
+      "zh": "🎭 动作捕捉",
+      "en": "🎭 Motion Capture"
+    },
+    "c2.mocapNote": {
+      "zh": "录入姿态序列导入替换本节点",
+      "en": "Record a pose sequence and apply it to replace this node"
+    },
+    "c2.shotRefTitle": {
+      "zh": "📋 镜头颗粒对照表（69 项）",
+      "en": "📋 Shot Granularity Reference (69 items)"
+    },
+    "c2.extendDur": {
+      "zh": "⏱ 延长时长",
+      "en": "⏱ Extend Duration"
+    },
+    "c2.fitBudget": {
+      "zh": "◯ 压回预算",
+      "en": "◯ Fit Budget"
+    },
+    "c2.leaveNow": {
+      "zh": "先不动",
+      "en": "Leave for Now"
+    },
+    "c2.overlapCutsTitle": {
+      "zh": "叠层切分点：拖动中间圆点，四条 F 副本就地改起播时刻与时长，仍在同一尾收束",
+      "en": "Overlap split points: drag the middle dot to change start time and duration of all four F copies in place while still ending at the same tail"
+    },
+    "c2.overlapCuts": {
+      "zh": "叠层切分点 · 拖中间圆点（两端固定）",
+      "en": "Overlap split points · drag the middle dot (ends fixed)"
+    },
+    "c2.noSchedule": {
+      "zh": "尚无调度决策（应用文本后显示）",
+      "en": "No scheduling decisions yet (shown after applying text)"
+    },
+    "c2.autoInfer": {
+      "zh": "自动推断",
+      "en": "Auto Detect"
+    },
+    "c2.noGroupMembers": {
+      "zh": "当前作用域没有可选的组内成员（请先选择汇流组）。",
+      "en": "No selectable group members in the current scope (select a converge group first)."
+    },
+    "c2.undoAdapt": {
+      "zh": "整组撤销适配",
+      "en": "Undo Group Adaptation"
+    },
+    "c2.redoAdapt": {
+      "zh": "整组重做适配",
+      "en": "Redo Group Adaptation"
+    },
+    "c2.undoAdaptTip": {
+      "zh": "暂无可整组撤销的自动适配",
+      "en": "No automatic group adaptation to undo"
+    },
+    "c2.redoAdaptTip": {
+      "zh": "重做最近一次整组撤销的自动适配",
+      "en": "Redo the most recently undone automatic group adaptation"
+    },
+    "c2.act.行走": {
+      "zh": "行走",
+      "en": "Walk"
+    },
+    "c2.act.奔跑": {
+      "zh": "奔跑",
+      "en": "Run"
+    },
+    "c2.act.飞行": {
+      "zh": "飞行",
+      "en": "Fly"
+    },
+    "c2.act.左手前飞": {
+      "zh": "左手前飞",
+      "en": "Fly (Left Hand)"
+    },
+    "c2.act.右手前飞": {
+      "zh": "右手前飞",
+      "en": "Fly (Right Hand)"
+    },
+    "c2.act.前跃": {
+      "zh": "前跃",
+      "en": "Leap Forward"
+    },
+    "c2.act.左腿前跃": {
+      "zh": "左腿前跃",
+      "en": "Left-Leg Leap Forward"
+    },
+    "c2.act.右腿前跃": {
+      "zh": "右腿前跃",
+      "en": "Right-Leg Leap Forward"
+    },
+    "c2.act.后跃": {
+      "zh": "后跃",
+      "en": "Leap Back"
+    },
+    "c2.act.左腿后跃": {
+      "zh": "左腿后跃",
+      "en": "Left-Leg Leap Back"
+    },
+    "c2.act.右腿后跃": {
+      "zh": "右腿后跃",
+      "en": "Right-Leg Leap Back"
+    },
+    "c2.act.落地滑行": {
+      "zh": "落地滑行",
+      "en": "Land & Slide"
+    },
+    "c2.act.左腿滑行": {
+      "zh": "左腿滑行",
+      "en": "Left-Leg Slide"
+    },
+    "c2.act.右腿滑行": {
+      "zh": "右腿滑行",
+      "en": "Right-Leg Slide"
+    },
+    "c2.act.撤步闪": {
+      "zh": "撤步闪",
+      "en": "Backstep Dodge"
+    },
+    "c2.act.双块": {
+      "zh": "双块",
+      "en": "Dual Block"
+    },
+    "c2.act.滚地脱出": {
+      "zh": "滚地脱出",
+      "en": "Roll Escape"
+    },
+    "c2.act.闪避武器（武器落地消失）": {
+      "zh": "闪避武器（武器落地消失）",
+      "en": "Weapon Dodge (weapon drops and vanishes)"
+    },
+    "c2.act.翻滚闪避": {
+      "zh": "翻滚闪避",
+      "en": "Roll Dodge"
+    },
+    "c2.act.后撤步": {
+      "zh": "后撤步",
+      "en": "Backstep"
+    },
+    "c2.act.待机": {
+      "zh": "待机",
+      "en": "Idle"
+    },
+    "c2.act.挥手": {
+      "zh": "挥手",
+      "en": "Wave"
+    },
+    "c2.act.鞠躬": {
+      "zh": "鞠躬",
+      "en": "Bow"
+    },
+    "c2.act.点头": {
+      "zh": "点头",
+      "en": "Nod"
+    },
+    "c2.act.摇头": {
+      "zh": "摇头",
+      "en": "Shake Head"
+    },
+    "c2.act.对话": {
+      "zh": "对话",
+      "en": "Talk"
+    },
+    "c2.act.指向": {
+      "zh": "指向",
+      "en": "Point"
+    },
+    "c2.act.环顾": {
+      "zh": "环顾",
+      "en": "Look Around"
+    },
+    "c2.act.耸肩": {
+      "zh": "耸肩",
+      "en": "Shrug"
+    },
+    "c2.act.伸展": {
+      "zh": "伸展",
+      "en": "Stretch"
+    },
+    "c2.act.坐下": {
+      "zh": "坐下",
+      "en": "Sit Down"
+    },
+    "c2.act.站起": {
+      "zh": "站起",
+      "en": "Stand Up"
+    },
+    "c2.act.跳跃": {
+      "zh": "跳跃",
+      "en": "Jump"
+    },
+    "c2.act.面向": {
+      "zh": "面向",
+      "en": "Face Target"
+    },
+    "c2.act.注视": {
+      "zh": "注视",
+      "en": "Gaze"
+    },
+    "c2.act.移除": {
+      "zh": "移除",
+      "en": "Exit"
+    },
+    "c2.act.摔桌": {
+      "zh": "摔桌",
+      "en": "Slam Table"
+    },
+    "c2.act.举拳停半空": {
+      "zh": "举拳停半空",
+      "en": "Raise Fist & Hold"
+    },
+    "c2.act.握拳振臂": {
+      "zh": "握拳振臂",
+      "en": "Pump Fist"
+    },
+    "c2.act.仰头长啸": {
+      "zh": "仰头长啸",
+      "en": "Shout Upward"
+    },
+    "c2.act.连击": {
+      "zh": "连击",
+      "en": "Combo"
+    },
+    "c2.act.躺下": {
+      "zh": "躺下",
+      "en": "Lie Down"
+    },
+    "c2.act.热情挥手": {
+      "zh": "热情挥手",
+      "en": "Enthusiastic Wave"
+    },
+    "c2.act.欢呼": {
+      "zh": "欢呼",
+      "en": "Cheer"
+    },
+    "c2.act.猛击": {
+      "zh": "猛击",
+      "en": "Heavy Punch"
+    },
+    "c2.act.飞踢": {
+      "zh": "飞踢",
+      "en": "Flying Kick"
+    },
+    "c2.act.上勾拳": {
+      "zh": "上勾拳",
+      "en": "Uppercut"
+    },
+    "c2.act.施法": {
+      "zh": "施法",
+      "en": "Cast Spell"
+    },
+    "c2.act.被击倒": {
+      "zh": "被击倒",
+      "en": "Knocked Down"
+    },
+    "c2.act.深鞠躬": {
+      "zh": "深鞠躬",
+      "en": "Deep Bow"
+    },
+    "c2.act.腾空跳": {
+      "zh": "腾空跳",
+      "en": "High Jump"
+    },
+    "c2.act.大幅伸展": {
+      "zh": "大幅伸展",
+      "en": "Big Stretch"
+    },
+    "c2.act.受击踉跄": {
+      "zh": "受击踉跄",
+      "en": "Stagger Back"
+    },
+    "c2.act.T字站立": {
+      "zh": "T字站立",
+      "en": "T-Pose"
+    },
+    "c2.act.举手": {
+      "zh": "举手",
+      "en": "Raise Hand"
+    },
+    "c2.act.单手指点": {
+      "zh": "单手指点",
+      "en": "Point One Hand"
+    },
+    "c2.act.思考者": {
+      "zh": "思考者",
+      "en": "Thinker"
+    },
+    "c2.act.马步": {
+      "zh": "马步",
+      "en": "Horse Stance"
+    },
+    "c2.act.胜利": {
+      "zh": "胜利",
+      "en": "Victory"
+    },
+    "c2.act.跪撑咳嗽": {
+      "zh": "跪撑咳嗽",
+      "en": "Kneel & Cough"
+    },
+    "c2.act.撑膝喘气": {
+      "zh": "撑膝喘气",
+      "en": "Hands-on-Knees Pant"
+    },
+    "c2.act.僵直后倒": {
+      "zh": "僵直后倒",
+      "en": "Stiff Fall Back"
+    },
+    "c2.act.扒沿悬垂": {
+      "zh": "扒沿悬垂",
+      "en": "Hang on Ledge"
+    },
+    "c2.act.掷剑（武器落地消失）": {
+      "zh": "掷剑（武器落地消失）",
+      "en": "Throw Sword (drops and vanishes)"
+    },
+    "c2.act.重掷（武器落地消失）": {
+      "zh": "重掷（武器落地消失）",
+      "en": "Heavy Throw (weapon drops and vanishes)"
+    },
+    "c2.act.踏步刺": {
+      "zh": "踏步刺",
+      "en": "Step Thrust"
+    },
+    "c2.act.抡劈": {
+      "zh": "抡劈",
+      "en": "Overhead Slash"
+    },
+    "c2.act.反撩": {
+      "zh": "反撩",
+      "en": "Rising Slash"
+    },
+    "c2.act.横斩": {
+      "zh": "横斩",
+      "en": "Horizontal Slash"
+    },
+    "c2.act.点腕": {
+      "zh": "点腕",
+      "en": "Wrist Flick"
+    },
+    "c2.act.云劈": {
+      "zh": "云劈",
+      "en": "Cloud Cleave"
+    },
+    "c2.act.腕花连刺": {
+      "zh": "腕花连刺",
+      "en": "Wrist Flourish Combo"
+    },
+    "c2.act.转身挂刺": {
+      "zh": "转身挂刺",
+      "en": "Spinning Parry Thrust"
+    },
+    "c2.act.虚点变撩": {
+      "zh": "虚点变撩",
+      "en": "Feint to Rising Slash"
+    },
+    "c2.act.回旋掷": {
+      "zh": "回旋掷",
+      "en": "Boomerang Throw"
+    },
+    "c2.act.高抛坠刺": {
+      "zh": "高抛坠刺",
+      "en": "Toss & Drop Thrust"
+    },
+    "c2.act.贴地掠": {
+      "zh": "贴地掠",
+      "en": "Ground Skim"
+    },
+    "c2.act.悬停威慑": {
+      "zh": "悬停威慑",
+      "en": "Hover Threat"
+    },
+    "c2.act.掷而复夺": {
+      "zh": "掷而复夺",
+      "en": "Throw & Reclaim"
+    },
+    "c2.act.拔剑": {
+      "zh": "拔剑",
+      "en": "Draw Sword"
+    },
+    "c2.act.收刀": {
+      "zh": "收刀",
+      "en": "Sheathe Blade"
+    },
+    "c2.act.拄杖": {
+      "zh": "拄杖",
+      "en": "Plant Staff"
+    },
+    "c2.act.挥鞭": {
+      "zh": "挥鞭",
+      "en": "Whip Strike"
+    },
+    "c2.act.踢挡（武器落地消失）": {
+      "zh": "踢挡（武器落地消失）",
+      "en": "Kick Block (weapon drops and vanishes)"
+    },
+    "c2.act.头顶格挡": {
+      "zh": "头顶格挡",
+      "en": "Overhead Block"
+    },
+    "c2.act.侧挂": {
+      "zh": "侧挂",
+      "en": "Side Parry"
+    },
+    "c2.act.下截": {
+      "zh": "下截",
+      "en": "Low Deflect"
+    },
+    "c2.act.扫格": {
+      "zh": "扫格",
+      "en": "Sweep Block"
+    },
+    "c2.act.绞卸": {
+      "zh": "绞卸",
+      "en": "Twist Disarm"
+    },
+    "c2.act.接剑还掷": {
+      "zh": "接剑还掷",
+      "en": "Catch & Return"
+    },
+    "c2.act.扣压": {
+      "zh": "扣压",
+      "en": "Press Down"
+    },
+    "c2.act.贴险缠臂": {
+      "zh": "贴险缠臂",
+      "en": "Close Arm Bind"
+    },
+    "c2.act.拂撩上挑": {
+      "zh": "拂撩上挑",
+      "en": "Upward Flick"
+    },
+    "c2.act.转身卸掷": {
+      "zh": "转身卸掷",
+      "en": "Turn & Deflect"
+    },
+    "c2.act.悬停对峙": {
+      "zh": "悬停对峙",
+      "en": "Suspended Standoff"
+    },
+    "c2.act.弃械迎击": {
+      "zh": "弃械迎击",
+      "en": "Disarm Strike"
+    },
+    "c2.act.剑格挡": {
+      "zh": "剑格挡",
+      "en": "Sword Block"
+    },
+    "c2.act.剑碎裂": {
+      "zh": "剑碎裂",
+      "en": "Sword Shatters"
+    },
+    "c2.act.沿路径行走": {
+      "zh": "沿路径行走",
+      "en": "Walk along a path"
+    },
+    "c2.act.快速奔跑": {
+      "zh": "快速奔跑",
+      "en": "Fast run"
+    },
+    "c2.act.超人式横向飞行(手臂并身)": {
+      "zh": "超人式横向飞行(手臂并身)",
+      "en": "Superman-style horizontal flight (arms at sides)"
+    },
+    "c2.act.左手向前飞行": {
+      "zh": "左手向前飞行",
+      "en": "Fly forward with left hand"
+    },
+    "c2.act.右手向前飞行": {
+      "zh": "右手向前飞行",
+      "en": "Fly forward with right hand"
+    },
+    "c2.act.向前跃出": {
+      "zh": "向前跃出",
+      "en": "Leap forward"
+    },
+    "c2.act.左腿主导前跃": {
+      "zh": "左腿主导前跃",
+      "en": "Left-leg-led leap forward"
+    },
+    "c2.act.右腿主导前跃": {
+      "zh": "右腿主导前跃",
+      "en": "Right-leg-led leap forward"
+    },
+    "c2.act.向后跃退": {
+      "zh": "向后跃退",
+      "en": "Leap backward"
+    },
+    "c2.act.左腿主导后跃": {
+      "zh": "左腿主导后跃",
+      "en": "Left-leg-led leap back"
+    },
+    "c2.act.右腿主导后跃": {
+      "zh": "右腿主导后跃",
+      "en": "Right-leg-led leap back"
+    },
+    "c2.act.落地后滑行减速": {
+      "zh": "落地后滑行减速",
+      "en": "Slide to slow down after landing"
+    },
+    "c2.act.左腿伸直滑行": {
+      "zh": "左腿伸直滑行",
+      "en": "Left-leg extended slide"
+    },
+    "c2.act.右腿伸直滑行": {
+      "zh": "右腿伸直滑行",
+      "en": "Right-leg extended slide"
+    },
+    "c2.act.整身后撤让剑贴胸掠过（移动防守·远离攻击者）": {
+      "zh": "整身后撤让剑贴胸掠过（移动防守·远离攻击者）",
+      "en": "Full-body retreat letting the blade graze the chest (moving defense · away from attacker)"
+    },
+    "c2.act.团身侧滚脱出弹道（移动防守·侧后滚出）": {
+      "zh": "团身侧滚脱出弹道（移动防守·侧后滚出）",
+      "en": "Tuck and roll out of the blade path (moving defense · roll out sideways/back)"
+    },
+    "c2.act.侧身躲过飞来的武器（移动防守·侧让）": {
+      "zh": "侧身躲过飞来的武器（移动防守·侧让）",
+      "en": "Turn sideways to evade an incoming weapon (moving defense · side yield)"
+    },
+    "c2.act.夸张翻滚闪开（移动防守·侧后翻滚）": {
+      "zh": "夸张翻滚闪开（移动防守·侧后翻滚）",
+      "en": "Exaggerated roll dodge (moving defense · sideways/back roll)"
+    },
+    "c2.act.快速后撤（移动防守·正面后撤）": {
+      "zh": "快速后撤（移动防守·正面后撤）",
+      "en": "Quick retreat (moving defense · frontal backstep)"
+    },
+    "c2.act.自然站立呼吸": {
+      "zh": "自然站立呼吸",
+      "en": "Stand naturally and breathe"
+    },
+    "c2.act.打招呼挥手": {
+      "zh": "打招呼挥手",
+      "en": "Wave hello"
+    },
+    "c2.act.弯腰致意": {
+      "zh": "弯腰致意",
+      "en": "Bow slightly"
+    },
+    "c2.act.点头同意": {
+      "zh": "点头同意",
+      "en": "Nod in agreement"
+    },
+    "c2.act.摇头否认": {
+      "zh": "摇头否认",
+      "en": "Shake head in denial"
+    },
+    "c2.act.说话时的体态：轻点头、偶尔比划": {
+      "zh": "说话时的体态：轻点头、偶尔比划",
+      "en": "Speaking body language: light nods and occasional gestures"
+    },
+    "c2.act.指向方向": {
+      "zh": "指向方向",
+      "en": "Point in a direction"
+    },
+    "c2.act.环顾四周": {
+      "zh": "环顾四周",
+      "en": "Look around"
+    },
+    "c2.act.耸肩无奈": {
+      "zh": "耸肩无奈",
+      "en": "Helpless shrug"
+    },
+    "c2.act.伸展身体": {
+      "zh": "伸展身体",
+      "en": "Stretch body"
+    },
+    "c2.act.坐下休息": {
+      "zh": "坐下休息",
+      "en": "Sit down and rest"
+    },
+    "c2.act.从坐姿站起": {
+      "zh": "从坐姿站起",
+      "en": "Stand up from sitting"
+    },
+    "c2.act.原地跳跃": {
+      "zh": "原地跳跃",
+      "en": "Jump in place"
+    },
+    "c2.act.转向面向目标角色": {
+      "zh": "转向面向目标角色",
+      "en": "Turn to face target character"
+    },
+    "c2.act.停止移动/当前动作": {
+      "zh": "停止移动/当前动作",
+      "en": "Stop moving / stop current action"
+    },
+    "c2.act.持续注视目标角色": {
+      "zh": "持续注视目标角色",
+      "en": "Keep looking at target character"
+    },
+    "c2.act.角色离场移除": {
+      "zh": "角色离场移除",
+      "en": "Remove character from scene"
+    },
+    "c2.act.双手猛拍桌面": {
+      "zh": "双手猛拍桌面",
+      "en": "Slam both hands on the table"
+    },
+    "c2.act.拳举到一半蓄力停住": {
+      "zh": "拳举到一半蓄力停住",
+      "en": "Raise fist halfway and hold"
+    },
+    "c2.act.握拳上下振臂鼓劲": {
+      "zh": "握拳上下振臂鼓劲",
+      "en": "Pump clenched fists up and down"
+    },
+    "c2.act.仰头向天大声呼喊": {
+      "zh": "仰头向天大声呼喊",
+      "en": "Look up and shout to the sky"
+    },
+    "c2.act.连续攻击组合拳": {
+      "zh": "连续攻击组合拳",
+      "en": "Continuous combo punches"
+    },
+    "c2.act.被击倒后仰面躺地不起：前 0.85s 倒向平躺，其后保持仰卧微弱呼吸（标准动作组，由节点时长决定躺多久）": {
+      "zh": "被击倒后仰面躺地不起：前 0.85s 倒向平躺，其后保持仰卧微弱呼吸（标准动作组，由节点时长决定躺多久）",
+      "en": "Knocked down onto back and stay down: falls flat in the first 0.85s, then lies face-up with faint breathing (standard action group; node duration decides how long it stays down)"
+    },
+    "c2.act.大幅挥手": {
+      "zh": "大幅挥手",
+      "en": "Big wave"
+    },
+    "c2.act.欢呼雀跃": {
+      "zh": "欢呼雀跃",
+      "en": "Jump for joy"
+    },
+    "c2.act.重拳出击": {
+      "zh": "重拳出击",
+      "en": "Heavy punch"
+    },
+    "c2.act.强力踢击": {
+      "zh": "强力踢击",
+      "en": "Powerful kick"
+    },
+    "c2.act.致命上勾拳": {
+      "zh": "致命上勾拳",
+      "en": "Lethal uppercut"
+    },
+    "c2.act.强力施法": {
+      "zh": "强力施法",
+      "en": "Powerful spellcast"
+    },
+    "c2.act.受击倒地": {
+      "zh": "受击倒地",
+      "en": "Hit and fall"
+    },
+    "c2.act.90度深鞠躬": {
+      "zh": "90度深鞠躬",
+      "en": "90° deep bow"
+    },
+    "c2.act.高高跳起": {
+      "zh": "高高跳起",
+      "en": "High jump"
+    },
+    "c2.act.夸张伸展": {
+      "zh": "夸张伸展",
+      "en": "Exaggerated stretch"
+    },
+    "c2.act.受击后踉跄后退几步": {
+      "zh": "受击后踉跄后退几步",
+      "en": "Stagger back a few steps after being hit"
+    },
+    "c2.act.双臂平举 T 字": {
+      "zh": "双臂平举 T 字",
+      "en": "Arms out in a T"
+    },
+    "c2.act.双臂高举过头": {
+      "zh": "双臂高举过头",
+      "en": "Both arms raised overhead"
+    },
+    "c2.act.左臂前伸指向": {
+      "zh": "左臂前伸指向",
+      "en": "Left arm extended pointing forward"
+    },
+    "c2.act.托腮思考": {
+      "zh": "托腮思考",
+      "en": "Chin on hand thinking"
+    },
+    "c2.act.马步下蹲": {
+      "zh": "马步下蹲",
+      "en": "Horse-stance squat"
+    },
+    "c2.act.双臂 V 字胜利": {
+      "zh": "双臂 V 字胜利",
+      "en": "Both arms in a V victory pose"
+    },
+    "c2.act.跪地撑身咳嗽": {
+      "zh": "跪地撑身咳嗽",
+      "en": "Kneel propped up coughing"
+    },
+    "c2.act.战后弯腰双手撑膝大口喘气": {
+      "zh": "战后弯腰双手撑膝大口喘气",
+      "en": "Bend over hands on knees panting after battle"
+    },
+    "c2.act.僵直向后倒地": {
+      "zh": "僵直向后倒地",
+      "en": "Fall stiffly backward"
+    },
+    "c2.act.扒住边缘身体悬垂": {
+      "zh": "扒住边缘身体悬垂",
+      "en": "Grip edge and hang"
+    },
+    "c2.act.把武器掷向目标": {
+      "zh": "把武器掷向目标",
+      "en": "Throw weapon at target"
+    },
+    "c2.act.奋力掷出重型武器": {
+      "zh": "奋力掷出重型武器",
+      "en": "Hurl heavy weapon with force"
+    },
+    "c2.act.垫步前冲直线刺取胸口": {
+      "zh": "垫步前冲直线刺取胸口",
+      "en": "Step in and thrust straight at the chest"
+    },
+    "c2.act.抡臂立圆一周由上而下劈落": {
+      "zh": "抡臂立圆一周由上而下劈落",
+      "en": "Swing arm in a full vertical circle and chop down"
+    },
+    "c2.act.沉身贴身由下向上撩起": {
+      "zh": "沉身贴身由下向上撩起",
+      "en": "Sink close and slash upward from below"
+    },
+    "c2.act.平剑水平横扫过肩线": {
+      "zh": "平剑水平横扫过肩线",
+      "en": "Sweep level blade horizontally past shoulder line"
+    },
+    "c2.act.提腕短促下点的试探技": {
+      "zh": "提腕短促下点的试探技",
+      "en": "Feint with a short wrist flick downward"
+    },
+    "c2.act.头顶绕环一周接下劈": {
+      "zh": "头顶绕环一周接下劈",
+      "en": "Circle overhead once then chop down"
+    },
+    "c2.act.绕腕两周接前后双刺": {
+      "zh": "绕腕两周接前后双刺",
+      "en": "Two wrist circles then front-back double thrust"
+    },
+    "c2.act.转身半周挂开来势顺势直刺": {
+      "zh": "转身半周挂开来势顺势直刺",
+      "en": "Half-turn parry then follow-through thrust"
+    },
+    "c2.act.假点面门中途变撩下盘": {
+      "zh": "假点面门中途变撩下盘",
+      "en": "Fake high point then switch to low rising slash"
+    },
+    "c2.act.掷出回旋飞回手中接住": {
+      "zh": "掷出回旋飞回手中接住",
+      "en": "Throw boomerang-style and catch on return"
+    },
+    "c2.act.高抛悬停半拍垂直坠刺": {
+      "zh": "高抛悬停半拍垂直坠刺",
+      "en": "Toss high, hover a beat, drop vertically for a thrust"
+    },
+    "c2.act.贴地滑行弹起削其小腿": {
+      "zh": "贴地滑行弹起削其小腿",
+      "en": "Skim the ground and bounce up to cut the calf"
+    },
+    "c2.act.剑悬停目标脸前自转召回": {
+      "zh": "剑悬停目标脸前自转召回",
+      "en": "Sword hovers spinning before target's face then returns"
+    },
+    "c2.act.掷出弹空跃起半空接回": {
+      "zh": "掷出弹空跃起半空接回",
+      "en": "Throw up, leap and catch midair"
+    },
+    "c2.act.从鞘中拔出剑": {
+      "zh": "从鞘中拔出剑",
+      "en": "Draw sword from scabbard"
+    },
+    "c2.act.将剑归入鞘中": {
+      "zh": "将剑归入鞘中",
+      "en": "Sheathe sword"
+    },
+    "c2.act.法杖拄地撑身": {
+      "zh": "法杖拄地撑身",
+      "en": "Plant staff on ground for support"
+    },
+    "c2.act.挥鞭抽击目标": {
+      "zh": "挥鞭抽击目标",
+      "en": "Whip strike at target"
+    },
+    "c2.act.踢开来袭的武器": {
+      "zh": "踢开来袭的武器",
+      "en": "Kick away an incoming weapon"
+    },
+    "c2.act.剑横过头架上托硬架来袭": {
+      "zh": "剑横过头架上托硬架来袭",
+      "en": "Hold sword horizontally overhead to block an attack"
+    },
+    "c2.act.剑尖贴身挂开来袭导向侧翼": {
+      "zh": "剑尖贴身挂开来袭导向侧翼",
+      "en": "Deflect incoming blade close to the body toward the flank"
+    },
+    "c2.act.斜剑下截断来袭线": {
+      "zh": "斜剑下截断来袭线",
+      "en": "Angled downward cut to break the attack line"
+    },
+    "c2.act.低位平剑横拦顶停来袭": {
+      "zh": "低位平剑横拦顶停来袭",
+      "en": "Low horizontal blade stops an incoming strike"
+    },
+    "c2.act.立圆绞转把来力旋偏": {
+      "zh": "立圆绞转把来力旋偏",
+      "en": "Vertical circle twist deflects incoming force"
+    },
+    "c2.act.半空接住来袭原路掷回": {
+      "zh": "半空接住来袭原路掷回",
+      "en": "Catch incoming weapon midair and throw it back"
+    },
+    "c2.act.左手助按把来袭压死身前": {
+      "zh": "左手助按把来袭压死身前",
+      "en": "Left hand assists to pin an incoming strike in front"
+    },
+    "c2.act.肩颈后仰腕外翻缠开来剑": {
+      "zh": "肩颈后仰腕外翻缠开来剑",
+      "en": "Lean shoulders back and turn wrist to bind incoming blade"
+    },
+    "c2.act.低位腕花把贴地来袭挑向上方": {
+      "zh": "低位腕花把贴地来袭挑向上方",
+      "en": "Low wrist flourish lifts a ground-level strike upward"
+    },
+    "c2.act.转身让锋擦背反手引向第三方向": {
+      "zh": "转身让锋擦背反手引向第三方向",
+      "en": "Turn to let the edge graze the back and backhand-deflect to a third direction"
+    },
+    "c2.act.剑脊轻拨悬停来剑改变朝向": {
+      "zh": "剑脊轻拨悬停来剑改变朝向",
+      "en": "Nudge hovering blade with the sword spine to change its direction"
+    },
+    "c2.act.掷出己剑迎撞来袭空手收势": {
+      "zh": "掷出己剑迎撞来袭空手收势",
+      "en": "Throw own sword to collide with incoming strike and recover empty-handed"
+    },
+    "c2.act.举剑横挡来袭武器": {
+      "zh": "举剑横挡来袭武器",
+      "en": "Raise sword across to block incoming weapon"
+    },
+    "c2.act.格挡失败剑被打飞碎裂": {
+      "zh": "格挡失败剑被打飞碎裂",
+      "en": "Failed block: sword is knocked away and shatters"
+    },
+    "c2.shot.plainEmpty": {
+      "zh": "⛔ 空",
+      "en": "⛔ Empty"
+    },
+    "c2.shot.plainWide": {
+      "zh": "全景",
+      "en": "Wide"
+    },
+    "c2.shot.plainMedium": {
+      "zh": "中景",
+      "en": "Medium"
+    },
+    "c2.shot.plainMClose": {
+      "zh": "中近景",
+      "en": "Medium Close"
+    },
+    "c2.shot.plainClose": {
+      "zh": "特写",
+      "en": "Close-up"
+    },
+    "c2.shot.plainChest": {
+      "zh": "胸顶超近景",
+      "en": "Chest Extreme Close"
+    },
+    "c2.shot.plainLong": {
+      "zh": "远景",
+      "en": "Long Shot"
+    },
+    "c2.shot.plainOTS": {
+      "zh": "过肩",
+      "en": "Over-the-shoulder"
+    },
+    "c2.shot.plainOTSClose": {
+      "zh": "过肩近景",
+      "en": "OTS Close"
+    },
+    "c2.shot.plainOTSWide": {
+      "zh": "过肩远景",
+      "en": "OTS Wide"
+    },
+    "c2.shot.plainLow": {
+      "zh": "仰角",
+      "en": "Low Angle"
+    },
+    "c2.shot.plainHigh": {
+      "zh": "俯角",
+      "en": "High Angle"
+    },
+    "c2.shot.plainBird": {
+      "zh": "鸟瞰",
+      "en": "Bird's-eye"
+    },
+    "c2.shot.plainMLong": {
+      "zh": "中远景",
+      "en": "Medium Long"
+    },
+    "c2.shot.plainExtreme": {
+      "zh": "大特写",
+      "en": "Extreme Close-up"
+    },
+    "c2.shot.plainPOV": {
+      "zh": "主观视角",
+      "en": "POV"
+    },
+    "c2.shot.plainMacro": {
+      "zh": "微距",
+      "en": "Macro"
+    },
+    "c2.shot.plainInsert": {
+      "zh": "插入镜头",
+      "en": "Insert Shot"
+    },
+    "c2.optNone": {
+      "zh": "（无）",
+      "en": "(None)"
+    },
+    "c2.optWholeOrbit": {
+      "zh": "（整身 · 环绕中心）",
+      "en": "(Full body · orbit center)"
+    },
+    "c2.optConvergeGroup": {
+      "zh": "汇流组合",
+      "en": "Converge Group"
+    },
+    "c2.anchorFull": {
+      "zh": "全身 (full) → WIDE",
+      "en": "Full body (full) → WIDE"
+    },
+    "c2.anchorUpper": {
+      "zh": "上半身 (upper) → MEDIUM",
+      "en": "Upper body (upper) → MEDIUM"
+    },
+    "c2.anchorLower": {
+      "zh": "下半身 (lower) → MEDIUM_WIDE",
+      "en": "Lower body (lower) → MEDIUM_WIDE"
+    },
+    "c2.anchorHead": {
+      "zh": "头 (head) → CLOSE_UP",
+      "en": "Head (head) → CLOSE_UP"
+    },
+    "c2.anchorNeck": {
+      "zh": "颈 (neck) → CLOSE_UP",
+      "en": "Neck (neck) → CLOSE_UP"
+    },
+    "c2.anchorShoulder": {
+      "zh": "肩 (shoulder) → MEDIUM_CLOSE_UP",
+      "en": "Shoulder (shoulder) → MEDIUM_CLOSE_UP"
+    },
+    "c2.anchorLHand": {
+      "zh": "左手 (left_hand) → EXTREME_CLOSE_UP",
+      "en": "Left hand (left_hand) → EXTREME_CLOSE_UP"
+    },
+    "c2.anchorRHand": {
+      "zh": "右手 (right_hand) → EXTREME_CLOSE_UP",
+      "en": "Right hand (right_hand) → EXTREME_CLOSE_UP"
+    },
+    "c2.anchorLArm": {
+      "zh": "左臂 (left_arm) → CLOSE_UP",
+      "en": "Left arm (left_arm) → CLOSE_UP"
+    },
+    "c2.anchorRArm": {
+      "zh": "右臂 (right_arm) → CLOSE_UP",
+      "en": "Right arm (right_arm) → CLOSE_UP"
+    },
+    "c2.anchorLLeg": {
+      "zh": "左腿 (left_leg) → MEDIUM",
+      "en": "Left leg (left_leg) → MEDIUM"
+    },
+    "c2.anchorRLeg": {
+      "zh": "右腿 (right_leg) → MEDIUM",
+      "en": "Right leg (right_leg) → MEDIUM"
+    },
+    "c2.anchorHip": {
+      "zh": "髋 (hip) → MEDIUM",
+      "en": "Hip (hip) → MEDIUM"
+    },
+    "c2.anchorHands": {
+      "zh": "双手 (hands) → CLOSE_UP",
+      "en": "Both hands (hands) → CLOSE_UP"
+    },
+    "c2.anchorFeet": {
+      "zh": "双脚 (feet) → MEDIUM_WIDE",
+      "en": "Both feet (feet) → MEDIUM_WIDE"
+    },
+    "c2.anchorLToe": {
+      "zh": "左脚趾 (leftBigToe) → EXTREME_CLOSE_UP",
+      "en": "Left big toe (leftBigToe) → EXTREME_CLOSE_UP"
+    },
+    "c2.anchorRToe": {
+      "zh": "右脚趾 (rightBigToe) → EXTREME_CLOSE_UP",
+      "en": "Right big toe (rightBigToe) → EXTREME_CLOSE_UP"
+    },
+    "c2.anchorLIndex": {
+      "zh": "左手指尖 (leftIndexTip) → EXTREME_CLOSE_UP",
+      "en": "Left fingertip (leftIndexTip) → EXTREME_CLOSE_UP"
+    },
+    "c2.anchorRIndex": {
+      "zh": "右手指尖 (rightIndexTip) → EXTREME_CLOSE_UP",
+      "en": "Right fingertip (rightIndexTip) → EXTREME_CLOSE_UP"
+    },
+    "c2.anchorChest": {
+      "zh": "胸甲 (chestplate) → MEDIUM_CLOSE_UP",
+      "en": "Chestplate (chestplate) → MEDIUM_CLOSE_UP"
+    },
+    "c2.anchorBelt": {
+      "zh": "腰带 (belt) → MEDIUM",
+      "en": "Belt (belt) → MEDIUM"
+    },
+    "c2.anchorLSleeve": {
+      "zh": "左袖 (leftSleeve) → MEDIUM_CLOSE_UP",
+      "en": "Left sleeve (leftSleeve) → MEDIUM_CLOSE_UP"
+    },
+    "c2.anchorRSleeve": {
+      "zh": "右袖 (rightSleeve) → MEDIUM_CLOSE_UP",
+      "en": "Right sleeve (rightSleeve) → MEDIUM_CLOSE_UP"
+    },
+    "c2.anchorSkirtFront": {
+      "zh": "裙前摆 (skirtFront) → MEDIUM",
+      "en": "Skirt front (skirtFront) → MEDIUM"
+    },
+    "c2.anchorSkirtBack": {
+      "zh": "裙后摆 (skirtBack) → MEDIUM",
+      "en": "Skirt back (skirtBack) → MEDIUM"
+    },
+    "c2.anchorSkirtLeft": {
+      "zh": "裙左摆 (skirtLeft) → MEDIUM",
+      "en": "Skirt left (skirtLeft) → MEDIUM"
+    },
+    "c2.anchorSkirtRight": {
+      "zh": "裙右摆 (skirtRight) → MEDIUM",
+      "en": "Skirt right (skirtRight) → MEDIUM"
+    },
+    "c2.anchorCape": {
+      "zh": "披风 (cape) → MEDIUM_WIDE",
+      "en": "Cape (cape) → MEDIUM_WIDE"
+    },
+    "c2.anchorLProp": {
+      "zh": "左手道具 (leftProp) → EXTREME_CLOSE_UP",
+      "en": "Left-hand prop (leftProp) → EXTREME_CLOSE_UP"
+    },
+    "c2.anchorRProp": {
+      "zh": "右手道具 (rightProp) → EXTREME_CLOSE_UP",
+      "en": "Right-hand prop (rightProp) → EXTREME_CLOSE_UP"
+    },
+    "c2.lensWide": {
+      "zh": "广角空间 (78° · wide_spatial)",
+      "en": "Wide Space (78° · wide_spatial)"
+    },
+    "c2.lensNatural": {
+      "zh": "自然35mm (55° · natural_35mm)",
+      "en": "Natural 35mm (55° · natural_35mm)"
+    },
+    "c2.lensTele": {
+      "zh": "长焦压缩 (34° · portrait_compression)",
+      "en": "Telephoto Compression (34° · portrait_compression)"
+    },
+    "c2.lensMacro": {
+      "zh": "微距细节 (22° · macro_detail)",
+      "en": "Macro Detail (22° · macro_detail)"
+    },
+    "c2.lensTelephoto": {
+      "zh": "远摄 (28° · telephoto)",
+      "en": "Telephoto (28° · telephoto)"
+    },
+    "c2.supLocked": {
+      "zh": "固定机位 (locked_off)",
+      "en": "Locked Camera (locked_off)"
+    },
+    "c2.supHandheld": {
+      "zh": "手持 (handheld)",
+      "en": "Handheld (handheld)"
+    },
+    "c2.supSlider": {
+      "zh": "滑轨 (slider)",
+      "en": "Slider (slider)"
+    },
+    "c2.supDolly": {
+      "zh": "推轨 (dolly)",
+      "en": "Dolly (dolly)"
+    },
+    "c2.supCrane": {
+      "zh": "升降机 (crane)",
+      "en": "Crane (crane)"
+    },
+    "c2.supDrone": {
+      "zh": "无人机 (drone)",
+      "en": "Drone (drone)"
+    },
+    "c2.supGimbal": {
+      "zh": "稳定器质感 (gimbal)",
+      "en": "Gimbal Feel (gimbal)"
+    },
+    "c2.supFpv": {
+      "zh": "第一视角 (fpv)",
+      "en": "First Person (fpv)"
+    },
+    "c2.supLockedTip": {
+      "zh": "固定机位：锁死零抖动：对白/口型/字幕/特效锚点",
+      "en": "Locked camera: zero shake — anchor for dialogue, lip-sync, subtitles and effects"
+    },
+    "c2.supHandheldTip": {
+      "zh": "手持：每帧高频抖动：临场感与紧张感",
+      "en": "Handheld: high-frequency per-frame shake for immediacy and tension"
+    },
+    "c2.supSliderTip": {
+      "zh": "滑轨：相机沿垂直视线方向横移约 2 格，主体留在画面里",
+      "en": "Slider: camera slides about 2 blocks perpendicular to the view axis, keeping the subject in frame"
+    },
+    "c2.supDollyTip": {
+      "zh": "推轨：相机沿光轴向主体推近约 1.5 格，景别微推近",
+      "en": "Dolly: camera pushes about 1.5 blocks along the optical axis toward the subject for a subtle push-in"
+    },
+    "c2.supCraneTip": {
+      "zh": "升降机：机位向上抬升约 10 格并俯视，交代空间尺度",
+      "en": "Crane: camera rises about 10 blocks and looks down to establish scale"
+    },
+    "c2.supDroneTip": {
+      "zh": "无人机：机位抬到约 18 格高空，俯瞰全场",
+      "en": "Drone: camera rises to about 18 blocks for a top-down overview"
+    },
+    "c2.supGimbalTip": {
+      "zh": "稳定器质感：极轻微微动：稳定器平滑呼吸感",
+      "en": "Gimbal feel: very subtle motion for a smooth, floating feel"
+    },
+    "c2.supFpvTip": {
+      "zh": "第一视角：贴身第一人称跟随主体，像长在角色身上",
+      "en": "FPV: close first-person tracking, as if attached to the character"
+    },
+    "c2.triRelation": {
+      "zh": "三角关系：绝对方位角 = −相对角 − 人物朝向（第134轮修正：两套角度的极角参数化方向相反）",
+      "en": "Triangle relation: absolute azimuth = −relative angle − character facing (rev 134: the two angle systems parameterize polar direction oppositely)"
+    },
+    "c2.copyParams": {
+      "zh": "取景参数（只改这一条副本）",
+      "en": "Framing Parameters (changes this copy only)"
+    },
+    "c2.deg": {
+      "zh": "度",
+      "en": "deg"
+    },
+    "c2.blocks": {
+      "zh": "格",
+      "en": "blocks"
+    },
+    "c2.playbackMode": {
+      "zh": "播放方式",
+      "en": "Playback Mode"
+    },
+    "c2.windowConsume": {
+      "zh": "窗口消费",
+      "en": "Window Consumption"
+    },
+    "c2.pbAsIs": {
+      "zh": "原样（旧语义）",
+      "en": "As Is (legacy)"
+    },
+    "c2.pbFill": {
+      "zh": "铺满窗口",
+      "en": "Fill Window"
+    },
+    "c2.pbNatural": {
+      "zh": "自然时长·定格",
+      "en": "Natural Duration · Freeze"
+    },
+    "c2.pbLoop": {
+      "zh": "循环",
+      "en": "Loop"
+    },
+    "c2.srcRate": {
+      "zh": "源速率",
+      "en": "Source Rate"
+    },
+    "c2.hitFreeze": {
+      "zh": "命中顿帧(秒)",
+      "en": "Hit Freeze (s)"
+    },
+    "c2.remWindow": {
+      "zh": "余窗",
+      "en": "Remaining Window"
+    },
+    "c2.tailFreeze": {
+      "zh": "定格末帧",
+      "en": "Freeze Last Frame"
+    },
+    "c2.tailIdle": {
+      "zh": "回到空闲",
+      "en": "Return to Idle"
+    },
+    "c2.noSeq": {
+      "zh": "暂无序列",
+      "en": "No sequence yet"
+    },
+    "c2.dragLibLeft": {
+      "zh": "从左侧动作库拖动动作到时间线",
+      "en": "Drag actions from the library on the left onto the timeline"
+    },
+    "c2.orAddCamSub": {
+      "zh": "或从镜头功能区添加镜头/字幕",
+      "en": "Or add cameras/subtitles from the Camera Tools panel"
+    },
+    "c2.appliesTo": {
+      "zh": "作用于",
+      "en": "Applies to"
+    },
+    "c2.trackA": {
+      "zh": "角色 A",
+      "en": "Character A"
+    },
+    "c2.trackB": {
+      "zh": "角色 B",
+      "en": "Character B"
+    },
+    "c2.trackC": {
+      "zh": "角色 C",
+      "en": "Character C"
+    },
+    "c2.outfitHint": {
+      "zh": "换装已写入轨道 · 预览模特直接显示（播放时并入场景）",
+      "en": "Outfit written to track · preview model updates immediately (merged into scene during playback)"
+    },
+    "c2.bodyDesc": {
+      "zh": "素体（决定身体建模；皮肤按素体分流配色）",
+      "en": "Body (determines body model; skin colors route by body type)"
+    },
+    "c2.body": {
+      "zh": "素体",
+      "en": "Body"
+    },
+    "c2.bodyAuto": {
+      "zh": "自动（原有方头体素）",
+      "en": "Auto (original voxel body)"
+    },
+    "c2.bodyMale": {
+      "zh": "男 · UAL 黄体",
+      "en": "Male · UAL Yellow"
+    },
+    "c2.bodyFemale": {
+      "zh": "女 · Xbot 粉体",
+      "en": "Female · Xbot Pink"
+    },
+    "c2.outfit": {
+      "zh": "服装",
+      "en": "Outfit"
+    },
+    "c2.outfitBlock": {
+      "zh": "占位方块（裸体素）",
+      "en": "Placeholder Block (bare voxel)"
+    },
+    "c2.outfitMC": {
+      "zh": "MC 方块外观",
+      "en": "MC Block Look"
+    },
+    "c2.outfitSoldier": {
+      "zh": "Soldier 盔甲",
+      "en": "Soldier Armor"
+    },
+    "c2.outfitXbot": {
+      "zh": "Xbot 服装",
+      "en": "Xbot Outfit"
+    },
+    "c2.outfitTri": {
+      "zh": "换装三态",
+      "en": "Outfit Tri-State"
+    },
+    "c2.state": {
+      "zh": "状态",
+      "en": "State"
+    },
+    "c2.stateFull": {
+      "zh": "全装",
+      "en": "Full"
+    },
+    "c2.stateHalf": {
+      "zh": "半装",
+      "en": "Half"
+    },
+    "c2.stateNone": {
+      "zh": "无装",
+      "en": "None"
+    },
+    "c2.skinDesc": {
+      "zh": "皮肤（只改分区配色，与服装独立）",
+      "en": "Skin (region colors only, independent of outfit)"
+    },
+    "c2.skin": {
+      "zh": "皮肤",
+      "en": "Skin"
+    },
+    "c2.skinDefault": {
+      "zh": "default（基线配色）",
+      "en": "default (baseline colors)"
+    },
+    "c2.skinGuard": {
+      "zh": "守卫",
+      "en": "Guard"
+    },
+    "c2.skinKing": {
+      "zh": "国王",
+      "en": "King"
+    },
+    "c2.posePreview": {
+      "zh": "单人动作预览（联动服装 / 三态 / 皮肤）",
+      "en": "Single-Character Pose Preview (outfit / tri-state / skin synced)"
+    },
+    "c2.posePreviewTmp": {
+      "zh": "姿势预览（临时，不写进宏）",
+      "en": "Pose Preview (temporary, not written to macro)"
+    },
+    "c2.pose": {
+      "zh": "姿势",
+      "en": "Pose"
+    },
+    "c2.poseWalk": {
+      "zh": "走路",
+      "en": "Walk"
+    },
+    "c2.notes": {
+      "zh": "说明",
+      "en": "Notes"
+    },
+    "c2.note1": {
+      "zh": "服装与三态会写进宏语言（",
+      "en": "Outfit and tri-state are written into macro ("
+    },
+    "c2.note2": {
+      "zh": "），导出再导入不丢。",
+      "en": "), and survive export/import."
+    },
+    "c2.note3": {
+      "zh": "素体选择同样写进宏（",
+      "en": "Body choice is also written into macro ("
+    },
+    "c2.note4": {
+      "zh": "，缺省 auto 不输出）：男=UAL 黄体 / 女=Xbot 粉体；",
+      "en": ", omitted when default auto): Male = UAL Yellow / Female = Xbot Pink;"
+    },
+    "c2.note5": {
+      "zh": "皮肤按素体分流（第41轮）：体素素体=分区配色；男/女素体=整体染服装主色（torso）。",
+      "en": "Skin routes by body (round 41): voxel body = region colors; male/female body = tint main outfit color (torso)."
+    },
+    "c2.note6": {
+      "zh": "真盔甲网格已在播放期随 spawn 自动挂载（第39轮），并与男/女素体 O 链贴合（第40轮）；",
+      "en": "Real armor meshes mount automatically at spawn during playback (round 39) and fit the male/female body O-chain (round 40);"
+    },
+    "c2.note7": {
+      "zh": "服装与三态实时作用于对应角色，导出再导入不丢。",
+      "en": "Outfit and tri-state apply in real time to the character and survive export/import."
+    },
+    "c2.mmConvHint1": {
+      "zh": "操作：",
+      "en": "Controls:"
+    },
+    "c2.mmConvHint2": {
+      "zh": "拖任一画面或时间带",
+      "en": "Drag any frame or time strip"
+    },
+    "c2.mmConvHint3": {
+      "zh": "改该机位切点（自动吸附台词起止，Alt 自由）· ",
+      "en": "to change that camera's cut point (snaps to dialogue start/end; Alt for free) · "
+    },
+    "c2.mmConvHint4": {
+      "zh": "拖 F4 尾部",
+      "en": "Drag the F4 tail"
+    },
+    "c2.mmConvHint5": {
+      "zh": "改汇流总长 · ",
+      "en": "to change total converge duration · "
+    },
+    "c2.mmConvHint6": {
+      "zh": "拖下方刻度尺",
+      "en": "Drag the lower ruler"
+    },
+    "c2.mmConvHint7": {
+      "zh": "整段平移（四格不动，只滚刻度）· ",
+      "en": "to pan the whole span (four frames stay put, only the ruler scrolls) · "
+    },
+    "c2.mmConvHint8": {
+      "zh": "点右上角动作标签",
+      "en": "Click the action label at upper right"
+    },
+    "c2.mmConvHint9": {
+      "zh": "改源动作起点/长度 · ",
+      "en": "to change source action start/length · "
+    },
+    "c2.mmConvHint10": {
+      "zh": "点台词改字 / 双击空心段空处加台词",
+      "en": "Click dialogue to edit text / double-click an empty segment to add dialogue"
+    },
+    "c2.mmConvHint11": {
+      "zh": "（编辑框内可直接改“起”“长”）· ",
+      "en": "(edit Start and Length directly in the field) · "
+    },
+    "c2.mmConvHint12": {
+      "zh": "微调（Shift 1s）· ",
+      "en": "fine-tune (Shift = 1s) · "
+    },
+    "c2.mmConvHint13": {
+      "zh": "空格",
+      "en": "Space"
+    },
+    "c2.mmConvHint14": {
+      "zh": "播放 · ",
+      "en": "to play · "
+    },
+    "c2.mmConvHint15": {
+      "zh": "返回",
+      "en": "Esc"
+    },
+    "c2.mmConvHint16": {
+      "zh": "四机位同步预览",
+      "en": "4-Camera Sync Preview"
+    },
+    "c2.pendingTag": {
+      "zh": "● 待部署",
+      "en": "● Pending Deploy"
+    },
+    "c2.backToMinimap": {
+      "zh": "✕ 返回小地图",
+      "en": "✕ Back to Minimap"
+    },
+    "c2.mmCommitTitle": {
+      "zh": "有未部署的小地图改动",
+      "en": "Undeployed minimap changes"
+    },
+    "c2.mmCommitDesc": {
+      "zh": "跳转到其他时间点前，请先处理当前暂存改动。",
+      "en": "Handle the pending changes before jumping to another time point."
+    },
+    "c2.mmCommitDiscard": {
+      "zh": "↺ 丢弃并跳转",
+      "en": "↺ Discard & Jump"
+    },
+    "c2.mmCommitDeploy": {
+      "zh": "⚡ 部署并跳转",
+      "en": "⚡ Deploy & Jump"
+    },
+    "c2.collapseFlow": {
+      "zh": "◁ 收起",
+      "en": "◁ Collapse"
+    },
+    "c2.refreshThumbs": {
+      "zh": "🔄 刷新缩略图",
+      "en": "🔄 Refresh Thumbnails"
+    },
+    "c2.zoomRes": {
+      "zh": "放大分辨率",
+      "en": "Resolution"
+    },
+    "c2.resCard": {
+      "zh": "230×144（卡片小图）",
+      "en": "230×144 (card thumb)"
+    },
+    "c2.resSD": {
+      "zh": "400×250（标清）",
+      "en": "400×250 (SD)"
+    },
+    "c2.resHD": {
+      "zh": "600×375（高清）",
+      "en": "600×375 (HD)"
+    },
+    "c2.resUHD": {
+      "zh": "800×500（超清上限）",
+      "en": "800×500 (max UHD)"
+    },
+    "c2.resMain": {
+      "zh": "跟随主画面",
+      "en": "Follow Main View"
+    },
+    "c2.flowGraphTitle": {
+      "zh": "🔀 汇流程图（多人物泳道 · 节点=动作 · 灰实线=时序/过渡 · 绿虚线=跨角色触发依赖 · 紫实线=汇流组关系（选中声明/成员/副本卡时显影））",
+      "en": "🔀 Flow Graph (multi-character lanes · nodes = actions · solid gray = timing/transition · dashed green = cross-character triggers · solid purple = converge group relations (shown when a declaration/member/copy card is selected))"
+    },
+    "c2.flowGraphHint": {
+      "zh": "拖节点改时间 · 拖节点右侧端口到另一节点建依赖边 · 点节点选中 · 点依赖边编辑参数 · 双击依赖边删除",
+      "en": "Drag nodes to change timing · drag a node's right port onto another node to create a dependency · click a node to select · click a dependency to edit parameters · double-click a dependency to delete"
+    },
+    "c2.cancelImport": {
+      "zh": "取消本次导入",
+      "en": "Cancel this import"
+    },
+    "c2.removeChar": {
+      "zh": "移除角色",
+      "en": "Remove character"
+    },
+    "c2.macroToggleTip": {
+      "zh": "宏语言（点击展开 / Esc 收起）",
+      "en": "Macro Language (click to expand / Esc to collapse)"
+    },
+    "c2.shotRefFrameTip": {
+      "zh": "镜头对照表",
+      "en": "Shot Reference Table"
+    },
+    "c2.closeMocap": {
+      "zh": "关闭动作捕捉",
+      "en": "Close Motion Capture"
+    },
+    "c2.mocapFrameTip": {
+      "zh": "动作捕捉与对齐",
+      "en": "Motion Capture & Alignment"
+    },
+    "c2.seqLightboxAlt": {
+      "zh": "序列帧大图",
+      "en": "Sequence frame enlarged"
+    },
+    "c2.loopPlay": {
+      "zh": "循环播放当前节点前后动作",
+      "en": "Loop playback around the current node"
+    },
+    "c2.tnMinusTitle": {
+      "zh": "提前 0.1 秒（←）",
+      "en": "Back 0.1 seconds (←)"
+    },
+    "c2.tnMinusAria": {
+      "zh": "提前0.1秒",
+      "en": "Back 0.1 seconds"
+    },
+    "c2.tnPlusTitle": {
+      "zh": "推后 0.1 秒（→）",
+      "en": "Forward 0.1 seconds (→)"
+    },
+    "c2.tnPlusAria": {
+      "zh": "推后0.1秒",
+      "en": "Forward 0.1 seconds"
+    },
+    "c2.scaleTitle": {
+      "zh": "倍率缩放：1.00=当前基准（部署/还原后重置基准）；只作用于本汇流镜头覆盖时段内成员人物轴上的动作，并同步等比缩放汇流组与 F1–F4 各切点/时长",
+      "en": "Scale: 1.00 = current baseline (reset after Deploy/Revert); applies only to member character-track actions inside this converge shot span, and proportionally scales the converge group and F1–F4 cut points/durations"
+    },
+    "c2.scaleMinusTitle": {
+      "zh": "缩小 0.1 倍（◀）",
+      "en": "Decrease scale by 0.1 (◀)"
+    },
+    "c2.scaleMinusAria": {
+      "zh": "缩小汇流镜头倍率",
+      "en": "Decrease converge shot scale"
+    },
+    "c2.scaleInputTitle": {
+      "zh": "输入倍率后 Enter 或失焦应用（如 1.50 表示相对当前基准拉到 1.5 倍；1.00=当前基准；范围 0.10–10.00）",
+      "en": "Enter a scale and press Enter or blur to apply (e.g. 1.50 stretches to 1.5× the current baseline; 1.00 = current baseline; range 0.10–10.00)"
+    },
+    "c2.scaleInputAria": {
+      "zh": "汇流镜头缩放倍率",
+      "en": "Converge shot scale factor"
+    },
+    "c2.scalePlusTitle": {
+      "zh": "放大 0.1 倍（▶）",
+      "en": "Increase scale by 0.1 (▶)"
+    },
+    "c2.scalePlusAria": {
+      "zh": "放大汇流镜头倍率",
+      "en": "Increase converge shot scale"
+    },
+    "c2.pendingTip": {
+      "zh": "有未部署修改，点顶栏「部署」生效",
+      "en": "Undeployed changes: click \"Deploy\" in the top bar to apply"
+    },
+    "c2.mmConvCloseTip": {
+      "zh": "返回小地图（Esc）",
+      "en": "Back to minimap (Esc)"
+    },
+    "c2.mmConvStripTip": {
+      "zh": "左右拖动整条时间带：整段平移汇流镜头",
+      "en": "Drag the whole time strip left/right to pan the converge shot"
+    },
+    "c2.srcSpanTip": {
+      "zh": "左右拖动：改源动作长度（切点不动）",
+      "en": "Drag left/right to change source action length (cut points stay fixed)"
+    },
+    "c2.collapseFlowTip": {
+      "zh": "收起汇流程图",
+      "en": "Collapse flow graph"
+    },
+    "c2.refreshThumbsTip": {
+      "zh": "清空缩略图缓存并重新拍摄（小图黑屏/不刷新时用）",
+      "en": "Clear thumbnail cache and re-capture (use if thumbnails are black or stale)"
+    },
+    "c2.zoomResTip": {
+      "zh": "点小图放大时的输出分辨率（宽×高px，比例1.6）",
+      "en": "Output resolution when enlarging a thumbnail (width×height px, aspect 1.6)"
+    },
+    "c2.replaceTip": {
+      "zh": "替换当前选中动作为所选移动动作（镜头/时间/依赖继承）",
+      "en": "Replace the selected action with the chosen movement action (camera/timing/dependencies inherited)"
+    },
+    "c2.importHeadTip": {
+      "zh": "导入一张 PNG 作为本节点三格的首格（落截图库，标记为导入图；只换这一格，中格仍由播放器现算）",
+      "en": "Import a PNG as the first of this node's three frames (stored in the screenshot library and marked imported; replaces only this frame, the middle frame is still computed by the player)"
+    },
+    "c2.importTailTip": {
+      "zh": "导入一张 PNG 作为本节点三格的尾格（落截图库，标记为导入图；只换这一格，中格仍由播放器现算）",
+      "en": "Import a PNG as the last of this node's three frames (stored in the screenshot library and marked imported; replaces only this frame, the middle frame is still computed by the player)"
+    },
+    "c2.mocapTip": {
+      "zh": "以遮挡悬浮页打开「动作捕捉与对齐」，为当前选中动作录入一段姿态序列（首帧/尾帧/中间关键帧），导入后替换本节点（镜头·时间·依赖继承）",
+      "en": "Open \"Motion Capture & Alignment\" as an overlay to record a pose sequence (first/last/intermediate keyframes) for the selected action; applying replaces this node (camera, timing and dependencies inherited)"
+    },
+    "c2.preset.actionReaction": {
+      "zh": "动作反应对切（2人·3机位）",
+      "en": "Action-Reaction Cut (2 people · 3 cameras)"
+    },
+    "c2.preset.arcTwo": {
+      "zh": "主角环绕（弧线）（2人·2机位）",
+      "en": "Lead Orbit (Arc) (2 people · 2 cameras)"
+    },
+    "c2.preset.confrontation": {
+      "zh": "对峙（2人·2机位）",
+      "en": "Confrontation (2 people · 2 cameras)"
+    },
+    "c2.preset.heroOrbit": {
+      "zh": "英雄环绕360（1人·1机位）",
+      "en": "Hero Orbit 360 (1 person · 1 camera)"
+    },
+    "c2.preset.insertReverse": {
+      "zh": "插入正反打（2人·3机位）",
+      "en": "Insert Shot/Reverse (2 people · 3 cameras)"
+    },
+    "c2.preset.establishTwo": {
+      "zh": "定场双人（2人·1机位）",
+      "en": "Establishing Two-Shot (2 people · 1 camera)"
+    },
+    "c2.preset.otsPush": {
+      "zh": "过肩推进（2人·4机位）",
+      "en": "OTS Push-In (2 people · 4 cameras)"
+    },
+    "c2.preset.povReverse": {
+      "zh": "主观对切（2人·2机位）",
+      "en": "POV Shot/Reverse (2 people · 2 cameras)"
+    },
+    "c2.preset.highLow": {
+      "zh": "仰俯强弱（2人·2机位）",
+      "en": "High/Low Power (2 people · 2 cameras)"
+    },
+    "c2.preset.profileTalk": {
+      "zh": "侧面对话（2人·4机位）",
+      "en": "Profile Dialogue (2 people · 4 cameras)"
+    },
+    "c2.preset.reaction": {
+      "zh": "反应镜头（2人·3机位）",
+      "en": "Reaction Shots (2 people · 3 cameras)"
+    },
+    "c2.preset.revealTwo": {
+      "zh": "揭示双人（2人·2机位）",
+      "en": "Reveal Two-Shot (2 people · 2 cameras)"
+    },
+    "c2.preset.closeBust": {
+      "zh": "正反打·近景胸像（2人·4机位）",
+      "en": "Shot/Reverse · Close Busts (2 people · 4 cameras)"
+    },
+    "c2.preset.reverse4": {
+      "zh": "正反打（2人·4机位）",
+      "en": "Shot/Reverse (2 people · 4 cameras)"
+    },
+    "c2.preset.speechAxis": {
+      "zh": "演讲高低轴（2人·3机位）",
+      "en": "Speech High/Low Axis (2 people · 3 cameras)"
+    },
+    "c2.preset.fourCover": {
+      "zh": "四镜标准覆盖（A 收顶）（2人·4机位）",
+      "en": "Standard Four-Shot Coverage (A close) (2 people · 4 cameras)"
+    },
+    "c2.preset.steadicam": {
+      "zh": "一镜到底跟拍（1人·1机位）",
+      "en": "Continuous Tracking (1 person · 1 camera)"
+    },
+    "c2.preset.dialogue4": {
+      "zh": "双人对话（2人·4机位）",
+      "en": "Two-Person Dialogue (2 people · 4 cameras)"
+    },
+    "c2.preset.hitchcock": {
+      "zh": "希区柯克变焦（推拉）（2人·2机位）",
+      "en": "Hitchcock Zoom (Dolly Zoom) (2 people · 2 cameras)"
+    },
+    "c2.preset.walkTalk": {
+      "zh": "边走边谈（2人·4机位）",
+      "en": "Walking Dialogue (2 people · 4 cameras)"
+    },
+    "c2.presetTip.actionReaction": {
+      "zh": "A做动作中景→B反应特写→切回A中景，动作—反应—收束三拍，无过肩干净单人镜。",
+      "en": "A acts in medium → B reacts in close-up → back to A medium: a three-beat action–reaction–resolve with clean single shots and no OTS."
+    },
+    "c2.presetTip.arcTwo": {
+      "zh": "侧向中景静置半窗（此时 B 同框）→ 绕 lead 弧线环绕：动态环绕段只拍 lead 单人，B 不入主镜。",
+      "en": "Static profile medium for half the window (B shares frame) → arc orbit around the lead: the moving orbit covers the lead alone, B stays out of the main camera."
+    },
+    "c2.presetTip.confrontation": {
+      "zh": "两台对称正对机位，强偏心，中点单刀对切——压迫感来自构图而非剪辑频率。",
+      "en": "Two symmetrical frontal cameras with strong off-center framing and a single midpoint cut — tension comes from composition rather than cutting frequency."
+    },
+    "c2.presetTip.heroOrbit": {
+      "zh": "单人 360° 环绕：半径8/高2/一圈，英雄登场高光定格，背景连续旋转。",
+      "en": "Single-person 360° orbit: radius 8, height 2, one revolution; hero entrance highlight freeze while the background keeps rotating."
+    },
+    "c2.presetTip.insertReverse": {
+      "zh": "正打 → 听者大特写插入 → 反打：在双向对切之间插一张异景别镜，30° 规则的正面用法。",
+      "en": "Front shot → listener extreme close-up insert → reverse shot: an insert of a different shot size between the two directions, a textbook use of the 30° rule."
+    },
+    "c2.presetTip.establishTwo": {
+      "zh": "单镜定场：侧向宽框两人同框，整窗一镜交代地理与关系，不切。",
+      "en": "Single establishing shot: wide profile frame with both characters, one shot for the whole window establishing geography and relationship, no cuts."
+    },
+    "c2.presetTip.otsPush": {
+      "zh": "过肩缓推×2 + 过肩特写×2：前两镜 dolly_in 压近，后两镜静态收顶。",
+      "en": "Two slow OTS push-ins + two OTS close-ups: the first two shots dolly_in, the last two hold statically and close the set."
+    },
+    "c2.presetTip.povReverse": {
+      "zh": "两人视点互换：眼高贴轴 POV×2，交替播放，观众被放进对话里。",
+      "en": "Two-person POV exchange: eye-level on-axis POV ×2, alternating so the audience sits inside the conversation."
+    },
+    "c2.presetTip.highLow": {
+      "zh": "仰拍主导者 + 俯拍弱势方交替：权力不对等钉进视觉地位。",
+      "en": "Low angles on the dominant speaker + high angles on the weaker party, alternating: power imbalance fixed into visual status."
+    },
+    "c2.presetTip.profileTalk": {
+      "zh": "双人侧面对话：正侧脸中景×2 + 特写×2，机位在轴侧向，同框对峙感最强。",
+      "en": "Two-person profile dialogue: front-profile medium ×2 + close-up ×2, cameras on the side of the axis for the strongest face-off feel."
+    },
+    "c2.presetTip.reaction": {
+      "zh": "三机位全拍听者：中景→特写→大特写，无对切，情绪靠景别收窄推进。",
+      "en": "All three cameras shoot the listener: medium → close-up → extreme close-up, no reverse shots; emotion builds by tightening shot size."
+    },
+    "c2.presetTip.revealTwo": {
+      "zh": "侧向宽框静置半窗 → reveal 拉远升高：先建立后打破，环境与尺度在后半窗展开。",
+      "en": "Wide profile frame for half the window → reveal pull-out and rise: establish first, then break it as environment and scale open in the second half."
+    },
+    "c2.presetTip.closeBust": {
+      "zh": "越过一人肩头看另一人胸像的经典近景正反打；间距过远时强制补单侧走近走位（优先一人走完全程，时间不足会明确跳过，不硬切）。",
+      "en": "Classic close shot/reverse over one shoulder onto the other's bust; if too far apart, a one-sided walk-in is added (prefers one character walking all the way; skips explicitly if time is short, no hard cut)."
+    },
+    "c2.presetTip.reverse4": {
+      "zh": "双人对话经典正反打：开场底镜 → 近景过肩×2 + 胸像特写×2，同尾叠层播放。",
+      "en": "Classic two-person dialogue shot/reverse: opening base shot → two close OTS + two bust close-ups, layered to the same tail."
+    },
+    "c2.presetTip.speechAxis": {
+      "zh": "讲者仰拍立威→听众反应特写→讲者俯拍崩塌，高低轴权力弧光，无过肩单向灌输。",
+      "en": "Low-angle speaker builds authority → listener reaction close-up → high-angle speaker collapse: a high/low power arc with one-way delivery and no OTS."
+    },
+    "c2.presetTip.fourCover": {
+      "zh": "定场双人宽框 → 过肩正反打×2 → A 收顶特写（四镜版；B 特写不在此配方内）。",
+      "en": "Establishing two-shot wide → two OTS shot/reverse → A closing close-up (four-shot version; B close-up is not part of this recipe)."
+    },
+    "c2.presetTip.steadicam": {
+      "zh": "单人斯坦尼康式平滑跟随：主角走镜头走，MEDIUM_WIDE 框膝以上，一镜到底不切。",
+      "en": "Smooth single-person Steadicam follow: the camera moves with the lead, MEDIUM_WIDE framing above the knees, one continuous take with no cuts."
+    },
+    "c2.presetTip.dialogue4": {
+      "zh": "双人正面对话：正对中景×2 + 正对特写×2，交替 A,B,A,B，逐镜收近。",
+      "en": "Frontal two-person dialogue: frontal medium ×2 + frontal close-up ×2, alternating A,B,A,B and tightening shot by shot."
+    },
+    "c2.presetTip.hitchcock": {
+      "zh": "中近景静置半窗 → 推轨+反向变焦：主体大小不变、背景剧变；只拍 lead 单人，B 不入主镜，并非主观视角镜头。",
+      "en": "Static medium close-up for half the window → dolly in + counter zoom: subject size stays constant while the background shifts dramatically; lead only, B out of frame — not a POV shot."
+    },
+    "c2.presetTip.walkTalk": {
+      "zh": "行进对话：正对中景×2 + 中近×2，机位随行走主体逐帧重解，轴随动。",
+      "en": "Walking dialogue: frontal medium ×2 + medium close ×2; cameras re-solve every frame with the walking subjects and the axis follows."
+    },
+    "c2.rigtip.0": {
+      "zh": "左摇 · pan left · 机位不动，镜头水平左摇 语义家族：pan 【摇镜（机位不动·转朝向）】机位不动",
+      "en": "Pan left · camera fixed, rotates horizontally left · family: pan [Pan (fixed camera · rotate facing)] camera fixed"
+    },
+    "c2.rigtip.1": {
+      "zh": "右摇 · pan right · 机位不动，镜头水平右摇 语义家族：pan 【摇镜（机位不动·转朝向）】机位不动",
+      "en": "Pan right · camera fixed, rotates horizontally right · family: pan [Pan (fixed camera · rotate facing)] camera fixed"
+    },
+    "c2.rigtip.2": {
+      "zh": "仰摇 · tilt up · 机位不动，镜头垂直上仰 语义家族：tilt 【摇镜（机位不动·转朝向）】机位不动",
+      "en": "Tilt up · camera fixed, tilts vertically up · family: tilt [Pan (fixed camera · rotate facing)] camera fixed"
+    },
+    "c2.rigtip.3": {
+      "zh": "俯摇 · tilt down · 机位不动，镜头垂直下俯 语义家族：tilt 【摇镜（机位不动·转朝向）】机位不动",
+      "en": "Tilt down · camera fixed, tilts vertically down · family: tilt [Pan (fixed camera · rotate facing)] camera fixed"
+    },
+    "c2.rigtip.4": {
+      "zh": "甩摇 · whip pan / swish pan · 机位不动，极快横摇转场（主体甩出画面），带运动模糊感 语义家族：pan 【摇镜（机位不动·转朝向）】机位不动",
+      "en": "Whip pan / swish pan · camera fixed, very fast horizontal pan transition (subject whips out of frame) with motion blur · family: pan [Pan (fixed camera · rotate facing)] camera fixed"
+    },
+    "c2.rigtip.5": {
+      "zh": "升 · pedestal up / crane up · 整机垂直上升 语义家族：pedestal 【移动（改机位位置）】机位运动",
+      "en": "Pedestal up / crane up · whole camera rises vertically · family: pedestal [Move (change camera position)] camera moves"
+    },
+    "c2.rigtip.6": {
+      "zh": "降 · pedestal down / crane down · 整机垂直下降 语义家族：pedestal 【移动（改机位位置）】机位运动",
+      "en": "Pedestal down / crane down · whole camera descends vertically · family: pedestal [Move (change camera position)] camera moves"
+    },
+    "c2.rigtip.7": {
+      "zh": "左移 · truck left · 整机沿视线切向左平移 语义家族：truck 【移动（改机位位置）】机位运动",
+      "en": "Truck left · whole camera translates left across the view axis · family: truck [Move (change camera position)] camera moves"
+    },
+    "c2.rigtip.8": {
+      "zh": "右移 · truck right · 整机沿视线切向右平移 语义家族：truck 【移动（改机位位置）】机位运动",
+      "en": "Truck right · whole camera translates right across the view axis · family: truck [Move (change camera position)] camera moves"
+    },
+    "c2.rigtip.9": {
+      "zh": "推 · dolly in / push in · 向前推近 语义家族：dolly 【移动（改机位位置）】机位运动",
+      "en": "Dolly in / push in · push forward · family: dolly [Move (change camera position)] camera moves"
+    },
+    "c2.rigtip.10": {
+      "zh": "拉 · dolly out / pull out · 向后拉远 语义家族：dolly 【移动（改机位位置）】机位运动",
+      "en": "Dolly out / pull out · pull backward · family: dolly [Move (change camera position)] camera moves"
+    },
+    "c2.rigtip.11": {
+      "zh": "升降机升 · crane up / jib up · 升降机大幅垂直上升，交代尺度 语义家族：crane 【移动（改机位位置）】机位运动",
+      "en": "Crane up / jib up · large vertical rise to establish scale · family: crane [Move (change camera position)] camera moves"
+    },
+    "c2.rigtip.12": {
+      "zh": "揭示 · reveal shot · 由遮挡处拉远升高，揭示环境与主体 语义家族：dolly 【移动（改机位位置）】机位运动",
+      "en": "Reveal shot · pull back and rise from behind an occluder to reveal environment and subject · family: dolly [Move (change camera position)] camera moves"
+    },
+    "c2.rigtip.13": {
+      "zh": "弧线 · arc / 360 shot · 机位绕主体弧线环绕 语义家族：orbit 【环绕（机位绕主体公转）】机位运动",
+      "en": "Arc / 360 shot · camera arcs around the subject · family: orbit [Orbit (camera circles subject)] camera moves"
+    },
+    "c2.rigtip.14": {
+      "zh": "螺旋升 · spiral up · 机位绕主体螺旋上升环绕 语义家族：spiral 【环绕（机位绕主体公转）】机位运动",
+      "en": "Spiral up · camera spirals upward around the subject · family: spiral [Orbit (camera circles subject)] camera moves"
+    },
+    "c2.rigtip.15": {
+      "zh": "变焦推 · zoom in · 机位不动，收窄视野（FOV 变窄） 语义家族：zoom 【变焦（机位不动·改视野）】机位不动",
+      "en": "Zoom in · camera fixed, narrows the field of view · family: zoom [Zoom (fixed camera · change FOV)] camera fixed"
+    },
+    "c2.rigtip.16": {
+      "zh": "变焦拉 · zoom out · 机位不动，放宽视野（FOV 变宽） 语义家族：zoom 【变焦（机位不动·改视野）】机位不动",
+      "en": "Zoom out · camera fixed, widens the field of view · family: zoom [Zoom (fixed camera · change FOV)] camera fixed"
+    },
+    "c2.rigtip.17": {
+      "zh": "移焦 · rack focus / focus pull · 机位不动，焦点在两个主体间转移（FOV 通道，体素引擎无后处理景深） 语义家族：focus 【变焦（机位不动·改视野）】机位不动",
+      "en": "Rack focus / focus pull · camera fixed, focus shifts between two subjects (FOV channel; voxel engine has no post-process depth of field) · family: focus [Zoom (fixed camera · change FOV)] camera fixed"
+    },
+    "c2.rigtip.18": {
+      "zh": "希区柯克 · dolly zoom / zolly / vertigo · 推轨+变焦反向（复合运动：机位推近同时FOV拉宽，背景剧变） 语义家族：dolly_zoom 【复合 / 特殊】机位运动",
+      "en": "Hitchcock · dolly zoom / zolly / vertigo · dolly + counter zoom (combo: camera pushes in while FOV widens, background shifts dramatically) · family: dolly_zoom [Combo / Special] camera moves"
+    },
+    "c2.rigtip.19": {
+      "zh": "斜角 · dutch angle / dutch tilt · 绕视线轴翻滚（真实 roll 通道） 语义家族：roll 【复合 / 特殊】机位运动",
+      "en": "Dutch angle / dutch tilt · rolls around the view axis (real roll channel) · family: roll [Combo / Special] camera moves"
+    },
+    "c2.navPlain": {
+      "zh": "全区 · 导航",
+      "en": "Full Map · Navigator"
+    },
+    "c2.mmHintIntro": {
+      "zh": "双击时间线上的动作块打开 · 拖动空白平移 · 滚轮缩放 · 编辑模式拖动圆点（移动动作拖两点/定点动作拖一点）· 点箭头环拖拽/单击设朝向（固定12向30°/移动360°连续）· 拖动时相邻路线保持直线并同步重接",
+      "en": "Double-click an action block on the timeline to open · drag empty space to pan · scroll to zoom · in edit mode drag points (two for movement actions, one for in-place actions) · drag/click the arrow ring to set facing (12 fixed directions at 30° / continuous 360° for movement) · adjacent paths stay straight and reconnect while dragging"
+    },
+    "c2.scanConvergeTip": {
+      "zh": "自动扫描两人同框的对话片段，一次生成全景 + 4 个正反打机位",
+      "en": "Automatically scan dialogue clips where both characters share the frame, then generate a wide shot + 4 shot/reverse cameras in one click"
+    },
+    "pose.end3dPreview": {
+      "zh": "尾帧3D角色预览",
+      "en": "End-frame 3D Character Preview"
+    },
+    "c2.noContent": {
+      "zh": "（暂无内容）",
+      "en": "(No content yet)"
+    },
+    "c2.loadingRecipe": {
+      "zh": "加载配方…",
+      "en": "Loading recipes…"
+    },
+    "home.sc.noSaved": {
+      "zh": "尚未保存影棚场景：去影棚布置并保存后，这里会自动预读",
+      "en": "No studio scene saved yet: arrange and save in Studio, then this will auto-preload."
+    },
+    "home.sc.reloadStudio": {
+      "zh": "影棚在另一个标签页保存后，点此重新读取存档摘要与预读代码",
+      "en": "After saving Studio in another tab, click here to reload the save summary and preload code"
+    },
+    "home.sc.studioSetTitle": {
+      "zh": "勾选：使用影棚布景时，按影棚保存视角对位注入布景；取消：不启用影棚布景。该勾选只被「开始播放」与「使用场景去剪辑台」读取，不改写窗口3的宏；「剪辑台」与宏下的「🎬 播放」不读取此配置",
+      "en": "Checked: use the studio set and inject it aligned to the saved studio viewpoint. Unchecked: no studio set. Read only by \"Start Playback\" and \"Open Scene in Cut\"; does not rewrite the Window 3 macro. \"Cut Editor\" and \"Play\" under Macro ignore this setting"
+    },
+    "home.sc.studioSceneTitle": {
+      "zh": "读取本面板的场景配置（影棚布景勾选 + 天气勾选），在剪辑台打开并播放本次内容；不把配置写回窗口3的宏",
+      "en": "Read scene settings from this panel (studio set + weather), open in Cut and play this content; does not write settings back into the Window 3 macro"
+    },
+    "home.sc.weatherNoteTitle": {
+      "zh": "天气已从全局下拉框改为场景配置内的勾选组；单选互斥，默认一个都不选（等同禁用天气），只有「开始播放」与「使用场景去剪辑台」会读取",
+      "en": "Weather moved from the global dropdown to checkboxes in Scene Settings; radio-exclusive, none selected by default (same as disabled). Only \"Start Playback\" and \"Open Scene in Cut\" read it"
+    },
+    "home.sc.weatherGroupAria": {
+      "zh": "场景天气（单选勾选，默认全不选）",
+      "en": "Scene weather (radio-style checkboxes, all off by default)"
+    },
+    "home.sc.wClearTitle": {
+      "zh": "晴朗：不添加降水与雾，回到时间氛围对应的通透天空",
+      "en": "Clear: no precipitation or fog; transparent sky matching the time mood"
+    },
+    "home.sc.wRainTitle": {
+      "zh": "雨：灰天 + 中雾 + 细长雨线（带轻微风斜），颗粒极细不遮人物",
+      "en": "Rain: gray sky + medium fog + thin slanted rain streaks; very fine particles that don't obscure characters"
+    },
+    "home.sc.wSnowTitle": {
+      "zh": "雪：亮灰天空 + 极小雪粒缓慢飘落，不再用方块雪块",
+      "en": "Snow: bright gray sky + tiny snowflakes drifting slowly; no blocky snow cubes"
+    },
+    "home.sc.wFogTitle": {
+      "zh": "雾：真实空间雾近浓远淡，不撒挡视线的雾块",
+      "en": "Fog: volumetric fog dense near and light far; no obstructing fog blocks"
+    },
+    "home.sc.wOvercastTitle": {
+      "zh": "阴：压暗天空与光照、薄雾，不下雨不下雪",
+      "en": "Overcast: darker sky and lighting with light haze; no rain or snow"
+    },
+    "home.sc.wStormTitle": {
+      "zh": "暴风：更暗天空 + 斜向急雨线，雨丝更多更快但不遮人",
+      "en": "Storm: darker sky + slanted driving rain lines; denser and faster without covering characters"
+    },
+    "home.sc.wOffTitle": {
+      "zh": "禁用天气：不渲染任何天气效果（与一个都不勾等价）；用于明确关闭",
+      "en": "Weather off: render no weather effects (same as none checked); explicit off switch"
+    },
+    "home.sc.promptTitle": {
+      "zh": "用一句话描述你想要的建筑，调用影棚的一句话生成（/api/intent-build），产物写入影棚存档并跳转",
+      "en": "Describe your building in one sentence to use Studio one-line generation (/api/intent-build); the result is written to the studio save and opens Studio"
+    },
+    "home.sc.generateTitle": {
+      "zh": "生成建筑并写入影棚存档，然后跳转到影棚查看/续建",
+      "en": "Generate a building into the studio save, then open Studio to view or continue building"
+    },
+    "home.sc.promptPlaceholder": {
+      "zh": "输入中文名称，如：哥特式大教堂",
+      "en": "Enter a building name, e.g. Gothic Cathedral"
+    },
+    "home.sc.collapse": {
+      "zh": "收起",
+      "en": "Collapse"
+    },
+    "home.sc.timeMood": {
+      "zh": "时间氛围",
+      "en": "Time of Day"
+    },
+    "home.sc.switchView": {
+      "zh": "切换视角",
+      "en": "Switch View"
+    },
+    "home.sc.charOutfit": {
+      "zh": "主角换装 / 换肤 / 姿态",
+      "en": "Character Outfit / Skin / Pose"
+    },
+    "home.sc.autoCameras": {
+      "zh": "自动分配机位",
+      "en": "Auto-Assign Cameras"
+    },
+    "home.sc.autoShots": {
+      "zh": "自动生成镜头",
+      "en": "Auto-Generate Shots"
+    },
+    "home.sc.exitStudio": {
+      "zh": "退出影棚 (Esc)",
+      "en": "Exit Studio (Esc)"
+    },
+    "home.sc.buildMode": {
+      "zh": "建造模式 (Q切换)",
+      "en": "Build Mode (Q to toggle)"
+    },
+    "home.sc.breakMode": {
+      "zh": "破坏模式 (Q切换)",
+      "en": "Break Mode (Q to toggle)"
+    },
+    "home.sc.blockType": {
+      "zh": "选择方块类型",
+      "en": "Select Block Type"
+    },
+    "home.sc.seedTerrain": {
+      "zh": "种子地形",
+      "en": "Seed Terrain"
+    },
+    "home.sc.props": {
+      "zh": "布景道具",
+      "en": "Set Props"
+    },
+    "home.sc.gear": {
+      "zh": "服装装备",
+      "en": "Outfit & Gear"
+    },
+    "home.sc.importSchematic": {
+      "zh": "导入Minecraft蓝图(.schematic)",
+      "en": "Import Minecraft Blueprint (.schematic)"
+    },
+    "home.sc.saveStudio": {
+      "zh": "保存影棚",
+      "en": "Save Studio"
+    },
+    "home.sc.tips": {
+      "zh": "展开/收起操作提示",
+      "en": "Expand/Collapse Tips"
+    },
+    "c3.preview": {
+      "zh": "预览",
+      "en": "Preview"
+    },
+    "c3.allDialogue": {
+      "zh": "全部对白",
+      "en": "All Dialogue"
+    },
+    "c3.lock": {
+      "zh": "锁定",
+      "en": "Lock"
+    },
+    "c3.unlock": {
+      "zh": "解锁",
+      "en": "Unlock"
+    },
+    "c3.noTimingEdits": {
+      "zh": "当前没有可执行的时长修改。",
+      "en": "No executable duration changes."
+    },
+    "c3.converge": {
+      "zh": "汇流",
+      "en": "Converge"
+    },
+    "c3.subtitle": {
+      "zh": "💬 字幕",
+      "en": "💬 Subtitle"
+    },
+    "c3.subtitleChain": {
+      "zh": "💬 字幕链",
+      "en": "💬 Subtitle Chain"
+    },
+    "c3.dialogueSuffix": {
+      "zh": "· 对话",
+      "en": "· Dialogue"
+    },
+    "c3.camTrackIndep": {
+      "zh": "🎥 相机轨（独立事件）",
+      "en": "🎥 Camera Track (independent events)"
+    },
+    "c3.noShot": {
+      "zh": "尚无截图",
+      "en": "No screenshot yet"
+    },
+    "c3.dragDurAction": {
+      "zh": "拖拽调整时长（仅改本动作，不改预设）",
+      "en": "Drag to adjust duration (changes this action only, not the preset)"
+    },
+    "c3.dragDurShot": {
+      "zh": "拖拽调整时长（仅改本镜头，不改动作预设）",
+      "en": "Drag to adjust duration (changes this shot only, not the action preset)"
+    },
+    "c3.expandActionVis": {
+      "zh": "展开/收起该动作的可视化（3D 视口 / 锚点轨道 / 手持物）。默认收起，展开才创建渲染",
+      "en": "Expand/collapse this action's visualization (3D viewport / anchor track / held prop). Collapsed by default; rendering starts only when expanded"
+    },
+    "c3.skinDefaultMC": {
+      "zh": "default（MC 经典配色）",
+      "en": "default (MC classic colors)"
+    },
+    "c3.skin.勇者·阿历克斯": {
+      "zh": "勇者·阿历克斯",
+      "en": "Hero · Alex"
+    },
+    "c3.skin.巫师·梅林": {
+      "zh": "巫师·梅林",
+      "en": "Wizard · Merlin"
+    },
+    "c3.skin.枪手·文森特": {
+      "zh": "枪手·文森特",
+      "en": "Gunslinger · Vincent"
+    },
+    "c3.skin.枪手·朱尔斯": {
+      "zh": "枪手·朱尔斯",
+      "en": "Gunslinger · Jules"
+    },
+    "c3.role.勇者": {
+      "zh": "勇者",
+      "en": "Hero"
+    },
+    "c3.role.卫兵": {
+      "zh": "卫兵",
+      "en": "Guard"
+    },
+    "c3.role.村民": {
+      "zh": "村民",
+      "en": "Villager"
+    },
+    "c3.role.巫师": {
+      "zh": "巫师",
+      "en": "Wizard"
+    },
+    "c3.role.国王": {
+      "zh": "国王",
+      "en": "King"
+    },
+    "c3.role.商人": {
+      "zh": "商人",
+      "en": "Merchant"
+    },
+    "c3.role.酒保": {
+      "zh": "酒保",
+      "en": "Bartender"
+    },
+    "c3.role.枪手": {
+      "zh": "枪手",
+      "en": "Gunslinger"
+    },
+    "c3.role.侦探": {
+      "zh": "侦探",
+      "en": "Detective"
+    },
+    "c3.role.骑士": {
+      "zh": "骑士",
+      "en": "Knight"
+    },
+    "c3.role.医生": {
+      "zh": "医生",
+      "en": "Doctor"
+    },
+    "c3.role.厨师": {
+      "zh": "厨师",
+      "en": "Cook"
+    },
+    "c3.role.农夫": {
+      "zh": "农夫",
+      "en": "Farmer"
+    },
+    "c3.role.学生": {
+      "zh": "学生",
+      "en": "Student"
+    },
+    "c3.role.海盗": {
+      "zh": "海盗",
+      "en": "Pirate"
+    },
+    "c3.role.忍者": {
+      "zh": "忍者",
+      "en": "Ninja"
+    },
+    "c3.role.游侠": {
+      "zh": "游侠",
+      "en": "Ranger"
+    },
+    "c3.role.吟游诗人": {
+      "zh": "吟游诗人",
+      "en": "Bard"
+    },
+    "c3.role.铁匠": {
+      "zh": "铁匠",
+      "en": "Blacksmith"
+    },
+    "c3.role.牧师": {
+      "zh": "牧师",
+      "en": "Cleric"
+    },
+    "c3.role.工程师": {
+      "zh": "工程师",
+      "en": "Engineer"
+    },
+    "c3.role.牛仔": {
+      "zh": "牛仔",
+      "en": "Cowboy"
+    },
+    "c3.role.护士": {
+      "zh": "护士",
+      "en": "Nurse"
+    },
+    "c3.role.学者": {
+      "zh": "学者",
+      "en": "Scholar"
+    },
+    "c3.role.刺客": {
+      "zh": "刺客",
+      "en": "Assassin"
+    },
+    "c3.age.青年男": {
+      "zh": "青年男",
+      "en": "Young Male"
+    },
+    "c3.age.成年男": {
+      "zh": "成年男",
+      "en": "Adult Male"
+    },
+    "c3.age.老年男": {
+      "zh": "老年男",
+      "en": "Elder Male"
+    },
+    "c3.age.青年女": {
+      "zh": "青年女",
+      "en": "Young Female"
+    },
+    "c3.age.成年女": {
+      "zh": "成年女",
+      "en": "Adult Female"
+    },
+    "c3.age.老年女": {
+      "zh": "老年女",
+      "en": "Elder Female"
+    },
+    "c3.skin.文森特": {
+      "zh": "文森特",
+      "en": "Vincent"
+    },
+    "c3.skin.朱尔斯": {
+      "zh": "朱尔斯",
+      "en": "Jules"
+    },
+    "wp37.reasoning": {
+      "zh": "推理过程",
+      "en": "Reasoning"
+    },
+    "wp37.reasoningDegraded": {
+      "zh": "推理过程（含降级提示，需手动关闭）",
+      "en": "Reasoning (degraded notice, close manually)"
+    },
+    "wp37.reasoningLlm4": {
+      "zh": "LLM 四步推理",
+      "en": "LLM four-stage reasoning"
+    },
+    "cut.titleText": {
+      "zh": "Coolbart式过场动画播放器",
+      "en": "Coolbart-style Cutscene Player"
+    },
+    "cut.docTitle": {
+      "zh": "Coolbart式过场动画播放器 — 像素方块世界",
+      "en": "Coolbart-style Cutscene Player — Voxel World"
+    }
+  },
+  "patterns": [
+    {
+      "re": "^待确认\\s*(\\d+)$",
+      "en": "$1 pending"
+    },
+    {
+      "re": "^待确认（W10）$",
+      "en": "Pending confirmation (W10)"
+    },
+    {
+      "re": "^已应用\\s*(\\d+)\\s*项$",
+      "en": "$1 applied"
+    },
+    {
+      "re": "^W10 待修复\\s*(\\d+)\\s*条$",
+      "en": "W10: $1 item(s) to repair"
+    },
+    {
+      "re": "^W10 已修复\\s*(\\d+)\\s*条$",
+      "en": "W10: $1 item(s) repaired"
+    },
+    {
+      "re": "^循环播放汇流镜头 · ([0-9.]+)–([0-9.]+)s$",
+      "en": "Loop convergence shot · $1–$2s"
+    },
+    {
+      "re": "^已应用\\s*·\\s*(.+)$",
+      "en": "Applied · $1"
+    },
+    {
+      "re": "^状态：(.+)$",
+      "en": "Status: $1"
+    },
+    {
+      "re": "^已切换到路径([A-Za-z]+)$",
+      "en": "Switched to path $1"
+    },
+    {
+      "re": "^视角已设置为:\\s*(\\d+)°$",
+      "en": "View angle set to $1°"
+    },
+    {
+      "re": "^头身比已设置为:\\s*(\\d+)头身$",
+      "en": "Head-to-body ratio set to $1 heads"
+    },
+    {
+      "re": "^无对应关系：当前选中的是(.+?)「(.+?)」，只能替换为(.+?)卡；「(.+?)」属于(.+?)卡，不会替换。$",
+      "en": "No match: selected $1 “$2” can only be replaced with a $3 card; “$4” is a $5 card and will not replace it."
+    },
+    {
+      "re": "^现有动作：(.+) → 替换为：(.+)$",
+      "en": "Current: $1 → Replace with: $2"
+    },
+    {
+      "re": "^已拾取「(.+?)」：(.*)$",
+      "en": "Picked up “$1”: $2"
+    },
+    {
+      "re": "^(\\d+) 条台词超出机位$",
+      "en": "$1 dialogue line(s) outside camera ranges"
+    },
+    {
+      "re": "^截图失败:\\s*(.+)$",
+      "en": "Screenshot failed: $1"
+    },
+    {
+      "re": "^四视角截图失败:\\s*(.+)$",
+      "en": "Four-view capture failed: $1"
+    },
+    {
+      "re": "^DWPose检测异常:\\s*(.+)$",
+      "en": "DWPose detection error: $1"
+    },
+    {
+      "re": "^Pitch微调完成！\\n初始pitch: ([\\d.-]+)deg\\n最终pitch: ([\\d.-]+)deg\\n头身比差异: ([\\d.-]+)%\\n迭代轮数: (\\d+)$",
+      "en": "Pitch tuning complete.\\nInitial pitch: $1°\\nFinal pitch: $2°\\nHead-to-body ratio diff: $3%\\nIterations: $4"
+    },
+    {
+      "re": "^已生成\\s*(\\d+)\\s*方块（(.+?)），正在跳转影棚…$",
+      "en": "Generated $1 blocks ($2). Opening Studio…"
+    },
+    {
+      "re": "^正在预读影棚存档…$",
+      "en": "Reading studio save…"
+    },
+    {
+      "re": "^(.+) · 时长 ([\\d.]+)s$",
+      "en": "$t1 · Duration $2s"
+    },
+    {
+      "re": "^机位(\\d+)$",
+      "en": "Camera $1"
+    },
+    {
+      "re": "^F(\\d+) 机位$",
+      "en": "F$1 Camera"
+    },
+    {
+      "re": "^已同步 · (\\d+) 行$",
+      "en": "Synced · $1 lines"
+    },
+    {
+      "re": "^反向 (-?[\\d.]+) 倍$",
+      "en": "Reverse $1×"
+    },
+    {
+      "re": "^未生成 F(\\d+) 机位$",
+      "en": "F$1 camera not generated"
+    },
+    {
+      "re": "^角色 ([ABC]) · (.+) · (.+)$",
+      "en": "Character $1 · $t2 · $t3"
+    },
+    {
+      "re": "^模特预览 · 轨道 ([ABC]) · 姿势：(.+?)（临时，不写宏）$",
+      "en": "Model Preview · Track $1 · Pose: $t2 (temporary, not saved to macro)"
+    },
+    {
+      "re": "^模特预览：(.+?)（临时动作，不写宏）$",
+      "en": "Model Preview: $t1 (temporary action, not saved to macro)"
+    },
+    {
+      "re": "^地图「([^」]*)」 全区 (-?\\d+)\\.\\.(-?\\d+) × (-?\\d+)\\.\\.(-?\\d+) · 缩放 ([\\d.]+)×\\(([^)]*)\\) · 编辑：.+$",
+      "en": "Map \"$1\" · Full area $2..$3 × $4..$5 · Zoom $6×($t7) · Edit: solid = selected · dashed = others · drag/click the ring to set facing · double-click time labels to move ±0.1s · click \"⚡ Deploy\" to write other edits · scroll to zoom · drag to pan · bottom-right map = full-map navigation (drag frame to pan / drag corner to zoom / double-click to reset)"
+    },
+    {
+      "re": "^\\(跟随\\)$",
+      "en": "(following)"
+    },
+    {
+      "re": "^\\(手动\\)$",
+      "en": "(manual)"
+    },
+    {
+      "re": "^半径 ([\\d.]+)｜t=([\\d.]+) 时成员包围盒半径 ([\\d.]+)（已在范围内）$",
+      "en": "Radius $1｜at t=$2 member bounding-box radius $3 (already in range)"
+    },
+    {
+      "re": "^([a-z-]+) · (\\d+) 条字幕 / (\\d+) 个话轮 / (\\d+) 个时长候选$",
+      "en": "$1 · $2 subtitles / $3 turns / $4 duration candidates"
+    },
+    {
+      "re": "^([a-z-]+) · (\\d+) 切镜 / (\\d+) 反应 / (\\d+) 阻塞$",
+      "en": "$1 · $2 cuts / $3 reactions / $4 blocked"
+    },
+    {
+      "re": "^等待选择汇流组（可选：(.+)）$",
+      "en": "Waiting for converge group selection (available: $1)"
+    },
+    {
+      "re": "^群(.+?) r([\\d.]+)$",
+      "en": "Group $1 r$2"
+    },
+    {
+      "re": "^F(\\d+)·副本 (.+) @(.+)$",
+      "en": "F$1 · Copy $2 @$3"
+    },
+    {
+      "re": "^硬切·(.+)$",
+      "en": "Hard Cut · $1"
+    },
+    {
+      "re": "^人物 ([ABC])·(.+)$",
+      "en": "Character $1 · $t2"
+    },
+    {
+      "re": "^硬切 (.+?) ·器:(.+?) →(.+)$",
+      "en": "Hard Cut $1 · rig:$2 →$3"
+    },
+    {
+      "re": "^硬切F(\\d+)·副本 (.+?) ·Δ([+-]?[\\d.]+s) ·锚:(.+?) →(.+)$",
+      "en": "Hard Cut F$1 · Copy $2 · Δ$3 · anchor:$4 →$5"
+    },
+    {
+      "re": "^硬切(.+?) ·Δ([+-]?[\\d.]+s) ·锚:(.+?) →(.+)$",
+      "en": "Hard Cut$1 · Δ$2 · anchor:$3 →$4"
+    },
+    {
+      "re": "^已在半径内（相距 ([\\d.]+) ≤ ([\\d.]+) 格），点击不动数据$",
+      "en": "Already in range (distance $1 ≤ $2 blocks); click does nothing"
+    },
+    {
+      "re": "^硬切 @([\\d.]+s)$",
+      "en": "Hard Cut @$1"
+    },
+    {
+      "re": "^汇流 @([\\d.]+s)$",
+      "en": "Converge @$1"
+    },
+    {
+      "re": "^硬切 @([\\d.]+s)（副本）$",
+      "en": "Hard Cut @$1 (copy)"
+    },
+    {
+      "re": "^对话 @([\\d.]+s) 时长([\\d.]+s) · 双击开小地图$",
+      "en": "Dialogue @$1 duration $2 · double-click to open minimap"
+    },
+    {
+      "re": "^硬切 @([\\d.]+s)（副本） · 拖动已锁定：点击进入小地图汇流镜头编辑$",
+      "en": "Hard Cut @$1 (copy) · drag locked: click to edit the converge shot in the minimap"
+    },
+    {
+      "re": "^硬切 @([\\d.]+s) · 可拖动$",
+      "en": "Hard Cut @$1 · draggable"
+    },
+    {
+      "re": "^汇流 @([\\d.]+s) · 可拖动$",
+      "en": "Converge @$1 · draggable"
+    },
+    {
+      "re": "^(.+?)·(青年男|成年男|老年男|青年女|成年女|老年女)(\\d+)$",
+      "en": "$t1 · $t2 $3"
+    },
+    {
+      "re": "^推理过程 · (\\d+)s 后自动关闭$",
+      "en": "Reasoning · auto-closes in $1s"
+    },
+    {
+      "re": "^推理过程（([\\s\\S]+)）$",
+      "en": "Reasoning ($t1)"
+    },
+    {
+      "re": "^⚠ 本分镜为降级产物（([\\s\\S]+)）：([\\s\\S]*)$",
+      "en": "⚠ Fallback storyboard ($1): $2"
+    },
+    {
+      "re": "^⚠ 本产物为降级产物（([\\s\\S]+)）：([\\s\\S]*)$",
+      "en": "⚠ Fallback output ($1): $2"
+    },
+    {
+      "re": "^⚠ 本次 2→3 / 1→3 宏产物为降级结果（已用本地规则引擎生成，非 LLM API 产物）：([\\s\\S]*)$",
+      "en": "⚠ Fallback macro (generated by local rules, not LLM API): $1"
+    }
+  ]
+}

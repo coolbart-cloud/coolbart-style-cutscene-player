@@ -1,0 +1,27 @@
+{
+  "_meta": {
+    "generated": "2026-11-05 第89轮",
+    "generator": "Agent 只读调研（docs/fewshot.jsonl 9 行 × node-registry ACTION_TYPE_KEYS 63 项实读对照）",
+    "purpose": "08（分镜→宏 API）提示词知识面盘点：fewshot 对动作/镜头类型的覆盖矩阵与缺口清单。更新 fewshot.jsonl 后应重算本文件。",
+    "fewshotLines": 9,
+    "actionTotal": 63,
+    "cameraTypeTotal": 8
+  },
+  "coveredActions": ["walk", "idle", "wave", "bow", "nod", "point", "jump", "attack", "dodge", "backstep", "pose"],
+  "coveredActionCount": 11,
+  "uncoveredByGroup": {
+    "locomotion(6): 仅walk有示例": ["run", "fly", "leap_fwd", "leap_back", "slide"],
+    "standard(16): 6有示例": ["shake_head", "look_around", "shrug", "stretch", "sit", "stand", "face", "stop", "look_at", "remove"],
+    "exaggerated(8): 3有示例": ["cheer", "kick", "uppercut", "cast", "hit"],
+    "weapon(32): 全部无示例": ["throw_light", "throw_heavy", "sweep_cut", "cloud_hew", "flower_thrust", "spin_parry_thrust", "feint_lash", "boomerang_throw", "lob_dive", "ground_skimmer", "hover_threat", "throw_reclaim", "thrust_step", "overhead_swing", "rising_swing", "wrist_flick", "parry_kick", "overhead_block", "deflect_side", "low_stop", "retreat_dodge", "roll_out", "sweep_block", "spiral_unload", "catch_return", "pin_press", "near_miss_wrap", "brush_up", "turn_deflect", "dodge_weapon", "hover_parley", "cast_counter"]
+  },
+  "coveredCameraTypes": ["cut", "follow", "rig", "orbit"],
+  "uncoveredCameraTypes": ["shot", "move", "group", "converge"],
+  "shotTypesSeen": ["medium", "medium_wide", "close", "over_shoulder"],
+  "priorities": [
+    "P1 weapon 32 个全无示例——第68轮扩编后 LLM 对武器动作的参数形态（weapon key/variant/stance）零参照，repair_loop 负担最重",
+    "P2 camera shot/move/group/converge 四类无示例——group/converge 的 subjects/radius/heightBias 参数组合无参照",
+    "P3 locomotion 缺 run/fly/leap 系 path 参数示例",
+    "备注：server.mjs 曾 slice(0,6) 只注入 FS01~FS06，第89轮已改全量注入；扩充 fewshot 后新条目才真正生效"
+  ]
+}

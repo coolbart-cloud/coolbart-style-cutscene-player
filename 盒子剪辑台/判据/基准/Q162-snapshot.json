@@ -1,0 +1,1666 @@
+{
+  "_meta": {
+    "轮次": 162,
+    "buildId": "v162-wave5-ui-dongtong",
+    "生成原则": "★只记录\"现在是什么/哪里有问题\"，不含任何纠错史叙述",
+    "六方定义": {
+      "f1_main": "主画面(唯一写入camera本体)",
+      "f2_minimap": "小地图(投影+唯一两阶段提交)",
+      "f3_pipA": "A框(copy主相机)",
+      "f4_pipB": "B框(独立球坐标,fov固定75)",
+      "f5_sidebar": "右侧栏(即时落盘 commitPreviewPoseToCamera)",
+      "f6_panel": "左侧栏(唯一数据入口,13控件)"
+    },
+    "字段总数": 79,
+    "字段权威": ". _verify/Q162-snapshot.json（本文件）",
+    "cam字面量行": 7336,
+    "cam字面量字段": [
+      "shotType",
+      "azimuth",
+      "distance",
+      "elevation",
+      "azimuthEnd",
+      "distanceEnd",
+      "elevationEnd",
+      "anchor",
+      "relation",
+      "lens",
+      "support",
+      "view",
+      "rig",
+      "rigParams",
+      "over",
+      "type",
+      "center",
+      "radius",
+      "height",
+      "startAngle",
+      "to",
+      "lookAt",
+      "target",
+      "offset",
+      "group",
+      "subjects",
+      "heightBias",
+      "easing",
+      "framex",
+      "fov",
+      "side"
+    ]
+  },
+  "enums": {
+    "shotType_15": [
+      "EXTREME_WIDE",
+      "WIDE",
+      "MEDIUM_WIDE",
+      "MEDIUM",
+      "MEDIUM_CLOSE_UP",
+      "CLOSE_UP",
+      "CHEST_CLOSE",
+      "EXTREME_CLOSE_UP",
+      "OVER_SHOULDER",
+      "OTS_CLOSE",
+      "OTS_WIDE",
+      "LOW_ANGLE",
+      "HIGH_ANGLE",
+      "BIRD_EYE",
+      "POV",
+      "MACRO",
+      "PROFILE",
+      "INSERT"
+    ],
+    "shotDistance": [
+      "EXTREME_WIDE",
+      "WIDE",
+      "MEDIUM_WIDE",
+      "MEDIUM",
+      "MEDIUM_CLOSE_UP",
+      "CLOSE_UP",
+      "CHEST_CLOSE",
+      "EXTREME_CLOSE_UP",
+      "OVER_SHOULDER",
+      "OTS_CLOSE",
+      "OTS_WIDE",
+      "LOW_ANGLE",
+      "HIGH_ANGLE",
+      "BIRD_EYE",
+      "POV",
+      "MACRO",
+      "PROFILE",
+      "INSERT"
+    ],
+    "lens_5": [
+      "wide_spatial",
+      "natural_35mm",
+      "portrait_compression",
+      "macro_detail",
+      "telephoto"
+    ],
+    "rig_20": {
+      "line": 2239,
+      "items": [
+        "arc",
+        "spiral_up",
+        "pan_left",
+        "pan_right",
+        "whip_pan",
+        "tilt_up",
+        "tilt_down",
+        "dolly_in",
+        "dolly_out",
+        "pedestal_up",
+        "pedestal_down",
+        "crane_up",
+        "truck_left",
+        "truck_right",
+        "reveal",
+        "zoom_in",
+        "zoom_out",
+        "rack_focus",
+        "dolly_zoom",
+        "dutch_tilt"
+      ]
+    },
+    "support_8": {
+      "line": 1850,
+      "items": [
+        "locked_off",
+        "handheld",
+        "slider",
+        "dolly",
+        "crane",
+        "drone",
+        "gimbal",
+        "fpv"
+      ]
+    },
+    "relation_6": {
+      "line": 1962,
+      "items": [
+        "follows",
+        "leads",
+        "discovers",
+        "holds",
+        "observes",
+        "blocks"
+      ]
+    },
+    "shotAlias": {
+      "line": 459,
+      "items": [
+        "ew",
+        "ws",
+        "mw",
+        "ms",
+        "mcu",
+        "cu",
+        "cc",
+        "ecu",
+        "ots",
+        "ots_close",
+        "过肩近景",
+        "ots_wide",
+        "过肩全景",
+        "la",
+        "ha",
+        "bird",
+        "pov",
+        "macro",
+        "profile",
+        "insert",
+        "大远景",
+        "远景",
+        "中远景",
+        "two_shot",
+        "中景",
+        "中近景",
+        "特写",
+        "胸顶超近景",
+        "大特写",
+        "过肩",
+        "仰拍",
+        "俯拍",
+        "鸟瞰",
+        "主观视角",
+        "微距景别"
+      ]
+    }
+  },
+  "fields": [
+    {
+      "field": "anchor",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "anchorEnd",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "animState",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "attachTo",
+      "inNodeWrite": false,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "azimuth",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "azimuthEnd",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "blend",
+      "inNodeWrite": false,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "blend2d",
+      "inNodeWrite": false,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "category",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "center",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "characterId",
+      "inNodeWrite": false,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "convergeId",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "copyOf",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "distance",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "distanceEnd",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "duration",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "easing",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "elevation",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "elevationEnd",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "endAngle",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "endFacing",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "-",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "facing",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "fov",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "framex",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "group",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "handProps",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "Y",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "height",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "heightBias",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "id",
+      "inNodeWrite": false,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "intensity",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "isMovement",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "joints",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "label",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "lane",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "launchAz",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "launchAzEnd",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "lens",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "lookAt",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "nodeId",
+      "inNodeWrite": false,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "offset",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "oneshot",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "over",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "path",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "-",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "pathSource",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "playback",
+      "inNodeWrite": false,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "poseKeyframes",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "poseMoves",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "position",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "previewEnd",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "previewStart",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "propOverrides",
+      "inNodeWrite": false,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "radius",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "recipe",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "relation",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "Y"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "revolutions",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "rig",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "rigParams",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "seqGroup",
+      "inNodeWrite": false,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "shakeAmp",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "shakeFreq",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "shotType",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "side",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "speed",
+      "inNodeWrite": false,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "startAngle",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "startFacing",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "-",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "subject",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "Y"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "subjects",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "support",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "Y"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "target",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "Y"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "time",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "to",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "transition",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "transitionEasing",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "triggers",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "type",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "Y",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "variant",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "-",
+        "f2_minimap": "-",
+        "f3_pipA": "-",
+        "f4_pipB": "-",
+        "f5_sidebar": "-",
+        "f6_panel": "-"
+      },
+      "投影可见": false,
+      "六方全不可见": true,
+      "枚举约束": null
+    },
+    {
+      "field": "view",
+      "inNodeWrite": true,
+      "six": {
+        "f1_main": "Y",
+        "f2_minimap": "Y",
+        "f3_pipA": "Y",
+        "f4_pipB": "P",
+        "f5_sidebar": "-",
+        "f6_panel": "Y"
+      },
+      "投影可见": true,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "w9Coverage",
+      "inNodeWrite": false,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    },
+    {
+      "field": "w9CoverageKey",
+      "inNodeWrite": false,
+      "six": {
+        "f1_main": "?",
+        "f2_minimap": "?",
+        "f3_pipA": "?",
+        "f4_pipB": "?",
+        "f5_sidebar": "?",
+        "f6_panel": "?"
+      },
+      "投影可见": false,
+      "六方全不可见": false,
+      "枚举约束": null
+    }
+  ],
+  "problems": [
+    {
+      "id": "F04c",
+      "sev": "P2",
+      "域": "CLI护栏",
+      "现象": "【第274轮已修】护栏按字段名放行，未做「字段×节点类型」矩阵：给定点动作（type=pose）写 azimuthEnd 会被放行，但该字段对定点无意义。修法 = cam-param-guard.js 末尾「表 E」：TYPE_DEAD_FIELDS 按 registry 8 类型（cut/shot/move/follow/orbit/rig/group/converge）显式枚举死写字段（E1 编译层 macroToTimeline 键集 + E2 执行层 cinematic.js handler 读点 + E3 播放层三层取证），checkCamParamForNode(key,node,ctx) 三参矩阵判定 + stripDeadCameraKeys 同源净化；cut-player.js 五处接线（L39 import/L1419/L1689/L2780/_applyCamFieldsToNode），movement 条件格放行 movement=true 的 cut/shot 终态三键；省略 ctx = 旧行为逐字兼容。证据 = 判据 P274-f04c-matrix（253/0，含 MA~M8 变异）+ 变异自检 22/0（rig八键漏列/group缺表/shot漏lane/白名单加copyOf 四变异全红）+ F01 全量 832/0（守卫段 413/1，唯一红=既有 Q229）+ c161 与 P19 基线逐字一致。残留判定：copyOf 不在 48 键白名单属 N-04 裁决（归属引用走导入通道，非矩阵职责）；subject/target/group/subjects 因 whip_pan lookahead 跨节点消费缓批（macro-system.js:1654）；动作 schema 结构字段不属相机矩阵。",
+      "锚点": {
+        "file": "js/cam-param-guard.js",
+        "line": 165,
+        "fp": "const lower = key.toLowerCase();"
+      }
+    },
+    {
+      "id": "F09d",
+      "sev": "P1",
+      "域": "假参数",
+      "现象": "【第252轮已修】truthy 丢零值「消费端残留」：原执行层 `action.radius||20` 把显式 0（相机贴环心）吞成缺省 20。修法 = 改空值合并 `action.radius ?? 20`，与编译层同口径；标识注释 r253·项2。残留判定：startAngle||0 无害（兜底值 0 恰等于显式 0 的结果）；duration||1 吞 0 另属「duration=0 是否合法语义」议题，未裁，不在本条范围。",
+      "锚点": {
+        "file": "js/cinematic.js",
+        "line": 2364,
+        "fp": "break;"
+      }
+    },
+    {
+      "id": "P06",
+      "sev": "P1",
+      "域": "投影",
+      "现象": "support 进 cam 字面量，但采样器函数体内零命中 ⇒ 手持/FPV 质感主画面有、六方轨迹无。",
+      "锚点": {
+        "file": "cut-player.html",
+        "line": 5615,
+        "fp": "radiusSlider.addEventListener('change', () => {"
+      }
+    },
+    {
+      "id": "P07",
+      "sev": "P1",
+      "域": "投影",
+      "现象": "heightBias 落盘值仅在 converge 分支被读；采样器与执行层其余路径都改用 resolveViewHeightBias 现算 ⇒ 四型下落盘值不影响六方。",
+      "锚点": {
+        "file": "cut-player.html",
+        "line": 5965,
+        "待重锚": true,
+        "fp": ""
+      }
+    },
+    {
+      "id": "P08",
+      "sev": "P1",
+      "域": "投影",
+      "现象": "subjectAt 只取 pts[i][0]/[2]，path.y 被丢；执行层真用 pos[1] ⇒ 起伏路径下六方与主画面不一致。",
+      "锚点": {
+        "file": "cut-player.html",
+        "line": 5813,
+        "fp": "/** ãW9Â·è½¨éå±å¼æ¨¡å¼ãä¸æ ¼å¼¹åºå±ï¼éå¨å¨ä½åæï¼ç¹ç¼©ç¥"
+      }
+    },
+    {
+      "id": "P10",
+      "sev": "P1",
+      "域": "枚举兜底",
+      "现象": "rig 无 resolveRigKey（RIG_V2[rig] 直取）⇒ 中文 rig 名静默退化为原地不动，与不合法 id 表现相同。",
+      "锚点": {
+        "file": "js/cinematic-grammar.js",
+        "line": 2520,
+        "fp": ""
+      }
+    },
+    {
+      "id": "P11",
+      "sev": "P1",
+      "域": "枚举兜底",
+      "现象": "lens 无别名层，未匹配即 DEFAULT_FOV ⇒ lens:广角 静默回落 55°（vs wide_spatial 78°，无提示）。",
+      "锚点": {
+        "file": "js/cinematic-grammar.js",
+        "line": 1754,
+        "fp": "return { ...b, intensity: intensityForEmotion(b.emotion) };"
+      }
+    },
+    {
+      "id": "P12",
+      "sev": "P1",
+      "域": "枚举兜底",
+      "现象": "shotType 非法值三处兜底全返回 MEDIUM（!key / 非规范名 / 别名未命中）⇒ 错值静默变中景。",
+      "锚点": {
+        "file": "js/cinematic-grammar.js",
+        "line": 729,
+        "fp": "mcu: 'MEDIUM_CLOSE_UP', medium_close: 'MEDIUM_CLOSE_UP', medium_close_up: 'MEDIU"
+      }
+    },
+    {
+      "id": "P13",
+      "sev": "P1",
+      "域": "死数据",
+      "现象": "fovs 生产通（四分支都有真实值）但消费端为零，trajCache 只存 pts/lookAts ⇒ 投影侧（方2/方5）读不到景别。",
+      "锚点": {
+        "file": "cut-player.html",
+        "line": 6357,
+        "fp": "const lensGeo = new THREE.BoxGeometry(0.26, 0.26, 0.5);"
+      }
+    },
+    {
+      "id": "P14",
+      "sev": "P1",
+      "域": "CLI交互",
+      "现象": "部署阶段用旧暂存回写，会覆盖 CLI 直写的 position/path/facing（且 CLI 直写在渲染层不可见）。",
+      "锚点": {
+        "file": "cut-player.html",
+        "line": 9653,
+        "待重锚": true,
+        "fp": ""
+      }
+    },
+    {
+      "id": "P15",
+      "sev": "P1",
+      "域": "CLI契约",
+      "现象": "launchAz 与 azimuth 互斥仅告警（CAM_MUTEX_PAIRS），不拒绝、不互清 ⇒ CLI 写的值仍被 4 处静默覆盖。",
+      "锚点": {
+        "file": "js/cut-player.js",
+        "line": 2506,
+        "fp": "if (camDef.support !== undefined) act.support = camDef.support;"
+      }
+    },
+    {
+      "id": "P16",
+      "sev": "P2",
+      "域": "CLI契约",
+      "现象": "setNodeFacing 以 arguments.length>=3 判定 ⇒ 只传 end 会清空 startFacing。",
+      "锚点": {
+        "file": "js/cut-player.js",
+        "line": 1786,
+        "fp": "/** åæ¢è½¨éæ¾éï¼false éèè§è²æ¬ä½+åå­ï¼true æ¢å¤ï¼å¾éæ"
+      }
+    },
+    {
+      "id": "P17",
+      "sev": "P2",
+      "域": "死字段",
+      "现象": "triggers 是 this.dependencies 的镜像：写它不产生触发，且会被下次依赖操作按 t.to 静默过滤删除。",
+      "锚点": {
+        "file": "js/cut-player.js",
+        "line": 2555,
+        "fp": "}"
+      }
+    },
+    {
+      "id": "P18",
+      "sev": "P2",
+      "域": "孤儿字段",
+      "现象": "speed 节点级无存储点（唯一赋值写给派生对象，node.speed 零赋值）⇒ CLI 写它是全链路孤儿。",
+      "锚点": {
+        "file": "js/cut-player.js",
+        "line": 3454,
+        "fp": "type: 'pose',"
+      }
+    },
+    {
+      "id": "P19",
+      "sev": "P2",
+      "域": "UI表达",
+      "现象": "【第253轮已修】6 个景别规范名 UI 不可达（MEDIUM_WIDE/EXTREME_CLOSE_UP/POV/MACRO/PROFILE/INSERT）⇒ CLI 可写入但用户看不到自己设了什么。修法：SHOT_OPTIONS 补 6 项（key=SHOT_ALIAS 长别名、stored=SHOT_DISTANCE 规范名，均非 invented）；同时消「ANCHOR_SHOT_KEY 引用 medium_wide/extreme_close 却无按钮」这第二处表现。证据：P265（15/15 覆盖 + key 全合法 + 锚点 7 引用全落地 + 三表齐备）。副作用处置：插入使 :2350 之后行号 +7，已按 P261 全尾部逐行等价证明（9590 行 OLD[N]===NEW[N+7]）重锚 G6（5 锚点）/ G2 底档（15 行号）/ V5（10 锚点 + cam字面量行）/ 活文档 1783 处引用。",
+      "锚点": {
+        "file": "cut-player.html",
+        "line": 2577,
+        "fp": "</div>"
+      }
+    },
+    {
+      "id": "P20",
+      "sev": "P2",
+      "域": "UI表达",
+      "现象": "反向不可达：UI 用 s.key（小写）比对，CLI 写大写规范名时下拉框匹配不到。",
+      "锚点": {
+        "file": "cut-player.html",
+        "line": 2922,
+        "fp": "<button class=\"btn\" id=\"undoTimelineEditBtn\" data-tooltip-id=\"undoTimelineEditBt"
+      }
+    },
+    {
+      "id": "P21",
+      "sev": "P2",
+      "域": "结构",
+      "现象": "type 仍可被裸写（仅告警 + 级联纠正），而 setNodePosition/setNodePath 的守门都依赖它 ⇒ 翻转会让两个守门隐式互斥。",
+      "锚点": {
+        "file": "js/cut-player.js",
+        "line": 2522,
+        "fp": "* @returns {object|null} å¨ä½èç¹"
+      }
+    },
+    {
+      "id": "P22",
+      "sev": "P2",
+      "域": "装饰",
+      "现象": "category 由 type 派生，CLI 写的值会被重新派生覆盖。",
+      "锚点": {
+        "file": "js/cut-player.js",
+        "line": 2530,
+        "fp": "*"
+      }
+    },
+    {
+      "id": "P23",
+      "sev": "P2",
+      "域": "编辑出口",
+      "现象": "建模卡默认折叠 ⇒ 右侧栏数据出口默认不可用（renderModelDimensions 不执行）；WebGL 不可用降级 SVG ⇒ 4 个 pointer 监听不挂载，出口从 4 降到 1。",
+      "锚点": {
+        "file": "cut-player.html",
+        "line": 7224,
+        "待重锚": true,
+        "fp": ""
+      }
+    },
+    {
+      "id": "P24",
+      "sev": "P2",
+      "域": "建置",
+      "现象": "建模卡落盘有 300ms 防抖 ⇒ 「即时」不是当帧即时。",
+      "锚点": {
+        "file": "cut-player.html",
+        "line": 6843,
+        "fp": ""
+      }
+    },
+    {
+      "id": "P25",
+      "sev": "P2",
+      "域": "死参数",
+      "现象": "双视口 framePos 唯一调用点仍传 null，而注释声明它「决定角色摆放在 path 起点/终点」⇒ 声明的功能没生效。",
+      "锚点": {
+        "file": "cut-player.html",
+        "line": 5482,
+        "fp": "if (supportEl) supportEl.value = support || '';"
+      }
+    },
+    {
+      "id": "P26",
+      "sev": "P2",
+      "域": "失真",
+      "现象": "shapeFrustum 只取 tan(halfRad)，漏乘 aspect ⇒ 水平=垂直（违反 tan(hFov)=tan(vFov)×aspect）。",
+      "锚点": {
+        "file": "cut-player.html",
+        "line": 5594,
+        "fp": "const radiusSlider = document.getElementById('camConvergeRadius');"
+      }
+    },
+    {
+      "id": "P27",
+      "sev": "P2",
+      "域": "fov",
+      "现象": "fov 泄漏本体：连播 zoom_out 4 次 55→79.58→106.23→120→120 冻结，撞 FOV_DOMAIN={12,120}（已有起算预钳缓解）。",
+      "锚点": {
+        "file": "js/cinematic-grammar.js",
+        "line": 2165,
+        "fp": "MEDIUM: lookAtRatio(0.46),"
+      }
+    },
+    {
+      "id": "P33",
+      "sev": "P1",
+      "域": "未实现",
+      "现象": "自动朝向全套规则代码零实现（A转C / 同框取景条件 / 小地图朝向开关全无）；converged 判定只用于选 bounds、不触发朝向；缺省朝向是 facingAngle=0。",
+      "锚点": {
+        "file": "js/characters.js",
+        "line": 161,
+        "fp": ""
+      }
+    },
+    {
+      "id": "P34",
+      "sev": "P2",
+      "域": "真实废弃",
+      "现象": "BUSINESS_BEATS.look_at 零消费：该常量只被 cinematic-analyzer.js 再导出，nextBusinessBeat 仅有定义与自调用 ⇒ 播放层零消费。",
+      "锚点": {
+        "file": "js/cinematic-grammar.js",
+        "line": 1118,
+        "fp": "* æ¹åç 0.4 è½å¨ä½ååï¼æºä½ä¼ç©¿è¿è¿è©èèº¯å¹²ï¼ç»é¢åªå©å"
+      }
+    }
+  ],
+  "stats": {
+    "字段总数": 79,
+    "投影可见字段数": 22,
+    "六方全不可见字段数": 14,
+    "cam字面量字段数": 31,
+    "问题总数": 25,
+    "P0": 0,
+    "P1": 11,
+    "P2": 14
+  }
+}

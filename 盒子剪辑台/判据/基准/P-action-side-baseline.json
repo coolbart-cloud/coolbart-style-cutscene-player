@@ -1,0 +1,498 @@
+{
+ "_note": "P-action-side 驱动侧基线。由 `node 判据/P-action-side.mjs --rebase` 重算。改动任一条都必须先在 39-遗留项总账 或 45 手册登记理由——本基线只保证「无声改不了」。",
+ "unit": "deg（|rotation| 峰值，21 个进度点，向 0 取整）",
+ "actions": {
+  "idle": {
+   "armL": 2,
+   "armR": 1,
+   "legL": 0,
+   "legR": 0
+  },
+  "walking": {
+   "armL": 129,
+   "armR": 129,
+   "legL": 90,
+   "legR": 90
+  },
+  "running": {
+   "armL": 69,
+   "armR": 69,
+   "legL": 63,
+   "legR": 63
+  },
+  "waving": {
+   "armL": 202,
+   "armR": 0,
+   "legL": 0,
+   "legR": 0
+  },
+  "attacking": {
+   "armL": 175,
+   "armR": 171,
+   "legL": 43,
+   "legR": 46
+  },
+  "casting": {
+   "armL": 76,
+   "armR": 75,
+   "legL": 36,
+   "legR": 43
+  },
+  "sitting": {
+   "armL": 34,
+   "armR": 34,
+   "legL": 90,
+   "legR": 90
+  },
+  "standing": {
+   "armL": 34,
+   "armR": 34,
+   "legL": 90,
+   "legR": 90
+  },
+  "jumping": {
+   "armL": 29,
+   "armR": 29,
+   "legL": 34,
+   "legR": 34
+  },
+  "bowing": {
+   "armL": 176,
+   "armR": 179,
+   "legL": 13,
+   "legR": 13
+  },
+  "nodding": {
+   "armL": 0,
+   "armR": 0,
+   "legL": 0,
+   "legR": 0
+  },
+  "shaking_head": {
+   "armL": 0,
+   "armR": 0,
+   "legL": 0,
+   "legR": 0
+  },
+  "looking_around": {
+   "armL": 0,
+   "armR": 0,
+   "legL": 0,
+   "legR": 0
+  },
+  "pointing": {
+   "armL": 88,
+   "armR": 0,
+   "legL": 0,
+   "legR": 0
+  },
+  "cheering": {
+   "armL": 218,
+   "armR": 461,
+   "legL": 60,
+   "legR": 130
+  },
+  "hit": {
+   "armL": 96,
+   "armR": 102,
+   "legL": 22,
+   "legR": 40
+  },
+  "dodge": {
+   "armL": 151,
+   "armR": 185,
+   "legL": 456,
+   "legR": 112
+  },
+  "shrugging": {
+   "armL": 102,
+   "armR": 182,
+   "legL": 20,
+   "legR": 37
+  },
+  "kicking": {
+   "armL": 166,
+   "armR": 118,
+   "legL": 125,
+   "legR": 47
+  },
+  "uppercutting": {
+   "armL": 199,
+   "armR": 242,
+   "legL": 105,
+   "legR": 77
+  },
+  "backstepping": {
+   "armL": 85,
+   "armR": 85,
+   "legL": 78,
+   "legR": 79
+  },
+  "stretching": {
+   "armL": 144,
+   "armR": 144,
+   "legL": 9,
+   "legR": 9
+  },
+  "flying": {
+   "armL": 29,
+   "armR": 29,
+   "legL": 20,
+   "legR": 20
+  },
+  "leap_forward": {
+   "armL": 29,
+   "armR": 29,
+   "legL": 29,
+   "legR": 29
+  },
+  "leap_backward": {
+   "armL": 32,
+   "armR": 32,
+   "legL": 29,
+   "legR": 29
+  },
+  "slide_landing": {
+   "armL": 23,
+   "armR": 23,
+   "legL": 17,
+   "legR": 17
+  },
+  "face": {
+   "armL": 0,
+   "armR": 0,
+   "legL": 0,
+   "legR": 0
+  },
+  "stop": {
+   "armL": 0,
+   "armR": 0,
+   "legL": 17,
+   "legR": 17
+  },
+  "crouch": {
+   "armL": 0,
+   "armR": 0,
+   "legL": 52,
+   "legR": 52
+  },
+  "land": {
+   "armL": 121,
+   "armR": 105,
+   "legL": 124,
+   "legR": 140
+  },
+  "throwing": {
+   "armL": 312,
+   "armR": 330,
+   "legL": 50,
+   "legR": 75
+  },
+  "throwing_heavy": {
+   "armL": 174,
+   "armR": 314,
+   "legL": 62,
+   "legR": 68
+  },
+  "parry_kicking": {
+   "armL": 166,
+   "armR": 118,
+   "legL": 125,
+   "legR": 47
+  },
+  "dodging_weapon": {
+   "armL": 151,
+   "armR": 185,
+   "legL": 456,
+   "legR": 112
+  },
+  "thrust_step": {
+   "armL": 203,
+   "armR": 226,
+   "legL": 74,
+   "legR": 52
+  },
+  "overhead_swing": {
+   "armL": 375,
+   "armR": 285,
+   "legL": 84,
+   "legR": 68
+  },
+  "rising_swing": {
+   "armL": 134,
+   "armR": 327,
+   "legL": 132,
+   "legR": 109
+  },
+  "sweep_cut": {
+   "armL": 304,
+   "armR": 475,
+   "legL": 73,
+   "legR": 54
+  },
+  "wrist_flick": {
+   "armL": 205,
+   "armR": 179,
+   "legL": 57,
+   "legR": 47
+  },
+  "cloud_hew": {
+   "armL": 288,
+   "armR": 178,
+   "legL": 155,
+   "legR": 159
+  },
+  "flower_thrust": {
+   "armL": 171,
+   "armR": 420,
+   "legL": 91,
+   "legR": 54
+  },
+  "spin_parry_thrust": {
+   "armL": 155,
+   "armR": 229,
+   "legL": 130,
+   "legR": 120
+  },
+  "feint_lash": {
+   "armL": 107,
+   "armR": 410,
+   "legL": 58,
+   "legR": 43
+  },
+  "boomerang_throw": {
+   "armL": 175,
+   "armR": 314,
+   "legL": 62,
+   "legR": 68
+  },
+  "lob_dive": {
+   "armL": 175,
+   "armR": 314,
+   "legL": 62,
+   "legR": 68
+  },
+  "ground_skimmer": {
+   "armL": 92,
+   "armR": 46,
+   "legL": 101,
+   "legR": 101
+  },
+  "hover_threat": {
+   "armL": 115,
+   "armR": 54,
+   "legL": 57,
+   "legR": 29
+  },
+  "throw_reclaim": {
+   "armL": 312,
+   "armR": 330,
+   "legL": 50,
+   "legR": 75
+  },
+  "overhead_block": {
+   "armL": 87,
+   "armR": 116,
+   "legL": 85,
+   "legR": 93
+  },
+  "deflect_side": {
+   "armL": 538,
+   "armR": 161,
+   "legL": 72,
+   "legR": 66
+  },
+  "low_stop": {
+   "armL": 539,
+   "armR": 206,
+   "legL": 72,
+   "legR": 65
+  },
+  "retreat_dodge": {
+   "armL": 227,
+   "armR": 187,
+   "legL": 116,
+   "legR": 109
+  },
+  "roll_out": {
+   "armL": 345,
+   "armR": 287,
+   "legL": 139,
+   "legR": 144
+  },
+  "sweep_block": {
+   "armL": 539,
+   "armR": 206,
+   "legL": 72,
+   "legR": 65
+  },
+  "spiral_unload": {
+   "armL": 304,
+   "armR": 472,
+   "legL": 73,
+   "legR": 52
+  },
+  "catch_return": {
+   "armL": 295,
+   "armR": 295,
+   "legL": 129,
+   "legR": 129
+  },
+  "pin_press": {
+   "armL": 74,
+   "armR": 105,
+   "legL": 69,
+   "legR": 69
+  },
+  "near_miss_wrap": {
+   "armL": 227,
+   "armR": 183,
+   "legL": 114,
+   "legR": 112
+  },
+  "brush_up": {
+   "armL": 93,
+   "armR": 192,
+   "legL": 40,
+   "legR": 37
+  },
+  "turn_deflect": {
+   "armL": 139,
+   "armR": 324,
+   "legL": 129,
+   "legR": 108
+  },
+  "hover_parley": {
+   "armL": 156,
+   "armR": 114,
+   "legL": 27,
+   "legR": 37
+  },
+  "cast_counter": {
+   "armL": 312,
+   "armR": 330,
+   "legL": 50,
+   "legR": 75
+  },
+  "stagger": {
+   "armL": 227,
+   "armR": 191,
+   "legL": 125,
+   "legR": 102
+  },
+  "kneel_cough": {
+   "armL": 80,
+   "armR": 40,
+   "legL": 97,
+   "legR": 97
+  },
+  "fall_back_stiff": {
+   "armL": 161,
+   "armR": 228,
+   "legL": 61,
+   "legR": 99
+  },
+  "hang_off_edge": {
+   "armL": 100,
+   "armR": 100,
+   "legL": 61,
+   "legR": 46
+  },
+  "draw_sword": {
+   "armL": 114,
+   "armR": 360,
+   "legL": 35,
+   "legR": 33
+  },
+  "sheathe_sword": {
+   "armL": 115,
+   "armR": 360,
+   "legL": 35,
+   "legR": 33
+  },
+  "sword_parry": {
+   "armL": 547,
+   "armR": 157,
+   "legL": 72,
+   "legR": 66
+  },
+  "blade_shatter": {
+   "armL": 526,
+   "armR": 165,
+   "legL": 72,
+   "legR": 64
+  },
+  "plant_staff": {
+   "armL": 173,
+   "armR": 184,
+   "legL": 84,
+   "legR": 76
+  },
+  "whip_lash": {
+   "armL": 107,
+   "armR": 410,
+   "legL": 58,
+   "legR": 43
+  },
+  "slam_desk": {
+   "armL": 200,
+   "armR": 182,
+   "legL": 52,
+   "legR": 47
+  },
+  "raise_fist_half": {
+   "armL": 103,
+   "armR": 6,
+   "legL": 0,
+   "legR": 0
+  },
+  "pump_fist": {
+   "armL": 123,
+   "armR": 0,
+   "legL": 0,
+   "legR": 0
+  },
+  "throw_head_back_yell": {
+   "armL": 307,
+   "armR": 137,
+   "legL": 54,
+   "legR": 78
+  },
+  "combo": {
+   "armL": 69,
+   "armR": 24,
+   "legL": 53,
+   "legR": 26
+  },
+  "talk": {
+   "armL": 127,
+   "armR": 219,
+   "legL": 27,
+   "legR": 40
+  },
+  "pant_on_knee": {
+   "armL": 52,
+   "armR": 52,
+   "legL": 9,
+   "legR": 9
+  },
+  "lie_down": {
+   "armL": 36,
+   "armR": 35,
+   "legL": 40,
+   "legR": 38
+  },
+  "walking_female": {
+   "armL": 103,
+   "armR": 127,
+   "legL": 68,
+   "legR": 64
+  },
+  "running_female": {
+   "armL": 93,
+   "armR": 93,
+   "legL": 59,
+   "legR": 59
+  }
+ }
+}

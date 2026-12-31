@@ -1,0 +1,93 @@
+{
+  "_meta": {
+    "role": "offline-only test fixture",
+    "runtime_loads": "docs/cli-contract.json",
+    "note": "本文件不被运行时代码引用，仅用于 ._verify/r245-verify-*.mjs 离线校验；运行时只加载 docs/cli-contract.json + docs/fewshot.jsonl（server.mjs:945-946）"
+  },
+  "$schema": "r245-endpoint-contract/v1",
+  "endpoint": "E1",
+  "route": "/api/story-to-storyboard",
+  "label": "1→2 故事→分镜",
+  "handler": "server.mjs:handleStoryToStoryboard (1119-1251)",
+  "pipeline": "js/converters/storyboard-ir-pipeline.js:runStoryboardIrPipeline",
+  "stages": [
+    {
+      "id": "beat_analysis",
+      "llmCall": 1,
+      "system": "你是故事分析器，只输出 JSON。",
+      "userBuilder": "buildBeatPrompt(story, systemBackground)",
+      "background": ["contractBrief", "nodeLangBrief", "fewshotSb"],
+      "purpose": "故事 → 场景/角色/情感节拍（不规划镜头）"
+    },
+    {
+      "id": "shot_planning",
+      "llmCall": 2,
+      "system": "你是镜头规划器，只输出 JSON。",
+      "userBuilder": "buildShotPrompt(story, beats, systemBackground)",
+      "background": ["contractBrief", "nodeLangBrief", "fewshotSb"],
+      "purpose": "情感节拍 → 镜头/动作/字幕规划，每镜头挂 beatIndex"
+    }
+  ],
+  "injected": {
+    "beat_analysis": [
+      {"field": "scene.type", "tokens": ["scene", "type"], "semanticTokens": ["SCENE_TYPES", "场景类型"], "legalEnum": "sb.sceneTypes", "required": true, "semantic": "场景类型 key，8 选 1"},
+      {"field": "scene.mood", "tokens": ["mood"], "semanticTokens": ["情绪基调"], "required": true, "semantic": "情绪基调文字（渲染为 # 注释）"},
+      {"field": "scene.time", "tokens": ["time"], "semanticTokens": ["时间/光线"], "required": false, "semantic": "时间/光线（注释）"},
+      {"field": "scene.lighting", "tokens": ["lighting"], "semanticTokens": ["灯光"], "required": false, "semantic": "灯光（注释）"},
+      {"field": "characters[].skin", "tokens": ["skin"], "semanticTokens": ["hero", "guard"], "required": true, "semantic": "角色 skin key（hero/guard…）"},
+      {"field": "characters[].pos", "tokens": ["pos"], "semanticTokens": ["[x,y,z]", "初始站位"], "required": true, "semantic": "[x,y,z] 初始站位"},
+      {"field": "beats[].at", "tokens": ["at"], "semanticTokens": ["秒", "起始时间"], "required": true, "semantic": "节拍起始秒（数字）"},
+      {"field": "beats[].emotion", "tokens": ["emotion"], "semanticTokens": ["情感价值"], "required": true, "semantic": "情感价值（期待/紧张/释然…）"},
+      {"field": "beats[].intensity", "tokens": ["intensity"], "semanticTokens": ["0~1", "强度"], "required": true, "semantic": "节拍强度 0~1"},
+      {"field": "visualContract", "tokens": ["visualContract", "palette", "atmosphere"], "semanticTokens": ["色调", "氛围"], "required": false, "semantic": "跨镜头视觉契约：色调/灯光/氛围/道具"}
+    ],
+    "shot_planning": [
+      {"field": "shots[].cameraType", "tokens": ["cameraType", "CAMERA_TYPES"], "semanticTokens": ["CAMERA_TYPES"], "legalEnum": "sb.cameraTypes", "required": true, "semantic": "镜头类型 8 选 1"},
+      {"field": "shots[].shotType", "tokens": ["shotType", "SHOT_TYPES"], "semanticTokens": ["景别", "SHOT_TYPES"], "legalEnum": "sb.shotTypes", "required": true, "semantic": "景别 15 选 1 或中文别名"},
+      {"field": "shots[].rig", "tokens": ["rig", "RIG_MOVES"], "semanticTokens": ["运镜", "RIG_MOVES"], "legalEnum": "sb.rigMoves", "required": true, "semantic": "运镜 20 选 1（仅 shot/cut/rig）"},
+      {"field": "shots[].view", "tokens": ["view", "VIEW"], "semanticTokens": ["视角", "VIEW"], "legalEnum": "sb.view", "required": true, "semantic": "视角 low/high/level"},
+      {"field": "shots[].lens", "tokens": ["lens", "LENS"], "semanticTokens": ["焦段", "LENS"], "legalEnum": "sb.lens", "required": true, "semantic": "焦段 5 选 1"},
+      {"field": "shots[].support", "tokens": ["support", "SUPPORT"], "semanticTokens": ["机位", "SUPPORT"], "legalEnum": "sb.support", "required": true, "semantic": "机位 8 选 1"},
+      {"field": "shots[].relation", "tokens": ["relation", "RELATION"], "semanticTokens": ["关系", "RELATION"], "legalEnum": "sb.relation", "required": true, "semantic": "人物关系 6 选 1"},
+      {"field": "shots[].dur", "tokens": ["dur"], "semanticTokens": ["时长", "秒"], "required": true, "semantic": "镜头时长（秒）"},
+      {"field": "shots[].beatIndex", "tokens": ["beatIndex"], "semanticTokens": ["节拍下标", "挂到"], "required": true, "semantic": "所属节拍下标（镜头必须挂节拍）"},
+      {"field": "actions[].charIndex", "tokens": ["charIndex"], "semanticTokens": ["归属角色", "0"], "required": true, "semantic": "★动作归属角色下标（第244轮 E1 真bug修复点：动作行必须出现且归对角色）"},
+      {"field": "actions[].actionType", "tokens": ["actionType", "ACTION_TYPES"], "semanticTokens": ["ACTION_TYPES", "31动作"], "legalEnum": "sb.actionTypes", "required": true, "semantic": "动作 31 选 1（标准 Node 用语，中英对照由 nodeLangBrief 给）"},
+      {"field": "actions[].dur", "tokens": ["dur"], "semanticTokens": ["时长", "秒"], "required": true, "semantic": "动作时长（秒）"},
+      {"field": "actions[].target", "tokens": ["target"], "semanticTokens": ["对准角色", "B"], "required": false, "semantic": "对准角色代号（A/B）"},
+      {"field": "actions[].path", "tokens": ["path"], "semanticTokens": ["[[x,y,z]", "移动类必填"], "legalEnum": "sb.movementActions", "required": true, "semantic": "移动类动作路径 ≥2 点 [[x,y,z],…]"},
+      {"field": "actions[].speed", "tokens": ["speed"], "semanticTokens": ["米/秒", "speed"], "required": true, "semantic": "移动速度（米/秒）"},
+      {"field": "actions[].intensity", "tokens": ["intensity"], "semanticTokens": ["0~1", "正常用力", "轻柔"], "required": true, "semantic": "动作强度 0~1（1=正常用力，0.5=轻柔，明显强弱才给）"},
+      {"field": "subtitles[].text", "tokens": ["text", "speaker"], "semanticTokens": ["台词", "speaker"], "required": false, "semantic": "字幕 speaker=角色id / text=台词原文"}
+    ]
+  },
+  "legalValues": {
+    "sb.sceneTypes": ["plains", "castle", "village", "forest", "bridge", "tower", "camp", "mountain"],
+    "sb.cameraTypes": ["cut", "shot", "move", "orbit", "follow", "rig", "group", "converge"],
+    "sb.shotTypes": ["EXTREME_WIDE", "WIDE", "MEDIUM_WIDE", "MEDIUM", "MEDIUM_CLOSE_UP", "CLOSE_UP", "EXTREME_CLOSE_UP", "OVER_SHOULDER", "OTS_CLOSE", "OTS_WIDE", "LOW_ANGLE", "HIGH_ANGLE", "BIRD_EYE", "POV", "MACRO", "PROFILE", "INSERT"],
+    "sb.rigMoves": ["pan_left", "pan_right", "tilt_up", "tilt_down", "pedestal_up", "pedestal_down", "truck_left", "truck_right", "dolly_in", "dolly_out", "zoom_in", "zoom_out", "arc", "spiral_up", "dolly_zoom", "whip_pan", "rack_focus", "crane_up", "reveal", "dutch_tilt"],
+    "sb.view": ["low", "high", "level"],
+    "sb.lens": ["wide_spatial", "natural_35mm", "portrait_compression", "macro_detail", "telephoto"],
+    "sb.support": ["locked_off", "handheld", "slider", "dolly", "crane", "drone", "gimbal", "fpv"],
+    "sb.relation": ["follows", "leads", "discovers", "holds", "observes", "blocks"],
+    "sb.actionTypes": ["walk", "run", "fly", "leap_fwd", "leap_back", "slide", "idle", "wave", "bow", "nod", "shake_head", "point", "look_around", "shrug", "stretch", "sit", "stand", "jump", "face", "stop", "look_at", "remove", "cheer", "attack", "kick", "uppercut", "cast", "dodge", "backstep", "hit", "pose"],
+    "sb.movementActions": ["walk", "run", "fly", "leap_fwd", "leap_back", "slide"]
+  },
+  "outputChecks": [
+    {"id": "block-scene", "desc": "五区块[场景]", "regex": "\\[场景\\]", "required": true},
+    {"id": "block-charA", "desc": "五区块[人物A]", "regex": "\\[人物A\\]", "required": true},
+    {"id": "block-camera", "desc": "五区块[镜头]", "regex": "\\[镜头\\]", "required": true},
+    {"id": "shot-shotType", "desc": "镜头行 shot= 景别", "regex": "shot=\\w+", "required": true},
+    {"id": "shot-view", "desc": "镜头行 view= 视角", "regex": "view=(low|high|level)", "required": true},
+    {"id": "shot-rig", "desc": "镜头行 rig= 运镜", "regex": "rig=\\w+", "required": true},
+    {"id": "shot-lens", "desc": "镜头行 lens= 焦段", "regex": "lens=\\w+", "required": true},
+    {"id": "shot-support", "desc": "镜头行 support= 机位", "regex": "support=\\w+", "required": true},
+    {"id": "shot-relation", "desc": "镜头行 relation= 关系", "regex": "relation=\\w+", "required": true},
+    {"id": "act-row", "desc": "动作行出现（charIndex 修复点：动作不丢失）", "regex": "\\d+:\\s*(walk|run|fly|leap_fwd|leap_back|slide|idle|wave|bow|nod|point|attack|kick)\\b", "required": true},
+    {"id": "act-path", "desc": "移动动作 path= 路径", "regex": "path=", "required": true},
+    {"id": "act-speed", "desc": "移动动作 speed= 速度", "regex": "speed=", "required": true},
+    {"id": "act-intensity", "desc": "动作 intensity= 强度", "regex": "intensity=", "required": true},
+    {"id": "act-dur", "desc": "动作 dur= 时长", "regex": "dur=\\d", "required": true}
+  ],
+  "notes": "E1 两段 LLM：beat_analysis 只产场景/角色/节拍；shot_planning 产镜头/动作/字幕。动作行由 IR 确定性渲染进 [人物X] 区块，charIndex 决定归属，必须 3/3 出现。"
+}

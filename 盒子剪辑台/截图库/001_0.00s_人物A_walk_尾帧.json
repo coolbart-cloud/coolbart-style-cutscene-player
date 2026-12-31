@@ -1,0 +1,24 @@
+{
+  "actionName": "walk",
+  "actionType": "walk",
+  "kind": "尾帧",
+  "seq": 1,
+  "nodeId": "n001",
+  "scriptChunkId": "n001",
+  "characterId": "A",
+  "playbackTime": 2,
+  "capturedAt": "2026-11-10T00:35:37.720Z",
+  "duration": 2,
+  "coverage": {
+    "camLane": "自由",
+    "charLane": "人物A"
+  },
+  "sourcePage": "cut-player-batch",
+  "labelOriginal": "walk",
+  "autoReverse": "ok",
+  "subjectKind": "action",
+  "copyId": "",
+  "recipeId": "",
+  "convergeId": "",
+  "recipeName": ""
+}

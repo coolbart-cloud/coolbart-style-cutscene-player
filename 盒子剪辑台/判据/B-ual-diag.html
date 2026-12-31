@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>诊断 · UAL 对齐阶段（不烘焙不换绑）</title>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.js" } }</script>
+<style>body{margin:0;background:#1e293b;font:12px monospace;color:#e2e8f0}#res{padding:6px;background:#0f172a;white-space:pre-wrap}canvas{display:block}</style>
+</head>
+<body>
+<div id="res">…</div>
+<div id="rt" style="padding:4px;background:#172033;color:#fbbf24;">…</div>
+<canvas id="cv" width="900" height="600"></canvas>
+<script>window.onerror=function(m,s,l,c,e){document.getElementById("rt").textContent="JS错误:"+m+" @行"+l+"列"+c+(e&&e.stack?"\n"+e.stack.slice(0,300):"");};</script>
+<script type="module">
+import * as THREE from 'three';
+import { clone as skelClone } from '../vendor/utils/SkeletonUtils.js';
+import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
+
+let LOG = '';
+const res = (t) => { LOG += t + '\n'; document.getElementById('res').textContent = LOG; };
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1e293b);
+scene.add(new THREE.AmbientLight(0xffffff, 1.0));
+const dir = new THREE.DirectionalLight(0xffffff, 2.0); dir.position.set(3, 8, 5); scene.add(dir);
+scene.add(new THREE.GridHelper(10, 10, 0x475569, 0x334155));
+const cam = new THREE.PerspectiveCamera(38, 900/600, 0.01, 2000);
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('cv'), antialias: true });
+renderer.setSize(900, 600, false);
+let frameN = 0;
+window.__seq = [];
+(function loop(){
+  requestAnimationFrame(loop);
+  renderer.render(scene, cam);
+  // 帧序列日志：每 20 帧记录一次克隆骨盒，抓漂移过程
+  if (window.__diag && window.__diag.clone && window.__seq && window.__seq.length < 8) {
+    const cl = window.__diag.clone;
+    const box = new THREE.Box3(); const v = new THREE.Vector3();
+    cl.traverse(o => { if (o.isBone) { o.getWorldPosition(v); box.expandByPoint(v); } });
+    const size = box.getSize(new THREE.Vector3());
+    const c = box.getCenter(new THREE.Vector3());
+    // 综合 dump：skinWeight 统计 + boneMatrices 对照
+    let dump = '';
+    {
+      const meshes2 = [];
+      cl.traverse(o => { if (o.isSkinnedMesh) meshes2.push(o); });
+      const m0 = meshes2[0];
+      const sw = m0.geometry.attributes.skinWeight;
+      let nonzero = 0;
+      for (let i = 0; i < sw.count; i++) {
+        if (sw.getX(i) + sw.getY(i) + sw.getZ(i) + sw.getW(i) > 1e-6) nonzero++;
+      }
+      dump += ' skinned顶点=' + nonzero + '/' + sw.count;
+      const idx = m0.skeleton.bones.findIndex(b => b.name === 'upperarm_l');
+      const bm = m0.skeleton.boneMatrices;
+      if (idx >= 0 && bm && bm.length) {
+        dump += ' 上臂boneMatrix=('.concat(bm[idx*16+12].toFixed(2), ',', bm[idx*16+13].toFixed(2), ',', bm[idx*16+14].toFixed(2), ')');
+      } else dump += ' boneMatrices缺失';
+    }
+    const ub = cl.getObjectByName('upperarm_l', true);
+    const uby = ub ? ub.matrixWorld.elements[13].toFixed(2) : '?';
+    if(window.__seq.length>=8){}else window.__seq.push(`f${frameN}${dump} 盒=(${size.x.toFixed(2)},${size.y.toFixed(2)},${size.z.toFixed(2)}) cy=${c.y.toFixed(2)} upperarmY=${uby}`);
+    if(window.__seq.length<8) document.getElementById('rt').textContent = window.__seq.join('\n');
+  }
+  frameN++;
+})();
+
+
+function logBox(label, root) {
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3();
+  const v = new THREE.Vector3();
+  root.traverse(o => { if (o.isBone) { o.getWorldPosition(v); box.expandByPoint(v); } });
+  const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  return `${label} 盒 size=(${size.x.toFixed(2)},${size.y.toFixed(2)},${size.z.toFixed(2)}) center=(${c.x.toFixed(2)},${c.y.toFixed(2)},${c.z.toFixed(2)})`;
+}
+
+const gltf = await new Promise((res, rej) => new GLTFLoader().load('../models/UAL1_Standard.glb', res, undefined, rej));
+const src = gltf.scene;
+scene.add(src);
+src.updateMatrixWorld(true);
+res(logBox('原始', src));
+
+// 复刻 bind-pipeline 步骤（隔离诊断）
+const clone = skelClone(src);
+clone.position.set(0,0,0); clone.rotation.set(0,0,0); clone.scale.setScalar(1);
+scene.add(clone);
+clone.updateMatrixWorld(true);
+res(logBox('克隆(rot清零)', clone));
+
+// 步骤2 rest 对齐（UE5 臂链）
+const boneByName = {};
+clone.traverse(o => { if (o.isBone) boneByName[o.name] = o; });
+const _sh = new THREE.Vector3(), _el = new THREE.Vector3();
+const _armDir = new THREE.Vector3(), _down = new THREE.Vector3(0,-1,0);
+const _alignQ = new THREE.Quaternion(), _parentQ = new THREE.Quaternion(), _curQ = new THREE.Quaternion();
+for (const chain of [{upper:'upperarm_l',forearm:'lowerarm_l'},{upper:'upperarm_r',forearm:'lowerarm_r'}]) {
+  const ub = boneByName[chain.upper], fb = boneByName[chain.forearm];
+  if (!ub || !fb) { res('缺骨 ' + chain.upper); continue; }
+  ub.getWorldPosition(_sh); fb.getWorldPosition(_el);
+  _armDir.copy(_el).sub(_sh).normalize();
+  _alignQ.setFromUnitVectors(_armDir, _down);
+  ub.getWorldQuaternion(_curQ);
+  ub.parent.getWorldQuaternion(_parentQ);
+  const newW = _alignQ.clone().multiply(_curQ);
+  ub.quaternion.copy(_parentQ.invert()).multiply(newW);
+}
+clone.updateMatrixWorld(true);
+res(logBox('rest对齐后', clone));
+
+// —— 背靠背读数实验：零代码间隔的三次盒测量 ——
+function boxOf(root) {
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3(); const v = new THREE.Vector3();
+  root.traverse(o => { if (o.isBone) { o.getWorldPosition(v); box.expandByPoint(v); } });
+  const size = box.getSize(new THREE.Vector3());
+  return '(' + size.x.toFixed(3) + ',' + size.y.toFixed(3) + ',' + size.z.toFixed(3) + ')';
+}
+res('背靠背: B1=' + boxOf(clone) + ' B2=' + boxOf(clone) + ' B3=' + boxOf(clone));
+{
+  const pv = boneByName['pelvis'].getWorldPosition(new THREE.Vector3());
+  const ua = boneByName['upperarm_l'].getWorldPosition(new THREE.Vector3());
+  res('单点: pelvis=(' + pv.x.toFixed(3) + ',' + pv.y.toFixed(3) + ',' + pv.z.toFixed(3) + ') upperarm_l=(' + ua.x.toFixed(3) + ',' + ua.y.toFixed(3) + ',' + ua.z.toFixed(3) + ')');
+  // 再测一次盒（在单点之后）——单点的 updateWorldMatrix 是否改变了盒
+  res('背靠背(单点后): B4=' + boxOf(clone));
+
+// —— 父链与状态取证 ——
+{
+  const ub = boneByName['upperarm_l'];
+  const chain = [];
+  let cur = ub;
+  while (cur) { chain.push((cur.name || '?') + (cur.isBone ? '[骨]' : '[非骨]')); cur = cur.parent; }
+  res('父链(克隆 upperarm_l): ' + chain.join(' ← '));
+  const srcUb = (function find(root) { let f = null; root.traverse(o => { if (o.name === 'upperarm_l') f = o; }); return f; })(src);
+  const chain2 = [];
+  let cur2 = srcUb;
+  while (cur2) { chain2.push((cur2.name || '?') + (cur2.isBone ? '[骨]' : '[非骨]')); cur2 = cur2.parent; }
+  res('父链(源 upperarm_l): ' + chain2.join(' ← '));
+  window.__shared=(ub===srcUb); res('克隆ub===源ub? ' + (ub === srcUb) + ' | ub.matrixWorldNeedsUpdate=' + ub.matrixWorldNeedsUpdate +
+      ' parent.mWNU=' + ub.parent.matrixWorldNeedsUpdate + ' ub.matrixAutoUpdate=' + ub.matrixAutoUpdate);
+  // 读数前后的 position/quaternion 对照
+  const q0 = ub.quaternion.toArray().map(x => x.toFixed(3)).join(',');
+  const p0 = ub.position.toArray().map(x => x.toFixed(3)).join(',');
+  ub.getWorldPosition(new THREE.Vector3());
+  const q1 = ub.quaternion.toArray().map(x => x.toFixed(3)).join(',');
+  const p1 = ub.position.toArray().map(x => x.toFixed(3)).join(',');
+  res('读数前 q=(' + q0 + ') p=(' + p0 + ')；读数后 q=(' + q1 + ') p=(' + p1 + ')' + (q0 === q1 && p0 === p1 ? ' 无变化' : ' **被改写**'));
+  // parent 的 matrixWorld 在读数前后
+  const pw0 = ub.parent.matrixWorld.elements.slice(12, 15).map(x => x.toFixed(3)).join(',');
+  ub.getWorldPosition(new THREE.Vector3());
+  const pw1 = ub.parent.matrixWorld.elements.slice(12, 15).map(x => x.toFixed(3)).join(',');
+  res('父(' + ub.parent.name + ') matrixWorld平移 前=(' + pw0 + ') 后=(' + pw1 + ')' + (pw0 === pw1 ? ' 无变化' : ' **被改写**'));
+}
+}
+
+// 步骤4/5 朝向+缩放
+const pel = boneByName['pelvis'], sh = boneByName['upperarm_l'];
+const pelY = pel.getWorldPosition(new THREE.Vector3());
+const shY = sh.getWorldPosition(new THREE.Vector3());
+const span = shY.y - pelY.y;
+const ourSpan = 1.55;  // 体素人肩胯距近似
+const autoScale = ourSpan / Math.max(0.001, span);
+// 原始 pelvis 世界 y（未缩放）：clone 缩放后 y*pelY0
+clone.scale.setScalar(autoScale);
+clone.position.set(0, 2.9 - pelY.y * autoScale, 0);
+const lx = boneByName['clavicle_l'].getWorldPosition(new THREE.Vector3()).x;
+const rx = boneByName['clavicle_r'].getWorldPosition(new THREE.Vector3()).x;
+clone.rotation.y = lx < rx ? Math.PI : 0;
+clone.updateMatrixWorld(true);
+res(logBox('对齐+缩放后', clone) + `\nautoScale=${autoScale.toFixed(4)} yawPI=${lx<rx}`);
+
+// 相机取景到对齐后的克隆（画面直接说话）
+{
+  const box = new THREE.Box3();
+  const v = new THREE.Vector3();
+  clone.traverse(o => { if (o.isBone) { o.getWorldPosition(v); box.expandByPoint(v); } });
+  const c = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const h = Math.max(size.y, 0.001);
+  cam.position.set(c.x, c.y, c.z + h * 2.2);
+  cam.lookAt(c.x, c.y, c.z);
+}
+
+// 骨骼身份对账：克隆网格的 skeleton.bones 到底指向谁？
+{
+  const cloneBones = [];
+  clone.traverse(o => { if (o.isBone) cloneBones.push(o); });
+  const cloneBoneSet = new Set(cloneBones);
+  let info = `\n克隆骨数=${cloneBones.length}`;
+  const meshes = [];
+  clone.traverse(o => { if (o.isSkinnedMesh) meshes.push(o); });
+  info += ` 克隆SkinnedMesh数=${meshes.length}`;
+  meshes.forEach((m, mi) => {
+    const fromClone = m.skeleton.bones.filter(b => cloneBoneSet.has(b)).length;
+    const fromSrc = m.skeleton.bones.filter(b => !cloneBoneSet.has(b)).length;
+    info += `\n  mesh[${mi}] ${m.name || '?'} 骨数=${m.skeleton.bones.length} 属克隆=${fromClone} 属源=${fromSrc} bindInverses=${m.skeleton.boneInverses.length}`;
+  });
+  // 源模型网格同样对账
+  const srcMeshes = [];
+  src.traverse(o => { if (o.isSkinnedMesh) srcMeshes.push(o); });
+  const srcBoneSet = new Set(); src.traverse(o => { if (o.isBone) srcBoneSet.add(o); });
+  srcMeshes.forEach((m, mi) => {
+    const fromSrc = m.skeleton.bones.filter(b => srcBoneSet.has(b)).length;
+    info += `\n  源mesh[${mi}] ${m.name || '?'} 骨数=${m.skeleton.bones.length} 属源=${fromSrc}`;
+  });
+  res(info);
+}
+
+// 把 Mannequin mesh 显示出来（本来 GLTFLoader 默认 visible）
+window.__diag = { clone };
+document.getElementById('rt').textContent = '共享判定: 克隆骨===源骨? ' + window.__shared;
+window.__ready = true;
+</script>
+</body>
+</html>

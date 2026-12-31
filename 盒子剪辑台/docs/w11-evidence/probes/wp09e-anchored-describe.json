@@ -1,0 +1,116 @@
+﻿{
+  "ok": true,
+  "schema": "voxel.cli-w09-timeline-describe/v1",
+  "descriptionSchema": "voxel.timeline-description/v1",
+  "command": "timeline.describe",
+  "fps": null,
+  "filters": {
+    "trackId": null,
+    "kind": null
+  },
+  "counts": {
+    "tracks": 4,
+    "nodes": 2,
+    "cameraNodes": 0,
+    "captions": 0
+  },
+  "tracks": [
+    {
+      "id": "A",
+      "name": null,
+      "kind": "action-track",
+      "nodeCount": 1,
+      "nodes": [
+        {
+          "id": "n1797893159184qwk8",
+          "trackId": "A",
+          "kind": "action",
+          "name": "thrust_step",
+          "start": 4,
+          "duration": 5,
+          "end": 9,
+          "tailDuration": null,
+          "playback": {
+            "mode": "fill",
+            "rate": 1,
+            "hitstopSeconds": 0.06,
+            "tail": "hold-last",
+            "compiled": {
+              "available": true,
+              "role": "attack",
+              "clipSource": "registry",
+              "phaseSource": "hitAt",
+              "warnings": [],
+              "endW": 5,
+              "contactWindow": 3.2,
+              "freezeWindow": {
+                "start": 3.2,
+                "end": 3.2600000000000002
+              },
+              "tailStartW": null
+            }
+          },
+          "convergeId": null,
+          "durationLock": false,
+          "timingLockedFields": []
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": null,
+      "kind": "action-track",
+      "nodeCount": 1,
+      "nodes": [
+        {
+          "id": "n1797893159184mzbn",
+          "trackId": "B",
+          "kind": "action",
+          "name": "brush_up",
+          "start": 4,
+          "duration": 5,
+          "end": 9,
+          "tailDuration": null,
+          "playback": {
+            "mode": "fill",
+            "rate": 1,
+            "hitstopSeconds": 0.1,
+            "tail": "hold-last",
+            "compiled": {
+              "available": true,
+              "role": "defense",
+              "clipSource": "registry",
+              "phaseSource": "blockAt",
+              "warnings": [],
+              "endW": 5,
+              "contactWindow": 3.2,
+              "freezeWindow": {
+                "start": 3.2,
+                "end": 3.3000000000000003
+              },
+              "tailStartW": null
+            }
+          },
+          "convergeId": null,
+          "durationLock": false,
+          "timingLockedFields": []
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": null,
+      "kind": "action-track",
+      "nodeCount": 0,
+      "nodes": []
+    },
+    {
+      "id": "camera",
+      "name": "camera",
+      "kind": "camera-track",
+      "nodeCount": 0,
+      "nodes": []
+    }
+  ],
+  "captions": []
+}

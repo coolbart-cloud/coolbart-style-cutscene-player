@@ -1,0 +1,7 @@
+{
+  "bytes": 93529,
+  "sha256": "59cd94fbda91159c269dd6b9653df1fba9acc73816ad9ebdde4d8ab37c264f51",
+  "topKeyCount": 82,
+  "topKeyHash": "b307a502dc48a4aa0f68f2e6c9789bff0225521e94e9d211b99a2304d9dc9131",
+  "note": "WP41-2 新增标准动作 lie_down（躺下）并对齐动作/提示词/工坊期望表"
+}

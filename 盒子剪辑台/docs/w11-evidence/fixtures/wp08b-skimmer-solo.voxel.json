@@ -1,0 +1,499 @@
+{
+    "schema":  "voxel.project/v1",
+    "version":  1,
+    "name":  "鏂瑰潡涓栫晫鍓緫宸ョ▼",
+    "createdAt":  "2026-12-22T13:25:03.060Z",
+    "macroText":  "[鍦烘櫙]\ntype=plains\ntime=day\n\n[闀滃ご]\n\n[浜虹墿A]\nskin=hero pos=-3,0,0\n0: ground_skimmer nid=n1797899124705abah dur=5 target=C pos=-3,16,0\n\n[浜虹墿B]\nskin=villager pos=0,0,0\n7.7: parry_kick nid=n1797899367483t8ur dur=2 target=A pos=0,16,0\n\n[浜虹墿C]\nskin=wizard pos=3,0,0\n1: parry_kick nid=n1797898956447rski dur=2 target=A pos=0,16,0\n",
+    "format":  {
+                   "schema":  "voxel.format/v1",
+                   "filmAspect":  1.45,
+                   "exchangeFps":  30,
+                   "pixelAspectH":  1,
+                   "pixelAspectV":  1,
+                   "timeOrigin":  0,
+                   "exportWidth":  null,
+                   "exportHeight":  null
+               },
+    "state":  {
+                  "speakerMaps":  {
+                                      "schema":  "voxel.w8-speaker-map/v1",
+                                      "global":  {
+
+                                                 },
+                                      "byConvergence":  {
+                                                            "*":  {
+
+                                                                  }
+                                                        }
+                                  }
+              },
+    "sidecar":  {
+                    "schema":  "voxel.project-sidecar/v1",
+                    "version":  1,
+                    "nodes":  [
+                                  {
+                                      "id":  "n1797899124705abah",
+                                      "fp":  {
+                                                 "category":  "weapon_attack",
+                                                 "path":  null,
+                                                 "target":  "C",
+                                                 "time":  0,
+                                                 "trackId":  "A",
+                                                 "type":  "ground_skimmer"
+                                             },
+                                      "playback":  {
+                                                       "mode":  "hold-tail",
+                                                       "rate":  1,
+                                                       "hitstopSeconds":  0.06,
+                                                       "tail":  "hold-last"
+                                                   }
+                                  }
+                              ],
+                    "captions":  [
+
+                                 ],
+                    "w10Combat":  {
+                                      "schema":  "voxel.w10-combat-interaction/v1",
+                                      "bridges":  [
+                                                      {
+                                                          "id":  "w10-bridge:n1797898956447rski",
+                                                          "defenseNodeId":  "n1797898956447rski",
+                                                          "attackNodeIds":  [
+                                                                                "n1797898956447mswg",
+                                                                                "n1797899124705abah"
+                                                                            ],
+                                                          "label":  null
+                                                      },
+                                                      {
+                                                          "id":  "w10-bridge:n1797899367483t8ur",
+                                                          "defenseNodeId":  "n1797899367483t8ur",
+                                                          "attackNodeIds":  [
+                                                                                "n1797899367483z6z7"
+                                                                            ],
+                                                          "label":  null
+                                                      }
+                                                  ],
+                                      "edges":  [
+                                                    {
+                                                        "id":  "w10-edge:n1797898956447mswg:n1797898956447rski",
+                                                        "bridgeId":  "w10-bridge:n1797898956447rski",
+                                                        "attackNodeId":  "n1797898956447mswg",
+                                                        "defenseNodeId":  "n1797898956447rski",
+                                                        "distance":  1.6,
+                                                        "attackContactAt":  2,
+                                                        "defenseContactAt":  2,
+                                                        "locked":  false,
+                                                        "metadata":  {
+                                                                         "attackType":  "throw_light",
+                                                                         "defenseType":  "parry_kick"
+                                                                     }
+                                                    },
+                                                    {
+                                                        "id":  "w10-edge:n1797899124705abah:n1797898956447rski",
+                                                        "bridgeId":  "w10-bridge:n1797898956447rski",
+                                                        "attackNodeId":  "n1797899124705abah",
+                                                        "defenseNodeId":  "n1797898956447rski",
+                                                        "distance":  1.6,
+                                                        "attackContactAt":  1.26,
+                                                        "defenseContactAt":  2,
+                                                        "locked":  false,
+                                                        "metadata":  {
+                                                                         "attackType":  "thrust_step",
+                                                                         "defenseType":  "parry_kick"
+                                                                     }
+                                                    },
+                                                    {
+                                                        "id":  "w10-edge:n1797899367483z6z7:n1797899367483t8ur",
+                                                        "bridgeId":  "w10-bridge:n1797899367483t8ur",
+                                                        "attackNodeId":  "n1797899367483z6z7",
+                                                        "defenseNodeId":  "n1797899367483t8ur",
+                                                        "distance":  1.6,
+                                                        "attackContactAt":  8.7,
+                                                        "defenseContactAt":  8.7,
+                                                        "locked":  false,
+                                                        "metadata":  {
+                                                                         "attackType":  "thrust_step",
+                                                                         "defenseType":  "parry_kick"
+                                                                     },
+                                                        "bake":  {
+                                                                     "schema":  "voxel.w10-combat-bake/v1",
+                                                                     "fingerprint":  "w10bake:1:4e1a84c4",
+                                                                     "fingerprintVersion":  1,
+                                                                     "distance":  1.6,
+                                                                     "weights":  {
+                                                                                     "attack":  1,
+                                                                                     "defense":  0
+                                                                                 },
+                                                                     "warp":  {
+                                                                                  "in":  0.35,
+                                                                                  "out":  0.45
+                                                                              },
+                                                                     "curves":  {
+                                                                                    "attack":  [
+                                                                                                   {
+                                                                                                       "t":  8.35,
+                                                                                                       "x":  0,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.383333,
+                                                                                                       "x":  0.035676,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.025483
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.416667,
+                                                                                                       "x":  0.133032,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.095023
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.45,
+                                                                                                       "x":  0.277551,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.198251
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.483333,
+                                                                                                       "x":  0.454722,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.324802
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.516667,
+                                                                                                       "x":  0.65004,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.464314
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.55,
+                                                                                                       "x":  0.84898,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.606414
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.583333,
+                                                                                                       "x":  1.037035,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.740739
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.616667,
+                                                                                                       "x":  1.199699,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.856928
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.65,
+                                                                                                       "x":  1.322449,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.944606
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.683333,
+                                                                                                       "x":  1.390778,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.993413
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.7,
+                                                                                                       "x":  1.4,
+                                                                                                       "z":  0,
+                                                                                                       "e":  1
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.716667,
+                                                                                                       "x":  1.394381,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.995986
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.75,
+                                                                                                       "x":  1.351989,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.965706
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.783333,
+                                                                                                       "x":  1.27375,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.909821
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.816667,
+                                                                                                       "x":  1.166488,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.833205
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.85,
+                                                                                                       "x":  1.037037,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.740741
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.883333,
+                                                                                                       "x":  0.892223,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.637302
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.916667,
+                                                                                                       "x":  0.73887,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.527764
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.95,
+                                                                                                       "x":  0.583813,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.41701
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  8.983333,
+                                                                                                       "x":  0.433878,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.309913
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  9.016667,
+                                                                                                       "x":  0.295889,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.211349
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  9.05,
+                                                                                                       "x":  0.17668,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.1262
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  9.083333,
+                                                                                                       "x":  0.083078,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.059341
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  9.116667,
+                                                                                                       "x":  0.021907,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0.015648
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "t":  9.15,
+                                                                                                       "x":  0,
+                                                                                                       "z":  0,
+                                                                                                       "e":  0
+                                                                                                   }
+                                                                                               ],
+                                                                                    "defense":  [
+                                                                                                    {
+                                                                                                        "t":  8.35,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.383333,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.025483
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.416667,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.095023
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.45,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.198251
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.483333,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.324802
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.516667,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.464314
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.55,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.606414
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.583333,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.740739
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.616667,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.856928
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.65,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.944606
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.683333,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.993413
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.7,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  1
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.716667,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.995986
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.75,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.965706
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.783333,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.909821
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.816667,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.833205
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.85,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.740741
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.883333,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.637302
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.916667,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.527764
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.95,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.41701
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  8.983333,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.309913
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  9.016667,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.211349
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  9.05,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.1262
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  9.083333,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.059341
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  9.116667,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0.015648
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "t":  9.15,
+                                                                                                        "x":  0,
+                                                                                                        "z":  0,
+                                                                                                        "e":  0
+                                                                                                    }
+                                                                                                ]
+                                                                                }
+                                                                 }
+                                                    }
+                                                ],
+                                      "nodeFingerprints":  {
+                                                               "n1797898956447mswg":  {
+                                                                                          "category":  "weapon_attack",
+                                                                                          "path":  null,
+                                                                                          "target":  "B",
+                                                                                          "time":  1,
+                                                                                          "trackId":  "A",
+                                                                                          "type":  "throw_light"
+                                                                                      },
+                                                               "n1797898956447rski":  {
+                                                                                          "category":  "weapon_defense",
+                                                                                          "path":  null,
+                                                                                          "target":  "A",
+                                                                                          "time":  1,
+                                                                                          "trackId":  "C",
+                                                                                          "type":  "parry_kick"
+                                                                                      },
+                                                               "n1797899124705abah":  {
+                                                                                          "category":  "weapon_attack",
+                                                                                          "path":  null,
+                                                                                          "target":  "C",
+                                                                                          "time":  0,
+                                                                                          "trackId":  "A",
+                                                                                          "type":  "ground_skimmer"
+                                                                                      },
+                                                               "n1797899367483z6z7":  {
+                                                                                          "category":  "weapon_attack",
+                                                                                          "path":  null,
+                                                                                          "target":  "B",
+                                                                                          "time":  5.5,
+                                                                                          "trackId":  "A",
+                                                                                          "type":  "thrust_step"
+                                                                                      },
+                                                               "n1797899367483t8ur":  {
+                                                                                          "category":  "weapon_defense",
+                                                                                          "path":  null,
+                                                                                          "target":  "A",
+                                                                                          "time":  7.7,
+                                                                                          "trackId":  "B",
+                                                                                          "type":  "parry_kick"
+                                                                                      }
+                                                           }
+                                  }
+                },
+    "artifacts":  {
+
+                  }
+}

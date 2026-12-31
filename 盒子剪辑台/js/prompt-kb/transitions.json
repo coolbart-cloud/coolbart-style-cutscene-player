@@ -1,0 +1,90 @@
+{
+  "_meta": {
+    "totalPairs": 45,
+    "defaultDuration": 0.22,
+    "defaultCurve": "easeInOutSine",
+    "defaultMode": "crossfade (implied; only explicit at_end pairs use at_end)",
+    "source": "沙箱-projects/js/characters.js 过渡矩阵 L346-L406（经_extracted_mechanisms.json提取）",
+    "note": "from/to 使用characters.js内部状态名(walking/waving/attacking…)，非动作宏名(walk/wave/attack)。validator按动作宏名→状态名映射后查表。"
+  },
+
+  "_modificationLog": [
+    {"field": "全部", "old": "不存在", "new": "新建", "reason": "[M2-B1] 从_extracted_mechanisms.json transitionRules(45对)+transitionFallbackRules完整接入过渡规则知识库", "risk": "状态名与动作宏名不同(walking vs walk)，validator查表前需映射；at_end overrideDuration=max(config,remainingTime)在动画引擎层，本文件只存配置时长", "blindspot": "动作间直接切换(非idle对，如walk→attack)走NestedStateMachine.getTransitionDuration分类fallback，本文件未逐对列出；17对at_end与_getActionRemainingTime的17个一次性动作一一对应", "date": "2026-09-15"}
+  ],
+
+  "explicitTransitions": [
+    {"from": "idle", "to": "walking", "duration": 0.30, "mode": "crossfade", "curve": "easeInOutSine"},
+    {"from": "idle", "to": "running", "duration": 0.35, "mode": "crossfade", "curve": "easeInOutSine"},
+    {"from": "walking", "to": "running", "duration": 0.20, "mode": "crossfade", "curve": "easeInOutCubic"},
+    {"from": "idle", "to": "waving", "duration": 0.15, "mode": "crossfade", "curve": "easeOutCubic"},
+    {"from": "idle", "to": "attacking", "duration": 0.10, "mode": "crossfade", "curve": "easeOutCubic"},
+    {"from": "idle", "to": "kicking", "duration": 0.10, "mode": "crossfade", "curve": "easeOutCubic"},
+    {"from": "idle", "to": "uppercutting", "duration": 0.10, "mode": "crossfade", "curve": "easeOutCubic"},
+    {"from": "idle", "to": "casting", "duration": 0.18, "mode": "crossfade", "curve": "easeOutCubic"},
+    {"from": "idle", "to": "jumping", "duration": 0.08, "mode": "crossfade", "curve": "easeOutCubic"},
+    {"from": "idle", "to": "cheering", "duration": 0.15, "mode": "crossfade", "curve": "easeOutCubic"},
+    {"from": "idle", "to": "pointing", "duration": 0.15, "mode": "crossfade", "curve": "easeOutCubic"},
+    {"from": "idle", "to": "bowing", "duration": 0.25, "mode": "crossfade", "curve": "easeInOutSine"},
+    {"from": "idle", "to": "nodding", "duration": 0.12, "mode": "crossfade", "curve": "easeOutCubic"},
+    {"from": "idle", "to": "shaking_head", "duration": 0.12, "mode": "crossfade", "curve": "easeOutCubic"},
+    {"from": "idle", "to": "looking_around", "duration": 0.15, "mode": "crossfade", "curve": "easeOutCubic"},
+    {"from": "idle", "to": "shrugging", "duration": 0.15, "mode": "crossfade", "curve": "easeOutCubic"},
+    {"from": "idle", "to": "stretching", "duration": 0.25, "mode": "crossfade", "curve": "easeInOutSine"},
+    {"from": "waving", "to": "idle", "duration": 0.20, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "attacking", "to": "idle", "duration": 0.25, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "kicking", "to": "idle", "duration": 0.25, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "uppercutting", "to": "idle", "duration": 0.25, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "casting", "to": "idle", "duration": 0.30, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "jumping", "to": "idle", "duration": 0.20, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "cheering", "to": "idle", "duration": 0.25, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "pointing", "to": "idle", "duration": 0.20, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "bowing", "to": "idle", "duration": 0.30, "mode": "at_end", "curve": "easeInOutSine"},
+    {"from": "stretching", "to": "idle", "duration": 0.30, "mode": "at_end", "curve": "easeInOutSine"},
+    {"from": "nodding", "to": "idle", "duration": 0.15, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "shaking_head", "to": "idle", "duration": 0.15, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "looking_around", "to": "idle", "duration": 0.20, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "shrugging", "to": "idle", "duration": 0.20, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "idle", "to": "sitting", "duration": 0.40, "mode": "crossfade", "curve": "easeInOutCubic"},
+    {"from": "sitting", "to": "idle", "duration": 0.40, "mode": "crossfade", "curve": "easeInOutCubic"},
+    {"from": "sitting", "to": "standing", "duration": 0.35, "mode": "crossfade", "curve": "easeInOutCubic"},
+    {"from": "standing", "to": "sitting", "duration": 0.35, "mode": "crossfade", "curve": "easeInOutCubic"},
+    {"from": "idle", "to": "standing", "duration": 0.30, "mode": "crossfade", "curve": "easeInOutSine"},
+    {"from": "idle", "to": "hit", "duration": 0.06, "mode": "crossfade", "curve": "easeOutQuart"},
+    {"from": "hit", "to": "idle", "duration": 0.20, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "idle", "to": "dodge", "duration": 0.08, "mode": "crossfade", "curve": "easeOutQuart"},
+    {"from": "dodge", "to": "idle", "duration": 0.18, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "idle", "to": "backstepping", "duration": 0.12, "mode": "crossfade", "curve": "easeOutCubic"},
+    {"from": "backstepping", "to": "idle", "duration": 0.20, "mode": "at_end", "curve": "easeOutSine"},
+    {"from": "walking", "to": "backstepping", "duration": 0.15, "mode": "crossfade", "curve": "easeInOutCubic"},
+    {"from": "walking", "to": "dodge", "duration": 0.10, "mode": "crossfade", "curve": "easeOutQuart"},
+    {"from": "walking", "to": "jumping", "duration": 0.08, "mode": "crossfade", "curve": "easeOutCubic"}
+  ],
+
+  "atEndTransitions": [
+    "waving→idle",
+    "attacking→idle",
+    "kicking→idle",
+    "uppercutting→idle",
+    "casting→idle",
+    "jumping→idle",
+    "cheering→idle",
+    "pointing→idle",
+    "bowing→idle",
+    "stretching→idle",
+    "nodding→idle",
+    "shaking_head→idle",
+    "looking_around→idle",
+    "shrugging→idle",
+    "hit→idle",
+    "dodge→idle",
+    "backstepping→idle"
+  ],
+
+  "categoryFallback": {
+    "locomotion_to_locomotion": 0.20,
+    "pose_to_any": 0.40,
+    "default": 0.22
+  },
+
+  "atEndOverrideLogic": "mode=at_end 时 overrideDuration=max(configDuration, 旧动作剩余时间)；引擎自动对齐旧动作演完，模型无需手动在两动作间留缝。"
+}

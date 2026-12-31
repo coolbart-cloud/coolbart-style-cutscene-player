@@ -1,0 +1,32 @@
+[场景]
+type=interior
+weather=clear
+time=dusk
+
+[镜头]
+0: cut shot=WIDE subject=center az=0 dist=9 support=locked_off fov=45
+0.5: group group=A,B radius=8 dur=5.8 convergeId=conv_reverse_demo cid=conv_reverse_demo
+1.49: cut shot=OVER_SHOULDER subject=A over=B anchor=head dist=5.7 dur=4.81 copyOf=na_talk lane=1 recipe=reverse convergeId=conv_reverse_demo fx=0.3 fov=13.51 cid=c_demo_f1
+2.69: cut shot=OVER_SHOULDER subject=B over=A anchor=head dist=5.7 dur=3.61 copyOf=nb_talk lane=2 recipe=reverse convergeId=conv_reverse_demo fx=-0.3 fov=13.51 cid=c_demo_f2
+3.89: cut shot=CLOSE_UP subject=A anchor=head az=-2.09 dist=2 dur=2.41 copyOf=na_talk lane=3 recipe=reverse convergeId=conv_reverse_demo fx=0.33 fov=32.08 cid=c_demo_f3
+5.1: cut shot=CLOSE_UP subject=B anchor=head az=2.09 dist=2 dur=1.2 copyOf=nb_talk lane=4 recipe=reverse convergeId=conv_reverse_demo fx=-0.33 fov=32.08 cid=c_demo_f4
+
+[人物A]
+skin=hero body=female pos=-1.5,0,0 garment=mc outfit=0
+0.5: talk nid=na_talk dur=6 target=B face=1.5708
+
+[人物B]
+skin=wizard body=male pos=1.5,0,0 garment=mc outfit=0
+0.5: talk nid=nb_talk dur=5.8 target=A face=-1.5708
+
+[字幕]
+1.6: Arthur "你终于来了。" dur=1.1 speakerId=A
+2.8: 阿衡 "路上耽搁了一会儿。" dur=1.1 speakerId=B
+4.0: Arthur "东西带来了吗？" dur=1.1 speakerId=A
+5.2: 阿衡 "带来了，就在这儿。" dur=1.1 speakerId=B
+
+
+
+
+
+

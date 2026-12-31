@@ -1,0 +1,186 @@
+{
+ "schema": 1,
+ "note": "WP18-5-0 修复前（pre-breakdown）跨层合同快照；仅在审计差异后允许 --save 重建",
+ "samples": [
+  {
+   "id": "villager-point",
+   "text": "村民抬手指向钟楼。英雄点头，随后摇头。",
+   "storyboard": "镜头1 (0.0-2.6s)：中远景·俯视 | 距离8 | 指向（A指向、B点头） → 固定机位\n镜头2 (2.6-4.1s)：中景·平视 | 距离5 | 点头（A点头）（持续1秒，覆盖1/2） → 固定机位（subject=A）\n镜头3 (4.1-5.6s)：特写·平视 | 距离2 | 点头（A点头、B点头）（持续1秒，覆盖2/2） → 拉镜头\n镜头4 (5.6-7.1s)：中景·平视 | 距离5 | 摇头（A摇头）（持续1秒，覆盖1/2） → 固定机位（subject=A）\n镜头5 (7.1-8.6s)：特写·平视 | 距离2 | 摇头（A摇头）（持续1秒，覆盖2/2） → 拉镜头（subject=A）\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 8.6s",
+   "storyboardMd5": "02968574f24ad84110bcb499a8d48ede",
+   "macroFromStoryboard": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.0: face target=B\n0.4: nod dur=1.73 intensity=0.7\n2.8: nod dur=1 intensity=0.7\n4.3: nod dur=1 intensity=0.7\n5.8: shake_head dur=1 intensity=0.8\n7.3: shake_head dur=1 intensity=0.8\n\n[人物B]\nskin=guard pos=4,15,0\n0.0: face target=A\n0.9: nod dur=1.44 intensity=0.6\n4.5: nod dur=0.75 intensity=0.6\n7.6: nod dur=0.72 intensity=0.6\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=medium_wide subject=A anchor=head view=high dist=8\n2.6: cut shot=medium subject=A anchor=head dist=5\n4.1: rig rig=dolly_out subject=A dur=1.5 anchor=head\n5.6: cut shot=medium subject=A anchor=head dist=5\n7.1: rig rig=dolly_out subject=A dur=1.5 anchor=head\n8.6: fade_out dur=1.5\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium_wide——缺建立镜头（开场应先交代空间再进入细节）",
+   "macroMd5": "fa817c180ecd339f94527f1a323553e3",
+   "crossStoryToMacro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: point dur=2.5 intensity=1.0\n3.3: nod dur=1.5 intensity=1.0\n5.1: shake_head dur=2.0 intensity=1.0\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: nod dur=1.5 intensity=1.0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=medium_wide\n3.1: cut shot=medium\n4.6: cut shot=close\n4.6: rig rig=dolly_out subject=center dur=2.0\n6.1: cut shot=medium\n7.6: cut shot=close\n7.6: rig rig=dolly_out subject=center dur=2.0\n10.1: fade_out dur=1.5\n\n# === 翻译诊断 ===\n# 连贯性检查通过: 评分 100/100",
+   "crossMd5": "06759fe0583b588162f59c3d5fcfe3b0"
+  },
+  {
+   "id": "repair-tools",
+   "text": "英雄拧紧螺丝，拿起锤子敲打，然后坐下检查零件。",
+   "storyboard": "镜头1 (0.0-4.0s)：中远景·俯视 | 距离8 | 坐下（A坐下） → 固定机位（subject=A）\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 4s",
+   "storyboardMd5": "3d53d54ea5b359a9aba7d232a1135377",
+   "macroFromStoryboard": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.0: sit dur=2.5\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: walk path=4,15,0;1,15,0 speed=2\n3.0: face target=A\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=medium_wide subject=A anchor=upper view=high dist=8\n4.0: fade_out dur=1.5\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium_wide——缺建立镜头（开场应先交代空间再进入细节）",
+   "macroMd5": "b71876024b7c8c0c78dcea0b124a6d0f",
+   "crossStoryToMacro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: sit dur=2.5 intensity=1.0\n\n[人物B]\nskin=guard pos=4,15,0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=medium_wide\n5.5: fade_out dur=1.5\n\n# === 翻译诊断 ===\n# 连贯性检查通过: 评分 100/100",
+   "crossMd5": "c00b65e37fad674a17a8d7f75699b075"
+  },
+  {
+   "id": "wave-greet",
+   "text": "英雄向守卫挥手打招呼。",
+   "storyboard": "镜头1 (0.0-4.0s)：中远景·俯视 | 距离8 | 挥手（A挥手、B挥手） → 固定机位\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 4s",
+   "storyboardMd5": "ee6508dc0a1d0b9516327859bdc681b5",
+   "macroFromStoryboard": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.0: face target=B\n0.4: wave dur=2.5 intensity=0.9\n\n[人物B]\nskin=guard pos=4,15,0\n0.0: face target=A\n0.9: wave dur=2.0 intensity=0.7\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=medium_wide subject=A anchor=hands view=high dist=8\n4.0: fade_out dur=1.5\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium_wide——缺建立镜头（开场应先交代空间再进入细节）",
+   "macroMd5": "98f97a0d2bbaf7b20b99cc24fccc4b9b",
+   "crossStoryToMacro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: wave dur=2.5 intensity=1.0\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: wave dur=2.5 intensity=1.0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=medium_wide\n5.5: fade_out dur=1.5\n\n# === 翻译诊断 ===\n# 连贯性检查通过: 评分 100/100",
+   "crossMd5": "9b41430735374fd47669ab1ccce11138"
+  },
+  {
+   "id": "enter-tavern",
+   "text": "英雄走进酒馆。",
+   "storyboard": "镜头1 (0.0-3.0s)：中景·平视 | 距离5 | 英雄走进酒馆 → 固定机位\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 3s",
+   "storyboardMd5": "c1fdbbdcceb969347b704b4681ac2d61",
+   "macroFromStoryboard": "[场景]\ntype=village\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: walk path=-4,15,0;-1,15,0 speed=2\n3.0: face target=B\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: walk path=4,15,0;1,15,0 speed=2\n3.0: face target=A\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=medium subject=A anchor=upper dist=5\n3.0: fade_out dur=1.5\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium——缺建立镜头（开场应先交代空间再进入细节）",
+   "macroMd5": "a18b01ac2f273133d26d48a6ee077922",
+   "crossStoryToMacro": "[场景]\ntype=village\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: walk path=-4,15,0;-1,15,0 speed=3 intensity=1.0\n\n[人物B]\nskin=guard pos=4,15,0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=medium\n4.5: fade_out dur=1.5\n\n# === 翻译诊断 ===\n# 连贯性检查通过: 评分 100/100",
+   "crossMd5": "15b97ae25ae7340f0a2fe30d7e265ffa"
+  },
+  {
+   "id": "two-quotes",
+   "text": "英雄说“你好呀朋友”，接着说“欢迎回来吧”。",
+   "storyboard": "镜头1 (0.0-6.0s)：中景·平视 | 距离5 | 英雄说·接着说 → 固定机位\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 6s\n\n字幕1（镜头1）：英雄，\"你好呀朋友\"\n字幕2（镜头1）：旁白，\"欢迎回来吧\"",
+   "storyboardMd5": "bf7ce18aeb2506baf6b80940c0f3ce02",
+   "macroFromStoryboard": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: walk path=-4,15,0;-1,15,0 speed=2\n3.0: face target=B\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: walk path=4,15,0;1,15,0 speed=2\n3.0: face target=A\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=medium subject=A anchor=upper dist=5\n6.0: fade_out dur=1.5\n\n[字幕]\n0.0: 英雄 \"你好呀朋友\" dur=2\n2.0: 旁白 \"欢迎回来吧\" dur=2\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium——缺建立镜头（开场应先交代空间再进入细节）",
+   "macroMd5": "4a108e6645c132304676c5d0719b41ae",
+   "crossStoryToMacro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n\n[人物B]\nskin=guard pos=4,15,0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=medium\n7.5: fade_out dur=1.5",
+   "crossMd5": "2f17999ad98bf29fd2bcb60b5a063713"
+  },
+  {
+   "id": "explicit-burst-wave",
+   "text": "英雄持续5秒挥手。",
+   "storyboard": "镜头1 (0.0-3.0s)：远景·俯视 | 距离12 | 挥手（A挥手）（持续2.5秒，覆盖1/2） → 固定机位（subject=A）\n镜头2 (3.0-6.0s)：中景·平视 | 距离5 | 挥手（A挥手、B挥手）（持续2.5秒，覆盖2/2） → 拉镜头\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 6s",
+   "storyboardMd5": "0f3316a2c2e2df4dd4b85feceea9f18e",
+   "macroFromStoryboard": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.0: face target=B\n0.4: wave dur=2.5 intensity=0.9\n3.4: wave dur=2.5 intensity=0.9\n\n[人物B]\nskin=guard pos=4,15,0\n3.0: face target=A\n3.8: wave dur=1.86 intensity=0.7\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=wide subject=A anchor=hands view=high dist=12\n3: rig rig=dolly_out subject=A dur=3.0 anchor=hands\n6.0: fade_out dur=1.5",
+   "macroMd5": "5880dc00aa6169de8e5aa498acf939b0",
+   "crossStoryToMacro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: wave dur=2.5 intensity=1.0\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: wave dur=2.5 intensity=1.0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=wide\n3.5: cut shot=medium\n3.5: rig rig=dolly_out subject=center dur=2.0\n7.5: fade_out dur=1.5\n\n# === 翻译诊断 ===\n# 连贯性检查通过: 评分 100/100",
+   "crossMd5": "cde77bc11c0b6540adac5203383577c5"
+  },
+  {
+   "id": "explicit-burst-attack",
+   "text": "英雄持续2秒向守卫发起攻击。",
+   "storyboard": "镜头1 (0.0-1.5s)：中远景·俯视 | 距离8 | 攻击（A攻击）（持续1秒，覆盖1/2） → 固定机位（subject=A）\n镜头2 (1.5-4.0s)：中近景·平视 | 距离3.5 | 攻击（A攻击、B受击）（持续1秒，覆盖2/2） → 拉镜头\n\n[情感弧线] 平静\n[节奏] standard\n[总时长] 4s",
+   "storyboardMd5": "b2eabf1402aa77579f6b0b845beedcc2",
+   "macroFromStoryboard": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.0: face target=B\n0.1: attack dur=1 intensity=1.0\n0.7: hit dur=0.49 intensity=1.1\n1.7: attack dur=1 intensity=1.0\n2.8: hit dur=0.9 intensity=1.1\n\n[人物B]\nskin=guard pos=4,15,0\n1.6: face target=A\n2.0: dodge dur=0.55 intensity=1.0\n2.5: attack dur=0.7 intensity=1.0\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=medium_wide subject=A anchor=upper view=high dist=8\n1.5: rig rig=dolly_out subject=A dur=2.5 anchor=upper\n4.0: fade_out dur=1.5\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium_wide——缺建立镜头（开场应先交代空间再进入细节）",
+   "macroMd5": "c72a724e66fb5d26cc874dd7b4837f82",
+   "crossStoryToMacro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: attack dur=1.2 intensity=1.0\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: hit dur=1.4 intensity=1.0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=medium_wide\n2.0: cut shot=medium_close\n2.0: rig rig=dolly_out subject=center dur=2.0\n5.5: fade_out dur=1.5\n\n# === 翻译诊断 ===\n# 连贯性检查通过: 评分 100/100",
+   "crossMd5": "0a64b70524640a1bd8a41ddfde1e8083"
+  },
+  {
+   "id": "two-walk-nod",
+   "text": "黄昏的草原上，两人走近，互相点头。",
+   "storyboard": "[场景] 草原 | 黄昏\n镜头1 (0.0-5.0s)：远景·俯视 | 距离12 | 走近（A行走、B行走） → 跟踪镜头\n镜头2 (5.0-6.5s)：中景·平视 | 距离5 | 点头（A点头）（持续1秒，覆盖1/2） → 固定机位（subject=A）\n镜头3 (6.5-8.0s)：特写·平视 | 距离2 | 点头（A点头、B点头）（持续1秒，覆盖2/2） → 拉镜头\n\n[情感弧线] 角色登场\n[节奏] slow\n[总时长] 8s",
+   "storyboardMd5": "542f7d85b68b17bd041a3ce1699a9e73",
+   "macroFromStoryboard": "[场景]\ntype=plains\ntime=dusk\n\n[人物A]\nskin=hero pos=-4,15,0\n0: walk path=-6,15,0;-1,15,0 speed=2.5\n2: face target=B\n2.3: stop dur=0.5\n5.2: nod dur=1 intensity=0.7\n6.7: nod dur=1 intensity=0.7\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: face target=A\n2.4: walk path=1,15,0;0,15,0 speed=3\n7.0: nod dur=0.75 intensity=0.6\n\n[镜头]\n0.0: fade_in dur=1.0\n0: follow target=A offset=12,10,12\n5: cut shot=medium subject=A anchor=head dist=5\n6.5: rig rig=dolly_out subject=A dur=1.5 anchor=head\n8.0: fade_out dur=1.5",
+   "macroMd5": "d753e39c1337f0c53cdf2b403334a001",
+   "crossStoryToMacro": "[场景]\ntype=plains\ntime=dusk\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: walk path=-4,15,0;-1,15,0 speed=3 intensity=1.0\n3.0: nod dur=1.5 intensity=1.0\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: walk path=4,15,0;1,15,0 speed=3 intensity=1.0\n3.0: nod dur=1.5 intensity=1.0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=wide\n5.5: cut shot=medium\n7.0: cut shot=close\n7.0: rig rig=dolly_out subject=center dur=2.0\n9.5: fade_out dur=1.5\n\n# === 翻译诊断 ===\n# 连贯性检查通过: 评分 100/100",
+   "crossMd5": "7d9bc16f1dbb64a6d835aaa945c8272b"
+  },
+  {
+   "id": "fist-clench",
+   "text": "他握紧拳头，指节发白。",
+   "storyboard": "镜头1 (0.0-4.5s)：特写·平视 | 距离2 | 他握紧拳头·指节发白 → 固定机位\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 4.5s",
+   "storyboardMd5": "7f7d4e5cc44fd0e68137a77f1ef53bf5",
+   "macroFromStoryboard": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: walk path=-4,15,0;-1,15,0 speed=2\n3.0: face target=B\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: walk path=4,15,0;1,15,0 speed=2\n3.0: face target=A\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=close subject=A anchor=hands dist=2\n4.5: fade_out dur=1.5\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 close——缺建立镜头（开场应先交代空间再进入细节）",
+   "macroMd5": "a209ae68287e7cf5bc6ca2fd795a05db",
+   "crossStoryToMacro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n\n[人物B]\nskin=guard pos=4,15,0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=close\n6.0: fade_out dur=1.5",
+   "crossMd5": "e1fcd0d2b24b3a766e57f9747479e7b7"
+  },
+  {
+   "id": "pronoun-walk-nod",
+   "text": "他走进森林。随后他点了点头。",
+   "storyboard": "镜头1 (0.0-3.0s)：中景·平视 | 距离5 | 他走进森林 → 固定机位\n镜头2 (3.0-4.5s)：中景·平视 | 距离5 | 点头（A点头）（持续1秒，覆盖1/2） → 固定机位（subject=A）\n镜头3 (4.5-6.0s)：特写·平视 | 距离2 | 点头（A点头、B点头）（持续1秒，覆盖2/2） → 拉镜头\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 6s",
+   "storyboardMd5": "d9313d172386dcd2e4e8e9fc9c1b760a",
+   "macroFromStoryboard": "[场景]\ntype=forest\n\n[人物A]\nskin=hero pos=-4,15,0\n3.0: face target=B\n3.2: nod dur=1 intensity=0.7\n4.7: nod dur=1 intensity=0.7\n\n[人物B]\nskin=guard pos=4,15,0\n4.5: face target=A\n5.0: nod dur=0.75 intensity=0.6\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=medium subject=A anchor=upper dist=5\n3: cut shot=medium subject=A anchor=head dist=5\n4.5: rig rig=dolly_out subject=A dur=1.5 anchor=head\n6.0: fade_out dur=1.5\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium——缺建立镜头（开场应先交代空间再进入细节）",
+   "macroMd5": "63179f1455894bf78ef5df662add0d7d",
+   "crossStoryToMacro": "[场景]\ntype=forest\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: nod dur=1.5 intensity=1.0\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: nod dur=1.5 intensity=1.0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=medium\n3.5: cut shot=medium\n5.0: cut shot=close\n5.0: rig rig=dolly_out subject=center dur=2.0\n7.5: fade_out dur=1.5\n\n# === 翻译诊断 ===\n# 连贯性检查通过: 评分 100/100",
+   "crossMd5": "110325356daea71c195c361004978076"
+  },
+  {
+   "id": "mixed-weather",
+   "text": "村民抬手指向钟楼，风吹过空荡的广场。",
+   "storyboard": "镜头1 (0.0-4.0s)：中远景·俯视 | 距离8 | 指向（A指向、B点头） → 固定机位\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 4s",
+   "storyboardMd5": "026a9c6a9e44cd4ac789741a37b5a589",
+   "macroFromStoryboard": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.0: face target=B\n0.4: nod dur=1.8 intensity=0.7\n\n[人物B]\nskin=guard pos=4,15,0\n0.0: face target=A\n0.9: nod dur=1.5 intensity=0.6\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=medium_wide subject=A anchor=head view=high dist=8\n4.0: fade_out dur=1.5\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium_wide——缺建立镜头（开场应先交代空间再进入细节）",
+   "macroMd5": "c337f1450fe270326ce71d7a8208418d",
+   "crossStoryToMacro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: point dur=2.5 intensity=1.0\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: nod dur=1.5 intensity=1.0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=medium_wide\n5.5: fade_out dur=1.5\n\n# === 翻译诊断 ===\n# 连贯性检查通过: 评分 100/100",
+   "crossMd5": "b6c70c7987d21ee20c7c3fbd068d50ab"
+  },
+  {
+   "id": "passive-knockdown",
+   "text": "守卫被英雄击倒在地。",
+   "storyboard": "镜头1 (0.0-4.1s)：中景·平视 | 距离5 | 守卫被英雄击倒在地 → 固定机位\n\n[情感弧线] 平静\n[节奏] standard\n[总时长] 4.1s",
+   "storyboardMd5": "c7c4031077746214e839ebb18a5ad9e4",
+   "macroFromStoryboard": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: walk path=-4,15,0;-1,15,0 speed=2\n3.0: face target=B\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: walk path=4,15,0;1,15,0 speed=2\n3.0: face target=A\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=medium subject=A anchor=upper dist=5\n4.1: fade_out dur=1.5\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium——缺建立镜头（开场应先交代空间再进入细节）",
+   "macroMd5": "5b0d25f867e0840be1ee13fdcbc9608f",
+   "crossStoryToMacro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n\n[人物B]\nskin=guard pos=4,15,0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=medium\n5.6: fade_out dur=1.5",
+   "crossMd5": "a35eaced44801052c4d3efe7f121e2d9"
+  },
+  {
+   "id": "draw-and-rush",
+   "text": "英雄拔出长剑，随后冲向守卫。",
+   "storyboard": "镜头1 (0.0-5.9s)：中景·平视 | 距离5 | 英雄拔出长剑·随后冲向守卫 → 固定机位\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 5.9s",
+   "storyboardMd5": "e15fec8cb2b66f4aeff71a4d27481e18",
+   "macroFromStoryboard": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: walk path=-4,15,0;-1,15,0 speed=2\n3.0: face target=B\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: walk path=4,15,0;1,15,0 speed=2\n3.0: face target=A\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=medium subject=A anchor=upper dist=5\n5.9: fade_out dur=1.5\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium——缺建立镜头（开场应先交代空间再进入细节）",
+   "macroMd5": "32e848c3e4c638573320478358aa66be",
+   "crossStoryToMacro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: run path=-4,15,0;-1,15,0 speed=5 intensity=1.0\n\n[人物B]\nskin=guard pos=4,15,0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=medium\n7.4: fade_out dur=1.5\n\n# === 翻译诊断 ===\n# 连贯性检查通过: 评分 100/100",
+   "crossMd5": "060fbbf74c4e87c8597f63647cb7ff41"
+  },
+  {
+   "id": "quote-question-leave",
+   "text": "「你去哪儿？」他低声问。她转身离开。",
+   "storyboard": "镜头1 (0.0-5.0s)：中景·平视 | 距离5 | 他低声问 → 固定机位\n镜头2 (5.0-8.0s)：中景·平视 | 距离5 | 她转身离开 → 固定机位\n\n[情感弧线] 角色离去\n[节奏] slow\n[总时长] 8s\n\n字幕1（镜头1）：旁白，\"你去哪儿？\"",
+   "storyboardMd5": "b6e9e55649b690dd726344903e8b28dd",
+   "macroFromStoryboard": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n5.0: face target=B\n5.2: wave dur=1.68 intensity=0.8\n6.5: walk path=-1,15,0;-6,15,0 speed=4.07\n\n[人物B]\nskin=guard pos=4,15,0\n5.0: face target=A\n5.4: nod dur=0.92 intensity=0.6\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=medium subject=A anchor=upper dist=5\n5: cut shot=medium subject=A anchor=upper dist=5\n8.0: fade_out dur=1.5\n\n[字幕]\n0.0: 旁白 \"你去哪儿？\" dur=2\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium——缺建立镜头（开场应先交代空间再进入细节）",
+   "macroMd5": "96a4068ab69f1fcacccdc08c91fdd880",
+   "crossStoryToMacro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n\n[人物B]\nskin=guard pos=4,15,0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=medium\n5.5: cut shot=medium\n9.5: fade_out dur=1.5",
+   "crossMd5": "51e5d68488d7817a5fe34448dc94c85d"
+  },
+  {
+   "id": "look-then-nod",
+   "text": "英雄看着村民，点了点头。",
+   "storyboard": "镜头1 (0.0-1.5s)：中景·平视 | 距离5 | 点头（A点头）（持续1秒，覆盖1/2） → 固定机位（subject=A）\n镜头2 (1.5-4.0s)：特写·平视 | 距离2 | 点头（A点头、B点头）（持续1秒，覆盖2/2） → 拉镜头\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 4s",
+   "storyboardMd5": "1e5c3fd81d6fa110c59afed02dbf8281",
+   "macroFromStoryboard": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.0: face target=B\n0.2: nod dur=1 intensity=0.7\n1.9: nod dur=1 intensity=0.7\n\n[人物B]\nskin=guard pos=4,15,0\n1.5: face target=A\n2.3: nod dur=1.38 intensity=0.6\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=medium subject=A anchor=head dist=5\n1.5: rig rig=dolly_out subject=A dur=2.5 anchor=head\n4.0: fade_out dur=1.5\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium——缺建立镜头（开场应先交代空间再进入细节）",
+   "macroMd5": "a96c55fed1de7354b6d7238bdaa742e0",
+   "crossStoryToMacro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: nod dur=1.5 intensity=1.0\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: nod dur=1.5 intensity=1.0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=medium\n2.0: cut shot=close\n2.0: rig rig=dolly_out subject=center dur=2.0\n5.5: fade_out dur=1.5\n\n# === 翻译诊断 ===\n# 连贯性检查通过: 评分 100/100",
+   "crossMd5": "4ed7594e2eb3d14381efe20883184681"
+  },
+  {
+   "id": "cafe-ab",
+   "text": "深夜咖啡馆。A独坐吧台。A低声说：“世界上有那么多酒馆。”B点头。",
+   "storyboard": "[场景] 室内 | 夜晚\n镜头1 (0.0-3.0s)：远景·俯视 | 距离12 | 深夜咖啡馆 → 固定机位\n镜头2 (3.0-6.0s)：中景·平视 | 距离5 | A独坐吧台 → 固定机位（subject=A）\n镜头3 (6.0-12.0s)：远景·俯视 | 距离12 | A低声说 → 固定机位（subject=A）\n镜头4 (12.0-13.5s)：中景·平视 | 距离5 | 点头（A点头）（持续1秒，覆盖1/2） → 固定机位（subject=A）\n镜头5 (13.5-15.0s)：特写·平视 | 距离2 | 点头（A点头、B点头）（持续1秒，覆盖2/2） → 拉镜头\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 15s\n\n字幕1：旁白，\"世界上有那么多酒馆。\"",
+   "storyboardMd5": "e1d8cd82b1837913824d953fde8028a0",
+   "macroFromStoryboard": "[场景]\ntype=interior\ntime=night\n\n[人物A]\nskin=hero pos=-4,15,0\n12.0: face target=B\n12.2: nod dur=1 intensity=0.7\n13.7: nod dur=1 intensity=0.7\n\n[人物B]\nskin=guard pos=4,15,0\n13.5: face target=A\n13.9: nod dur=0.75 intensity=0.6\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=wide subject=A anchor=full view=high dist=12\n3: cut shot=medium subject=A anchor=upper dist=5\n6: cut shot=wide subject=A anchor=full view=high dist=12\n7.5: shot shot=medium subject=A anchor=upper view=high dist=12 dur=4.5\n12: cut shot=medium subject=A anchor=head dist=5\n13.5: rig rig=dolly_out subject=A dur=1.5 anchor=head\n15.0: fade_out dur=1.5\n\n[字幕]\n0.9: 旁白 \"世界上有那么多酒馆。\" dur=3",
+   "macroMd5": "151572b6b46ea08e30c936fec4a25863",
+   "crossStoryToMacro": "[场景]\ntype=interior\ntime=night\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: sit dur=2.5 intensity=1.0\n3.3: nod dur=1.5 intensity=1.0\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: nod dur=1.5 intensity=1.0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=wide\n3.5: cut shot=medium\n6.5: cut shot=wide\n12.5: cut shot=medium\n14.0: cut shot=close\n14.0: rig rig=dolly_out subject=center dur=2.0\n16.5: fade_out dur=1.5\n\n# === 翻译诊断 ===\n# 连贯性检查通过: 评分 100/100",
+   "crossMd5": "a4e3f88c6040e38fcd05ad80e12b8d1f"
+  },
+  {
+   "id": "names-dialogue",
+   "text": "文森特推开酒馆的门。莱昂抬起头。文森特说：「你来晚了。」莱昂回答：「路上有雨。」",
+   "storyboard": "镜头1 (0.0-4.1s)：远景·俯视 | 距离12 | 文森特推开酒馆的门 → 固定机位\n镜头2 (4.1-7.1s)：中景·平视 | 距离5 | 莱昂抬起头 → 固定机位\n镜头3 (7.1-13.1s)：中景·平视 | 距离5 | 文森特说·莱昂回答 → 固定机位\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 13.1s\n\n字幕1（镜头3）：旁白，\"你来晚了。\"\n字幕2（镜头3）：旁白，\"路上有雨。\"",
+   "storyboardMd5": "7a6469c8d5e1a402c8fb2d5d0d82ad34",
+   "macroFromStoryboard": "[场景]\ntype=village\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: walk path=-4,15,0;-1,15,0 speed=2\n3.0: face target=B\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: walk path=4,15,0;1,15,0 speed=2\n3.0: face target=A\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=wide subject=A anchor=full view=high dist=12\n1.5: shot shot=medium subject=A anchor=upper view=high dist=12 dur=2.6\n4.1: cut shot=medium subject=A anchor=head dist=5\n7.1: cut shot=medium subject=A anchor=upper dist=5\n13.1: fade_out dur=1.5\n\n[字幕]\n7.1: 旁白 \"你来晚了。\" dur=2\n9.1: 旁白 \"路上有雨。\" dur=2",
+   "macroMd5": "132829da4a2afbc30d5f271f26f3b770",
+   "crossStoryToMacro": "[场景]\ntype=village\n\n[人物A]\nskin=hero pos=-4,15,0\n\n[人物B]\nskin=guard pos=4,15,0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=wide\n4.6: cut shot=medium\n7.6: cut shot=medium\n14.6: fade_out dur=1.5",
+   "crossMd5": "0618c655248c29285c7834fd08a8aaf7"
+  },
+  {
+   "id": "env-only",
+   "text": "夜色渐深，远处有一盏灯。",
+   "storyboard": "[场景] 草原 | 夜晚\n镜头1 (0.0-5.0s)：远景·俯视 | 距离12 | 夜色渐深·远处有一盏灯 → 固定机位\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 5s",
+   "storyboardMd5": "b155255a3bceb73c4fb016f81e633b9d",
+   "macroFromStoryboard": "[场景]\ntype=plains\ntime=night\n\n[人物A]\nskin=hero pos=-4,15,0\n0.5: walk path=-4,15,0;-1,15,0 speed=2\n3.0: face target=B\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: walk path=4,15,0;1,15,0 speed=2\n3.0: face target=A\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=wide subject=A anchor=full view=high dist=12\n1.5: shot shot=medium subject=A anchor=upper view=high dist=12 dur=3.5\n5.0: fade_out dur=1.5",
+   "macroMd5": "a26f59ae1077563b682793cbbd74f201",
+   "crossStoryToMacro": "[场景]\ntype=plains\ntime=night\n\n[人物A]\nskin=hero pos=-4,15,0\n\n[人物B]\nskin=guard pos=4,15,0\n\n[镜头]\n0.0: fade_in dur=1.0\n0.5: cut shot=wide\n6.5: fade_out dur=1.5",
+   "crossMd5": "d3db582b66c1bc88c44988652325d4ee"
+  }
+ ]
+}

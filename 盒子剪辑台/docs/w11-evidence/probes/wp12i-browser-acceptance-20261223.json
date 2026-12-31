@@ -1,0 +1,76 @@
+{
+  "schema": "voxel.browser-acceptance-wp12i/v1",
+  "capturedAt": "2026-12-23",
+  "workOrder": "WP12-I",
+  "url": "http://127.0.0.1:5010/cut-player.html?wp12i=20261223b",
+  "buildStamp": "BUILD v162-wave5-ui-dongtong",
+  "fixtureMacro": "[场景]\ntype=plains\ntime=day\n\n[镜头]\n4: group group=A subjects=A dur=10 convergeId=g1 cid=g1\n\n[人物A]\nskin=hero pos=-3,0,0\n4: thrust_step dur=4 nid=a1\n\n[人物B]\nskin=villager pos=0,0,0\n\n[人物C]\nskin=wizard pos=3,0,0\n\n[字幕]\n4: A \"这句台词需要延长并且比动作长\" dur=5.2\n",
+  "fixtureIntent": "动作 a1 在 4s 起、dur=4（到 8s）；字幕/对白 cue 4→9.2s（dur=5.2）比动作长 1.2s；相机轨仅一个汇流组 g1。",
+  "bridgeModuleRequest": {
+    "url": "http://127.0.0.1:5010/js/macro-apply-stage-bridge.mjs?v=20261223-wp12i1",
+    "status": "ok",
+    "networkAllOkCount": 437
+  },
+  "firstClick": {
+    "statusText": "已应用 · 时间线已重建 · 待确认 · 时长计划 1 项（需确认 1 项）· 再点「应用文本」确认",
+    "bridgeHasPending": true,
+    "pendingMode": "needs-confirm",
+    "pendingOperationCount": 1,
+    "pendingRippleCount": 0,
+    "pendingConfirmCount": 1,
+    "pendingProjectionToken": "proj_831365abb6dd5787",
+    "sessionTokenMatchesPending": true,
+    "hostActionDurationAfterFirstClick": 4,
+    "hostActionTime": 4,
+    "note": "首次点击只导入宏并挂起待确认计划，host 动作 duration 仍为 4；pending.text 已绑定 refreshAll 规范化后的编辑器文本（含 nid=/target=/sid=），修复了初版第二次点击必然 macro-text-changed 的缺陷（P-w12-macro-apply-plan A8 守）。"
+  },
+  "secondClick": {
+    "statusText": "已确认应用 1 项时长调整 · 已带派生影响报告",
+    "bridgeHasPending": false,
+    "hostActionDurationAfterConfirm": 5.2,
+    "hostSubtitleDuration": 5.2,
+    "sessionRevisionAfterConfirm": 1,
+    "editorExportedActionLine": "4: thrust_step nid=a1 dur=5.2 target=A",
+    "note": "第二次点击以 allowRipple/allowConfirmation 提交同一个 timing 信封，动作 4→5.2 生效；refreshAll 后宏编辑器导出 dur=5.2。"
+  },
+  "staleBarrier": {
+    "firstClickStatus": "已应用 · 时间线已重建 · 保留 1 条播放策略 · 待确认 · 时长计划 1 项（需确认 1 项）· 再点「应用文本」确认",
+    "pendingBeforeHostMutation": true,
+    "hostDurationBeforeMutation": 4,
+    "injectedHostMutation": 4.6,
+    "hostDurationAfterSecondClick": 4.6,
+    "statusTextAfterSecondClick": "时长计划已过期（投影已变化），未写入；请再点一次「应用文本」重新生成计划",
+    "statusClassAfterSecondClick": "macro-status err",
+    "bridgeHasPendingAfterStale": false,
+    "sessionRevisionAfterStale": 1,
+    "note": "挂起后宿主被改：第二次点击先 reproject 再 isStale，返回 STAGE_PLAN_STALE 并提示重新点击；新值 4.6 未被旧计划覆盖。"
+  },
+  "restoreFlow": {
+    "step1Status": "已应用 · 时间线已重建 · 保留 1 条播放策略 · 待确认 · 时长计划 1 项（需确认 1 项）· 再点「应用文本」确认",
+    "step1HasPending": true,
+    "step2Status": "已确认应用 1 项时长调整 · 已带派生影响报告",
+    "step2HostActionDuration": 5.2,
+    "step2HasPending": false
+  },
+  "playbackProbe": {
+    "method": "主世界 script 注入调用 window._cutPlayer.play()，500ms 后读取 timeline 并 pause()",
+    "timelineTotalDuration": 19.5,
+    "timelineCurrentTimeAfter500ms": 0.4958,
+    "eventsAround4s": [
+      { "time": 4, "type": "character_thrust_step", "duration": 5.2 },
+      { "time": 4, "type": "prop_ensure", "duration": null },
+      { "time": 4, "type": "subtitle", "duration": 5.2 },
+      { "time": 4, "type": "camera_converge", "duration": 10 },
+      { "time": 9.2, "type": "subtitle_hide", "duration": null }
+    ],
+    "note": "编译后的播放时间线里 character_thrust_step 事件 duration=5.2，字幕 4→9.2（subtitle_hide 在 9.2），证明确认后的时长已进入播放消费面而不只是 UI 文本。"
+  },
+  "consoleErrors": [
+    {
+      "level": "error",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": "2026-12-23T13:35:26.478Z",
+      "note": "页面上报一条 404；getNetworkRequests 全量 437 条均 status=ok，未定位到具体资源；桥接模块两次请求均 ok；无 JS 运行时异常。"
+    }
+  ]
+}

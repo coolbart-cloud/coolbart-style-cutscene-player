@@ -1,0 +1,105 @@
+{
+ "note": "第231轮 引擎行为基线（B1 节点化前）",
+ "savedAt": "2026-12-27T01:14:39.349Z",
+ "cases": [
+  {
+   "name": "story→storyboard（自由文本）",
+   "ok": true,
+   "len": 451,
+   "md5": "67526fd14bcc72c1804a9f1ee8e33f3d",
+   "traceLen": 9,
+   "usedFallback": false,
+   "output": "镜头1 (0.0-2.6s)：远景·俯视 | 距离12 | 行走（A行走） → 跟踪镜头（subject=A）\n镜头2 (2.6-5.7s)：中远景·俯视 | 距离8 | 坐下（B坐下） → 固定机位（subject=B）\n镜头3 (5.7-8.7s)：中远景·俯视 | 距离8 | 挥手（A挥手） → 固定机位（subject=A）\n镜头4 (8.7-10.2s)：中景·平视 | 距离5 | 点头（B点头）（持续1秒，覆盖1/2） → 固定机位（subject=B）\n镜头5 (10.2-11.7s)：特写·平视 | 距离2 | 点头（B点头）（持续1秒，覆盖2/2） → 拉镜头（subject=B）\n镜头6 (11.7-14.3s)：中远景·俯视 | 距离8 | 行走（A行走） → 跟踪镜头（subject=A）\n镜头7 (14.3-17.4s)：中远景·俯视 | 距离8 | 坐下（A坐下） → 拉镜头（subject=A）\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 17.4s"
+  },
+  {
+   "name": "story→storyboard（交战）",
+   "ok": true,
+   "len": 310,
+   "md5": "54751e786c7a47873209ff062bebbdb3",
+   "traceLen": 9,
+   "usedFallback": false,
+   "output": "[场景] 城堡 | 夜晚\n镜头1 (0.0-6.0s)：远景·仰视 | 距离12 | 夜晚的城堡大厅·英雄与守卫对峙 → 固定机位\n镜头2 (6.0-7.8s)：中远景·俯视 | 距离8 | 攻击（A攻击）（持续1.25秒，覆盖1/2） → 固定机位（subject=A）\n镜头3 (7.8-9.6s)：中近景·平视 | 距离3.5 | 攻击（A攻击）（持续1.25秒，覆盖2/2） → 拉镜头（subject=A）\n镜头4 (9.6-12.6s)：中景·平视 | 距离5 | 闪避（B闪避） → 拉镜头（subject=B）\n\n[情感弧线] 冲突/对抗 → 紧张升级\n[节奏] standard\n[总时长] 12.6s"
+  },
+  {
+   "name": "storyboard→macro（自由文本分镜）",
+   "ok": true,
+   "len": 318,
+   "md5": "792949b58fb4e5d379ff3357db08561d",
+   "traceLen": 7,
+   "usedFallback": false,
+   "output": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n2.6: face target=B\n3.0: bow dur=2.68 intensity=0.8\n\n[人物B]\nskin=guard pos=4,15,0\n2.6: face target=A\n3.2: bow dur=2.68 intensity=0.7\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=wide subject=A anchor=full view=high\n2.6: cut shot=medium subject=A anchor=upper\n6.2: fade_out dur=1.5"
+  },
+  {
+   "name": "storyboard→macro（场景+氛围）",
+   "ok": true,
+   "len": 338,
+   "md5": "9f77dc9914df12ba901a56d4bae98887",
+   "traceLen": 7,
+   "usedFallback": false,
+   "output": "[场景]\ntype=forest\ntime=night\nfog=0.15\n\n[人物A]\nskin=hero pos=-4,15,0\n2.6: face target=B\n3.0: bow dur=2.68 intensity=0.8\n\n[人物B]\nskin=guard pos=4,15,0\n2.6: face target=A\n3.2: bow dur=2.68 intensity=0.7\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=wide subject=A anchor=full view=high\n2.6: cut shot=medium subject=A anchor=upper\n6.2: fade_out dur=1.5"
+  },
+  {
+   "name": "storyboard→macro（交战）",
+   "ok": true,
+   "len": 652,
+   "md5": "a948c5861fd7309b1b71c3f73b8ef53d",
+   "traceLen": 7,
+   "usedFallback": false,
+   "output": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.0: face target=B\n0.1: attack dur=0.7 intensity=1.0\n1.0: hit dur=0.7 intensity=1.1\n\n[人物B]\nskin=guard pos=4,15,0\n0.1: face target=A\n0.3: dodge dur=0.43 intensity=1.0 path=4,15,0;4.47,15,-1.1 face_start=-1.5708 face_end=-1.5708\n0.8: attack dur=0.7 intensity=1.0\n2.0: dodge dur=0.6 path=4.47,15,-1.1;4.8,15,-2.25 face_start=-1.4416 face_end=-1.4416\n\n[镜头]\n0.0: fade_in dur=1.0\n0: follow target=A offset=12,10,12\n# cam1\n2: move to=0,20,12 lookAt=-3,17,0 dur=1.0\n# cam1\n3.0: move to=0,20,12 lookAt=3,17,0 dur=1.0\n4.0: fade_out dur=1.5\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium——缺建立镜头（开场应先交代空间再进入细节）"
+  },
+  {
+   "name": "storyboard→macro（结构化分镜）",
+   "ok": true,
+   "len": 370,
+   "md5": "e1bb2b376bb07bf94533c89aa32dfc9e",
+   "traceLen": 7,
+   "usedFallback": false,
+   "output": "[场景]\ntype=forest\ntime=night\n\n[人物A]\npos=-4,15,0\nskin=hero\n1: wave dur=2 intensity=1.0\n\n[人物B]\npos=4,15,0\nskin=guard\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=wide\n2.0: fade_out dur=1.5\n\n# === 翻译诊断 ===\n# 人物A缺少pos=，已补默认pos=-4,15,0\n# 人物B缺少skin=，已补默认skin=guard\n# 人物B缺少pos=，已补默认pos=4,15,0\n# 人物A wave缺少intensity=，已补默认1.0\n# 连贯性检查通过: 评分 100/100\n# 镜头缺少fade_in，已补默认\n# 镜头缺少fade_out，已补默认"
+  },
+  {
+   "name": "macro→storyboard",
+   "ok": true,
+   "len": 47,
+   "md5": "3495f4bc732046e85ee7eaace7e4e095",
+   "traceLen": 3,
+   "usedFallback": false,
+   "output": "场景：草原\n镜头1 (0.5-3.5s)：远景·俯视 | 人物A坐下（持续2.5秒） → 拉镜"
+  },
+  {
+   "name": "storyboard→story（自由文本分镜）",
+   "ok": true,
+   "len": 46,
+   "md5": "73e9126be070243a1e0e6824d50a6cfd",
+   "traceLen": 2,
+   "usedFallback": false,
+   "output": "英雄走进场景，降镜，画面拉开，展现开阔环境，从高处俯瞰。\n此时，守卫鞠躬，画面展现人物周身。"
+  },
+  {
+   "name": "storyboard→story（结构化分镜）",
+   "ok": true,
+   "len": 41,
+   "md5": "4d9b93cdea0c385e29a4ace20ea2c261",
+   "traceLen": 2,
+   "usedFallback": false,
+   "output": "故事发生在森林，夜晚。\n[镜头1] 英雄挥手，持续2秒。\n画面拉开，展现开阔环境。"
+  },
+  {
+   "name": "story→macro（跨级两段）",
+   "ok": true,
+   "len": 744,
+   "md5": "5a3074777ccd425905f1e04042e254d0",
+   "traceLen": 16,
+   "usedFallback": false,
+   "output": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.2: walk path=-4,15,0;-1,15,0 speed=2\n2.2: face target=B\n5.9: wave dur=2.4 intensity=0.8\n11.9: walk path=-4,15,0;-1,15,0 speed=2\n14.5: sit dur=0.3 intensity=0.8\n\n[人物B]\nskin=guard pos=4,15,0\n2.8: sit dur=0.3 intensity=0.7\n8.9: nod dur=1.0 intensity=0.7\n10.4: nod dur=1.0 intensity=0.7\n\n[镜头]\n0.0: fade_in dur=1.0\n0: follow target=A offset=12,10,12\n2.6: cut shot=medium_wide subject=B anchor=upper view=high dist=8\n5.7: cut shot=medium_wide subject=A anchor=hands view=high dist=8\n8.7: cut shot=medium subject=B anchor=head dist=5\n10.2: rig rig=dolly_out subject=B dur=1.5 anchor=head\n11.7: follow target=A offset=12,10,12\n14.3: rig rig=dolly_out subject=A dur=3.1 anchor=upper\n17.4: fade_out dur=1.5"
+  },
+  {
+   "name": "macro→story（跨级两段）",
+   "ok": true,
+   "len": 38,
+   "md5": "ff97b0342d309693ab6ede9693dd507d",
+   "traceLen": 5,
+   "usedFallback": false,
+   "output": "故事发生在草原。英雄坐下，画面拉开，展现开阔环境，从高处俯瞰，画面渐渐拉开。"
+  }
+ ]
+}

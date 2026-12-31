@@ -1,0 +1,21 @@
+{
+  "workPackage": "WP14-G",
+  "capturedAt": "2026-12-24T00:00:00+08:00",
+  "browser": "omni_device_use / 内置浏览器 bib",
+  "url": "http://127.0.0.1:5010/cut-player.html?wp14gbrowser=20261224a",
+  "buildStamp": "BUILD v162-wave5-ui-dongtong",
+  "page": "cut-player.html",
+  "normalPath": {
+    "description": "真实点击「应用文本」，单节点 face dur=2 宏正常完成",
+    "macro": "face nid=nw14gnorm001 dur=2 target=A",
+    "result": {"status":"已应用 · 时间线已重建","aNodes":[{"id":"nw14gnorm001","type":"face","duration":2,"time":1}],"nodeCount":1}
+  },
+  "crossConfirmFailureRollback": {
+    "description": "真实夹具：A 轨 thrust_step dur=4，单 group camera convergeId=g1，cues=[{c-a-3,4..9.2,A},{c-b-1,10..11,B}]；预览停在 timing 确认门（needs-confirm, pending.stage=timing, atomic=true, checkpoint=true, dur=4）；注入 schedule 失败后真实点击「应用文本」确认。",
+    "beforeDuration": 4,
+    "afterDuration": 4,
+    "pending": false,
+    "atomicRun": false,
+    "status": "全阶段：时长 1 项已应用 · 覆盖 跳过（coverage-binding-incomplete） · 调度 失败（schedule-test-fail） · 原子回滚：已撤销 1 个已应用阶段"
+  }
+}

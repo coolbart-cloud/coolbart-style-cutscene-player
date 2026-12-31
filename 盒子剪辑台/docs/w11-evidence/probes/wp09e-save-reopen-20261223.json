@@ -1,0 +1,146 @@
+{
+  "schema": "voxel.wp09e-browser-acceptance/v1",
+  "id": "wp09e-save-reopen",
+  "scenario": "save-reopen",
+  "date": "2026-12-23",
+  "url": "http://127.0.0.1:5010/cut-player.html?wp09e=20261223-save",
+  "environment": {
+    "browser": "built-in browser (bib)",
+    "baseUrl": "http://127.0.0.1:5010/cut-player.html",
+    "query": "?wp09e=20261223-save",
+    "controlPath": "CLI `project serve` JSON-lines 真实子进程执行 project.open → project.save → project.close → project.open；浏览器刷新后经 #openProjectFile 重新打开保存文件，player.seek(7.2) 取帧对照"
+  },
+  "fixture": "docs/w11-evidence/fixtures/wp09e-w10-pair-anchored.voxel.json",
+  "savedProject": "docs/w11-evidence/probes/wp09e-save-reopen-20261223.voxel.json",
+  "cliLog": "docs/w11-evidence/probes/wp09e-save-reopen-serve.log",
+  "loadedFiles": [
+    {
+      "path": "js/playback-time-map.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/playback-time-map.mjs",
+      "diskSize": 16622,
+      "diskMtimeIso": "2026-12-22T13:39:52.021Z",
+      "diskMtimeMsHex": "1a29dfad855",
+      "loadedEtag": "W/\"40ee-1a29dfad855.20d\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/playback-compile-rules.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/playback-compile-rules.mjs",
+      "diskSize": 4703,
+      "diskMtimeIso": "2026-12-23T06:16:24.741Z",
+      "diskMtimeMsHex": "1a2a18b35a5",
+      "loadedEtag": "W/\"125f-1a2a18b35a5.524\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/playback-compile-context.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/playback-compile-context.mjs",
+      "diskSize": 1831,
+      "diskMtimeIso": "2026-12-23T06:16:29.704Z",
+      "diskMtimeMsHex": "1a2a18b4908",
+      "loadedEtag": "W/\"727-1a2a18b4908.2b1\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/combat-playback.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/combat-playback.mjs?v=20261222-w10bake1",
+      "diskSize": 13052,
+      "diskMtimeIso": "2026-12-23T06:15:38.146Z",
+      "diskMtimeMsHex": "1a2a18a7fa1",
+      "loadedEtag": "W/\"32fc-1a2a18a7fa1.e32\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/cut-player.js",
+      "loadedUrl": "http://127.0.0.1:5010/js/cut-player.js?v=20261222-w10bake1",
+      "diskSize": 317825,
+      "diskMtimeIso": "2026-12-23T06:15:09.605Z",
+      "diskMtimeMsHex": "1a2a18a1025",
+      "loadedEtag": "W/\"4d981-1a2a18a1025.40e\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/actions/data-action.js",
+      "loadedUrl": "http://127.0.0.1:5010/js/actions/data-action.js?v=202612191431",
+      "diskSize": 15787,
+      "diskMtimeIso": "2026-12-23T06:16:34.875Z",
+      "diskMtimeMsHex": "1a2a18b5d3a",
+      "loadedEtag": "W/\"3dab-1a2a18b5d3a.814\"",
+      "mtimeMatch": true
+    }
+  ],
+  "loadedFilesNote": "刷新后页面重新加载同一批模块；ETag 后段（mtime 毫秒十六进制）与磁盘 stat.mtimeMs 十六进制一致，作为 WP09-E 过渡证据，未建立全站构建指纹。",
+  "steps": [
+    "将场景 2 的锚点攻防夹具复制为工作副本 docs/w11-evidence/probes/wp09e-save-reopen-20261223.voxel.json。",
+    "通过 stdin 向真实 `node cli.mjs project serve` 依次发送：project.open → project.status → project.save → project.close → project.open → timeline.describe → combat.edges → journal.inspect → project.close；保存返回 ok:true/saved:true。",
+    "在浏览器 goto cut-player.html?wp09e=20261223-save，经 #openProjectFile 上传刚保存的 wp09e-save-reopen-20261223.voxel.json，等待载入完成。",
+    "在主世界调用 player.seek(7.2) 暂停在接触帧，读取轨道 node.playback、_w10Combat 边/bake、_w11CommandJournal、角色 map/u/姿态/root，与场景 2 保存前 7.2s 暂停帧对照。"
+  ],
+  "keyValues": {
+    "serveSession": {
+      "projectOpen1": {"ok": true},
+      "projectSave": {"ok": true, "saved": true, "path": "docs/w11-evidence/probes/wp09e-save-reopen-20261223.voxel.json"},
+      "describeAfterReopen": [
+        {"id": "n1797893159184qwk8", "type": "thrust_step", "playbackMode": "fill", "compiled": {"available": true, "role": "attack", "clipSource": "registry", "phaseSource": "hitAt", "contactWindow": 3.2, "freezeWindow": {"start": 3.2, "end": 3.26}}},
+        {"id": "n1797893159184mzbn", "type": "brush_up", "playbackMode": "fill", "compiled": {"available": true, "role": "defense", "clipSource": "registry", "phaseSource": "blockAt", "contactWindow": 3.2, "freezeWindow": {"start": 3.2, "end": 3.3}}}
+      ],
+      "edgesAfterReopen": {"attackContactAt": 7.2, "defenseContactAt": 7.2, "hasBake": true},
+      "journalAfterReopen": {"eventSeq": 2, "eventCount": 2}
+    },
+    "browserReopen": {
+      "url": "http://127.0.0.1:5010/cut-player.html?wp09e=20261223-save",
+      "timelineCurrentTime": 7.2,
+      "tracks": [
+        {"track": "A", "id": "n1797893159184qwk8", "type": "thrust_step", "playback": {"mode": "fill", "hitstopSeconds": 0.06}},
+        {"track": "B", "id": "n1797893159184mzbn", "type": "brush_up", "playback": {"mode": "fill", "hitstopSeconds": 0.1}}
+      ],
+      "edge": {"attackContactAt": 7.2, "defenseContactAt": 7.2, "bakeFingerprint": "w10bake:1:b2ac1a06"},
+      "journal": {"eventSeq": 2, "eventCount": 2, "keys": ["schema", "version", "limits", "aggregates", "appliedCommandIds", "eventLimit", "eventSeq", "events"]},
+      "A": {"state": "thrust_step", "elapsed": 3.2, "mapMode": "fill", "contactWindow": 3.2, "freezeWindow": {"start": 3.2, "end": 3.26}, "u": 0.64, "rotationX": -0.5185, "root": {"x": -1.503, "y": 16, "z": -0.012}},
+      "B": {"state": "brush_up", "elapsed": 3.2, "mapMode": "fill", "contactWindow": 3.2, "freezeWindow": {"start": 3.2, "end": 3.3}, "u": 0.64, "rotationX": -3.269, "root": {"x": -0.006, "y": 16, "z": 0}}
+    },
+    "preSavePausedFrameAt7_2FromScenario2": {
+      "A": {"elapsed": 3.2, "u": 0.64, "rotationX": -0.5185, "root": {"x": -1.503, "y": 16, "z": -0.012}},
+      "B": {"elapsed": 3.2, "u": 0.64, "rotationX": -3.269, "root": {"x": -0.006, "y": 16, "z": 0}}
+    }
+  },
+  "assertions": [
+    {
+      "id": "D1",
+      "name": "project.save 真实落盘成功",
+      "expected": {"ok": true, "saved": true},
+      "actual": {"ok": true, "saved": true, "path": "docs/w11-evidence/probes/wp09e-save-reopen-20261223.voxel.json"},
+      "pass": true
+    },
+    {
+      "id": "D2",
+      "name": "保存重开后 node.playback 与编译结果仍在",
+      "expected": "两端 playback 非空（fill），compiled available=true、contactWindow=3.2、freeze 3.2..3.26/3.3",
+      "actual": {"serveDescribe": {"A_mode": "fill", "A_available": true, "A_contactWindow": 3.2, "B_mode": "fill", "B_available": true, "B_contactWindow": 3.2}, "browserTracks": {"A_mode": "fill", "A_hitstop": 0.06, "B_mode": "fill", "B_hitstop": 0.1}},
+      "pass": true
+    },
+    {
+      "id": "D3",
+      "name": "保存重开后 W10 bake 仍为 current 且接触时刻不变",
+      "expected": {"attackContactAt": 7.2, "defenseContactAt": 7.2, "hasBake": true, "bakeFingerprint": "w10bake:1:b2ac1a06"},
+      "actual": {"serveEdges": {"attackContactAt": 7.2, "defenseContactAt": 7.2, "hasBake": true}, "browserEdge": {"attackContactAt": 7.2, "defenseContactAt": 7.2, "bakeFingerprint": "w10bake:1:b2ac1a06"}},
+      "pass": true
+    },
+    {
+      "id": "D4",
+      "name": "保存重开后 w11CommandJournal 仍在",
+      "expected": {"eventSeq": 2, "eventCount": 2, "hasAggregatesAndEvents": true},
+      "actual": {"serveJournal": {"eventSeq": 2, "eventCount": 2}, "browserJournal": {"eventSeq": 2, "eventCount": 2, "hasAggregates": true, "hasEvents": true}},
+      "pass": true
+    },
+    {
+      "id": "D5",
+      "name": "保存重开后 seek(7.2) 行为与保存前一致",
+      "expected": "A/B elapsed=3.2、u=0.64、姿态/root 与保存前暂停帧差值 <= 1e-3",
+      "actual": {"A_rotBefore": -0.5185, "A_rotAfter": -0.5185, "A_rootBefore": {"x": -1.503, "y": 16, "z": -0.012}, "A_rootAfter": {"x": -1.503, "y": 16, "z": -0.012}, "B_rotBefore": -3.269, "B_rotAfter": -3.269, "B_rootBefore": {"x": -0.006, "y": 16, "z": 0}, "B_rootAfter": {"x": -0.006, "y": 16, "z": 0}, "uAfter": {"A": 0.64, "B": 0.64}},
+      "pass": true
+    }
+  ],
+  "residualObservations": [],
+  "verdict": "pass"
+}

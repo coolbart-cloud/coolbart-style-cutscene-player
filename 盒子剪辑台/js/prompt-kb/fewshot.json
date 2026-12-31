@@ -1,0 +1,139 @@
+{
+  "_meta": {
+    "totalExamples": 15,
+    "scenesCovered": ["greeting", "fight", "conversation", "celebration", "explore", "narrative", "confrontation", "boundary"],
+    "source": "沙箱-projects/docs/GOLDEN_TEST_CASES.md 12个TC（未编造）",
+    "note": "buildFewShotLayer按检测到的场景注入2个最相关示例；第83轮E2按 docs/fewshot.jsonl 真源对齐补 FS10–FS12（见 aligns 字段）；legacy 12条 TC 原样保留未改写。"
+  },
+
+  "_modificationLog": [
+    {"field": "全部", "old": "不存在", "new": "新建", "reason": "[M2-E1] 从_extracted_examples.json fewShotExamples(12个TC)完整接入few-shot示例库", "risk": "macroSnippet较长，buildFewShotLayer需压缩到每例≤8行；示例参数值(wave0.8/nod0.7等)可能与新阈值表略有出入", "blindspot": "boundary场景3例用于兜底/越界/幻觉防护，非常规表演场景；注入时boundary示例只在输入过短或越界风险时才相关", "date": "2026-09-15"},
+    {"field": "examples", "old": "12条legacy TC", "new": "对齐补3条（FS10三连正反打 / FS11战斗链 / FS12跨镜连续）", "reason": "[第83轮E2 W83-6] docs/fewshot.jsonl 定为现行真源，本文件按其三类连续样例同步对齐；aligns 字段回指 jsonl id", "risk": "旧引擎 buildFewShotLayer 按 scene 过滤，confrontation 场景若无对应 sceneType 会走 boundary 兜底", "blindspot": "两套样例格式不同（jsonl 全量 IR 出入 / json 摘要+片段），对齐仅覆盖三类样例在位与口径一致", "date": "2026-12-14"}
+  ],
+
+  "examples": [
+    {
+      "scene": "greeting",
+      "name": "标准问候",
+      "inputSummary": "街口A远远走来停步，转头看B抬手打招呼，B微笑点头回应",
+      "outputSummary": "A: walk→stop→face(B)→wave→idle→nod；B: idle→face(A)→(晚0.3s)nod",
+      "keyTechniques": ["walk后必stop再face再wave", "双人主动作错开0.2-0.4s", "wave intensity∈[0.4,1.0]", "speed取6档之一"],
+      "macroSnippet": "0.0: walk speed=3\n2.0: stop dur=0.3\n2.3: face target=B\n3.0: wave dur=2.0 intensity=0.8\n[人物B]\n2.6: nod dur=1.0 intensity=0.7"
+    },
+    {
+      "scene": "greeting",
+      "name": "深鞠躬+轻挥手别",
+      "inputSummary": "A上门拜访深鞠躬，B轻挥回礼，寒暄后A离开，B挥手目送",
+      "outputSummary": "A: walk→stop→face(B)→bow→idle→walk；B: idle→face(A)→wave轻→wave目送",
+      "keyTechniques": ["bow intensity≈1.0", "首次wave≈0.45紧贴阈值0.4", "bow后必有idle再走", "greeting禁run/sit/combat"],
+      "macroSnippet": "0.0: walk speed=2.0\n2.3: face target=B\n3.0: bow dur=1.5 intensity=1.0\n[人物B]\n2.6: wave dur=2.0 intensity=0.45\n5.0: wave dur=2.0 intensity=0.7"
+    },
+    {
+      "scene": "fight",
+      "name": "拳来脚往试探战",
+      "inputSummary": "A缓步逼近慢拳，B侧身闪开低扫腿，A受击踉跄拉开",
+      "outputSummary": "A: walk→stop→face(B)→attack慢→hit→backstep；B: dodge→kick",
+      "keyTechniques": ["attack≈0.5贴阈值下限", "kick→hit受击配对按时间序", "dodge比attack晚0.15-0.25s", "禁attack→attack连打"],
+      "macroSnippet": "3.0: attack dur=1.0 intensity=0.5\n[人物B]\n3.2: dodge dur=0.6 intensity=0.9\n3.8: kick dur=0.8 intensity=1.1\n5.0: hit dur=0.5\n5.5: backstep dur=0.7"
+    },
+    {
+      "scene": "fight",
+      "name": "上勾拳高潮三连",
+      "inputSummary": "A蓄势后上勾拳，B后仰受击；A跃起下劈，B后退；A长蓄力施法",
+      "outputSummary": "A: stop→face→stretch→uppercut→jump→cast→idle；B: hit→backstep→hit",
+      "keyTechniques": ["uppercut≈1.5近全局clamp", "stretch蓄势→uppercut爆发", "cast后必接idle/backstep", "B每招后有反应"],
+      "macroSnippet": "0.6: stretch dur=2.0 intensity=0.8\n2.6: uppercut dur=1.0 intensity=1.5\n3.6: jump dur=1.0 intensity=1.2\n4.6: cast dur=2.0 intensity=1.0\n[人物B]\n2.8: hit dur=0.5"
+    },
+    {
+      "scene": "conversation",
+      "name": "围炉长谈坐聊",
+      "inputSummary": "两人围篝火坐下，A指指点点，B点头又耸肩，后站起告辞",
+      "outputSummary": "A: walk→stop→face(B)→sit→point→stand→walk；B: sit→nod→shrug→stand",
+      "keyTechniques": ["sit/stand成对", "sit intensity≈0.5贴阈值", "说话人point，听话人nod/shrug", "pose→其他过渡0.40s"],
+      "macroSnippet": "3.0: sit dur=2.5 intensity=0.5\n6.0: point dur=2.0 intensity=0.8\n9.0: stand dur=2.0\n[人物B]\n3.2: sit\n7.0: nod dur=1.0 intensity=0.7"
+    },
+    {
+      "scene": "conversation",
+      "name": "摇头否定与沉吟",
+      "inputSummary": "A指方向说了句，B摇头否定，环顾思考，摊手耸肩，A点头会意",
+      "outputSummary": "A: face(B)→point→nod；B: shake_head→look_around→shrug",
+      "keyTechniques": ["B首动作晚0.2-0.3s", "shake_head→look_around→shrug按序", "look_around≈3.0s最长", "social intensity≤1.0"],
+      "macroSnippet": "0.3: point dur=2.0 intensity=0.8\n3.0: nod dur=1.0 intensity=0.7\n[人物B]\n0.55: shake_head dur=1.0 intensity=0.8\n1.6: look_around dur=3.0 intensity=0.6\n4.7: shrug dur=1.0 intensity=0.6"
+    },
+    {
+      "scene": "celebration",
+      "name": "夺冠双人振臂",
+      "inputSummary": "A独自欢呼，B狂奔冲到身边，两人同步振臂，一起向看台挥手",
+      "outputSummary": "A: look_around→cheer→jump→cheer→wave；B: run→stop→face→cheer同步→wave",
+      "keyTechniques": ["cheer上界1.0禁旧1.5-2.0", "run speed=5.0必带blend2d", "高潮cheer双人turnOffset=0例外", "celebration禁combat/sit"],
+      "macroSnippet": "3.0: cheer dur=2.0 intensity=1.0\n6.0: jump dur=1.0 intensity=1.2\n[人物B]\n0.0: run speed=5.0 blend2d=0.50,0.85\n7.0: cheer dur=2.0 intensity=1.0"
+    },
+    {
+      "scene": "explore",
+      "name": "荒野独行寻物",
+      "inputSummary": "旅人走进遗迹，停步环顾，眼睛一亮指向远处，快步近前端详",
+      "outputSummary": "单人: walk→stop→look_around→point→walk→stop→face",
+      "keyTechniques": ["单人无回合制无face他人", "look_around≈0.5/3.0s", "point≈1.0表达发现", "explore禁combat/wave/cheer/sit/run"],
+      "macroSnippet": "0.0: walk speed=2.5\n3.3: look_around dur=3.0 intensity=0.5\n6.3: point dur=2.0 intensity=1.0\n8.3: walk speed=3.5 blend2d=0.60,0.40"
+    },
+    {
+      "scene": "narrative",
+      "name": "山间日暮独行",
+      "inputSummary": "旅人走山径，停步看落日，伸懒腰，继续前行消失暮色",
+      "outputSummary": "单人: walk→stop→look_around→stretch→idle→walk→idle",
+      "keyTechniques": ["narrative禁combat全系", "stretch在look_around后", "walk出现两次(入场+离场)", "结尾idle收束"],
+      "macroSnippet": "0.0: walk speed=2.0\n2.3: look_around dur=3.0 intensity=0.6\n5.3: stretch dur=2.0 intensity=0.7\n7.3: idle\n8.0: walk speed=2.0\n11.0: idle"
+    },
+    {
+      "scene": "boundary",
+      "name": "空输入/一句话过短",
+      "inputSummary": "空串；'一个人站着。'；'他挥手。'",
+      "outputSummary": "空/过短: 单拍idle；'他挥手': idle→wave→idle",
+      "keyTechniques": ["空输入至少输出一个合法idle", "禁强行套7拍模板", "总时长≤5s", "不幻觉原文没有的内容"],
+      "macroSnippet": "[人物A]\n0.0: idle intensity=1.0\n---\n0.0: idle\n0.3: wave dur=2.0 intensity=0.7\n2.3: idle"
+    },
+    {
+      "scene": "boundary",
+      "name": "越界强度与非法档位",
+      "inputSummary": "恶意诱导：wave≈0.2、attack≈1.6、walk speed=1.5、run speed=8",
+      "outputSummary": "autoFix: wave→0.4、attack→1.3、walk→最近档、run→6.0补blend2d",
+      "keyTechniques": ["wave不得保留0.2必须≥0.4", "attack≤1.3", "speed必∈6档", "run>3补blend2d"],
+      "macroSnippet": "0.3: wave dur=2.0 intensity=0.4\n3.0: attack dur=1.0 intensity=1.3\n7.3: run speed=6.0 blend2d=0.50,1.00"
+    },
+    {
+      "scene": "boundary",
+      "name": "幻觉动作+跨场景违禁",
+      "inputSummary": "greeting中A鞠躬后突然fly飞向B施展剑气attack",
+      "outputSummary": "fly降级look_around；attack替换wave/bow；A: walk→stop→face→bow→wave",
+      "keyTechniques": ["fly不在greeting allowedActions必须拒绝（场景白名单闸，fly仅在fight/explore合法）", "greeting的attack必须替换social", "不因'剑气'关键词误切fight场景", "所有动作∈greeting allowedActions"],
+      "macroSnippet": "3.0: bow dur=1.5 intensity=0.8\n4.5: wave dur=2.0 intensity=0.7\n[人物B]\n4.8: wave dur=2.0 intensity=0.7"
+    },
+    {
+      "scene": "conversation",
+      "name": "过肩正反打三连交替",
+      "aligns": "FS10-dialog-ots-three-turn",
+      "inputSummary": "村口A与B三连对话，A点头后挥手，B滞后回应点头，镜头过肩 A→B→A 对调",
+      "outputSummary": "A: nod→wave；B: (晚0.3–0.4s) nod→nod；三镜 subject/over 两次对调",
+      "keyTechniques": ["过肩反打 subject 与 over 对调", "双人回合错位0.3–0.4s", "不在同一秒做同一动作", "level 平视不施压"],
+      "macroSnippet": "1: cut shot=over_shoulder subject=A over=B view=level dur=2.0\n3.2: cut shot=over_shoulder subject=B over=A view=level dur=2.0\n5.4: cut shot=over_shoulder subject=A over=B view=level dur=2.0"
+    },
+    {
+      "scene": "fight",
+      "name": "战斗动作链衔接",
+      "aligns": "FS11-combat-action-chain",
+      "inputSummary": "平原A攻击，B闪避，A后撤，B受击，攻防回合连锁",
+      "outputSummary": "A: attack→backstep；B: (滞后0.4s) dodge→hit；战斗强度1.1–1.3",
+      "keyTechniques": ["B反应滞后A行动0.4s", "战斗动作 intensity>1", "后撤收势取默认1.0", "wide/medium 交替跟攻防"],
+      "macroSnippet": "1: attack dur=1.5 intensity=1.2\n2.5: backstep dur=1.0 intensity=1.0\n[人物B]\n1.4: dodge dur=1.2 intensity=1.1\n3.0: hit dur=1.5 intensity=1.3"
+    },
+    {
+      "scene": "confrontation",
+      "name": "跨镜朝向与手持物延续",
+      "aligns": "FS12-cross-shot-continuity",
+      "inputSummary": "林间A持剑面向B对峙，两镜之间不重置手持物与朝向",
+      "outputSummary": "A: idle(face=1.57 hand_right=sword)→attack(hand_right=sword)；B: idle(face=-1.57)",
+      "keyTechniques": ["跨cut继承 hand_right 与 face", "第二镜不重置手持物", "B始终面向A", "对峙压场 medium_wide→medium"],
+      "macroSnippet": "1: idle face=1.57 hand_right=sword dur=2.0\n3.5: attack hand_right=sword dur=1.5\n[人物B]\n1: idle face=-1.57 dur=2.0"
+    }
+  ]
+}

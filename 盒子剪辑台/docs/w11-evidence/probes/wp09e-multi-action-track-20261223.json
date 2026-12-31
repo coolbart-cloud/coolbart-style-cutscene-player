@@ -1,0 +1,177 @@
+{
+  "schema": "voxel.wp09e-browser-acceptance/v1",
+  "id": "wp09e-multi-action-track",
+  "scenario": "multi-action-track",
+  "date": "2026-12-23",
+  "url": "http://127.0.0.1:5010/cut-player.html?wp09e=20261223a",
+  "environment": {
+    "browser": "built-in browser (bib)",
+    "baseUrl": "http://127.0.0.1:5010/cut-player.html",
+    "query": "?wp09e=20261223a",
+    "controlPath": "page #openProjectFile 上传夹具 + 真实 #playBtn/#stopBtn 点击；页面主世界注入 <script> 采样，dataset 回读"
+  },
+  "fixture": "docs/w11-evidence/fixtures/wp09e-multi-action-track.voxel.json",
+  "loadedFiles": [
+    {
+      "path": "js/playback-time-map.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/playback-time-map.mjs",
+      "diskSize": 16622,
+      "diskMtimeIso": "2026-12-22T13:39:52.021Z",
+      "diskMtimeMsHex": "1a29dfad855",
+      "loadedEtag": "W/\"40ee-1a29dfad855.20d\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/playback-compile-rules.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/playback-compile-rules.mjs",
+      "diskSize": 4703,
+      "diskMtimeIso": "2026-12-23T06:16:24.741Z",
+      "diskMtimeMsHex": "1a2a18b35a5",
+      "loadedEtag": "W/\"125f-1a2a18b35a5.524\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/playback-compile-context.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/playback-compile-context.mjs",
+      "diskSize": 1831,
+      "diskMtimeIso": "2026-12-23T06:16:29.704Z",
+      "diskMtimeMsHex": "1a2a18b4908",
+      "loadedEtag": "W/\"727-1a2a18b4908.2b1\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/combat-playback.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/combat-playback.mjs?v=20261222-w10bake1",
+      "diskSize": 13052,
+      "diskMtimeIso": "2026-12-23T06:15:38.146Z",
+      "diskMtimeMsHex": "1a2a18a7fa1",
+      "loadedEtag": "W/\"32fc-1a2a18a7fa1.e32\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/cut-player.js",
+      "loadedUrl": "http://127.0.0.1:5010/js/cut-player.js?v=20261222-w10bake1",
+      "diskSize": 317825,
+      "diskMtimeIso": "2026-12-23T06:15:09.605Z",
+      "diskMtimeMsHex": "1a2a18a1025",
+      "loadedEtag": "W/\"4d981-1a2a18a1025.40e\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/actions/data-action.js",
+      "loadedUrl": "http://127.0.0.1:5010/js/actions/data-action.js?v=202612191431",
+      "diskSize": 15787,
+      "diskMtimeIso": "2026-12-23T06:16:34.875Z",
+      "diskMtimeMsHex": "1a2a18b5d3a",
+      "loadedEtag": "W/\"3dab-1a2a18b5d3a.814\"",
+      "mtimeMatch": true
+    }
+  ],
+  "loadedFilesNote": "服务端未返回 Last-Modified；ETag 的 . 前段为文件字节数十六进制、后段为 mtime 毫秒十六进制。此处 loadedEtag 后段与磁盘 stat.mtimeMs 十六进制逐字节相等（size 段亦相等），作为 WP09-E 过渡证据，不等同于已建立构建指纹。",
+  "steps": [
+    "打开 5010 的 cut-player.html?wp09e=20261223a，经 #openProjectFile 上传 wp09e-multi-action-track.voxel.json；确认 A 轨含两个节点。",
+    "在主世界注入 25ms setInterval 采样器，记录 timeline.currentTime、角色 state/actElapsed/playbackTimeMap、mapWindowToSource(u)、rightArmPivot.rotation.x 与 root 位置。",
+    "点击真实“▶ 播放”按钮，连续播放 5600ms（越过 5s 交接点），点击真实“⏹ 停止”按钮。",
+    "在主世界汇总 272 条样本并回传。"
+  ],
+  "keyValues": {
+    "trackA": [
+      {
+        "id": "n_wp09e_a1",
+        "type": "ground_skimmer",
+        "time": 0,
+        "duration": 5,
+        "playback": {"mode": "hold-tail", "rate": 1, "hitstopSeconds": 0.06, "tail": "hold-last"}
+      },
+      {
+        "id": "n_wp09e_a2",
+        "type": "thrust_step",
+        "time": 5,
+        "duration": 3,
+        "playback": {"mode": "fill", "rate": 1, "hitstopSeconds": 0.06, "tail": "hold-last"}
+      }
+    ],
+    "sampleCount": 272,
+    "groundSkimmer": {
+      "samples": 200,
+      "firstT": 0.0192,
+      "lastT": 4.9886,
+      "minElapsed": 0.0192,
+      "maxElapsed": 4.9886,
+      "mapMode": "hold-tail",
+      "contactWindow": 1.26,
+      "freezeWindow": {"start": 1.26, "end": 1.32},
+      "uStart": 0.0096,
+      "uEnd": 1,
+      "uDuringFreeze": {"min": 0.63, "max": 0.63, "samples": 2},
+      "uAfterTailMin": 1,
+      "maxPerSampleDeltaU": 0.0126,
+      "rotationAtTail": -0.18
+    },
+    "thrustStep": {
+      "samples": 72,
+      "firstT": 5.0136,
+      "lastT": 6.7887,
+      "minElapsed": 0.0167,
+      "maxElapsed": 1.7918,
+      "mapMode": "fill",
+      "contactWindow": 1.92,
+      "freezeWindow": {"start": 1.92, "end": 1.98},
+      "uStart": 0.0056,
+      "uEnd": 0.5973,
+      "maxPerSampleDeltaU": 0.0084
+    },
+    "handoff": {
+      "switchIndex": 200,
+      "lastGround": {"t": 4.9886, "state": "ground_skimmer", "elapsed": 4.9886, "u": 1, "rotationX": -0.18, "rootX": -3},
+      "firstThrust": {"t": 5.0136, "state": "thrust_step", "elapsed": 0.0167, "u": 0.006, "rotationX": -0.0059, "rootX": -3},
+      "nextThrust": {"t": 5.0386, "state": "thrust_step", "elapsed": 0.0417, "u": 0.014, "rotationX": -0.0361, "rootX": -3.001}
+    }
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "name": "同轨两节点且至少一个显式 fill/hold-tail",
+      "expected": "A 轨 2 个动作节点：ground_skimmer hold-tail、thrust_step fill",
+      "actual": {"nodes": 2, "modes": ["hold-tail", "fill"]},
+      "pass": true
+    },
+    {
+      "id": "A2",
+      "name": "ground_skimmer 编译 map 与策略一致",
+      "expected": {"contactWindow": 1.26, "freezeWindow": {"start": 1.26, "end": 1.32}, "tailStartW": 2.06},
+      "actual": {"contactWindow": 1.26, "freezeWindow": {"start": 1.26, "end": 1.32}, "uAfterTailMin": 1},
+      "pass": true
+    },
+    {
+      "id": "A3",
+      "name": "顿帧窗内源进度不变",
+      "expected": {"uMin": 0.63, "uMax": 0.63},
+      "actual": {"uMin": 0.63, "uMax": 0.63, "samples": 2, "elapsedRange": "1.26..1.32"},
+      "pass": true
+    },
+    {
+      "id": "A4",
+      "name": "hold-tail 尾巴保持末帧（u=1 且姿态不漂移）",
+      "expected": {"uAfterTailMin": 1, "rotationAtTail": -0.18},
+      "actual": {"uAfterTailMin": 1, "rotationAtTail": -0.18, "samplesTail": 200},
+      "pass": true
+    },
+    {
+      "id": "A5",
+      "name": "交接前后 u 与角色实际进度一致、无跳变",
+      "expected": "ground 末尾 u=1 且 el≈5；thrust 首样本 el≈0 且 u=mapWindowToSource(el)；相邻采样 Δu<=0.02",
+      "actual": {"lastGroundElapsed": 4.9886, "lastGroundU": 1, "firstThrustElapsed": 0.0167, "firstThrustU": 0.006, "maxDeltaU": 0.0126},
+      "pass": true
+    },
+    {
+      "id": "A6",
+      "name": "无跨节点状态/时间串扰",
+      "expected": "ground 样本 el<=5 且 thrust 样本 el>=0",
+      "actual": {"groundMaxElapsed": 4.9886, "thrustMinElapsed": 0.0167, "stateSwitchBetweenT": [4.9886, 5.0136]},
+      "pass": true
+    }
+  ],
+  "residualObservations": [],
+  "verdict": "pass"
+}

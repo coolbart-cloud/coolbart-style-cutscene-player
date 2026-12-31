@@ -1,0 +1,144 @@
+{
+  "schema": "voxel.wp09e-browser-acceptance/v1",
+  "id": "wp09e-seek-rebuild",
+  "scenario": "seek-rebuild",
+  "date": "2026-12-23",
+  "url": "http://127.0.0.1:5010/cut-player.html?wp09e=20261223a",
+  "environment": {
+    "browser": "built-in browser (bib)",
+    "baseUrl": "http://127.0.0.1:5010/cut-player.html",
+    "query": "?wp09e=20261223a",
+    "controlPath": "#openProjectFile 上传多动作夹具 + 真实 #playBtn/#stopBtn 点击；16ms 主世界采样；播放中经 player.seek(t) 定位并读取重建态，p.resume() 续播"
+  },
+  "fixture": "docs/w11-evidence/fixtures/wp09e-multi-action-track.voxel.json",
+  "loadedFiles": [
+    {
+      "path": "js/playback-time-map.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/playback-time-map.mjs",
+      "diskSize": 16622,
+      "diskMtimeIso": "2026-12-22T13:39:52.021Z",
+      "diskMtimeMsHex": "1a29dfad855",
+      "loadedEtag": "W/\"40ee-1a29dfad855.20d\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/playback-compile-rules.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/playback-compile-rules.mjs",
+      "diskSize": 4703,
+      "diskMtimeIso": "2026-12-23T06:16:24.741Z",
+      "diskMtimeMsHex": "1a2a18b35a5",
+      "loadedEtag": "W/\"125f-1a2a18b35a5.524\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/playback-compile-context.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/playback-compile-context.mjs",
+      "diskSize": 1831,
+      "diskMtimeIso": "2026-12-23T06:16:29.704Z",
+      "diskMtimeMsHex": "1a2a18b4908",
+      "loadedEtag": "W/\"727-1a2a18b4908.2b1\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/combat-playback.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/combat-playback.mjs?v=20261222-w10bake1",
+      "diskSize": 13052,
+      "diskMtimeIso": "2026-12-23T06:15:38.146Z",
+      "diskMtimeMsHex": "1a2a18a7fa1",
+      "loadedEtag": "W/\"32fc-1a2a18a7fa1.e32\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/cut-player.js",
+      "loadedUrl": "http://127.0.0.1:5010/js/cut-player.js?v=20261222-w10bake1",
+      "diskSize": 317825,
+      "diskMtimeIso": "2026-12-23T06:15:09.605Z",
+      "diskMtimeMsHex": "1a2a18a1025",
+      "loadedEtag": "W/\"4d981-1a2a18a1025.40e\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/actions/data-action.js",
+      "loadedUrl": "http://127.0.0.1:5010/js/actions/data-action.js?v=202612191431",
+      "diskSize": 15787,
+      "diskMtimeIso": "2026-12-23T06:16:34.875Z",
+      "diskMtimeMsHex": "1a2a18b5d3a",
+      "loadedEtag": "W/\"3dab-1a2a18b5d3a.814\"",
+      "mtimeMatch": true
+    }
+  ],
+  "loadedFilesNote": "同上：ETag 后段（mtime 毫秒十六进制）与磁盘 stat.mtimeMs 十六进制一致，证明页面加载的是当前磁盘版本；作为 WP09-E 过渡证据，未建立全站构建指纹。",
+  "steps": [
+    "打开 cut-player.html?wp09e=20261223a，经 #openProjectFile 上传 wp09e-multi-action-track.voxel.json（A 轨 ground_skimmer hold-tail + thrust_step fill）。",
+    "安装 16ms 主世界采样器，点击“▶ 播放”连续播放 1950ms 后“⏹ 停止”，取得 197 条连续播放基准样本。",
+    "再次点击“▶ 播放”让时间线处于播放中（等待 420ms，ct 已推进）；在播放中依次调用 player.seek(0.9)/seek(1.29)/seek(1.8)，每次读取重建后的角色 state/actElapsed/map/u/姿态/root，并在两次 seek 之间调用 player.resume() 恢复播放。",
+    "以连续播放基准中相同 elapsed 的最近样本（Δt<=0.005s）对照 seek 重建结果；三次 seek 后停止。"
+  ],
+  "keyValues": {
+    "continuousBaseline": {
+      "samples": 197,
+      "preContact": {"t": 0.9016, "elapsed": 0.9016, "u": 0.4508, "rotationX": -0.2162, "root": {"x": -3, "y": 16, "z": 0}},
+      "midFreeze": {"t": 1.285, "elapsed": 1.285, "u": 0.63, "u2": 0.63, "rotationX": 0.0413, "root": {"x": -3, "y": 16, "z": 0}},
+      "postFreeze": {"t": 1.8016, "elapsed": 1.8016, "u": 0.8708, "rotationX": -0.3496, "root": {"x": -3, "y": 16, "z": 0}}
+    },
+    "seekDuringPlayback": {
+      "preContact": {
+        "asked": 0.9, "timelineCurrentTime": 0.9, "isPlaying": true, "isPaused": true, "timelinePlaying": false,
+        "state": "ground_skimmer", "elapsed": 0.9, "duration": 5, "mapMode": "hold-tail",
+        "contactWindow": 1.26, "freezeWindow": {"start": 1.26, "end": 1.32},
+        "u": 0.45, "inFreezeWindow": false, "rotationX": -0.2173, "root": {"x": -3, "y": 16, "z": 0}
+      },
+      "midFreeze": {
+        "asked": 1.29, "timelineCurrentTime": 1.29, "isPlaying": true, "isPaused": true, "timelinePlaying": false,
+        "state": "ground_skimmer", "elapsed": 1.29, "duration": 5, "mapMode": "hold-tail",
+        "contactWindow": 1.26, "freezeWindow": {"start": 1.26, "end": 1.32},
+        "u": 0.63, "inFreezeWindow": true, "rotationX": 0.0413, "root": {"x": -3, "y": 16, "z": 0}
+      },
+      "postFreeze": {
+        "asked": 1.8, "timelineCurrentTime": 1.8, "isPlaying": true, "isPaused": true, "timelinePlaying": false,
+        "state": "ground_skimmer", "elapsed": 1.8, "duration": 5, "mapMode": "hold-tail",
+        "contactWindow": 1.26, "freezeWindow": {"start": 1.26, "end": 1.32},
+        "u": 0.87, "inFreezeWindow": false, "rotationX": -0.3506, "root": {"x": -3, "y": 16, "z": 0}
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "C1",
+      "name": "接触前 seek 重建：u、姿态、root 与连续播放一致",
+      "expected": {"uAtElapsed0_9": 0.45, "state": "ground_skimmer", "root": {"x": -3, "y": 16, "z": 0}, "diffToContinuousLE": {"u": 0.01, "rot": 0.01}},
+      "actual": {"seekU": 0.45, "continuousNearestElapsed": 0.9016, "continuousU": 0.4508, "deltaU": 0.0008, "seekRot": -0.2173, "continuousRot": -0.2162, "deltaRot": 0.0011, "state": "ground_skimmer", "root": {"x": -3, "y": 16, "z": 0}},
+      "pass": true
+    },
+    {
+      "id": "C2",
+      "name": "顿帧中 seek 重建：停在冻结源进度 0.63 且姿态与连续播放冻结帧一致",
+      "expected": {"inFreezeWindow": true, "u": 0.63, "rotationX": 0.0413},
+      "actual": {"elapsed": 1.29, "freezeWindow": {"start": 1.26, "end": 1.32}, "inFreezeWindow": true, "seekU": 0.63, "continuousAt1_285U": 0.63, "seekRot": 0.0413, "continuousRot": 0.0413, "deltaRot": 0},
+      "pass": true
+    },
+    {
+      "id": "C3",
+      "name": "顿帧后 seek 重建：u 恢复推进且姿态/root 与连续播放一致",
+      "expected": {"uAtElapsed1_8": 0.87, "diffToContinuousLE": {"u": 0.01, "rot": 0.01}, "root": {"x": -3, "y": 16, "z": 0}},
+      "actual": {"seekU": 0.87, "continuousNearestElapsed": 1.8016, "continuousU": 0.8708, "deltaU": 0.0008, "seekRot": -0.3506, "continuousRot": -0.3496, "deltaRot": 0.001, "root": {"x": -3, "y": 16, "z": 0}},
+      "pass": true
+    },
+    {
+      "id": "C4",
+      "name": "seek 后顿帧状态机正确（冻结窗内不动、窗外推进）",
+      "expected": "seek(1.29) 落在 freezeWindow 内且 u=0.63；seek(0.9)/seek(1.8) 在窗外且 u<0.63 / u>0.63",
+      "actual": {"uAt0_9": 0.45, "uAt1_29": 0.63, "uAt1_8": 0.87, "freezeWindow": {"start": 1.26, "end": 1.32}},
+      "pass": true
+    },
+    {
+      "id": "C5",
+      "name": "播放中 seek 后进入暂停定位态、无残留旧状态",
+      "expected": "三次 seek 后 isPlaying=true / isPaused=true / timelinePlaying=false，state=ground_skimmer，duration=5，root.x=-3",
+      "actual": {"seek1": {"isPlaying": true, "isPaused": true, "timelinePlaying": false, "state": "ground_skimmer"}, "seek2": {"isPlaying": true, "isPaused": true, "timelinePlaying": false, "state": "ground_skimmer"}, "seek3": {"isPlaying": true, "isPaused": true, "timelinePlaying": false, "state": "ground_skimmer"}, "duration": 5, "rootX": -3},
+      "pass": true
+    }
+  ],
+  "residualObservations": [],
+  "verdict": "pass"
+}

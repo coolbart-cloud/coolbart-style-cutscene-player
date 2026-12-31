@@ -1,0 +1,21 @@
+{
+  "actionName": "cut",
+  "actionType": "cut",
+  "kind": "尾帧",
+  "seq": 1,
+  "nodeId": "n019",
+  "scriptChunkId": "n019",
+  "characterId": "",
+  "playbackTime": 20,
+  "capturedAt": "2026-11-08T12:09:09.054Z",
+  "duration": 20,
+  "coverage": {
+    "camLane": "自由",
+    "charLane": "人物A"
+  },
+  "sourcePage": "cut-player-batch",
+  "labelOriginal": "cut",
+  "autoReverse": "ok",
+  "subjectKind": "shot",
+  "copyId": "cmw7sg9ib_1safoj"
+}

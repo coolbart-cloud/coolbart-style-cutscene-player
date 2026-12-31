@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "role": "offline-only test fixture",
+    "runtime_loads": "docs/cli-contract.json",
+    "note": "本文件不被运行时代码引用，仅用于 ._verify/r245-verify-*.mjs 离线校验；运行时只加载 docs/cli-contract.json + docs/fewshot.jsonl（server.mjs:945-946）"
+  },
+  "$schema": "r245-endpoint-contract/v1",
+  "endpoint": "E3",
+  "route": "/api/storyboard-to-story",
+  "label": "2→1 分镜→故事",
+  "handler": "server.mjs:handleStoryboardToStory (1363-1431)",
+  "pipeline": "js/converters/storyboard-to-story-pipeline.js:runStoryboardToStoryPipeline（parse_storyboard → extract_facts → gen_story → verify_story）",
+  "stages": [
+    {
+      "id": "gen_story",
+      "llmCall": 1,
+      "system": "你是故事改写器，只输出 JSON。",
+      "userBuilder": "buildStoryPrompt(timeline, facts, contractBrief)",
+      "background": ["inline四槽位叙事口径", "contractBrief"],
+      "purpose": "镜头化脚本 → 去镜头化叙事散文（title + paragraphs）"
+    }
+  ],
+  "injected": {
+    "gen_story": [
+      {"field": "输出结构 title/paragraphs", "tokens": ["title", "paragraphs"], "semanticTokens": ["短标题", "段落"], "required": true, "semantic": "只输出 JSON：title(≤12字) + paragraphs[]"},
+      {"field": "禁令:禁景别/机位/运镜/时间码/skin key", "tokens": ["禁止", "景别", "机位", "运镜", "时间码"], "semanticTokens": ["禁止出现", "制作术语"], "required": true, "semantic": "散文不得残留技术术语（verify_story 硬校验 TECH_PATTERNS）"},
+      {"field": "景别 shotType→画面范围", "tokens": ["shotType", "中景", "特写", "大远景"], "semanticTokens": ["画面范围", "半身", "面部", "逼到眼前", "肩后"], "required": true, "semantic": "大远景/远景=开阔渺小；中景=半身；特写=面部放大逼到眼前；过肩=肩后望向对方"},
+      {"field": "视角 view→观察角度", "tokens": ["view", "high", "low", "level"], "semanticTokens": ["从高处俯瞰", "从低处仰看", "平视"], "legalEnum": "macro.view", "required": true, "semantic": "high=高处俯瞰；low=低处仰看显高大；level=平视齐平"},
+      {"field": "运镜 rig→画面运动", "tokens": ["dolly_in", "dolly_out", "arc", "fade_in", "fade_out"], "semanticTokens": ["缓缓靠近", "缓缓拉开", "绕着", "渐显", "隐去"], "required": true, "semantic": "dolly_in=缓缓靠近；dolly_out=拉开；arc=绕一圈；pan/tilt=扫过；fade_in=渐显；fade_out=隐去"},
+      {"field": "时长→节奏", "tokens": ["时长", "节奏"], "semanticTokens": ["从容舒展", "紧张急促"], "required": false, "semantic": "长=从容舒展；短=紧张急促"},
+      {"field": "relation→人物关系", "tokens": ["relation", "follows", "observes"], "semanticTokens": ["跟随", "静静看着", "跟在"], "legalEnum": "macro.relation", "required": true, "semantic": "follows=跟在身后；observes=在旁静静看着（leads/discovers/holds/blocks 同族）"},
+      {"field": "contractBrief 枚举背景", "tokens": ["合法枚举", "动作 type", "景别 shotType"], "semanticTokens": ["8维枚举"], "required": false, "semantic": "合法取值对齐（标准化背景）"},
+      {"field": "覆盖全部动作与字幕", "tokens": ["覆盖全部动作", "字幕"], "semanticTokens": ["不要遗漏情节"], "required": true, "semantic": "必须覆盖全部动作与台词"}
+    ]
+  },
+  "legalValues": {
+    "macro.view": ["low", "high", "level"],
+    "macro.relation": ["follows", "leads", "discovers", "holds", "observes", "blocks"],
+    "macro.shotTypes": ["EXTREME_WIDE", "WIDE", "MEDIUM_WIDE", "MEDIUM", "MEDIUM_CLOSE_UP", "CLOSE_UP", "EXTREME_CLOSE_UP", "OVER_SHOULDER", "LOW_ANGLE", "HIGH_ANGLE", "BIRD_EYE", "POV", "MACRO", "PROFILE", "INSERT"],
+    "macro.rigMoves": ["pan_left", "pan_right", "tilt_up", "tilt_down", "pedestal_up", "pedestal_down", "truck_left", "truck_right", "dolly_in", "dolly_out", "zoom_in", "zoom_out", "arc", "spiral_up", "dolly_zoom", "whip_pan", "rack_focus", "crane_up", "reveal", "dutch_tilt"]
+  },
+  "outputChecks": [
+    {"id": "shot-prose", "desc": "景别白描(半身/面部/开阔/肩后/放大)", "regex": "半身|面部|面容|细节|开阔|肩后|渺小|逼近眼前|拉近|放大|全貌", "required": true},
+    {"id": "view-prose", "desc": "视角白描(俯瞰/仰望/平视/高处/低处)", "regex": "俯瞰|仰望|仰视|平视|高处|低处|居高临下", "required": true},
+    {"id": "rig-prose", "desc": "运镜白描(靠近/拉开/环绕/扫过/渐显/隐去)", "regex": "靠近|缓缓.*(近|推)|拉开|环绕|扫视|扫过|渐显|渐渐清晰|隐去|淡出|朦胧", "required": true},
+    {"id": "relation-prose", "desc": "关系白描(跟随/注视/守候/望着/观察)【软项·非必需，记录偶发】", "regex": "跟随|注视|守候|引导|跟在|望着|看着|观察|守望|目光落在|打量|留意", "required": false},
+    {"id": "subtitle", "desc": "字幕台词覆盖(来吧)", "regex": "来吧", "required": true},
+    {"id": "length", "desc": "长度≥80字", "regex": "^[\\s\\S]{80,}$", "required": true},
+    {"id": "no-technical", "desc": "无残留技术碎片(对齐server TECH_PATTERNS:括号时间码/·景别/机位|/→/竖线/机位运镜术语)", "regex": "[（(]\\s*\\d+(?:\\.\\d+)?\\s*[-–—~]\\s*\\d+(?:\\.\\d+)?\\s*s\\s*[)）]|[·・]\\s*(远|全|中|近|特|大远)景|(远|全|中|近|特|大远)景[·・]|(微仰|微俯|平视|俯视|仰视)\\s*[|｜]|→|[|｜]|(固定机位|缓慢推进|快速跟拍|正反打|缓慢环绕|快速横移)", "invert": true, "required": true}
+  ],
+  "notes": "E3 只一次 LLM；确定性 parse/extract_facts 先把分镜转成中文时间线，LLM 负责去镜头化。relation 6 值里只显式给了 follows/observes 转述，其余 4 值靠同族语义泛化，判据用宽白描词表。"
+}

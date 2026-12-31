@@ -1,0 +1,68 @@
+{
+  "workPackage": "WP14-N",
+  "capturedAt": "2026-12-24T15:55:00+08:00",
+  "browser": "omni_device_use / 内置浏览器 bib",
+  "url": "http://127.0.0.1:5010/cut-player.html?wp14n=20261224d",
+  "buildStamp": "BUILD v162-wave5-ui-dongtong",
+  "assetVersion": "202612241551",
+  "server": "start-server-daemon.mjs 5010 (DEPLOY_RUN_PORT=5010, PID 21080)",
+  "fixtures": {
+    "macro1": "[场景] type=plains time=day；[镜头] 4: group group=A subjects=A dur=10 convergeId=g1 cid=g1；[人物A] 4: thrust_step dur=4 nid=a1；8.5: idle dur=2 nid=a2；[字幕] 4: A \"这句台词需要延长并且比动作长\" dur=5.2",
+    "macro2": "同 macro1，仅把组窗口 dur=10 改为 dur=5.5（组尾 9.5s）"
+  },
+  "tests": [
+    {
+      "id": "N1-drawer-apply-confirm",
+      "description": "抽屉编辑器填 macro1，真实点击 #macroApplyBtn 两次（第一次解析并挂起 timing 确认门，第二次确认并推进 timing→coverage→schedule→w10-refresh）",
+      "firstClick": { "status": "已应用 · 时间线已重建 · 待确认 · 时长计划 2 项（ripple 2 项 / 需确认 2 项）· 再点「应用文本」确认", "pending": true, "a1": [4, 4], "a2": [8.5, 2] },
+      "secondClick": { "status": "全阶段：时长 2 项已应用 · 覆盖 跳过（auto-role-binding-unresolved） · 调度 跳过（schedule-intent-unresolved） · W10 无变更", "pending": false, "a1": { "time": 4, "duration": 5.2, "playback": "hold-tail" }, "a2": { "time": 9.2, "duration": 2 }, "groupDuration": 10, "w9": "no-change · 0 个时长候选；idle @9.20s" }
+    },
+    {
+      "id": "N2-w9-undo",
+      "description": "真实点击 #w9TimingUndoBtn",
+      "nodesAfter": { "a1": [4, 4], "a2": [8.5, 2] },
+      "w9": "needs-confirmation · 2 个时长候选；操作摘要显示可读原因码（speech-window-exceeds-available-duration / duration-extension-requires-downstream-ripple），无 [object Object]"
+    },
+    {
+      "id": "N3-top-import-single-click",
+      "description": "注入 window.prompt 返回 macro1 后真实点击 #importMacroBtn（顶部导入入口，一次点击视为本次确认）",
+      "status": "全阶段：时长 2 项已应用 · 覆盖 跳过（auto-role-binding-unresolved） · 调度 跳过（schedule-intent-unresolved） · W10 无变更",
+      "statusClass": "macro-status ok",
+      "pending": false,
+      "nodes": { "a1": { "time": 4, "duration": 5.2, "playback": "hold-tail" }, "a2": { "time": 9.2, "duration": 2 } },
+      "w9": "no-change · 0 个时长候选",
+      "editorExport": "thrust_step nid=a1 dur=5.2 target=A；9.2: idle nid=a2 dur=2"
+    },
+    {
+      "id": "N4-group-extension-real-macro",
+      "description": "顶部入口真实点击导入 macro2（组窗 5.5s，a2 被推到 9.2..11.2 越过组尾 9.5s）",
+      "status": "全阶段：时长 2 项已应用",
+      "a1": { "time": 4, "duration": 5.2 },
+      "a2": { "time": 9.2, "duration": 2 },
+      "group": { "id": "g1", "time": 4, "duration": 7.2, "convergeId": "g1" },
+      "editorExport": "group ... dur=7.2 convergeId=g1 cid=g1；thrust_step nid=a1 dur=5.2；9.2: idle nid=a2 dur=2"
+    },
+    {
+      "id": "N5-w9-half-selection-gate",
+      "description": "W9 面板只勾选 timing.setNodeDuration + 勾选允许 ripple，真实点击 #w9TimingApplyBtn",
+      "message": "所选时长修改会推后后续卡片，但未同时勾选对应的“联动后移”操作；请一并勾选后再应用。",
+      "nodesAfter": { "a1": [4, 4], "a2": [8.5, 2] },
+      "groupAfter": 5.5
+    },
+    {
+      "id": "N6-playback-click",
+      "description": "真实点击 #playBtn 约 700ms 后读取状态，再点击 #pauseBtn/#stopBtn",
+      "playing": true,
+      "playDisabled": true,
+      "pauseDisabled": false,
+      "sliderValue": "1.8",
+      "consoleWarnError": []
+    }
+  ],
+  "bugsFoundAndFixedInWp14N": [
+    "宏确认后 W9 面板仍显示旧的 pending/8.50s 计划：__wp12RefreshAfterTimingWrite 只调 refresh() 不重置 lastPlan，改为 refresh()+preview() 重建当前计划。",
+    "顶部/主页外部入口状态回传为“待确认…再点应用文本确认”：__wp12TryConfirmPendingMacroTiming 返回 boolean 而非结果对象，外部助手拿不到 statusText/mode；改为返回 result 对象（抽屉真值判断仍成立）。",
+    "真实宏导入节点无显式 convergeId，groupExtension 归属判断只比对成员 id 不匹配角色 A，导致组窗口不延长：itemBelongsToGroup 补充 characterId/subject 匹配；P-w14-m 增 C4/C5，21/0。",
+    "W9 操作摘要把 reason 对象渲染成 [object Object]：改为优先输出 reason.code/message。"
+  ]
+}

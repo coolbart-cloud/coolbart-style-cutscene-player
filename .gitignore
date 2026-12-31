@@ -1,0 +1,18 @@
+# 过程归档（仅本地保留，不随仓库上传）
+过期文档/
+
+# 本地工作痕迹 / 系统文件
+.workbuddy/
+.DS_Store
+**/.DS_Store
+盒子剪辑台/.workbuddy-real5010.json
+
+# 依赖与大块资料（不随仓库上传）
+盒子剪辑台/node_modules/
+盒子剪辑台/dwpose_models/
+沙箱/
+
+# 本地密钥与环境配置（严禁入库）
+.env
+*.env.local
+api-config.json

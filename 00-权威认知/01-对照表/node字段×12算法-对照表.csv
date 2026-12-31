@@ -1,0 +1,77 @@
+field,side,duty,exec,note,1→2 local,1→2 api,1→3 local,1→3 api,2→1 local,2→1 api,2→3 local,2→3 api,3→1 local,3→1 api,3→2 local,3→2 api
+type,both,A,4,"动作/镜头类型本体，两处都有位",S,1,4,4,0,0,4,4,0,0,S,1
+time,both,A,4,"行首时间",S,1,4,4,0,0,4,4,0,0,S,1
+duration,both,A,4,"分镜的 (a-b s) 区间",S,1,4,4,0,0,4,4,0,0,S,1
+intensity,act,A,4,"动作强度（六方全不可见，仅执行层用）",0,1,4,1,0,0,4,1,0,0,0,1
+blend,act,A,4,"过渡时长覆盖",0,1,1,1,0,0,1,1,0,0,0,1
+blend2d,act,A,4,"◐对称回搬已补（cut-player.js:3043 节点→动作对象、:3662 动作→节点）；执行层 cinematic.js:1863/:1881 条件调 setMoveBlend2D（characters.js:1352 实现）⇒ 端到端",0,1,1,1,0,0,1,1,0,0,0,1
+joints,act,A,3,"仅pose动作有意义（非pose导出丢）；△条件消费",0,1,1,1,0,0,1,1,0,0,0,1
+transition,act,A,3,"仅pose有意义（非pose导出丢）",0,1,1,1,0,0,1,1,0,0,0,1
+facing,act,A,4,"定点动作朝向（弧度；api常产方向词被解析器丢弃，值域断裂）",0,1,1,1,0,0,1,1,0,0,0,1
+startFacing,act,A,3,"移动起始朝向（弧度；仅移动型消费；△条件）",0,1,1,3,0,0,1,3,0,0,0,1
+endFacing,act,A,3,"移动结束朝向（弧度；仅移动型消费；△条件）",0,1,1,3,0,0,1,3,0,0,0,1
+path,act,A,4,"移动折线",0,1,4,4,0,0,1,4,0,0,0,1
+position,act,A,3,"定点动作发生点；△条件：仅_injectAutoMove条件消费为路由锚点，事件链不携带、执行器不读（第242轮探针验证）",0,1,1,1,0,0,1,1,0,0,0,1
+target,both,A,3,"动作face/look_at + 镜头follow均消费；cut/shot不消费（S2）；△条件",0,1,3,3,0,0,4,1,0,0,0,1
+handProps,act,A,4,"左右手持物三态（宏拼写为 hand_left= / hand_right= 分开写）",0,1,1,1,0,0,1,1,0,0,0,1
+variant,act,A,4,"一次性移动肢体变体",0,1,1,1,0,0,1,1,0,0,0,1
+category,act,D,4,"◐镜像：node有镜像值、执行层不读、写了必丢（拒绝表）",0,0,0,0,0,0,0,0,0,0,0,0
+oneshot,act,D,4,"◐镜像：node有镜像值、执行层不读、写了必丢（拒绝表）",0,0,0,0,0,0,0,0,0,0,0,0
+animState,act,D,4,"◐镜像：node有镜像值、执行层不读、写了必丢（拒绝表）",0,0,0,0,0,0,0,0,0,0,0,0
+label,act,D,4,"◐镜像：=type，node有镜像值、执行层不读（拒绝表）",0,0,0,0,0,0,0,0,0,0,0,0
+speed,act,D,1,"由 path 长度/duration 反推，节点级无存储（拒绝表：写了必丢）",0,1,3,3,0,0,1,3,0,0,0,1
+id,both,I,4,"节点标识（导入可保留）",0,4,4,4,0,0,4,4,0,0,0,1
+nodeId,both,I,4,"宏文本稳定 id，映射用",0,4,4,4,0,0,4,4,0,0,0,1
+seqGroup,act,I,3,"pose序列代表节点标记；仅导入期重映射，播放执行层不读",0,1,1,1,0,0,1,1,0,0,0,1
+triggers,act,I,4,"dependencies 的镜像",0,0,0,0,0,0,0,0,0,0,0,0
+attachTo,cam,I,3,"镜头挂载映射（非node字段）；仅导入期重映射，播放执行层不读",0,1,1,1,0,0,1,1,0,0,0,1
+shotType,cam,A,4,"景别（15 规范名，分镜第 1 段）",S,1,4,4,0,0,4,4,0,0,S,1
+view,cam,A,4,"视角（分镜「景别·视角」后半）",S,1,4,4,0,0,4,4,0,0,S,1
+subject,cam,A,4,"主体（cut/shot/rig 唯一认的键）",0,4,4,4,0,0,4,1,0,0,0,1
+over,cam,A,4,"过肩对拍对象",0,1,4,4,0,0,4,1,0,0,0,1
+anchor,cam,A,4,"取景锚点（头/手/全身）",0,1,4,4,0,0,4,1,0,0,0,1
+anchorEnd,cam,A,4,"同镜滑动终点锚点：解析/IR/lint 归一（macro-system.js anchor_end 正则+normalizeAnchorKeyStrict、macro-ir.js），node 全通道与白名单（cam-param-guard.js FROM_SNAPSHOT）；静态 camera_cut 在镜头时长内把 lookAt 从 anchor（缺省=景别默认锚点）缓动到本键（cinematic.js startAnchorSlide/_applyAnchorSlide，两端每帧实时解析），seek 与三帧取帧同进度（seekAnchorSlide/frame-render）；orbital/follow/rig 与 camera_setup 平滑通道不启动滑动；分镜无槽位；反向故事链显式不译回",0,1,1,1,0,0,1,1,0,0,0,1
+lens,cam,A,4,"焦段（5 档 → FOV）",0,4,1,4,0,0,1,1,0,0,0,1
+support,cam,A,4,"承托器械（8档；主画面消费，六方采样器零命中P06；dolly/gimbal/slider空转）",0,1,4,1,0,0,1,1,0,0,0,1
+relation,cam,A,4,"主体关系（6档，仅shot/cut消费）",0,1,4,4,0,0,1,1,0,0,0,1
+rig,cam,A,4,"函数镜头（20个）；独立rig型无条件消费；挂载cut/shot受isMovement门控（旧S3已失效，第144轮G1修复后静态cut走rigPath）；relation=follows/leads与rig同线时抢先于rigPath（第242轮api抽样10/10同线，cinematic.js:1955抢先:1988）",0,1,4,1,0,0,4,1,0,0,0,1
+rigParams,cam,A,4,"幅度覆盖；★ 文本只在 type=rig 时写",0,1,1,1,0,0,1,1,0,0,0,1
+azimuth,cam,A,4,"方位角",0,1,4,4,0,0,4,1,0,0,0,1
+distance,cam,A,4,"机位距离（分镜 fmt4「距离N」）",S,1,4,4,0,0,4,1,0,0,1,1
+elevation,cam,A,4,"俯仰",0,1,1,1,0,0,1,1,0,0,0,1
+azimuthEnd,cam,A,4,"终点方位（移动动作双机位）",0,1,1,1,0,0,1,1,0,0,0,1
+distanceEnd,cam,A,4,"终点距离",0,1,1,1,0,0,1,1,0,0,0,1
+elevationEnd,cam,A,4,"终点俯仰",0,1,1,1,0,0,1,1,0,0,0,1
+launchAz,cam,A,2,"相对发射角 → 换算成 azimuth 后消费",0,1,1,1,0,0,1,1,0,0,0,1
+launchAzEnd,cam,A,2,"相对发射角（终点）",0,1,1,1,0,0,1,1,0,0,0,1
+group,cam,A,4,"汇流主体集",0,1,4,4,0,0,4,1,0,0,0,1
+subjects,cam,A,4,"汇流主体集（别名）",0,1,4,4,0,0,4,1,0,0,0,1
+radius,cam,A,4,"环绕/汇流半径",0,1,4,4,0,0,4,1,0,0,0,1
+height,cam,A,4,"环绕高度",0,1,1,1,0,0,1,1,0,0,0,1
+startAngle,cam,A,4,"环绕起始角",0,1,1,1,0,0,1,1,0,0,0,1
+offset,cam,A,4,"跟随偏移 / 环绕等价写法",0,1,1,1,0,0,1,1,0,0,0,1
+center,cam,A,4,"环绕中心",0,1,1,1,0,0,1,1,0,0,0,1
+to,cam,A,4,"★ move 的必需参数（算法从不产出）",0,1,1,1,0,0,1,1,0,0,0,1
+lookAt,cam,A,4,"★ move 的必需参数（算法从不产出）",0,1,1,1,0,0,1,1,0,0,0,1
+heightBias,cam,A,4,"汇流高度偏置",0,1,1,1,0,0,1,1,0,0,0,1
+easing,cam,A,3,"◐条件消费：仅汇流族（cam.type=converge/group）写 node.easing（cut-player.js:2909/:3796）并被 cinematic.js moveTo 第4实参读；其余 camera_* 事件不携带 ⇒ 恒走默认（cam-param-guard.js:352 原文）",0,1,1,1,0,0,1,1,0,0,0,1
+trajectory,cam,A,1,"◐落点在：macro-system.js:585 写 cam.trajectory、:973-974 序列化、macroToStoryboard 的 trajByTime 读；执行层零消费 ⇒ 封顶 L（第59轮P0 移出 NO_LAND）",S,1,1,1,0,0,1,1,0,0,1,1
+isMovement,cam,A,3,"★ node 落点已出现（cut-player.js:2142/:3336 写 true）；挂载路径 buildMacro 按 isMovementType 重算覆盖（cam-param-guard.js:360），直写永不抵达编译",0,1,1,1,0,0,1,1,0,0,0,1
+characterId,act,D,1,"◐镜像：trackId 回填（cut-player.js 写入）；拒绝表 cam-param-guard.js:28 写了必丢；全仓零运行时消费",0,0,0,0,0,0,0,0,0,0,0,0
+copyOf,cam,A,4,"机位副本来源（createCopy：F1~F4 每副本一张卡永不合并）；导入解析 copyOf=；执行层 cameraOfCopy/convergeSetOf/组内连线消费",0,1,4,4,0,0,4,1,0,0,0,1
+fov,cam,A,4,"焦距直写（覆盖值）；执行层 action.fov ?? resolveLensFov(lens) 显式值优先（cinematic.js:2029/:2164）",0,1,4,4,0,0,4,1,0,0,0,1
+framex,cam,A,4,"构图偏心；宏拼写 fx=（L42 修复：IR 字段名 framex 直写会让镜头行读不回来）；执行层 opts.framex 消费（resolveShotPose 第 9 参）",0,1,4,4,0,0,4,1,0,0,0,1
+lane,cam,A,4,"机位泳道（0 自由 + F1~F4 副本各一道）；只对 cut/shot 有效，机位卡只能 createCopy 造（数据真相）",0,1,4,4,0,0,4,1,0,0,0,1
+propOverrides,act,A,4,"L36-B 显式道具轨道：五键 spawn/pickup/drop/fly/focus（有预设=部分补丁/无预设=声明）+ extra 恒叠加；宏拼写按前缀 prop_*（各 JSON 值）；执行层 expandPropSteps 展开 prop 事件（macro-system.js:1888/:1920）",0,1,1,1,0,0,1,1,0,0,0,1
+side,cam,A,4,"汇流取景侧（left/right）；_groupHalfNormal→resolveHalfNormal 消费（cut-player.js:3595）",0,1,1,1,0,0,1,1,0,0,0,1
+endAngle,cam,A,4,"orbit 有限角度 sweep 终点角（弧度，与 revolutions 二选一、revolutions 优先）；解析 macro-system.js:482/:486、序列化 :882、node 落点 cut-player.js:3671、camera_orbit 事件透传 macro-system.js:1510；执行器消费 cinematic.js:893-896（orbit 插值器）/ :688-696（seek）/ :2198-2199（透传 orbit()）；白名单 cam-param-guard.js:69（Wave2B·D19）；宏拼写依据 12-宏语言语法.md:191；Wave2B 报告 :40/:53/:60/:68-69/:83-84",0,1,1,1,0,0,1,1,0,0,0,1
+revolutions,cam,A,4,"orbit 总圈数（与 endAngle 二选一、优先）；解析 macro-system.js:483/:487、序列化 :883、node 落点 cut-player.js:3672、事件透传 :1511；执行器消费 cinematic.js:893-894 / :688-689；白名单 cam-param-guard.js:69；宏拼写依据 12-宏语言语法.md:192；Wave2B 报告 :41/:54/:68/:81（优先级与退化行为）",0,1,1,1,0,0,1,1,0,0,0,1
+shakeAmp,cam,A,4,"handheld 抖动幅度（世界单位）；★ 宏拼写 snake_case、node 字段 camelCase（同 framex→fx= 先例）；解析 macro-system.js:484/:488、序列化 :884、node 落点 cut-player.js:3673、camera_* 事件透传 :1451 等 7 处；执行器消费 cinematic.js:1444-1445（handheld 分支经 _currentAction，:1552 挂载）显式值优先不二次缩放；白名单 cam-param-guard.js:59（Wave2B·D4）；宏拼写依据 12-宏语言语法.md:179；Wave2B 报告 :42/:55/:61/:92",0,1,1,1,0,0,1,1,0,0,0,1
+shakeFreq,cam,A,4,"handheld 抖动频率（Hz）；解析 macro-system.js:485/:489、序列化 :885、node 落点 cut-player.js:3674；执行器消费 cinematic.js:1442（缺省回退 2.5）；白名单 cam-param-guard.js:59；宏拼写依据 12-宏语言语法.md:180；Wave2B 报告 :43/:56/:93",0,1,1,1,0,0,1,1,0,0,0,1
+recipe,cam,I,3,"机位来自哪个组合配方（纯节点元数据，与 lane/copyOf 同级）；解析 macro-system.js:496/:498、序列化 :900、node 落点 cut-player.js:3711；导入期消费 cut-player.js:2225（recipe 落位把静态 cut 转 follow/orbit）+ 批量导出命名 cut-player.html:10641 recipeIdToChinese / :10818 / :10846 + sidecar 归档 :10845；播放执行层不读（cam-param-guard.js:77-83 明示「不由执行层消费」）；白名单 cam-param-guard.js:85（Wave1A·B-P0）；宏拼写依据 12-宏语言语法.md:199；02-机位配方系统手册 :82/:197；分类先例 seqGroup/attachTo：仅导入期/导出链消费 ⇒ exec=3 + NO_EXEC",0,1,1,1,0,0,1,1,0,0,0,1
+convergeId,cam,I,3,"机位副本所属汇流组主节点 id（纯节点元数据）；解析 macro-system.js:497/:499、序列化 :901、node 落点 cut-player.js:3712、createCopy 侧写入 cut-player.html:16610/:16697；批量导出按 convergeId 分组聚合 cut-player.html:10661-10702 + sidecar :10845；播放执行层不读（cam-param-guard.js:77-83）；白名单 cam-param-guard.js:85；宏拼写依据 12-宏语言语法.md:200；02-机位配方系统手册 :82",0,1,1,1,0,0,1,1,0,0,0,1
+poseKeyframes,act,E,4,"引擎专属：多关键帧序列",0,0,0,0,0,0,0,0,0,0,0,0
+poseMoves,act,E,4,"引擎专属：序列内位移",0,0,0,0,0,0,0,0,0,0,0,0
+previewStart,act,E,4,"引擎专属：预览起点",0,0,0,0,0,0,0,0,0,0,0,0
+previewEnd,act,E,4,"引擎专属：预览终点",0,0,0,0,0,0,0,0,0,0,0,0
+transitionEasing,act,E,1,"拒绝表死字段：全仓零消费，写了必丢（cam-param-guard.js:29）",0,0,0,0,0,0,0,0,0,0,0,0

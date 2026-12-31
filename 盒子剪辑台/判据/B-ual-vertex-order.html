@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>GLTFLoader 顶点顺序对照</title>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.js" } }</script>
+</head><body>
+<pre id="res">…</pre>
+<script type="module">
+import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
+const out = [];
+const gltf = await new Promise((r, j) => new GLTFLoader().load('../models/UAL1_Mannequin.glb', r, undefined, j));
+let mi = 0;
+gltf.scene.traverse(o => {
+  if (!o.isSkinnedMesh) return;
+  const g = o.geometry;
+  const pa = g.attributes.position, sa = g.attributes.skinIndex, sw = g.attributes.skinWeight;
+  out.push('mesh' + mi + ' verts=' + pa.count);
+  for (let i = 0; i < 6; i++) {
+    const parts = [];
+    for (let k = 0; k < 4; k++) parts.push(sa.getComponent(i, k) + ':' + sw.getComponent(i, k).toFixed(2));
+    out.push('  v' + i + '(' + pa.getX(i).toFixed(2) + ',' + pa.getY(i).toFixed(2) + ') skinIdx[' + parts.join(' ') + ']');
+  }
+  mi++;
+});
+document.getElementById('res').textContent = out.join('\n');
+window.__ready = true;
+</script></body></html>

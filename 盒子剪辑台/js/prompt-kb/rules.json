@@ -1,0 +1,171 @@
+{
+  "_meta": {
+    "version": "1.1.0",
+    "note": "结构化转换规则，替代原来写在systemPrompt里的自然语言铁律。output-validator.js据此进行自动修正。数值已对齐SINGLE_SOURCE_OF_TRUTH.md v1.0。"
+  },
+
+  "_modificationLog": [
+    {"field": "intensityRules.socialMaxIntensity", "old": 0.9, "new": 1.0, "reason": "对齐SOT §2.2 social≤1.0建议值（characters.js wave/cheer混合空间顶点为1.0）；原0.9与characters.js clamp不一致", "risk": "放宽social上限0.1，可能导致social动作幅度略增", "blindspot": "SOT §8.5：server.mjs提示词曾写social≤0.9，三层口径不同，渲染以1.0为准"},
+    {"field": "intensityRules.combatMinIntensity", "old": 1.0, "new": 0.3, "reason": "对齐SOT §2.1全局下限0.3；原1.0会把dodge(0.9)/backstep(1.0)等低强度combat动作误判为越界", "risk": "放宽combat下限，低强度combat动作可通过校验", "blindspot": "SOT §8.5：dodge/backstep下限原被1.0错误截断"},
+    {"field": "intensityRules.globalRange/defaultIntensity", "old": "无显式全局范围/默认字段", "new": "[0.0, 1.5] / 1.0", "reason": "对齐SOT §2.1 全局clamp上限1.5、全局默认1.0", "risk": "无", "blindspot": "无"},
+    {"field": "intensityRules.categoryMaxIntensity", "old": "无", "new": "social≤1.0, emotion≤1.0, combat≤1.5, locomotion≤1.5, pose≤1.0", "reason": "对齐SOT §2.2按分类上限表", "risk": "emotion≤1.0与actions.json中stretch[0.3,1.5]存在口径差（KB按§2.3全局默认，rules按§2.2分类建议）", "blindspot": "SOT §2.2注明这些是建议值非代码硬截断"},
+    {"field": "intensityRules.emotionPeakIntensity", "old": "[1.5, 2.0]", "new": "[0.3, 1.0]", "reason": "对齐SOT §2.3 cheer混合空间范围[0.3,1.0]；原[1.5,2.0]突破全局clamp 1.5且与cheer混合空间顶点1.0矛盾", "risk": "大幅下调emotion峰值；celebration模板原写intensity 1.5-2.0需后续同步", "blindspot": "SOT §8.5：渲染层clamp 1.5，原写2.0属越界"},
+    {"field": "intensityRules.idleIntensity", "old": "[0.3, 0.6]", "new": "[0.3, 1.5]", "reason": "对齐SOT §2.3 idle全局默认范围[0.3,1.5]", "risk": "idle强度上限从0.6放宽到1.5", "blindspot": "原0.3-0.6是KB层偏保守建议，真相源未明确该收窄"},
+    {"field": "新增visualThresholds节", "old": "无", "new": "walk 0.3 / run 0.3 / sit 0.5 / wave 0.4 / cheer 0.3 / attack 0.5", "reason": "对齐SOT §2.4视觉阈值表", "risk": "低intensity时动作可能视觉上接近不可见", "blindspot": "SOT §8.2：阈值为混合空间公式反推的推断值，characters.js无显式常量"},
+    {"field": "coherence.defaultTransitionDuration", "old": "无", "new": 0.22, "reason": "对齐SOT §3.1全局默认过渡时长0.22s（characters.js:346 / animation-engine.js:959）", "risk": "无", "blindspot": "原rules.json未记录此全局值，现补充"},
+    {"field": "coherence.stopDuration", "old": 0.3, "new": 0.3, "reason": "确认无需修改（SOT §3.4：stop命令过渡时长0.3s）", "risk": "无", "blindspot": "无"},
+    {"field": "coherence.standDuration", "old": 1.5, "new": 1.5, "reason": "确认无需修改（SOT §3.4：stand过渡默认1.5s）", "risk": "无", "blindspot": "无"},
+    {"field": "parameterDefaults.duration.wave", "old": 1.8, "new": 2.0, "reason": "对齐SOT §1.1 wave duration=2.0", "risk": "validator补全默认值变化", "blindspot": "SOT §8.3.4标注原KB wave=1.8与characters.js不一致"},
+    {"field": "parameterDefaults.duration.attack", "old": 1.5, "new": 1.0, "reason": "对齐SOT §1.1 attack duration=1.0", "risk": "validator补全攻击时长缩短", "blindspot": "SOT §8.3.4标注原KB attack=1.5与characters.js不一致"},
+    {"field": "parameterDefaults.duration.default", "old": 1.5, "new": 1.0, "reason": "对齐SOT §2.1全局intensity默认1.0（duration缺省值取一次性动作典型值）", "risk": "无", "blindspot": "真相源未明确duration全局默认，此处取1.0与intensity默认对齐，记录为推断"},
+    {"field": "parameterDefaults.intensity.combat/emotion", "old": "combat 1.5 / emotion 1.5", "new": "combat 1.0 / emotion 1.0", "reason": "对齐SOT §2.1全局intensity默认1.0（validator补全缺省值）", "risk": "validator补全的combat/emotion强度从1.5降到1.0", "blindspot": "原1.5是combat上限而非默认，误用作补全值；真相源未明确validator层补全值，记录为推断"},
+    {"field": "turnTaking.responseMap.bow/kick", "old": "bow→wave / kick→dodge", "new": "bow→nod / kick→hit", "reason": "对齐模板turnPairs（任务D4以模板实际使用为准）：greeting模板A bow→B nod，fight模板A kick→B hit", "risk": "bow/kick默认回应改变", "blindspot": "conversation模板A wave→B wave与全局wave→bow存在场景级差异，由模板覆盖，未强行统一"}
+  ],
+
+  "coherence": {
+    "walkToActionRequiresStop": true,
+    "stopDuration": 0.3,
+    "runToActionRequiresStop": true,
+    "sitToNonPoseRequiresStand": true,
+    "standDuration": 1.5,
+    "defaultTransitionDuration": 0.22,
+    "defaultEasing": "easeInOutSine",
+    "oneShotActions": ["attack", "kick", "uppercut", "hit", "dodge", "backstep", "wave", "bow", "nod", "shake_head", "jump", "cast", "cheer", "sit", "stand", "stretch", "shrug", "point", "look_around", "stop"],
+    "minIntervalBetweenActions": 0.3,
+    "combatToLocomotionMustAtEnd": true,
+    "hitCanInterrupt": true,
+    "description": "连贯性规则：行走后接动作必须先stop，sit后接非pose必须先stand，一次性动作必须演完再切；全局默认过渡0.22s"
+  },
+
+  "turnTaking": {
+    "enabled": true,
+    "defaultOffset": 0.2,
+    "offsetRange": [0.2, 0.4],
+    "celebrationException": "高潮允许双人同步cheer（情绪共振）",
+    "responseMap": {
+      "wave": "bow",
+      "bow": "nod",
+      "nod": "nod",
+      "shake_head": "shake_head",
+      "point": "look_around",
+      "attack": "dodge",
+      "kick": "hit",
+      "uppercut": "hit",
+      "dodge": "attack",
+      "hit": "backstep",
+      "backstep": "attack",
+      "cast": "dodge",
+      "jump": "hit",
+      "cheer": "cheer",
+      "shrug": "nod",
+      "look_around": "point"
+    },
+    "description": "回合制动作编排：A行动→B反应，双人动作错位0.2-0.4s，不要两人同一秒做同一动作"
+  },
+
+  "intensityRules": {
+    "globalRange": [0.0, 1.5],
+    "defaultIntensity": 1.0,
+    "socialMaxIntensity": 1.0,
+    "combatMinIntensity": 0.3,
+    "categoryMaxIntensity": {
+      "social": 1.0,
+      "emotion": 1.0,
+      "combat": 1.5,
+      "locomotion": 1.5,
+      "pose": 1.0
+    },
+    "emotionPeakIntensity": [0.3, 1.0],
+    "idleIntensity": [0.3, 1.5],
+    "description": "强度约束：全局clamp [0.0,1.5]默认1.0；social/emotion/pose类≤1.0，combat/locomotion≤1.5"
+  },
+
+  "visualThresholds": {
+    "description": "视觉阈值：intensity低于阈值时混合空间blendValue=0，动作视觉上接近idle。均为从characters.js混合空间公式反推的推断值（SOT §2.4），非代码显式常量。",
+    "walk": 0.3,
+    "run": 0.3,
+    "sit": 0.5,
+    "wave": 0.4,
+    "cheer": 0.3,
+    "attack": 0.5
+  },
+
+  "rhythm": {
+    "minShotDuration": 2.5,
+    "maxShotDuration": 8.0,
+    "breathingPause": [0.3, 0.5],
+    "combatBreathingPause": [0.2, 0.3],
+    "comboInterval": 1.0,
+    "highIntensityRecoveryRequired": true,
+    "recoveryActions": ["idle", "backstep", "look_around"],
+    "forbidden": "attack→attack→attack无喘息连发",
+    "description": "节奏控制：每个镜头2.5-8秒，动作间留0.3-0.5s呼吸，高强度后必须跟恢复拍"
+  },
+
+  "actionClassification": {
+    "priority": ["combat", "pose", "emotion", "social", "locomotion"],
+    "rules": [
+      {"order": 1, "category": "combat", "condition": "句子含明确对抗语义（攻击/防守/受击/武器/生死/打斗/交战）"},
+      {"order": 2, "category": "pose", "condition": "句子描述身体与地面的几何变化（坐下/站起/落座/起身）"},
+      {"order": 3, "category": "emotion", "condition": "句子有明确情绪副词（开心地/愤怒地/无奈地/悲伤地/兴奋地）"},
+      {"order": 4, "category": "social", "condition": "动作有明确接收方（对X挥手/向X点头/朝X鞠躬/给X指向）"},
+      {"order": 5, "category": "locomotion", "condition": "以上都不命中时归locomotion"}
+    ],
+    "sceneLockOverrides": true,
+    "description": "动作分类裁决按顺序判断命中即停，场景锁定最高优先级覆盖分类裁决"
+  },
+
+  "renderingBoundaries": {
+    "noFacialExpression": true,
+    "facialAlternatives": {"微笑": "nod", "皱眉": "shake_head", "怒视": "shrug"},
+    "noCameraEffects": ["景深", "虚化", "慢动作", "手持晃动"],
+    "noPhysicalContact": true,
+    "contactAlternatives": {"击掌": "并排站立+wave", "握手": "面对面+wave", "拥抱": "并排站立"},
+    "remove": [
+      {"term": "景深", "source": "both"},
+      {"term": "虚化", "source": "both"},
+      {"term": "模糊", "source": "GROUNDED_FILTER_RULES"},
+      {"term": "慢动作", "source": "both"},
+      {"term": "变焦", "source": "GROUNDED_FILTER_RULES"},
+      {"term": "移轴", "source": "GROUNDED_FILTER_RULES"},
+      {"term": "剪影", "source": "GROUNDED_FILTER_RULES"},
+      {"term": "逆光", "source": "GROUNDED_FILTER_RULES"},
+      {"term": "轮廓光", "source": "GROUNDED_FILTER_RULES"},
+      {"term": "补光", "source": "GROUNDED_FILTER_RULES"},
+      {"term": "光照", "source": "GROUNDED_FILTER_RULES"},
+      {"term": "光影", "source": "GROUNDED_FILTER_RULES"},
+      {"term": "手持晃动", "source": "both"},
+      {"term": "呼吸声", "source": "GROUNDED_FILTER_RULES"},
+      {"term": "内心独白", "source": "GROUNDED_FILTER_RULES"},
+      {"term": "画外音", "source": "GROUNDED_FILTER_RULES"},
+      {"term": "击掌", "source": "both"},
+      {"term": "握手", "source": "both"},
+      {"term": "拥抱", "source": "both"},
+      {"term": "亲吻", "source": "GROUNDED_FILTER_RULES", "note": "表内无替代，标移除"}
+    ],
+    "replace": [
+      {"from": "微笑", "to": "nod", "source": "both"},
+      {"from": "嘴角上扬", "to": "nod", "source": "GROUNDED_FILTER_RULES"},
+      {"from": "蹙眉", "to": "shake_head", "source": "GROUNDED_FILTER_RULES"},
+      {"from": "皱眉", "to": "shake_head", "source": "both"},
+      {"from": "面露喜色", "to": "cheer", "source": "GROUNDED_FILTER_RULES"},
+      {"from": "面色凝重", "to": "look_around", "source": "GROUNDED_FILTER_RULES"},
+      {"from": "目光交汇", "to": "face", "source": "GROUNDED_FILTER_RULES"},
+      {"from": "凝视", "to": "look_at", "source": "GROUNDED_FILTER_RULES"},
+      {"from": "对视", "to": "face", "source": "GROUNDED_FILTER_RULES"},
+      {"from": "怒视", "to": "shrug", "source": "rules.renderingBoundaries"},
+      {"from": "击掌", "to": "并排站立+wave", "source": "rules.renderingBoundaries"},
+      {"from": "握手", "to": "面对面+wave", "source": "rules.renderingBoundaries"},
+      {"from": "拥抱", "to": "并排站立", "source": "rules.renderingBoundaries"}
+    ],
+    "description": "渲染能力边界：无面部表情、无镜头特效、无肢体接触，违反则失败。本段为边界表单一真源；translation-rules.js 的 GROUNDED_FILTER_RULES 由本段派生，不手抄第二份。替换映射只引用表内条目，表内无替代的元素标为移除。"
+  },
+
+  "parameterDefaults": {
+    "duration": {"idle": 2.0, "walk": 3.0, "run": 2.0, "wave": 2.0, "attack": 1.0, "default": 1.0},
+    "intensity": {"social": 0.8, "combat": 1.0, "emotion": 1.0, "locomotion": 1.0, "default": 1.0},
+    "speed": {"walk": 2.0, "run": 3.5},
+    "blend": 0.3,
+    "description": "参数补全默认值：output-validator在缺少参数时按此补全"
+  }
+}

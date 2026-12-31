@@ -1,0 +1,24 @@
+{
+  "actionName": "sit",
+  "actionType": "sit",
+  "kind": "首帧",
+  "seq": 1,
+  "nodeId": "n016",
+  "scriptChunkId": "n016",
+  "characterId": "B",
+  "playbackTime": 0,
+  "capturedAt": "2026-11-10T00:35:49.636Z",
+  "duration": 21,
+  "coverage": {
+    "camLane": "自由",
+    "charLane": "人物B"
+  },
+  "sourcePage": "cut-player-batch",
+  "labelOriginal": "sit",
+  "autoReverse": "ok",
+  "subjectKind": "action",
+  "copyId": "",
+  "recipeId": "",
+  "convergeId": "",
+  "recipeName": ""
+}

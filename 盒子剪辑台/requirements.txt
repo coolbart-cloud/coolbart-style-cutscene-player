@@ -1,0 +1,29 @@
+# 图偈入口 L2（角色关键点提取）的 Python 依赖 — 由 server.mjs 的 spawn 间接消费
+#
+# 谁需要它：
+#   POST /api/detect-pose-dwpose   → dwpose_detector.py  （主路径，pose-studio-dual.html 的「识别」按钮）
+#   POST /api/detect-pose-rtmpose  → rtmpose_detector.py （备选路径，另需 rtmlib + 联网下 mmpose 模型，本文件不含）
+#   其余 37 个端点不需要 Python。不需要 Python 的姿势路径：/api/analyze-pose、/api/refine-pose（走 LLM）、
+#   前端 MediaPipe（/vendor/mediapipe，浏览器 wasm）。
+#
+# 版本为什么写死而不是 >=：
+#   下面四个版本是 2026-10-13 在本机实测跑通「HTTP 200 / 18 关键点」的组合（记录在
+#   像素方块世界/.workbuddy/memory/2026-10-13.md:117）。onnxruntime 的 cp313 wheel 版本窗口很窄；
+#   numpy 2.x→3.x、onnxruntime 1.x 大版本之间 InferenceSession 与 providers 名有变动。
+#   写成 >= 等于把「装不装得上」交给未来，把已验证的结论作废。
+#
+# 装到哪个解释器：
+#   不要装进 WorkBuddy 自带的 vendor python（D:/mac/WorkBuddy/resources/vendor/python）——
+#   那是安装包的一部分，2026-10-15 与 10-17 两次升级已把它连同当时装的这 4 个包整体替换掉。
+#   建独立 venv，并用 POSEPYTHON 环境变量告诉 server.mjs 用哪个解释器。见 部署环境.md §2.2。
+#
+# 装法：
+#   <venv>/Scripts/python.exe -m pip install -r requirements.txt
+# 验收：
+#   POSEPYTHON=<venv>/Scripts/python.exe node server.mjs 之后跑
+#   node 判据/P-dwpose-e2e.mjs     → 期望 18/18
+
+onnxruntime==1.31.0
+numpy==2.5.4
+Pillow==12.3.0
+opencv-python==5.0.0.93

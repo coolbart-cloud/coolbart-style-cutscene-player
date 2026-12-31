@@ -1,0 +1,115 @@
+{
+  "schema": "voxel.w8-evidence/v1",
+  "id": "w8-115-seq-roundtrip-202612191413",
+  "date": "2026-12-19",
+  "version": "202612191413",
+  "scope": [
+    "#52 mutation-only sequence batch kernel",
+    "#53 HTML three_way sequence transaction wiring",
+    "#54 SRT convergence-scoped speaker mapping",
+    "#55 programmatic browser save-refresh-reopen matrix",
+    "#56 camera/action semantic fingerprint remapping after macro rebuild"
+  ],
+  "automated": {
+    "offlineRunner": "node 判据/run.mjs --offline",
+    "result": "255 green / 0 red / 0 suspicious / 0 skipped",
+    "checkRunner": "node 判据/check.mjs",
+    "checkResult": "24 green / 0 red / 0 gap; 369 scripts",
+    "targets": [
+      { "id": "P-w8-project-persistence", "result": "51/0" },
+      { "id": "P-w8-sequence-batch-transaction", "result": "30/0" },
+      { "id": "P-w8-sequence-ui-batch-wiring", "result": "18/0" },
+      { "id": "P-w8-srt-dialogue-import", "result": "30/0" },
+      { "id": "P-w8-page-adapter", "result": "34/0" },
+      { "id": "P-w8-recipe-button-wiring", "result": "31/0" }
+    ]
+  },
+  "http5010": {
+    "base": "http://localhost:5010",
+    "checks": [
+      { "path": "/cut-player.html?v=202612191413", "status": 200 },
+      { "path": "/js/interchange/project-document.mjs?v=202612191413", "status": 200 },
+      { "path": "/js/schedule-batch-transaction.mjs?v=202612191413", "status": 200 }
+    ]
+  },
+  "browserSequenceAt1251": {
+    "url": "http://localhost:5010/cut-player.html?v=202612191251",
+    "fixture": "deterministic A/B/C macro: face/reaction/talk at 4s plus root three-person group",
+    "actions": [
+      "selected A face @4.0s action card",
+      "selected recipe three_way and clicked #comboApplyBtn",
+      "clicked #undoScheduleBtn",
+      "clicked #redoScheduleBtn",
+      "clicked #comboApplyBtn again"
+    ],
+    "observed": {
+      "firstApplyButton": "✓ 新建15 跳过0",
+      "firstMacroGroups": 4,
+      "firstThreeWayCuts": 12,
+      "afterUndoGroups": 1,
+      "afterUndoCuts": 0,
+      "afterRedoGroups": 4,
+      "afterRedoCuts": 12,
+      "idempotentReapplyButton": "✓ 新建0 跳过15",
+      "idempotentNodeCountUnchanged": true,
+      "undoButtonDisabledAfterUndo": true,
+      "redoButtonEnabledAfterUndo": true,
+      "browserErrorOrWarnLogs": 0
+    },
+    "sidecarKeys": [
+      "seq:<rootConvergeId>:0:A-B",
+      "seq:<rootConvergeId>:1:B-C",
+      "seq:<rootConvergeId>:2:C-A"
+    ]
+  },
+  "browserRoundtripAt1413": {
+    "tool": "built-in browser / browser-operator",
+    "url": "http://localhost:5010/cut-player.html?v=202612191413",
+    "inputTransport": "Captured Blob save text and injected it through #openProjectFile with DataTransfer after full navigation. This is not an OS file-picker/disk save-open test.",
+    "firstReopen": {
+      "sourceDocVersion": "202612191406",
+      "macroGroups": 4,
+      "threeWayCuts": 12,
+      "nativeAlert": null,
+      "undoDisabled": true,
+      "resavedBytes": 4173,
+      "cameraNodes": 3,
+      "cameraKeys": [
+        "seq:cmxu0lyrt_3byxe:0:A-B",
+        "seq:cmxu0lyrt_3byxe:1:B-C",
+        "seq:cmxu0lyrt_3byxe:2:C-A"
+      ]
+    },
+    "secondRefreshReopen": {
+      "sourceDocVersion": "202612191413-resaved",
+      "macroGroups": 4,
+      "threeWayCuts": 12,
+      "nativeAlert": null,
+      "undoDisabled": true,
+      "redoDisabled": true,
+      "resavedBytes": 4173,
+      "cameraNodes": 3,
+      "cameraKeys": [
+        "seq:cmxu0lyrt_3byxe:0:A-B",
+        "seq:cmxu0lyrt_3byxe:1:B-C",
+        "seq:cmxu0lyrt_3byxe:2:C-A"
+      ]
+    },
+    "devLogs": { "levels": ["error", "warn"], "count": 0 }
+  },
+  "rootCauseFixed": {
+    "problem": "Camera fingerprint included lead and duration, but macro serialization/rebuild derives lead from pair order and normalizes duration. Old saved fingerprints therefore did not match rebuilt camera nodes.",
+    "change": [
+      "Removed derived/normalized lead and duration from semantic identity fingerprints.",
+      "Normalize legacy stored fp objects through the current fingerprint selector before matching, so older sidecar records containing lead/duration remain compatible.",
+      "Added H6 legacy fingerprint normalization regression."
+    ]
+  },
+  "notClaimed": [
+    "真实 OS 文件选择器、从磁盘选择文件、浏览器下载落盘后重开尚未自动化；当前是 Blob 拦截 + DataTransfer 文件输入注入。",
+    "刷新后自动恢复/localStorage 工程恢复未验证；当前验证的是显式打开工程文件。",
+    "#54 SRT 具体汇流组作用域尚未做真实 OS 文件选择、prompt 输入和保存重开浏览器矩阵；当前为数据层/静态接线 30/0。",
+    "跨窗口 ripple 实际移动第二窗口闭包未构造；批次测试覆盖快照、报告钩子、幂等和失败回滚。",
+    "#50/#43 导出分辨率、fps、编码/容器仍缺用户规格，未硬编码或新增导出面板。"
+  ]
+}

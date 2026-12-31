@@ -1,0 +1,174 @@
+{
+  "schema": "voxel.wp09e-browser-acceptance/v1",
+  "id": "wp09e-w10-pair-sameframe",
+  "scenario": "w10-pair-sameframe",
+  "date": "2026-12-23",
+  "url": "http://127.0.0.1:5010/cut-player.html?wp09e=20261223a",
+  "environment": {
+    "browser": "built-in browser (bib)",
+    "baseUrl": "http://127.0.0.1:5010/cut-player.html",
+    "query": "?wp09e=20261223a",
+    "controlPath": "page #openProjectFile 上传锚点攻防夹具 + 真实 #playBtn/#stopBtn 点击；16ms 主世界采样；#playBtn 后经 player.seek(7.2) 取暂停帧"
+  },
+  "fixture": "docs/w11-evidence/fixtures/wp09e-w10-pair-anchored.voxel.json",
+  "fixtureBuild": {
+    "source": "docs/w11-evidence/fixtures/wp09e-w10-pair-policy.voxel.json",
+    "replacements": [
+      "A 轨节点 n1797893159184qwk8：throw_light dur=2 → thrust_step dur=5，playback fill/rate1/hitstop0.06/hold-last",
+      "B 轨节点 n1797893159184mzbn：parry_kick dur=2 → brush_up dur=5，playback fill/rate1/hitstop0.1/hold-last",
+      "edge metadata attackType/defenseType 同步更新；fingerprint 置 stale 后经 combat repair-derived --rebake-stale --in-place 重烘焙"
+    ],
+    "why": "旧 throw_light/parry_kick 在 node-registry 中 genericDispatch 非 true，浏览器事件 generic=false，_attachPlaybackPolicies 不挂 map（见 residualObservations）；改用同相位锚点的泛化动作 thrust_step(hitAt=0.64) 与 brush_up(blockAt=0.64)，两端均走泛化动作宿主并实际消费 playbackTimeMap，且 fill/fill 在 D=5 时 contactWindow 同为 3.2，构成真正同帧攻防对。"
+  },
+  "loadedFiles": [
+    {
+      "path": "js/playback-time-map.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/playback-time-map.mjs",
+      "diskSize": 16622,
+      "diskMtimeIso": "2026-12-22T13:39:52.021Z",
+      "diskMtimeMsHex": "1a29dfad855",
+      "loadedEtag": "W/\"40ee-1a29dfad855.20d\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/playback-compile-rules.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/playback-compile-rules.mjs",
+      "diskSize": 4703,
+      "diskMtimeIso": "2026-12-23T06:16:24.741Z",
+      "diskMtimeMsHex": "1a2a18b35a5",
+      "loadedEtag": "W/\"125f-1a2a18b35a5.524\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/playback-compile-context.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/playback-compile-context.mjs",
+      "diskSize": 1831,
+      "diskMtimeIso": "2026-12-23T06:16:29.704Z",
+      "diskMtimeMsHex": "1a2a18b4908",
+      "loadedEtag": "W/\"727-1a2a18b4908.2b1\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/combat-playback.mjs",
+      "loadedUrl": "http://127.0.0.1:5010/js/combat-playback.mjs?v=20261222-w10bake1",
+      "diskSize": 13052,
+      "diskMtimeIso": "2026-12-23T06:15:38.146Z",
+      "diskMtimeMsHex": "1a2a18a7fa1",
+      "loadedEtag": "W/\"32fc-1a2a18a7fa1.e32\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/cut-player.js",
+      "loadedUrl": "http://127.0.0.1:5010/js/cut-player.js?v=20261222-w10bake1",
+      "diskSize": 317825,
+      "diskMtimeIso": "2026-12-23T06:15:09.605Z",
+      "diskMtimeMsHex": "1a2a18a1025",
+      "loadedEtag": "W/\"4d981-1a2a18a1025.40e\"",
+      "mtimeMatch": true
+    },
+    {
+      "path": "js/actions/data-action.js",
+      "loadedUrl": "http://127.0.0.1:5010/js/actions/data-action.js?v=202612191431",
+      "diskSize": 15787,
+      "diskMtimeIso": "2026-12-23T06:16:34.875Z",
+      "diskMtimeMsHex": "1a2a18b5d3a",
+      "loadedEtag": "W/\"3dab-1a2a18b5d3a.814\"",
+      "mtimeMatch": true
+    }
+  ],
+  "loadedFilesNote": "同上：ETag 后段（mtime 毫秒十六进制）与磁盘 stat.mtimeMs 十六进制一致，证明页面加载的是当前磁盘版本；作为 WP09-E 过渡证据，未建立全站构建指纹。",
+  "steps": [
+    "先经 CLI 对锚点夹具执行 combat repair-derived --rebake-stale --in-place（after.summary: baked=1,current=1,stale=0），timeline describe 确认两端 compiled.contactWindow=3.2。",
+    "打开 cut-player.html?wp09e=20261223a，经 #openProjectFile 上传 wp09e-w10-pair-anchored.voxel.json；确认边缘 attackContactAt=defenseContactAt=7.2、fingerprint=w10bake:1:b2ac1a06。",
+    "注入 16ms 主世界采样器（仅记录 t>=6.6s），点击真实“▶ 播放”按钮播放 7700ms，点击真实“⏹ 停止”按钮。",
+    "检查 timeline.events 中两条动作事件已挂 playbackPolicy/playbackTimeMap；汇总首次进入接触窗时刻、u=0.64 保持区间、冻结/恢复姿态。",
+    "以 player.seek(7.2) 定位到接触帧暂停态并读取角色重建结果，与实时采样及 bake 记录的接触时刻对照。"
+  ],
+  "keyValues": {
+    "eventsAfterPlay": [
+      {"time": 4, "type": "character_thrust_step", "generic": true, "playbackPolicy": true, "playbackTimeMap": true},
+      {"time": 4, "type": "character_brush_up", "generic": true, "playbackPolicy": true, "playbackTimeMap": true}
+    ],
+    "edge": {
+      "id": "w10-edge:n1797893159184qwk8:n1797893159184mzbn",
+      "attackContactAt": 7.2,
+      "defenseContactAt": 7.2,
+      "bakeFingerprint": "w10bake:1:b2ac1a06",
+      "attackFreezeStart": 7.2,
+      "attackFreezeEnd": 7.26,
+      "defenseFreezeStart": 7.2,
+      "defenseFreezeEnd": 7.3
+    },
+    "compiledMaps": {
+      "A_thrust_step": {"mode": "fill", "contactWindow": 3.2, "freezeWindow": {"start": 3.2, "end": 3.26}, "clipSource": "registry", "phaseSource": "hitAt"},
+      "B_brush_up": {"mode": "fill", "contactWindow": 3.2, "freezeWindow": {"start": 3.2, "end": 3.3}, "clipSource": "registry", "phaseSource": "blockAt"}
+    },
+    "livePlayback": {
+      "sampleCount": 145,
+      "firstSampleT": 6.6014,
+      "lastSampleT": 8.9264,
+      "firstContactSample": {
+        "t": 7.1932,
+        "A": {"elapsed": 3.2002, "u": 0.64, "rotationX": -0.5185, "rootX": -1.507},
+        "B": {"elapsed": 3.2002, "u": 0.64, "rotationX": -3.269, "rootX": -0.006}
+      },
+      "A_freezeSamplesU": [0.64, 0.64, 0.64],
+      "B_freezeSamplesU": [0.64, 0.64, 0.64, 0.64, 0.64],
+      "A_frozenUntilT": 7.2431,
+      "A_resumedT": 7.2597,
+      "B_frozenUntilT": 7.2932,
+      "B_resumedT": 7.3096
+    },
+    "pausedFrameAt7_2": {
+      "timelineCurrentTime": 7.2,
+      "timelinePlaying": false,
+      "isPaused": true,
+      "A": {"state": "thrust_step", "elapsed": 3.2, "u": 0.64, "rotationX": -0.5185, "root": {"x": -1.503, "y": 16, "z": -0.012}},
+      "B": {"state": "brush_up", "elapsed": 3.2, "u": 0.64, "rotationX": -3.269, "root": {"x": -0.006, "y": 16, "z": 0}}
+    }
+  },
+  "assertions": [
+    {
+      "id": "B1",
+      "name": "攻防两端显式策略且 bake current",
+      "expected": {"attackMode": "fill", "defenseMode": "fill", "hasBake": true, "contactAt": [7.2, 7.2]},
+      "actual": {"attackMode": "fill", "defenseMode": "fill", "hasBake": true, "attackContactAt": 7.2, "defenseContactAt": 7.2, "bakeFingerprint": "w10bake:1:b2ac1a06"},
+      "pass": true
+    },
+    {
+      "id": "B2",
+      "name": "运行时事件实际挂载并消费播放 map",
+      "expected": "两条动作事件 generic=true 且 playbackPolicy/playbackTimeMap 均为 true，编译 contactWindow=3.2",
+      "actual": {"events": 2, "genericTrue": 2, "policyAttached": 2, "mapAttached": 2, "A_contactWindow": 3.2, "B_contactWindow": 3.2},
+      "pass": true
+    },
+    {
+      "id": "B3",
+      "name": "实时播放进入接触窗、暂停取帧、bake 记录三者一致",
+      "expected": "|liveFirstContactT - bakeContactT| <= 0.0167s 且 |pausedT - bakeContactT| <= 1e-6s",
+      "actual": {"liveFirstContactT": 7.1932, "liveDeltaToBake": 0.0068, "pausedT": 7.2, "pausedDeltaToBake": 0, "bakeContactT": 7.2},
+      "pass": true
+    },
+    {
+      "id": "B4",
+      "name": "顿帧窗按各自策略实际冻结并恢复",
+      "expected": "A u 保持 0.64 至 7.26 附近(~0.06s)、B 保持 0.64 至 7.30 附近(~0.10s)，之后恢复推进",
+      "actual": {"A_frozenU": [0.64, 0.64, 0.64], "A_resumedT": 7.2597, "B_frozenU": [0.64, 0.64, 0.64, 0.64, 0.64], "B_resumedT": 7.3096},
+      "pass": true
+    },
+    {
+      "id": "B5",
+      "name": "暂停取帧姿态与实时接触帧一致",
+      "expected": "A/B rotationX 与 root x/z 在 live 接触样本与 seek 暂停帧间差值 <= 1e-3",
+      "actual": {"A_rotLive": -0.5185, "A_rotPaused": -0.5185, "B_rotLive": -3.269, "B_rotPaused": -3.269, "A_rootXLive": -1.503, "A_rootXPaused": -1.503, "B_rootXLive": -0.006, "B_rootXPaused": -0.006},
+      "pass": true
+    }
+  ],
+  "residualObservations": [
+    {
+      "id": "legacy-non-generic-pair-policy",
+      "detail": "另测原始 wp09e-w10-pair-policy.voxel.json（throw_light/parry_kick，均显式策略+current bake，0.5 相位回退，bake contact=5）：页面事件 generic=false、playbackPolicy=false、playbackTimeMap=false，角色 playbackTimeMap=null 且 throwing/parry_kicking 线性推进，不消费 W11 播放 map。该夹具不满足本场景“完整 W10 攻防同帧”的运行时证据要求，已改用锚点夹具；此旧路由是否接 W11 map 属后续遗留，不在 WP09-E 内修改。"
+    }
+  ],
+  "verdict": "pass"
+}

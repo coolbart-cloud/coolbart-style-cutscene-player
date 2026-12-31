@@ -1,0 +1,54 @@
+{
+  "id": "wp08c2-macro-reapply-20261222",
+  "date": "2026-12-22",
+  "environment": {
+    "os": "Windows",
+    "node": "v22.23.2",
+    "root": "D:\\workbuddy\\方块世界tailorrig\\盒子剪辑台",
+    "url": "http://127.0.0.1:5010/cut-player.html?wp08c2final=20261222a"
+  },
+  "fixture": "docs/w11-evidence/fixtures/wp08c2-macro-playback.voxel.json",
+  "entry": "真实 #macroApplyBtn 点击；工程先经 importProjectDocument 打开，再由 exportMacroLanguage 填充宏编辑器。",
+  "before": {
+    "sidecarMatchedNodes": 1,
+    "playbackMode": "hold-tail",
+    "playbackHitstopSeconds": 0.06,
+    "hostMethod": "applyMacroTextPreservingScheduling"
+  },
+  "afterClick": {
+    "playbackMode": "hold-tail",
+    "playbackHitstopSeconds": 0.06,
+    "macroStatus": "已应用 · 时间线已重建 · 保留 1 条播放策略",
+    "macroStatusClass": "macro-status ok",
+    "nodeCount": 5,
+    "observedAt": "2026-12-22T14:34:32.514Z"
+  },
+  "nodeCriterion": {
+    "file": "判据/P-w11-macro-playback-reapply.mjs",
+    "count": "29/29",
+    "coverage": [
+      "host id/fingerprint merge",
+      "deleted node unmatched without ghost creation",
+      "W10 edge preservation",
+      "real CLI subprocess output and reimport",
+      "in-process project serve dispatch",
+      "real project serve JSON-lines subprocess E2E",
+      "macro apply button static contract"
+    ]
+  },
+  "regression": [
+    {"file": "P-w11-edit-persist.mjs", "result": "18/18"},
+    {"file": "P-w11-cli-combat-align.mjs", "result": "19/19"},
+    {"file": "P-cli-project-serve.mjs", "result": "156/156"},
+    {"file": "P-cli-project-serve-w9.mjs", "result": "8/8"},
+    {"file": "P-macro-transport.mjs", "result": "18/18"},
+    {"file": "P-w6-outfit-ui-sync.mjs", "result": "15/15"},
+    {"file": "P-w6e-strong-ots.mjs", "result": "24/24"},
+    {"file": "P-manifest-schema.mjs", "result": "12/12"},
+    {"file": "run.mjs --offline", "result": "265 项：258 绿 / 7 个指定历史红项"}
+  ],
+  "notes": [
+    "浏览器证据覆盖真实宏应用按钮与 playback 保留；W10 edge/CLI/serve 由 Node 判据覆盖。",
+    "外部顶部宏导入仍保持纯 importMacroLanguage 替换语义；只有当前工程宏抽屉的应用按钮走 sidecar 重合并。"
+  ]
+}

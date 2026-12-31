@@ -1,0 +1,137 @@
+{
+  "id": "wp08d2-skimmer-solo-pause-button",
+  "date": "2026-12-23",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5010/cut-player.html",
+    "query": "?wp08d2browser=20261223a",
+    "buildText": "v162-wave5-ui-dongtong",
+    "browser": "built-in browser (bib)",
+    "controlPath": "real #macroEditor input + #macroApplyBtn click; real #stopBtn/#playBtn/#pauseBtn clicks; page main-world state read via injected script + dataset"
+  },
+  "isolatedMacro": "[场景]\ntype=plains\ntime=day\n\n[镜头]\n\n[人物A]\nskin=hero pos=-3,0,0\n0: ground_skimmer nid=n1797899124705abah dur=5 target=C pos=-3,16,0\n\n[人物C]\nskin=wizard pos=3,0,0\n",
+  "interruptionExcluded": {
+    "sameTrackThrowLight": false,
+    "laterThrustStep": false,
+    "note": "WP08-B 旧探针在 1.0s 后被 throw_light 正常替换；本夹具只保留 A 的 ground_skimmer，避免把同轨打断误判为 map 丢失。"
+  },
+  "runs": [
+    {
+      "name": "default-legacy-no-explicit-policy",
+      "realClicks": [
+        {"id": "playBtn", "performanceNowMs": 76609.6},
+        {"id": "pauseBtn", "performanceNowMs": 78620.4}
+      ],
+      "pausePlus350Ms": {
+        "currentTime": 1.5728000000119187,
+        "isPlaying": false,
+        "timelinePlaying": false,
+        "state": "ground_skimmer",
+        "actElapsed": 1.5728000000119187,
+        "finishFired": false,
+        "hasMap": false,
+        "map": null,
+        "position": {"x": -3, "y": 16, "z": 0},
+        "rightArmPivotRotationX": -0.4135612865801453
+      },
+      "pausePlus1050Ms": {
+        "currentTime": 1.5728000000119187,
+        "isPlaying": false,
+        "timelinePlaying": false,
+        "state": "ground_skimmer",
+        "actElapsed": 1.5728000000119187,
+        "finishFired": false,
+        "hasMap": false,
+        "map": null,
+        "position": {"x": -3, "y": 16, "z": 0},
+        "rightArmPivotRotationX": -0.4135612865801453
+      },
+      "interpretation": [
+        "真实暂停按钮后时间、actElapsed、root 与关节姿态在 700ms 间隔内完全不变。",
+        "hasMap=false 的原因是 cut-player._attachPlaybackPolicies() 在 !node.playback 时跳过编译；默认 legacy 节点由 ground_skimmer/shared timing helper 的旧 remap 路径求值。",
+        "这不是暂停把 map 清掉：暂停方法只设置 isPaused 并调用 timeline.pause()，不重置动作运行时。",
+        "该默认宿主路径是否也必须强制经过 playback-time-map 内核，是单独的架构收敛缺口，需补宿主级判据后再改，不在本浏览器取证中顺手修改。"
+      ]
+    },
+    {
+      "name": "explicit-fill-policy",
+      "policyTransaction": {
+        "method": "window._cutPlayer.setPlaybackPolicy('n1797899124705abah', {mode:'fill', hitstopSeconds:0.06})",
+        "ok": true,
+        "before": null,
+        "after": {"mode": "fill", "rate": 1, "hitstopSeconds": 0.06, "tail": "hold-last"}
+      },
+      "realClicks": [
+        {"id": "stopBtn"},
+        {"id": "playBtn", "performanceNowMs": 188058.69999998808},
+        {"id": "pauseBtn", "performanceNowMs": 189428.09999999404}
+      ],
+      "beforePause": {
+        "currentTime": 1.3309000000059583,
+        "isPlaying": true,
+        "isPaused": false,
+        "timelinePlaying": true,
+        "state": "ground_skimmer",
+        "actElapsed": 1.3309000000059583,
+        "finishFired": false,
+        "hasMap": true,
+        "map": {
+          "mode": "fill",
+          "windowDuration": 5,
+          "clipDuration": 2,
+          "endW": 5,
+          "contactWindow": 3.15,
+          "freezeWindow": {"start": 3.15, "end": 3.21}
+        },
+        "position": {"x": -3, "y": 16, "z": 0},
+        "rightArmPivotRotationX": -0.4836569110385516
+      },
+      "pausePlus350Ms": {
+        "currentTime": 1.364200000017879,
+        "isPlaying": true,
+        "isPaused": true,
+        "timelinePlaying": false,
+        "state": "ground_skimmer",
+        "actElapsed": 1.364200000017879,
+        "finishFired": false,
+        "hasMap": true,
+        "map": {
+          "mode": "fill",
+          "windowDuration": 5,
+          "clipDuration": 2,
+          "endW": 5,
+          "contactWindow": 3.15,
+          "freezeWindow": {"start": 3.15, "end": 3.21}
+        },
+        "position": {"x": -3, "y": 16, "z": 0},
+        "rightArmPivotRotationX": -0.4740075340429211
+      },
+      "pausePlus1050Ms": {
+        "currentTime": 1.364200000017879,
+        "isPlaying": true,
+        "isPaused": true,
+        "timelinePlaying": false,
+        "state": "ground_skimmer",
+        "actElapsed": 1.364200000017879,
+        "finishFired": false,
+        "hasMap": true,
+        "map": {
+          "mode": "fill",
+          "windowDuration": 5,
+          "clipDuration": 2,
+          "endW": 5,
+          "contactWindow": 3.15,
+          "freezeWindow": {"start": 3.15, "end": 3.21}
+        },
+        "position": {"x": -3, "y": 16, "z": 0},
+        "rightArmPivotRotationX": -0.4740075340429211
+      },
+      "interpretation": [
+        "真实 #pauseBtn 点击后 timelinePlaying=false，页面保留既有 isPlaying=true/isPaused=true 暂停态语义。",
+        "暂停后仍停留在 ground_skimmer，playbackTimeMap 未被清空。",
+        "暂停后 700ms 内 currentTime、actElapsed、root position、rightArmPivot.rotation.x 完全一致。",
+        "fill map 的 freezeWindow 为 3.15..3.21s，hitstopSeconds=0.06 来自显式策略；采样发生在命中窗前，因此姿态仍随暂停瞬间冻结，而不是在冻结窗内。"
+      ]
+    }
+  ],
+  "conclusion": "WP08-B 干净同轨 solo 的真实暂停按钮路径已有通过证据；同时记录默认 legacy 宿主未强制挂载内核 map 的架构收敛剩余项。"
+}

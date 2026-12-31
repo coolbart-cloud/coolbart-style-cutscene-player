@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "note": "WP18-5-R7-E：WP18-5 之后（R7 修复态）的 3 剧本 storyboard→macro 基线；旧备份对比仍保留在 13 预设，不再用第94轮前备份冻结这 3 个已受 WP18-5 影响的剧本。；WP20-8 起 story1 退场去掉无告别语义的挥手（起身离开只保留离场行走），基线同步更新。；WP33：武器/攻击动作补显式 target=B（目标继承，不改时长与事件），story1/story2 基线同步更新。",
+  "stories": [
+    {
+      "id": "story1",
+      "story": "昏暗的餐厅里，两个杀手面对面坐在餐桌旁。文森特咬了一口汉堡，抬手比划着谈论欧洲旅行。朱尔斯点点头，抬手打断他，说起昨晚做的梦。两人对视一眼，同时点头，起身离开。",
+      "storyboard": "镜头1 (0.0-3.1s)：中远景·俯视 | 距离8 | 坐下（A坐下） → 固定机位（subject=A）\n镜头2 (3.1-9.1s)：特写·平视 | 距离2 | 文森特咬了一口汉堡·抬手比划着谈论欧洲旅行 → 固定机位\n镜头3 (9.1-10.6s)：中景·平视 | 距离5 | 点头（A点头） → 固定机位（subject=A）\n镜头4 (10.6-12.1s)：特写·平视 | 距离2 | 点头（A点头） → 拉镜头（subject=A）\n镜头5 (12.1-13.9s)：中远景·俯视 | 距离8 | 攻击（A攻击） → 固定机位（subject=A）\n镜头6 (13.9-15.7s)：中近景·平视 | 距离3.5 | 攻击（A攻击） → 拉镜头（subject=A）\n镜头7 (15.7-17.2s)：中景·平视 | 距离5 | 点头（A点头） → 固定机位（subject=A）\n镜头8 (17.2-18.7s)：特写·平视 | 距离2 | 点头（A点头） → 拉镜头（subject=A）\n镜头9 (18.7-23.7s)：大远景·俯视 | 距离18 | 告别离去（A行走） → 拉镜头（subject=A）\n\n[情感弧线] 角色离去\n[节奏] slow\n[总时长] 23.7s",
+      "macro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.2: sit dur=0.3 intensity=0.8\n9.3: nod dur=1.0 intensity=0.8\n10.8: nod dur=1.0 intensity=0.8\n12.3: attack dur=1.0 intensity=0.9 target=B\n14.1: attack dur=1.0 intensity=0.9 target=B\n15.9: nod dur=1.0 intensity=0.8\n17.4: nod dur=1.0 intensity=0.8\n18.9: walk path=-1,15,0;-6,15,0 speed=2\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: walk path=4,15,0;1,15,0 speed=2\n2.8: face target=A\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=medium_wide subject=A anchor=upper view=high dist=8\n3.1: cut shot=close subject=A anchor=hands dist=2\n9.1: cut shot=medium subject=A anchor=head dist=5\n10.6: rig rig=dolly_out subject=A dur=1.5 anchor=head\n12.1: cut shot=medium_wide subject=A anchor=upper view=high dist=8\n13.9: rig rig=dolly_out subject=A dur=1.8 anchor=upper\n15.7: cut shot=medium subject=A anchor=head dist=5\n17.2: rig rig=dolly_out subject=A dur=1.5 anchor=head\n18.7: rig rig=dolly_out subject=A dur=5.0 anchor=full\n23.7: fade_out dur=1.5\n\n# === 动作连贯性诊断 ===\n# 动作窗口回压：1 处越窗动作已压回所在镜头窗内\n\n# === 镜头质检 ===\n# [warn] NO_ESTABLISH（镜头1）首镜景别是 medium_wide——缺建立镜头（开场应先交代空间再进入细节）"
+    },
+    {
+      "id": "story2",
+      "story": "荒野公路上，一辆黑色轿车狂奔。突然前方窜出一只野猪，司机猛打方向盘急刹车。他爬出车窗，惊魂未定地瘫坐在地上。",
+      "storyboard": "镜头1 (0.0-2.6s)：远景·俯视 | 距离12 | 奔跑（A奔跑） → 跟踪镜头（subject=A）\n镜头2 (2.6-4.4s)：中远景·俯视 | 距离8 | 攻击（A攻击） → 固定机位（subject=A）\n镜头3 (4.4-6.2s)：中近景·平视 | 距离3.5 | 攻击（A攻击） → 拉镜头（subject=A）\n镜头4 (6.2-9.2s)：特写·平视 | 距离2 | 他爬出车窗 → 固定机位\n镜头5 (9.2-12.3s)：中远景·俯视 | 距离8 | 坐下（A坐下） → 拉镜头（subject=A）\n\n[情感弧线] 揭示/转折\n[节奏] slow\n[总时长] 12.3s",
+      "macro": "[场景]\ntype=plains\n\n[人物A]\nskin=hero pos=-4,15,0\n0.2: run path=-4,15,0;-1,15,0 speed=5\n2.8: attack dur=1.0 intensity=0.9 target=B\n4.6: attack dur=1.0 intensity=0.9 target=B\n9.4: sit dur=0.3 intensity=0.8\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: walk path=4,15,0;1,15,0 speed=2\n3.0: face target=A\n\n[镜头]\n0.0: fade_in dur=1.0\n0: follow target=A offset=12,10,12\n2.6: cut shot=medium_wide subject=A anchor=upper view=high dist=8\n4.4: rig rig=dolly_out subject=A dur=1.8 anchor=upper\n6.2: cut shot=close subject=A anchor=head dist=2\n9.2: rig rig=dolly_out subject=A dur=3.1 anchor=upper\n12.3: fade_out dur=1.5"
+    },
+    {
+      "id": "story3",
+      "story": "清晨的山谷里，雾气缓缓流动。一个旅人背着行囊走上小路，停下脚步，眺望远处的山峰。",
+      "storyboard": "[场景] 山脉 | 黎明 | 薄雾\n镜头1 (0.0-5.9s)：远景·俯视 | 距离12 | 清晨的山谷里·雾气缓缓流动 → 固定机位\n镜头2 (5.9-8.5s)：中远景·俯视 | 距离8 | 行走（A行走） → 拉镜头（subject=A）\n\n[情感弧线] 平静\n[节奏] slow\n[总时长] 8.5s",
+      "macro": "[场景]\ntype=mountain\ntime=dawn\nfog=0.15\n\n[人物A]\nskin=hero pos=-4,15,0\n6.1: walk path=-4,15,0;-1,15,0 speed=2\n\n[人物B]\nskin=guard pos=4,15,0\n0.5: walk path=4,15,0;1,15,0 speed=2\n3.0: face target=A\n\n[镜头]\n0.0: fade_in dur=1.0\n0: cut shot=wide subject=A anchor=full view=high dist=12\n1.5: shot shot=medium subject=A anchor=upper view=high dist=12 dur=4.4\n5.9: rig rig=dolly_out subject=A dur=2.6 anchor=upper\n8.5: fade_out dur=1.5"
+    }
+  ]
+}

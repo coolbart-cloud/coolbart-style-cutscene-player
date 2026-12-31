@@ -1,0 +1,307 @@
+{
+  "version": "1.0",
+  "description": "影棚家具目录模板：每种家具由现有 BlockType 方块组合而成，blocks 坐标为相对偏移（dx: 0..w-1, dy: 0..h-1, dz: 0..d-1）",
+  "furniture": [
+    {
+      "id": "chair",
+      "name": "椅子",
+      "size": { "w": 1, "d": 2, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 0, "dz": 1, "type": 31 },
+        { "dx": 0, "dy": 1, "dz": 1, "type": 32 }
+      ],
+      "rotatable": true,
+      "category": "seating"
+    },
+    {
+      "id": "table",
+      "name": "桌子",
+      "size": { "w": 2, "d": 2, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 5 },
+        { "dx": 1, "dy": 0, "dz": 0, "type": 5 },
+        { "dx": 0, "dy": 0, "dz": 1, "type": 5 },
+        { "dx": 1, "dy": 0, "dz": 1, "type": 5 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 31 },
+        { "dx": 1, "dy": 1, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 1, "dz": 1, "type": 31 },
+        { "dx": 1, "dy": 1, "dz": 1, "type": 31 }
+      ],
+      "rotatable": true,
+      "category": "surface"
+    },
+    {
+      "id": "dining_table",
+      "name": "餐桌",
+      "size": { "w": 3, "d": 2, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 5 },
+        { "dx": 2, "dy": 0, "dz": 0, "type": 5 },
+        { "dx": 0, "dy": 0, "dz": 1, "type": 5 },
+        { "dx": 2, "dy": 0, "dz": 1, "type": 5 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 31 },
+        { "dx": 1, "dy": 1, "dz": 0, "type": 31 },
+        { "dx": 2, "dy": 1, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 1, "dz": 1, "type": 31 },
+        { "dx": 1, "dy": 1, "dz": 1, "type": 31 },
+        { "dx": 2, "dy": 1, "dz": 1, "type": 31 }
+      ],
+      "rotatable": true,
+      "category": "surface"
+    },
+    {
+      "id": "bed",
+      "name": "床",
+      "size": { "w": 2, "d": 3, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 1, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 0, "dz": 1, "type": 31 },
+        { "dx": 1, "dy": 0, "dz": 1, "type": 31 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 65 },
+        { "dx": 1, "dy": 1, "dz": 0, "type": 65 },
+        { "dx": 0, "dy": 1, "dz": 1, "type": 65 },
+        { "dx": 1, "dy": 1, "dz": 1, "type": 65 },
+        { "dx": 0, "dy": 1, "dz": 2, "type": 31 }
+      ],
+      "rotatable": true,
+      "category": "surface"
+    },
+    {
+      "id": "sofa",
+      "name": "沙发",
+      "size": { "w": 3, "d": 2, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 1, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 2, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 66 },
+        { "dx": 1, "dy": 1, "dz": 0, "type": 66 },
+        { "dx": 2, "dy": 1, "dz": 0, "type": 66 },
+        { "dx": 0, "dy": 1, "dz": 1, "type": 66 },
+        { "dx": 1, "dy": 1, "dz": 1, "type": 66 },
+        { "dx": 2, "dy": 1, "dz": 1, "type": 66 }
+      ],
+      "rotatable": true,
+      "category": "seating"
+    },
+    {
+      "id": "coffee_table",
+      "name": "茶几",
+      "size": { "w": 2, "d": 2, "h": 1 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 1, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 0, "dz": 1, "type": 31 },
+        { "dx": 1, "dy": 0, "dz": 1, "type": 31 }
+      ],
+      "rotatable": true,
+      "category": "surface"
+    },
+    {
+      "id": "bookshelf",
+      "name": "书架",
+      "size": { "w": 2, "d": 1, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 45 },
+        { "dx": 1, "dy": 0, "dz": 0, "type": 45 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 45 },
+        { "dx": 1, "dy": 1, "dz": 0, "type": 45 }
+      ],
+      "rotatable": true,
+      "category": "storage"
+    },
+    {
+      "id": "wardrobe",
+      "name": "衣柜",
+      "size": { "w": 2, "d": 1, "h": 3 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 1, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 31 },
+        { "dx": 1, "dy": 1, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 2, "dz": 0, "type": 31 },
+        { "dx": 1, "dy": 2, "dz": 0, "type": 31 }
+      ],
+      "rotatable": true,
+      "category": "storage"
+    },
+    {
+      "id": "fireplace",
+      "name": "壁炉",
+      "size": { "w": 3, "d": 1, "h": 3 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 18 },
+        { "dx": 1, "dy": 0, "dz": 0, "type": 18 },
+        { "dx": 2, "dy": 0, "dz": 0, "type": 18 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 18 },
+        { "dx": 1, "dy": 1, "dz": 0, "type": 73 },
+        { "dx": 2, "dy": 1, "dz": 0, "type": 18 },
+        { "dx": 0, "dy": 2, "dz": 0, "type": 18 },
+        { "dx": 1, "dy": 2, "dz": 0, "type": 13 },
+        { "dx": 2, "dy": 2, "dz": 0, "type": 18 }
+      ],
+      "rotatable": true,
+      "category": "appliance"
+    },
+    {
+      "id": "kitchen_counter",
+      "name": "厨房操作台",
+      "size": { "w": 3, "d": 1, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 18 },
+        { "dx": 1, "dy": 0, "dz": 0, "type": 18 },
+        { "dx": 2, "dy": 0, "dz": 0, "type": 18 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 31 },
+        { "dx": 1, "dy": 1, "dz": 0, "type": 31 },
+        { "dx": 2, "dy": 1, "dz": 0, "type": 31 }
+      ],
+      "rotatable": true,
+      "category": "appliance"
+    },
+    {
+      "id": "sink",
+      "name": "水槽",
+      "size": { "w": 1, "d": 1, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 49 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 7 }
+      ],
+      "rotatable": true,
+      "category": "appliance"
+    },
+    {
+      "id": "toilet",
+      "name": "马桶",
+      "size": { "w": 1, "d": 2, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 49 },
+        { "dx": 0, "dy": 0, "dz": 1, "type": 49 },
+        { "dx": 0, "dy": 1, "dz": 1, "type": 65 }
+      ],
+      "rotatable": true,
+      "category": "appliance"
+    },
+    {
+      "id": "bathtub",
+      "name": "浴缸",
+      "size": { "w": 3, "d": 2, "h": 1 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 49 },
+        { "dx": 1, "dy": 0, "dz": 0, "type": 7 },
+        { "dx": 2, "dy": 0, "dz": 0, "type": 49 },
+        { "dx": 0, "dy": 0, "dz": 1, "type": 49 },
+        { "dx": 1, "dy": 0, "dz": 1, "type": 7 },
+        { "dx": 2, "dy": 0, "dz": 1, "type": 49 }
+      ],
+      "rotatable": true,
+      "category": "appliance"
+    },
+    {
+      "id": "tv_stand",
+      "name": "电视柜",
+      "size": { "w": 3, "d": 1, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 1, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 2, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 70 },
+        { "dx": 1, "dy": 1, "dz": 0, "type": 70 }
+      ],
+      "rotatable": true,
+      "category": "decor"
+    },
+    {
+      "id": "rug",
+      "name": "地毯",
+      "size": { "w": 3, "d": 3, "h": 1 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 66 },
+        { "dx": 1, "dy": 0, "dz": 0, "type": 66 },
+        { "dx": 2, "dy": 0, "dz": 0, "type": 66 },
+        { "dx": 0, "dy": 0, "dz": 1, "type": 66 },
+        { "dx": 1, "dy": 0, "dz": 1, "type": 66 },
+        { "dx": 2, "dy": 0, "dz": 1, "type": 66 },
+        { "dx": 0, "dy": 0, "dz": 2, "type": 66 },
+        { "dx": 1, "dy": 0, "dz": 2, "type": 66 },
+        { "dx": 2, "dy": 0, "dz": 2, "type": 66 }
+      ],
+      "rotatable": true,
+      "category": "decor"
+    },
+    {
+      "id": "chandelier",
+      "name": "吊灯",
+      "size": { "w": 1, "d": 1, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 64 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 5 }
+      ],
+      "rotatable": true,
+      "category": "lighting"
+    },
+    {
+      "id": "lamp",
+      "name": "落地灯",
+      "size": { "w": 1, "d": 1, "h": 3 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 2, "dz": 0, "type": 64 }
+      ],
+      "rotatable": true,
+      "category": "lighting"
+    },
+    {
+      "id": "desk",
+      "name": "书桌",
+      "size": { "w": 2, "d": 2, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 1, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 0, "dz": 1, "type": 31 },
+        { "dx": 1, "dy": 0, "dz": 1, "type": 31 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 31 },
+        { "dx": 1, "dy": 1, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 1, "dz": 1, "type": 31 },
+        { "dx": 1, "dy": 1, "dz": 1, "type": 31 }
+      ],
+      "rotatable": true,
+      "category": "surface"
+    },
+    {
+      "id": "chair_desk",
+      "name": "书桌椅",
+      "size": { "w": 1, "d": 2, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 32 },
+        { "dx": 0, "dy": 0, "dz": 1, "type": 32 },
+        { "dx": 0, "dy": 1, "dz": 1, "type": 32 }
+      ],
+      "rotatable": true,
+      "category": "seating"
+    },
+    {
+      "id": "chest",
+      "name": "储物箱",
+      "size": { "w": 1, "d": 1, "h": 1 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 48 }
+      ],
+      "rotatable": true,
+      "category": "storage"
+    },
+    {
+      "id": "nightstand",
+      "name": "床头柜",
+      "size": { "w": 1, "d": 1, "h": 2 },
+      "blocks": [
+        { "dx": 0, "dy": 0, "dz": 0, "type": 31 },
+        { "dx": 0, "dy": 1, "dz": 0, "type": 31 }
+      ],
+      "rotatable": true,
+      "category": "surface"
+    }
+  ]
+}

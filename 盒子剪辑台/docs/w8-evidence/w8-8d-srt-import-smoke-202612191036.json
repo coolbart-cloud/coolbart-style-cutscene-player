@@ -1,0 +1,41 @@
+{
+  "schema": "voxel.w8-evidence/v1",
+  "id": "w8-8d-srt-import-smoke-202612191036",
+  "date": "2026-12-19",
+  "version": "202612191036",
+  "mode": "5010-builtin-browser-dom-smoke",
+  "url": "http://localhost:5010/cut-player.html?v=202612191036",
+  "fixtureFile": "docs/w8-evidence/w8-8d-smoke.srt",
+  "steps": [
+    "HTTP GET /asset-version.json 返回 v=202612191036。",
+    "HTTP GET /cut-player.html 包含 #importSrtBtn 与 #importSrtFile。",
+    "在新标签通过真实 input change 事件与 File/FileReader 通道载入两 cue SRT。",
+    "页面原生完成 alert 由用户手动确认后读取 DOM。"
+  ],
+  "observed": {
+    "subtitleListChildCount": 2,
+    "subtitleListText": "1.0s\n第一句导入验收\n✕\n2.2s\n第二句导入验收\n✕",
+    "macroEditorContains": [
+      "1:  \"第一句导入验收\" dur=1",
+      "2.2:  \"第二句导入验收\" dur=1.2"
+    ]
+  },
+  "automationCaveat": "tab.upload 与合成 change 后的完成 alert 均会阻塞自动化读取；本次只把用户关闭原生 alert 后读取到的 DOM/宏编辑器作为浏览器证据。稳定 cueId、speakerMap、工程 sidecar/state 往返、重复导入幂等和 ShotPlan 适配由 Node 判据覆盖。",
+  "nodeJudgments": {
+    "P-w8-srt-dialogue-import": "30/0",
+    "P-w8-srt-adapter": "21/0",
+    "P-w8-project-persistence": "39/0",
+    "P-w8-page-adapter": "34/0",
+    "P-w8-dialogue-shot-plan": "28/0",
+    "P265-manual-completeness": "36/0",
+    "Q161-verify-symbols": "41/0",
+    "Q162-verify-snapshot": "V1-V5 pass",
+    "check": "24 green / 0 red / 0 gap",
+    "runOffline": "253 green / 0 red / 0 suspicious / 0 skipped"
+  },
+  "notCoveredByBrowserSmoke": [
+    "真实操作系统文件选择器点击路径（自动化 upload 被原生选择/弹窗阻塞）",
+    "带说话人 SRT 的浏览器 prompt 映射交互",
+    "浏览器内保存 .voxel.json 后刷新重开的人工点击闭环"
+  ]
+}

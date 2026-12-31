@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>UAL 加载对照</title>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.js" } }</script>
+</head><body>
+<pre id="res">加载中…</pre>
+<script type="module">
+import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
+const res = (s) => document.getElementById('res').textContent = s;
+const load = (url) => new Promise((r, j) => new GLTFLoader().load(url, r, undefined, j));
+const probe = (label, gltf) => {
+  const lines = [];
+  gltf.scene.traverse(o => {
+    if (!o.isSkinnedMesh) return;
+    const sa = o.geometry.attributes.skinIndex;
+    let mn = 1e9, mx = -1;
+    for (let i = 0; i < sa.count; i++) for (let j = 0; j < 4; j++) { const v = sa.getComponent(i, j); if (v < mn) mn = v; if (v > mx) mx = v; }
+    lines.push(label + ' ' + (o.name || '?') + ' verts=' + sa.count + ' skinIdx=' + mn + '..' + mx
+      + ' isInterleaved=' + (sa.isInterleavedBufferAttribute ? 'YES off=' + sa.offset + ' stride=' + sa.data.stride : 'no')
+      + ' normalized=' + sa.normalized + ' arrayType=' + (sa.array && sa.array.constructor.name));
+  });
+  let bones = [];
+  gltf.scene.traverse(o => { if (o.isBone) bones.push(o.name); });
+  lines.push(label + ' bones=' + bones.length + ' 前8=' + bones.slice(0, 8).join(','));
+  return lines;
+};
+const out = [];
+try {
+  const g1 = await load('../models/_ual_test/AnimationLibrary_Godot_Standard.gltf');
+  out.push(...probe('[gltf]', g1));
+} catch (e) { out.push('[gltf] 加载失败: ' + e.message); }
+try {
+  const g2 = await load('../models/UAL1_Mannequin.glb');
+  out.push(...probe('[glb]', g2));
+} catch (e) { out.push('[glb] 加载失败: ' + e.message); }
+res(out.join('\n'));
+window.__ready = true;
+</script></body></html>

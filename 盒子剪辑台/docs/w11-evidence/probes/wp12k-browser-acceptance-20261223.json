@@ -1,0 +1,98 @@
+{
+  "schema": "voxel.wp12k-browser-acceptance/v1",
+  "wp": "WP12-K",
+  "capturedAt": "2026-12-23",
+  "url": "http://127.0.0.1:5010/cut-player.html?wp12k=20261223b",
+  "build": "v162-wave5-ui-dongtong",
+  "bridgeVersionStamp": "20261223-wp12k1",
+  "fixture": {
+    "id": "w10-stale-repair-gate",
+    "macroBase": "[场景]\ntype=plains\ntime=day\n\n[镜头]\n4: group group=A,B subjects=A,B dur=12 convergeId=g1 cid=g1\n\n[人物A]\nskin=hero pos=-3,0,0\n\n[人物B]\nskin=villager pos=3,0,0\n\n[字幕]\n4: A \"需要延长战斗动作的台词\" dur=6\n",
+    "hostSetup": "页面正常导入基础宏文本后，主世界模块调用公开服务 applyCombatPair(A/B: thrust_step/parry_kick, attackTime=4 contactAt=7.2 attackDuration=5 defenseDuration=8) + bakeCombatEdgeOffsets(edgeId) 固化派生；随后把攻击节点 duration 由 5 改为 6.2（模拟时间线时长写入但未重烘焙），并把 host.exportMacroLanguage() 写回 #macroEditor 作为真实点击输入。",
+    "edgeIdBefore": "w10-edge:n17980369706756obv:n1798036970675zwqy",
+    "attackNodeId": "n17980369706756obv",
+    "defenseNodeId": "n1798036970675zwqy"
+  },
+  "click1": {
+    "action": "点击 #macroApplyBtn（第一次）",
+    "status": "已应用 · 时间线已重建 · 已完成：时长 无变更 · 覆盖 跳过（auto-role-binding-unresolved） · 调度 跳过（walk-window-busy） · 待确认（W10）· 派生快照待修复 1 条（过期 1） · 再点「应用文本」确认",
+    "statusClass": "macro-status ok",
+    "hasPending": true,
+    "pendingStage": "w10-refresh",
+    "pendingMode": "needs-confirm",
+    "pendingOperationCount": 1,
+    "pendingPipeline": true,
+    "w10SummaryAfter": {
+      "edges": 1,
+      "baked": 1,
+      "current": 0,
+      "stale": 1,
+      "invalid": 0,
+      "missingEndpoints": 0
+    },
+    "edgeStatusAfter": [
+      [
+        "w10-edge:n17980369706756obv:n1798036970675zwqy",
+        "stale"
+      ]
+    ],
+    "nodesAfter": [
+      [
+        "A",
+        [
+          ["walk", 1.75],
+          ["thrust_step", 6.2]
+        ]
+      ],
+      [
+        "B",
+        [
+          ["parry_kick", 8]
+        ]
+      ]
+    ]
+  },
+  "click2": {
+    "action": "点击 #macroApplyBtn（第二次，确认 W10 修复）",
+    "status": "全阶段：时长 无变更 · 覆盖 跳过（auto-role-binding-unresolved） · 调度 跳过（walk-window-busy） · W10 已修复 1 条",
+    "statusClass": "macro-status ok",
+    "hasPending": false,
+    "pendingSummary": null,
+    "w10SummaryAfter": {
+      "edges": 1,
+      "baked": 1,
+      "current": 1,
+      "stale": 0,
+      "invalid": 0,
+      "missingEndpoints": 0
+    },
+    "edgeStatusAfter": [
+      [
+        "w10-edge:n17980369706756obv:n1798036970675zwqy",
+        "current"
+      ]
+    ],
+    "nodesAfter": [
+      [
+        "A",
+        [
+          ["walk", 1.75],
+          ["thrust_step", 6.2]
+        ]
+      ],
+      [
+        "B",
+        [
+          ["parry_kick", 8]
+        ]
+      ]
+    ]
+  },
+  "diagnostics": {
+    "consoleErrorCount": 0,
+    "errors": [],
+    "networkRequestCount": 440,
+    "networkBadCount": 0
+  },
+  "conclusion": "浏览器真实点击路径已打通：W10 待修复边先成为确认门（不隐式改派生），第二次点击经浏览器安全 service 真实 rebake，stale 1→0、current 0→1，动作/走位时长未回退。"
+}

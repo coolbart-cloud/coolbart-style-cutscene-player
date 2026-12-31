@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-22",
+  "workPackage": "W11-WP06",
+  "evidence": "E1 legacy 播放消费、E2 fill/hold-tail 真实播放、E7 单次收尾/handOpen/边界",
+  "url": "http://127.0.0.1:5010/cut-player.html?wp06e3nullfix=20261222a",
+  "fixture": {
+    "nodeId": "n1797899124705abah",
+    "action": "thrust_step",
+    "time": 0,
+    "duration": 5,
+    "clipDuration": 1.400033,
+    "contactPhase": 0.64,
+    "macro": "[场景]\ntype=plains\ntime=day\n\n[人物A]\nskin=hero pos=-3,0,0\n0: thrust_step nid=n1797899124705abah dur=5 target=C pos=-3,16,0\n"
+  },
+  "method": {
+    "entry": "硬刷新后在 #macroEditor 输入隔离宏并真实点击“将下方文本解析回时间线”；通过 window._cutPlayer.setPlaybackPolicy 写策略，调用真实 play()，以约 33ms interval 读取 timeline.currentTime、character.actElapsed、state、_finishFired、rightArmPivot.rotation.x 与 group.position。",
+    "note": "play() 会 characterMgr.clear()；采样器在播放后动态获取 A，不持有 clear 前角色引用。"
+  },
+  "E1_legacy": {
+    "policyAfter": null,
+    "sampleCount": 164,
+    "stateChanges": [
+      {"wallMs": 23.3, "ct": 0.0195, "from": "", "to": "thrust_step", "actElapsed": 0.0195},
+      {"wallMs": 5008.7, "ct": 5.0027, "from": "thrust_step", "to": "idle", "actElapsed": 5.0027, "finish": true}
+    ],
+    "finishRisingEdges": 1,
+    "contactHoldSamples": [
+      {"ct": 3.2, "rightArmX": -0.51851, "rootZ": -0.01195},
+      {"ct": 3.2334, "rightArmX": -0.51851, "rootZ": -0.01195},
+      {"ct": 3.2666, "rightArmX": -0.51851, "rootZ": -0.01195},
+      {"ct": 3.3, "rightArmX": -0.51851, "rootZ": -0.01195},
+      {"ct": 3.3333, "rightArmX": -0.51851, "rootZ": -0.01195},
+      {"ct": 3.3666, "rightArmX": -0.51851, "rootZ": -0.01195},
+      {"ct": 3.4, "rightArmX": -0.51851, "rootZ": -0.01195},
+      {"ct": 3.4334, "rightArmX": -0.51851, "rootZ": -0.01195},
+      {"ct": 3.4666, "rightArmX": -0.51851, "rootZ": -0.01195},
+      {"ct": 3.5, "rightArmX": -0.51851, "rootZ": -0.01195},
+      {"ct": 3.5333, "rightArmX": -0.51851, "rootZ": -0.01195},
+      {"ct": 3.5667, "rightArmX": -0.52061, "rootZ": -0.01408}
+    ],
+    "lastActionSample": {"ct": 4.9878, "state": "thrust_step", "finish": false},
+    "firstFinishSample": {"ct": 5.0128, "actElapsed": 5.0044, "state": "idle", "finish": true},
+    "interpretation": "命中姿态在约 3.2000–3.5333s 的 30ms 采样网格上保持，3.5667s 恢复后续源进度；_finishFired 上升沿仅 1 次。采样间隔不是精确帧间隔，平台边界误差约 ±33ms。"
+  },
+  "E2_fill": {
+    "policy": {"mode": "fill", "rate": 1, "hitstopSeconds": 0.1, "tail": "hold-last"},
+    "sampleCount": 164,
+    "finishRisingEdges": 1,
+    "freezeObserved": [
+      {"ct": 3.2044, "rightArmX": -0.518507, "rootZ": -0.011948, "x": -3.003412},
+      {"ct": 3.2378, "rightArmX": -0.518507, "rootZ": -0.011948, "x": -3.003412},
+      {"ct": 3.2626, "rightArmX": -0.518507, "rootZ": -0.011948, "x": -3.003412},
+      {"ct": 3.2961, "rightArmX": -0.518507, "rootZ": -0.011948, "x": -3.003412},
+      {"ct": 3.3294, "rightArmX": -0.523981, "rootZ": -0.017506, "x": -3.00257}
+    ],
+    "tailObserved": [
+      {"ct": 4.7877, "rightArmX": -0.541095, "rootZ": -0.0024, "x": -2.9995},
+      {"ct": 4.8544, "rightArmX": -0.541095, "rootZ": -0.0024, "x": -2.9995},
+      {"ct": 4.9127, "rightArmX": -0.541095, "rootZ": -0.0024, "x": -2.9995},
+      {"ct": 4.9878, "rightArmX": -0.541095, "rootZ": -0.0024, "x": -2.9995}
+    ],
+    "firstFinishSample": {"ct": 5.0128, "actElapsed": 5.0044, "state": "idle", "finish": true}
+  },
+  "E2_holdTail": {
+    "policy": {"mode": "hold-tail", "rate": 1, "hitstopSeconds": 0.1, "tail": "hold-last"},
+    "sampleCount": 164,
+    "finishRisingEdges": 1,
+    "contactAndFreeze": [
+      {"ct": 0.8886, "rightArmX": -0.513828, "rootZ": -0.007163, "x": -3.004125},
+      {"ct": 0.922, "rightArmX": -0.518507, "rootZ": -0.011948, "x": -3.003412},
+      {"ct": 0.9553, "rightArmX": -0.518507, "rootZ": -0.011948, "x": -3.003412},
+      {"ct": 0.9886, "rightArmX": -0.518507, "rootZ": -0.011948, "x": -3.003412},
+      {"ct": 1.022, "rightArmX": -0.534821, "rootZ": -0.028513, "x": -3.000904}
+    ],
+    "tailStartW": 1.5000330000000002,
+    "tailObserved": [
+      {"ct": 1.4886, "rightArmX": -0.541095, "rootZ": -0.0024, "x": -2.9995},
+      {"ct": 1.5471, "rightArmX": -0.541095, "rootZ": -0.0024, "x": -2.9995},
+      {"ct": 1.6138, "rightArmX": -0.541095, "rootZ": -0.0024, "x": -2.9995},
+      {"ct": 4.8803, "rightArmX": -0.541095, "rootZ": -0.0024, "x": -2.9995},
+      {"ct": 4.9803, "rightArmX": -0.541095, "rootZ": -0.0024, "x": -2.9995}
+    ],
+    "firstFinishSample": {"ct": 5.0136, "actElapsed": 5.0053, "state": "idle", "finish": true}
+  },
+  "E7_pageModules": {
+    "context": "在真实页面主世界动态 import /js/actions/data-action.js 与 /js/playback-time-map.mjs，驱动真实 createDataAction；不是 Node 替代。",
+    "fillFreezeMid": {"arm": 0.64, "handOpen": 0.64},
+    "holdTail": {
+      "tailStartW": 1.5000330000000002,
+      "atTailStartPlus0_5": {"arm": 1, "handOpen": 1},
+      "atW4": {"arm": 1, "handOpen": 1},
+      "beforeEndFinishes": 0,
+      "afterWindowEndAndTenReticksFinishes": 1
+    },
+    "boundaries": {
+      "shortClipHighHitAt": {
+        "clipDuration": 0.12,
+        "windowDuration": 2,
+        "contactPhase": 0.95,
+        "allFinite": true,
+        "endU": 0.95,
+        "segments": [
+          {"w0": 0, "w1": 1.9, "u0": 0, "u1": 0.95, "kind": "play"},
+          {"w0": 1.9, "w1": 2, "u0": 0.95, "u1": 0.95, "kind": "hold"}
+        ]
+      },
+      "microClipNearOneHitAtHoldTail": {
+        "clipDuration": 0.000001,
+        "windowDuration": 2,
+        "contactPhase": 0.999999,
+        "allFinite": true,
+        "endU": 1,
+        "contactWindow": 9.99999e-7,
+        "freezeEnd": 0.100000999999,
+        "tailStartW": 0.100001
+      }
+    }
+  },
+  "automatedCountsAfterFinalCode": {
+    "P-w11-time-map": "72/72",
+    "P-w11-playback-consume": "29/29",
+    "P-w11-root-parity": "33/33",
+    "P-w11-w10-derived-contact": "29/29",
+    "P-w11-edit-persist": "18/18",
+    "P-w10-combat-binding-solver": "24/24",
+    "P-w10-project-save-reopen": "15/15",
+    "P-w10-pair-service": "29/29",
+    "P-w10-ui-panel": "31/31",
+    "P-w10-playback-alignment": "21/21",
+    "P-macro-transport": "18/18",
+    "check.mjs": "24 green / 0 red / 0 gap",
+    "run.mjs --offline": "265 total: 258 green / 7 historical red / 0 suspicious / 0 skipped"
+  },
+  "historicalRedIds": [
+    "P265-manual-completeness",
+    "Q161-verify-symbols",
+    "Q162-verify-snapshot",
+    "P-l47d-matrix-compare",
+    "P-framing-subblocks",
+    "P-asset-version",
+    "P-76-skip-bak"
+  ]
+}

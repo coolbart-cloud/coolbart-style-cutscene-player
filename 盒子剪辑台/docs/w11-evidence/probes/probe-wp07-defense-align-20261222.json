@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-22",
+  "workpackage": "WP07",
+  "url": "http://127.0.0.1:5010/cut-player.html?wp07defensealign=20261222a",
+  "projectFile": "C:\\Users\\zbrush\\Downloads\\voxel-project-20261222003005.voxel.json",
+  "entry": {
+    "uploadControl": "#openProjectFile",
+    "afterUploadMacroLength": 445,
+    "note": "上传仅回填宏编辑器；真实点击“将下方文本解析回时间线”后生成 3 条 tracks。",
+    "parseButton": "将下方文本解析回时间线",
+    "trackCount": 3,
+    "targetEdgeId": "w10-edge:n1797899124705abah:n1797898956447rski"
+  },
+  "baseline": {
+    "attackNodeId": "n1797899124705abah",
+    "attackType": "thrust_step",
+    "attackTime": 0,
+    "attackDuration": 5,
+    "defenseNodeId": "n1797898956447rski",
+    "defenseType": "parry_kick",
+    "defenseTime": 1,
+    "defenseDuration": 2,
+    "attackContactAt": 3.2,
+    "defenseContactAt": 2
+  },
+  "durationTransaction": {
+    "editKey": "wp07-duration-2",
+    "begin": "not captured separately; preview returned ok with previewCount=1",
+    "preview": {
+      "ok": true,
+      "previewCount": 1,
+      "duration": 2
+    },
+    "commit": {
+      "ok": true,
+      "committed": true,
+      "code": "timeline-edit-committed",
+      "previewCount": 1,
+      "historyDepth": {
+        "undo": 1,
+        "redo": 0,
+        "limit": 50
+      },
+      "cleared": ["invalidatePlaybackCache"]
+    },
+    "afterCommit": {
+      "attackTime": 0,
+      "attackDuration": 2,
+      "defenseTime": 1,
+      "defenseDuration": 2,
+      "attackContactAt": 1.28,
+      "defenseContactAt": 2,
+      "driftSeconds": -0.72
+    }
+  },
+  "realUiClick": {
+    "scopeSelector": ".w10-edge-row[data-edge-id=\"w10-edge:n1797899124705abah:n1797898956447rski\"]",
+    "buttonRole": "button",
+    "buttonName": "防守对齐攻击",
+    "matchingButtonCountBeforeScope": 3,
+    "afterClick": {
+      "attackTime": 0,
+      "attackDuration": 2,
+      "defenseTime": 0.28,
+      "defenseDuration": 2,
+      "attackContactAt": 1.28,
+      "defenseContactAt": 1.28,
+      "rowDriftText": "接触漂移 0.00s · 播放时实时求解",
+      "message": "防守承接节点已按攻击接触帧对齐。"
+    }
+  },
+  "realUiUndo": {
+    "buttonSelector": "#w10UndoBtn",
+    "afterClick": {
+      "attackTime": 0,
+      "attackDuration": 2,
+      "defenseTime": 1,
+      "defenseDuration": 2,
+      "attackContactAt": 1.28,
+      "defenseContactAt": 2,
+      "message": "已撤销最近一次 W10 操作。"
+    }
+  },
+  "restoreDuration": {
+    "api": "window._cutPlayer.undoTimelineEdit()",
+    "result": {
+      "ok": true,
+      "schema": "voxel.timeline-edit-command/v1",
+      "status": "undone",
+      "editKey": "wp07-duration-2",
+      "cleared": ["invalidatePlaybackCache"]
+    },
+    "finalState": {
+      "attackTime": 0,
+      "attackDuration": 5,
+      "defenseTime": 1,
+      "defenseDuration": 2,
+      "attackContactAt": 3.2,
+      "defenseContactAt": 2,
+      "currentTime": 0,
+      "isPlaying": false,
+      "isPaused": false
+    }
+  },
+  "browserWorldNote": "Playwright tab.evaluate 处于隔离世界，直接读取 window._cutPlayer 为 false；上述主世界状态均通过注入 <script> 写入 document.documentElement.dataset 后回读。",
+  "verdict": "PASS：真实上传、真实解析点击、真实时长编辑事务、真实 W10 按钮点击与 W10 撤销均复现 WP07 命令端/操作端闭环。"
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "voxel.project/v1",
+  "version": 1,
+  "name": "方块世界剪辑工程",
+  "createdAt": "2026-12-23T06:18:48.956Z",
+  "macroText": "[场景]\ntype=plains\ntime=day\n\n[镜头]\n\n[人物A]\nskin=hero pos=-3,0,0\n0: ground_skimmer nid=n_wp09e_a1 dur=5 target=B pos=-3,16,0\n5: thrust_step nid=n_wp09e_a2 dur=3 target=B pos=-3,16,0\n\n[人物B]\nskin=villager pos=3,0,0\n",
+  "format": {
+    "schema": "voxel.format/v1",
+    "filmAspect": 1.45,
+    "exchangeFps": 30,
+    "pixelAspectH": 1,
+    "pixelAspectV": 1,
+    "timeOrigin": 0,
+    "exportWidth": null,
+    "exportHeight": null
+  },
+  "state": {
+    "speakerMaps": {
+      "schema": "voxel.w8-speaker-map/v1",
+      "global": {},
+      "byConvergence": {
+        "*": {}
+      }
+    }
+  },
+  "sidecar": {
+    "schema": "voxel.project-sidecar/v1",
+    "version": 1,
+    "nodes": [
+      {
+        "id": "n_wp09e_a1",
+        "fp": {
+          "category": "weapon_attack",
+          "path": null,
+          "target": "B",
+          "time": 0,
+          "trackId": "A",
+          "type": "ground_skimmer"
+        },
+        "timingSig": {
+          "time": 0,
+          "duration": 5
+        },
+        "playback": {
+          "mode": "hold-tail",
+          "rate": 1,
+          "hitstopSeconds": 0.06,
+          "tail": "hold-last"
+        }
+      },
+      {
+        "id": "n_wp09e_a2",
+        "fp": {
+          "category": "weapon_attack",
+          "path": null,
+          "target": "B",
+          "time": 5,
+          "trackId": "A",
+          "type": "thrust_step"
+        },
+        "timingSig": {
+          "time": 5,
+          "duration": 3
+        },
+        "playback": {
+          "mode": "fill",
+          "rate": 1,
+          "hitstopSeconds": 0.06,
+          "tail": "hold-last"
+        }
+      }
+    ],
+    "captions": []
+  },
+  "artifacts": {}
+}

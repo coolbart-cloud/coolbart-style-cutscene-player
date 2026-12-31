@@ -1,0 +1,381 @@
+{
+  "_meta": {
+    "生成轮次": "第161轮",
+    "用途": "认知库引用符号时的「行号 + 内容指纹」双锚点，防代码改动后行号漂移",
+    "行号口径": "全部由本脚本按 \"逐行扫描 + 剥注释后正则匹配\" 生成，等价于 grep -an",
+    "重要": "cut-player.html 含 NUL 字节，grep 须加 -a；Read 工具行号比本表少约 178 行",
+    "事实源": "buildId 由脚本实际读出，未硬编码",
+    "行数不变性自检": "通过（3 个文件，剥注释前后行数一致）",
+    "buildId实测": "v162-wave5-ui-dongtong",
+    "buildId行号": 3044
+  },
+  "symbols": {
+    "dom_mainCanvas": {
+      "file": "cut-player.html",
+      "line": 2570,
+      "fingerprint": "<div class=\"viewport\" id=\"viewport\">",
+      "note": "主画面容器",
+      "status": "OK"
+    },
+    "dom_pipA": {
+      "file": "cut-player.html",
+      "line": 2833,
+      "fingerprint": "<canvas id=\"pipCanvasA\"></canvas>",
+      "note": "A框",
+      "status": "OK"
+    },
+    "dom_pipB": {
+      "file": "cut-player.html",
+      "line": 2850,
+      "fingerprint": "<canvas id=\"pipCanvasB\"></canvas>",
+      "note": "B框",
+      "status": "OK"
+    },
+    "dom_minimapCanvas": {
+      "file": "cut-player.html",
+      "line": 2856,
+      "fingerprint": "<canvas id=\"minimapCanvas\"></canvas>",
+      "note": "小地图",
+      "status": "OK"
+    },
+    "dom_minimapOverlay": {
+      "file": "cut-player.html",
+      "line": 2792,
+      "fingerprint": "<div class=\"minimap-overlay\" id=\"minimapOverlay\">",
+      "note": "小地图悬浮层（部署按钮在此）",
+      "status": "OK"
+    },
+    "dom_minimapDeploy": {
+      "file": "cut-player.html",
+      "line": 2814,
+      "fingerprint": "<button class=\"minimap-mode-btn deploy\" id=\"minimapDeploy\" data-toolti",
+      "note": "⚡部署按钮（属方2）",
+      "status": "OK"
+    },
+    "dom_minimapCharTabs": {
+      "file": "cut-player.html",
+      "line": 2807,
+      "fingerprint": "<div class=\"minimap-char-tabs\" id=\"minimapCharTabs\"></div>",
+      "note": "方2 角色页签",
+      "status": "OK"
+    },
+    "dom_chainCharTabs": {
+      "file": "cut-player.html",
+      "line": 2637,
+      "fingerprint": "<div class=\"chain-char-tabs\" id=\"chainCharTabs\"></div>",
+      "note": "方5 角色页签",
+      "status": "OK"
+    },
+    "dom_sidebarClose": {
+      "file": "cut-player.html",
+      "line": 2111,
+      "fingerprint": "</div>",
+      "note": ".sidebar 闭合行（上下文判定用）",
+      "status": "OK"
+    },
+    "outlet_f5_commit": {
+      "file": "cut-player.html",
+      "line": 7776,
+      "fingerprint": "function commitPreviewPoseToCamera(entry, track, opts, nodeOverride) {",
+      "note": "★方5 唯一 node 出口（即时落盘）",
+      "status": "OK"
+    },
+    "outlet_f5_applyAnchor": {
+      "file": "cut-player.html",
+      "line": 3174,
+      "fingerprint": "function applyAnchorToAction(rep, anchor) {",
+      "note": "方5 anchor 出口",
+      "status": "OK"
+    },
+    "outlet_f5_restore": {
+      "file": "cut-player.html",
+      "line": 4720,
+      "fingerprint": "const cam = player.restoreCameraOriginal(selectedNodeId);",
+      "note": "方5 恢复原设置",
+      "status": "OK"
+    },
+    "outlet_f2_setPending": {
+      "file": "cut-player.html",
+      "line": 13865,
+      "fingerprint": "function setPending(nodeId, patch) {",
+      "note": "★方2 暂存入口",
+      "status": "OK"
+    },
+    "outlet_f2_deploy": {
+      "file": "cut-player.html",
+      "line": 13901,
+      "fingerprint": "function deployPendingEdits() {",
+      "note": "★方2 部署（真正落盘）",
+      "status": "OK"
+    },
+    "outlet_f6_sync": {
+      "file": "cut-player.html",
+      "line": 3252,
+      "fingerprint": "function syncCameraParamToSelected(key, value) {",
+      "note": "方6 镜头四键",
+      "status": "OK"
+    },
+    "outlet_f6_launch": {
+      "file": "cut-player.html",
+      "line": 3901,
+      "fingerprint": "function launchEditTarget() {",
+      "note": "方6 发射角/自由机位",
+      "status": "OK"
+    },
+    "algo_sampleTraj": {
+      "file": "cut-player.html",
+      "line": 6861,
+      "fingerprint": "function sampleNodeCameraTrajectory(node, track) {",
+      "note": "★唯一投影算法",
+      "status": "OK"
+    },
+    "algo_sampleExport": {
+      "file": "cut-player.html",
+      "line": 7390,
+      "fingerprint": "window.__sampleNodeCameraTrajectory = sampleNodeCameraTrajectory;",
+      "note": "页内转发",
+      "status": "OK"
+    },
+    "algo_collectPts": {
+      "file": "cut-player.html",
+      "line": 14553,
+      "fingerprint": "function collectTrackPoints(charId) {",
+      "note": "小地图 [[x,z]] 数组",
+      "status": "OK"
+    },
+    "algo_ensurePreview": {
+      "file": "cut-player.html",
+      "line": 6306,
+      "fingerprint": "function ensureMiniPreview(track, frameRole, repNode) {",
+      "note": "建模卡迷你预览",
+      "status": "OK"
+    },
+    "algo_playhead": {
+      "file": "cut-player.html",
+      "line": 5718,
+      "fingerprint": "function resolvePlayheadForTrack(track, t) {",
+      "note": "播放头（在 html 不在 js/）",
+      "status": "OK"
+    },
+    "algo_isMovement": {
+      "file": "js/cut-player.js",
+      "line": 371,
+      "fingerprint": "export function isMovementType(type) {",
+      "note": "唯一行为判据",
+      "status": "OK"
+    },
+    "algo_setCamParam": {
+      "file": "js/cut-player.js",
+      "line": 2537,
+      "fingerprint": "setCameraParam(nodeId, key, value) {",
+      "note": "CLI 通用 setter（无白名单）",
+      "status": "OK"
+    },
+    "algo_findNode": {
+      "file": "js/cut-player.js",
+      "line": 2672,
+      "fingerprint": "findNode(nodeId) {",
+      "note": "只扫 this.tracks",
+      "status": "OK"
+    },
+    "algo_setNodeFacing": {
+      "file": "js/cut-player.js",
+      "line": 2009,
+      "fingerprint": "setNodeFacing(nodeId, facing, endFacing) {",
+      "note": "双参陷阱",
+      "status": "OK"
+    },
+    "algo_setNodePos": {
+      "file": "js/cut-player.js",
+      "line": 1991,
+      "fingerprint": "setNodePosition(nodeId, position) {",
+      "note": "仅非移动",
+      "status": "OK"
+    },
+    "algo_setNodePath": {
+      "file": "js/cut-player.js",
+      "line": 2048,
+      "fingerprint": "setNodePath(nodeId, pathOrEndPoint) {",
+      "note": "仅移动",
+      "status": "OK"
+    },
+    "algo_construct": {
+      "file": "js/cut-player.js",
+      "line": 525,
+      "fingerprint": "constructor(container, options = {}) {",
+      "note": "tracks/cameraTrack 初始化",
+      "status": "OK"
+    },
+    "algo_shotDistance": {
+      "file": "js/cinematic-grammar.js",
+      "line": 130,
+      "fingerprint": "export const SHOT_DISTANCE = {",
+      "note": "15 规范名全集",
+      "status": "OK"
+    },
+    "algo_resolveShotKey": {
+      "file": "js/cinematic-grammar.js",
+      "line": 780,
+      "fingerprint": "export function resolveShotKey(key) {",
+      "note": "景别归一化",
+      "status": "OK"
+    },
+    "algo_resolveLensFov": {
+      "file": "js/cinematic-grammar.js",
+      "line": 2657,
+      "fingerprint": "export function resolveLensFov(lensId) {",
+      "note": "lens→fov",
+      "status": "OK"
+    },
+    "algo_resolveLaunchAz": {
+      "file": "js/cinematic-grammar.js",
+      "line": 635,
+      "fingerprint": "export function resolveLaunchAzimuth(facing, launchAz) {",
+      "note": "★发射角换算",
+      "status": "OK"
+    },
+    "algo_resolveShotPose": {
+      "file": "js/cinematic-grammar.js",
+      "line": 1250,
+      "fingerprint": "export function resolveShotPose(shotType, subject, over = null, azimut",
+      "note": "★定点机位（与执行层同源）",
+      "status": "OK"
+    },
+    "algo_rigV2": {
+      "file": "js/cinematic-grammar.js",
+      "line": 3140,
+      "fingerprint": "export const RIG_V2 = {",
+      "note": "20 个 rig 定义",
+      "status": "OK"
+    },
+    "algo_rigTrajV2": {
+      "file": "js/cinematic-grammar.js",
+      "line": 3523,
+      "fingerprint": "export function rigTrajectoryV2(rig, ctx = {}, opts = {}) {",
+      "note": "rig 轨迹",
+      "status": "OK"
+    },
+    "algo_atRoll": {
+      "file": "js/cinematic-grammar.js",
+      "line": 3921,
+      "fingerprint": "function atRoll(sRaw) {",
+      "note": "★零消费者",
+      "status": "OK"
+    },
+    "algo_resolveRigParams": {
+      "file": "js/cinematic-grammar.js",
+      "line": 3440,
+      "fingerprint": "export function resolveRigParams(defRaw, params) {",
+      "note": "rigParams 消费",
+      "status": "OK"
+    },
+    "algo_shapeFrustum": {
+      "file": "cut-player.html",
+      "line": 6582,
+      "fingerprint": "function shapeFrustum(entry, dist, lensFov) {",
+      "note": "★缺 aspect（方5 建模卡）",
+      "status": "OK"
+    },
+    "algo_camBfov": {
+      "file": "cut-player.html",
+      "line": 6215,
+      "fingerprint": "if (PIP_VIEW.camB.fov !== 75) { PIP_VIEW.camB.fov = 75; }",
+      "note": "方4 固定 fov=75",
+      "status": "OK"
+    },
+    "algo_camAfov": {
+      "file": "cut-player.html",
+      "line": 6068,
+      "fingerprint": "camA.fov = p.camera.fov;                 // 同步主相机 fov（画同一个取景）",
+      "note": "方3 copy fov",
+      "status": "OK"
+    },
+    "algo_buildID": {
+      "file": "cut-player.html",
+      "line": 3044,
+      "fingerprint": "BUILD_ID = 'v162-wave5-ui-dongtong';",
+      "note": "构建号",
+      "status": "OK"
+    }
+  },
+  "shotOptionsUI": [
+    {
+      "key": null,
+      "label": "空",
+      "line": 3109
+    },
+    {
+      "key": "wide",
+      "line": 3110
+    },
+    {
+      "key": "medium",
+      "line": 3111
+    },
+    {
+      "key": "medium_close",
+      "line": 3112
+    },
+    {
+      "key": "closeup",
+      "line": 3113
+    },
+    {
+      "key": "chest_close",
+      "line": 3114
+    },
+    {
+      "key": "extreme_wide",
+      "line": 3115
+    },
+    {
+      "key": "ots",
+      "line": 3116
+    },
+    {
+      "key": "ots_close",
+      "line": 3119
+    },
+    {
+      "key": "ots_wide",
+      "line": 3120
+    },
+    {
+      "key": "low",
+      "line": 3121
+    },
+    {
+      "key": "high",
+      "line": 3122
+    },
+    {
+      "key": "bird",
+      "line": 3123
+    },
+    {
+      "key": "medium_wide",
+      "line": 3125
+    },
+    {
+      "key": "extreme_close",
+      "line": 3126
+    },
+    {
+      "key": "pov",
+      "line": 3127
+    },
+    {
+      "key": "macro",
+      "line": 3128
+    },
+    {
+      "key": "profile",
+      "line": 3129
+    },
+    {
+      "key": "insert",
+      "line": 3130
+    }
+  ],
+  "shotOptionsUI_说明": "实际 9 个英文景别键 + 1 个 key:null（空景别）。合并版「10 个」的说法含null，准确为 9+1。"
+}

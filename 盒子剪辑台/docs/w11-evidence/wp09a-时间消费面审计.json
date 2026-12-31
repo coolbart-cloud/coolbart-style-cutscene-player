@@ -1,0 +1,577 @@
+{
+  "schema": "voxel.w11-wp09a-audit/v1",
+  "generatedAt": "2026-12-23",
+  "projectRoot": "D:\\workbuddy\\方块世界tailorrig\\盒子剪辑台",
+  "method": "静态代码核查（import/调用点/字段白名单/命令路由），每条 evidence 为 1-based 行号与行内字面 token，由 P-w09-audit-matrix.mjs 校验可回溯；不含运行时浏览器验证。备份/历史快照目录不在审计范围。",
+  "kernel": {
+    "module": "js/playback-time-map.mjs",
+    "evidence": [
+      {
+        "file": "js/playback-time-map.mjs",
+        "line": 181,
+        "token": "export function compilePlaybackTimeMap"
+      },
+      {
+        "file": "js/playback-time-map.mjs",
+        "line": 371,
+        "token": "export function mapWindowToSource"
+      }
+    ]
+  },
+  "consumers": [
+    {
+      "id": "data-action",
+      "file": "js/actions/data-action.js",
+      "role": "playback",
+      "consumesKernel": "direct",
+      "selfComputedWindowTime": false,
+      "conclusion": "already-wired",
+      "summary": "数据动作在更新时编译/复用 playback map 并把窗口时间换算为源进度 u。",
+      "evidence": [
+        {
+          "file": "js/actions/data-action.js",
+          "line": 41,
+          "token": "mapWindowToSource"
+        }
+      ]
+    },
+    {
+      "id": "legacy-hitstop",
+      "file": "js/actions/legacy-hitstop.js",
+      "role": "playback",
+      "consumesKernel": "direct",
+      "selfComputedWindowTime": false,
+      "conclusion": "already-wired",
+      "summary": "旧手写武器动作的 legacy 顿帧/缩放分支改为编译统一 map，不再自带第二份换算。",
+      "evidence": [
+        {
+          "file": "js/actions/legacy-hitstop.js",
+          "line": 15,
+          "token": "playback-time-map"
+        }
+      ]
+    },
+    {
+      "id": "frame-render",
+      "file": "js/frame-render.js",
+      "role": "playback",
+      "consumesKernel": "direct",
+      "selfComputedWindowTime": false,
+      "conclusion": "already-wired",
+      "summary": "三格取帧按 mapWindowToSource 求源进度，保证取帧与实时播放同源。",
+      "evidence": [
+        {
+          "file": "js/frame-render.js",
+          "line": 21,
+          "token": "mapWindowToSource"
+        }
+      ]
+    },
+    {
+      "id": "cut-player-host",
+      "file": "js/cut-player.js",
+      "role": "playback-host",
+      "consumesKernel": "direct",
+      "selfComputedWindowTime": false,
+      "conclusion": "already-wired",
+      "summary": "播放器宿主为节点挂载编译后的 map（WP08-D3 含默认 legacy 宿主）；同时承载相机/字幕/道具的 W 时间调度（见 cinematic 条目），两类时间语义不同，不构成自算源进度。",
+      "evidence": [
+        {
+          "file": "js/cut-player.js",
+          "line": 24,
+          "token": "compilePlaybackTimeMap"
+        }
+      ]
+    },
+    {
+      "id": "combat-interaction",
+      "file": "js/combat-interaction.mjs",
+      "role": "playback-derived-query",
+      "consumesKernel": "direct",
+      "selfComputedWindowTime": false,
+      "conclusion": "already-wired",
+      "summary": "接触时刻/冻结窗反求使用同一 map，W10 对齐与播放共用口径。",
+      "evidence": [
+        {
+          "file": "js/combat-interaction.mjs",
+          "line": 21,
+          "token": "playback-time-map"
+        }
+      ]
+    },
+    {
+      "id": "timeline-edit-ops",
+      "file": "js/timeline-edit-ops.mjs",
+      "role": "edit-transaction",
+      "consumesKernel": "direct",
+      "selfComputedWindowTime": false,
+      "conclusion": "already-wired",
+      "summary": "W9 编辑操作（时长/策略/平移/末帧保持）复用内核策略归一化与时间换算。",
+      "evidence": [
+        {
+          "file": "js/timeline-edit-ops.mjs",
+          "line": 14,
+          "token": "playback-time-map"
+        }
+      ]
+    },
+    {
+      "id": "project-document",
+      "file": "js/interchange/project-document.mjs",
+      "role": "persistence",
+      "consumesKernel": "direct",
+      "selfComputedWindowTime": false,
+      "conclusion": "already-wired",
+      "summary": "工程载入时用 sanitizeStoredPlayback 清洗/归一化 node.playback；sidecar 字段白名单不含旧时长真源。",
+      "evidence": [
+        {
+          "file": "js/interchange/project-document.mjs",
+          "line": 21,
+          "token": "sanitizeStoredPlayback"
+        },
+        {
+          "file": "js/interchange/project-document.mjs",
+          "line": 51,
+          "token": "SCHED_NODE_FIELDS"
+        }
+      ]
+    },
+    {
+      "id": "timeline-projection",
+      "file": "js/interchange/timeline-projection.mjs",
+      "role": "projection",
+      "consumesKernel": "direct",
+      "selfComputedWindowTime": false,
+      "conclusion": "already-wired",
+      "summary": "时间线投影归一化 playback 策略；end=time+duration 仍是 W 窗口语义（设计如此）。",
+      "evidence": [
+        {
+          "file": "js/interchange/timeline-projection.mjs",
+          "line": 16,
+          "token": "normalizePlaybackPolicy"
+        }
+      ]
+    },
+    {
+      "id": "characters-action-runtime",
+      "file": "js/characters.js",
+      "role": "playback-delegation",
+      "consumesKernel": "delegated",
+      "delegatesTo": [
+        "data-action",
+        "legacy-hitstop",
+        "root-motion"
+      ],
+      "selfComputedWindowTime": false,
+      "conclusion": "already-wired-via-delegation",
+      "summary": "角色每帧更新委托 action-runtime 与各动作模块；root 三轴加法统一走 root-motion。角色文件自身不做窗口→源进度换算。",
+      "evidence": [
+        {
+          "file": "js/characters.js",
+          "line": 21,
+          "token": "root-motion"
+        }
+      ]
+    },
+    {
+      "id": "cinematic-w-time-systems",
+      "file": "js/cinematic.js",
+      "role": "playback-window-scheduler",
+      "consumesKernel": "none",
+      "selfComputedWindowTime": true,
+      "conclusion": "by-design-window-time",
+      "summary": "相机移动/轨道插值、prop_* 道具事件、字幕系统按窗口时间 elapsed/duration 调度。它们消费的是 W 时间编排，不是表演源进度 u；总纲 §1.1 明确 W 时间继续服务字幕、镜头覆盖、相机副本偏移、组窗口与道具 propScript.at（窗口秒、不随源缩放）。因此不属于 playback-time-map 迁移缺口；若未来要求相机/道具绑定表演源相位，属于新语义能力，需单独立项。",
+      "evidence": [
+        {
+          "file": "js/cinematic.js",
+          "line": 126,
+          "token": "export function actionProgress"
+        },
+        {
+          "file": "js/cinematic.js",
+          "line": 2543,
+          "token": "case 'prop_fly'"
+        },
+        {
+          "file": "docs/w11-performance-time-重构工单-20261222/00-总纲-播放时长消费架构与W11工单索引.md",
+          "line": 26,
+          "token": "propScript.at"
+        }
+      ]
+    },
+    {
+      "id": "macro-prop-expansion",
+      "file": "js/macro-system.js",
+      "role": "macro-expansion",
+      "consumesKernel": "none",
+      "selfComputedWindowTime": true,
+      "conclusion": "by-design-window-time",
+      "summary": "propScript 步骤在宏展开时按 act.time + step.at 落成绝对 W 时间事件；W9-00 语义矩阵明确 propScript.at 是作者偏移秒，不随主动作 duration 自动缩放。",
+      "evidence": [
+        {
+          "file": "js/macro-system.js",
+          "line": 1380,
+          "token": "step.at"
+        }
+      ]
+    },
+    {
+      "id": "duration-semantics-matrix",
+      "file": "js/duration-semantics.mjs",
+      "role": "semantic-metadata",
+      "consumesKernel": "kernel-driven-metadata",
+      "selfComputedWindowTime": false,
+      "conclusion": "not-a-runtime-consumer",
+      "summary": "时长语义矩阵/道具时间窗分析是编辑期元数据与文档化口径；holdTailConsumer 指向 playback-time-map 与 data-action。",
+      "evidence": [
+        {
+          "file": "js/duration-semantics.mjs",
+          "line": 86,
+          "token": "function propScriptHorizon"
+        }
+      ]
+    },
+    {
+      "id": "root-motion",
+      "file": "js/root-motion.mjs",
+      "role": "spatial-arithmetic",
+      "consumesKernel": "none",
+      "selfComputedWindowTime": false,
+      "conclusion": "not-a-time-mapper",
+      "summary": "root-motion 只做位移加法/接地补偿等空间纯函数，时间由调用方（已接内核的播放路径）决定；WP03 已锁定实时/seek/取帧三通道一致。",
+      "evidence": [
+        {
+          "file": "js/root-motion.mjs",
+          "line": 27,
+          "token": "export function addRootOffset"
+        }
+      ]
+    },
+    {
+      "id": "convergence-schedule",
+      "file": "js/convergence-schedule.mjs",
+      "role": "planning",
+      "consumesKernel": "none",
+      "selfComputedWindowTime": true,
+      "conclusion": "edit-time-planning",
+      "summary": "汇流走位/窗口冲突规划器，产出的是 W 时间调度计划，经 schedule 事务应用；不是播放源进度消费者。",
+      "evidence": [
+        {
+          "file": "js/convergence-schedule.mjs",
+          "line": 462,
+          "token": "export function buildConvergenceSchedule"
+        }
+      ]
+    },
+    {
+      "id": "dialogue-timing-plan",
+      "file": "js/dialogue-timing-plan.mjs",
+      "role": "planning",
+      "consumesKernel": "none",
+      "selfComputedWindowTime": true,
+      "conclusion": "edit-time-planning",
+      "summary": "对白节奏规划器，产出 W9 timing operations 而非播放期换算。",
+      "evidence": [
+        {
+          "file": "js/dialogue-timing-plan.mjs",
+          "line": 923,
+          "token": "export function buildDialogueTimingPlan"
+        }
+      ]
+    },
+    {
+      "id": "ots-timeline-blocking",
+      "file": "js/ots-timeline-blocking.mjs",
+      "role": "planning",
+      "consumesKernel": "none",
+      "selfComputedWindowTime": true,
+      "conclusion": "edit-time-planning",
+      "summary": "OTS 走位阻塞规划，编辑期 W 时间计算。",
+      "evidence": [
+        {
+          "file": "js/ots-timeline-blocking.mjs",
+          "line": 41,
+          "token": "export function planOtsTimelineBlocking"
+        }
+      ]
+    },
+    {
+      "id": "coverage-shot-compiler",
+      "file": "js/coverage-shot-compiler.mjs",
+      "role": "planning",
+      "consumesKernel": "none",
+      "selfComputedWindowTime": true,
+      "conclusion": "edit-time-planning",
+      "summary": "对白覆盖镜头编译为 W 时间相机/覆盖计划，经 coverage.apply 与 W9 事务落盘；不是播放期 u 映射。",
+      "evidence": [
+        {
+          "file": "js/coverage-shot-compiler.mjs",
+          "line": 397,
+          "token": "export function compileCoveragePlan"
+        }
+      ]
+    },
+    {
+      "id": "combo-spacing",
+      "file": "js/combo-spacing.mjs",
+      "role": "planning",
+      "consumesKernel": "none",
+      "selfComputedWindowTime": true,
+      "conclusion": "edit-time-planning",
+      "summary": "连招间距/同帧最大间距等编排期几何与窗口估算。",
+      "evidence": [
+        {
+          "file": "js/combo-spacing.mjs",
+          "line": 337,
+          "token": "export function planStraightConvergence"
+        }
+      ]
+    }
+  ],
+  "derivedDomains": [
+    {
+      "id": "w10-bake",
+      "name": "W10 攻防烘焙",
+      "persistedSnapshot": true,
+      "inputFingerprint": true,
+      "explicitRepairCommand": true,
+      "transactionalHistory": true,
+      "admission": "admitted",
+      "providerId": "w10-bake",
+      "summary": "edge.bake 为可持久化派生快照；isCombatBakeCurrent 按输入指纹判定 stale/invalid；combat repair-derived 与 combat.bake/clear-bake 为显式修复命令；bake/clear 进入 W10 持久命令日志与 undo/redo。C3g 默认 provider 已接入。",
+      "evidence": [
+        {
+          "file": "js/w10-derived-status.mjs",
+          "line": 12,
+          "token": "isCombatBakeCurrent"
+        },
+        {
+          "file": "js/w10-derived-status.mjs",
+          "line": 33,
+          "token": "function inspectBake"
+        },
+        {
+          "file": "lib/cli-combat-derived-repair.mjs",
+          "line": 4,
+          "token": "w10-derived-repair-plan"
+        },
+        {
+          "file": "lib/cli-project-serve.mjs",
+          "line": 98,
+          "token": "combat.repairDerived"
+        },
+        {
+          "file": "js/durable-command-journal.mjs",
+          "line": 11,
+          "token": "W11_COMMAND_JOURNAL_SCHEMA"
+        }
+      ]
+    },
+    {
+      "id": "w10-contact-align",
+      "name": "W10 接触对齐结果",
+      "persistedSnapshot": "partial",
+      "inputFingerprint": "partial",
+      "explicitRepairCommand": true,
+      "transactionalHistory": true,
+      "admission": "partial",
+      "summary": "接触时刻由内核 contactAtForNode 计算，并可经显式 combat.align 写成对齐结果（节点 timing.contactAt / edge 字段）；它首先是人类/AI 裁决后的命令真源，而非自动过期的派生快照。实体冲突有 C3c 指纹屏障，失配 bake 走 W10 修复链。不单独注册为 stale provider；若未来要做接触偏移派生缓存，需先定义独立快照与指纹。",
+      "evidence": [
+        {
+          "file": "js/combat-pair-service.mjs",
+          "line": 104,
+          "token": "function contactAtForNode"
+        },
+        {
+          "file": "js/combat-pair-service.mjs",
+          "line": 108,
+          "token": "timing.contactAt"
+        },
+        {
+          "file": "lib/cli-project-serve.mjs",
+          "line": 98,
+          "token": "combat.repairDerived"
+        }
+      ]
+    },
+    {
+      "id": "root-compensation",
+      "name": "root 位移补偿",
+      "persistedSnapshot": false,
+      "inputFingerprint": false,
+      "explicitRepairCommand": false,
+      "transactionalHistory": false,
+      "admission": "not-admitted",
+      "summary": "root 是播放期空间纯函数，SCHED_NODE_FIELDS 不保存 root 派生快照；没有可过期产物，因此不适合包装成 derived provider。WP03 三通道一致性由播放判据锁定。",
+      "evidence": [
+        {
+          "file": "js/root-motion.mjs",
+          "line": 27,
+          "token": "export function addRootOffset"
+        },
+        {
+          "file": "js/interchange/project-document.mjs",
+          "line": 51,
+          "token": "SCHED_NODE_FIELDS"
+        }
+      ]
+    },
+    {
+      "id": "camera-coverage",
+      "name": "相机覆盖/配方放置",
+      "persistedSnapshot": "partial",
+      "inputFingerprint": true,
+      "explicitRepairCommand": "partial",
+      "transactionalHistory": true,
+      "admission": "partial",
+      "summary": "相机 sidecar 保存 recipeSpecFingerprint、w9Coverage、sourceCueIds 等稀疏字段；有 recipe.apply 与 coverage.apply 显式命令及 W9/调度事务，但没有“W9 改时长后相机派生快照过期”的独立 stale 诊断/重算命令。指纹用于放置幂等与身份匹配，不等于派生失效指纹。要成为 C3g provider，需先定义覆盖产物快照、失效条件与重算事务。",
+      "evidence": [
+        {
+          "file": "js/interchange/project-document.mjs",
+          "line": 69,
+          "token": "SCHED_CAMERA_FIELDS"
+        },
+        {
+          "file": "js/coverage-shot-compiler.mjs",
+          "line": 397,
+          "token": "export function compileCoveragePlan"
+        }
+      ]
+    },
+    {
+      "id": "captions-subtitles",
+      "name": "字幕/cue 链接",
+      "persistedSnapshot": true,
+      "inputFingerprint": true,
+      "explicitRepairCommand": false,
+      "transactionalHistory": true,
+      "admission": "not-derived-source-data",
+      "summary": "字幕文本与时间由宏/SRT 真源往返，sidecar 保存对白链接与 cue 关联；captionImportFingerprint 是导入幂等指纹而非派生烘焙指纹。时间调整走 W9 编辑事务（可 undo/redo），不存在需要 rebake 的派生快照，因此不是 derivedImpact provider。",
+      "evidence": [
+        {
+          "file": "js/interchange/project-document.mjs",
+          "line": 86,
+          "token": "SCHED_CAPTION_FIELDS"
+        },
+        {
+          "file": "js/w8-cue-importer.mjs",
+          "line": 91,
+          "token": "captionImportFingerprint"
+        },
+        {
+          "file": "js/timing-batch-transaction.mjs",
+          "line": 258,
+          "token": "getW9BatchHistory"
+        }
+      ]
+    },
+    {
+      "id": "props-propscript",
+      "name": "道具 propScript 事件",
+      "persistedSnapshot": false,
+      "inputFingerprint": false,
+      "explicitRepairCommand": false,
+      "transactionalHistory": "partial",
+      "admission": "not-admitted",
+      "summary": "propScript 是宏展开时确定的 W 时间作者事件（act.time+at），播放期由相机/事件系统按窗口时间执行；没有独立派生快照或烘焙。若要支持“主动作变速后道具事件 ripple”，那是新的显式编辑变换命令（W9-00 已指出需独立事件变换），不是 stale provider 或播放内核接线。",
+      "evidence": [
+        {
+          "file": "js/macro-system.js",
+          "line": 1380,
+          "token": "step.at"
+        },
+        {
+          "file": "js/cinematic.js",
+          "line": 2543,
+          "token": "case 'prop_fly'"
+        }
+      ]
+    },
+    {
+      "id": "w9-timing-aggregate",
+      "name": "W9 时长批次聚合",
+      "persistedSnapshot": true,
+      "inputFingerprint": true,
+      "explicitRepairCommand": "n-a",
+      "transactionalHistory": true,
+      "admission": "source-aggregate",
+      "summary": "aggregates.w9Batch 保存批次 delta/receipt/undo 栈，C3c 有事务字段指纹冲突屏障。它是时长变更的命令真源聚合，不是派生域；C3f/C3g 的影响报告从它出发收集下游 provider。",
+      "evidence": [
+        {
+          "file": "js/timing-batch-transaction.mjs",
+          "line": 258,
+          "token": "getW9BatchHistory"
+        },
+        {
+          "file": "js/timeline-edit-ops.mjs",
+          "line": 408,
+          "token": "timing.setNodeDuration"
+        }
+      ]
+    }
+  ],
+  "aiSurface": {
+    "readModelGap": true,
+    "readModelNote": "project inspect / timeline stats 只输出计数与迁移诊断，没有逐节点 id/time/duration/end/playback 清单；project.diff 仅存在于 serve 内存会话。WP09-B timeline describe 为确认缺口。",
+    "writeSideNote": "W9 写面可直接接受 operations 数组，不依赖 SRT；操作词汇含 setNodeDuration/setPlaybackPolicy/shiftTimelineRange/holdNodeTail，且有批次持久 undo/redo。",
+    "evidence": [
+      {
+        "file": "lib/cli-project.mjs",
+        "line": 42,
+        "token": "const nodes = asArray"
+      },
+      {
+        "file": "lib/cli-project.mjs",
+        "line": 94,
+        "token": "asArray(sidecar.nodes)"
+      },
+      {
+        "file": "cli.mjs",
+        "line": 573,
+        "token": "timeline.stats"
+      },
+      {
+        "file": "lib/cli-project-serve.mjs",
+        "line": 472,
+        "token": "timeline.stats"
+      },
+      {
+        "file": "lib/cli-project-serve.mjs",
+        "line": 436,
+        "token": "project.diff"
+      },
+      {
+        "file": "lib/cli-timing.mjs",
+        "line": 400,
+        "token": "Array.isArray(raw?.operations)"
+      },
+      {
+        "file": "js/timeline-edit-ops.mjs",
+        "line": 408,
+        "token": "timing.setNodeDuration"
+      },
+      {
+        "file": "js/timeline-edit-ops.mjs",
+        "line": 440,
+        "token": "timing.setPlaybackPolicy"
+      },
+      {
+        "file": "js/timeline-edit-ops.mjs",
+        "line": 544,
+        "token": "timing.shiftTimelineRange"
+      },
+      {
+        "file": "js/timeline-edit-ops.mjs",
+        "line": 654,
+        "token": "timing.holdNodeTail"
+      }
+    ]
+  },
+  "wp09cCandidates": [],
+  "wp09cClosureRationale": "静态审计未发现“播放时把窗口时间自行换算为表演源进度 u”且未接 playback-time-map 的剩余模块：道具/字幕/相机/组窗口按总纲 §1.1 本就使用 W 时间；规划器是编辑期计算；root 是空间算术。WP09-C 若仅指内核接线，可在人工复核本报告后关闭；若未来要让相机/道具/字幕绑定源相位或随变速 ripple，属于新语义工单，不应冒充迁移修复。",
+  "limitations": [
+    "本审计为静态代码核查，未做浏览器运行时采样；播放观感与 seek/保存重开仍归 WP09-E。",
+    "js/actions 下大量具体动作文件与 .备份.js 未逐个展开；它们经 action-runtime/data-action/legacy-hitstop 通道执行，WP02/WP08-B/WP08-D3 判据已锁定主通道，但若新增绕过该通道的动作模块需另行审计。",
+    "converters/ 与 pose-algorithm/ 为宏转换与姿态生成期代码，不属于播放时间消费。"
+  ]
+}

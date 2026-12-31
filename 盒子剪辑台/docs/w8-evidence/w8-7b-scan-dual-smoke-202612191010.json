@@ -1,0 +1,93 @@
+{
+  "schema": "voxel.w8-browser-evidence/v1",
+  "id": "w8-7b-scan-dual-smoke-202612191010",
+  "date": "2026-12-19",
+  "version": "202612191010",
+  "entry": "legacy-converge-scan",
+  "url": "http://localhost:5010/cut-player.html?probe=w8-7b-scan-entry&v=202612191010",
+  "scope": "旧『一键生成对话镜头』扫描建组入口接入同窗口 A/B 多 mover W8 事务；手动 reverse_close 单侧语义未改。",
+  "fixture": {
+    "macro": [
+      "[场景]",
+      "type=plains",
+      "time=day",
+      "",
+      "[人物A]",
+      "skin=hero pos=-4,0,0",
+      "4: face dur=4 target=B",
+      "",
+      "[人物B]",
+      "skin=villager pos=4,0,0",
+      "4: reaction dur=4"
+    ],
+    "group": {
+      "time": 4,
+      "duration": 4,
+      "radius": 8,
+      "members": ["A", "B"]
+    }
+  },
+  "steps": [
+    "通过宏应用文本导入确定性 A/B 同框场景。",
+    "选择 reverse_close 配方，点击『🎬 一键生成对话镜头』。",
+    "在扫描面板点击候选片段的『＋ 生成』。",
+    "扫描器创建 group 后选中 A 动作并自动触发『按配方出片』；一次性 converge-scan 意图被时间窗/成员校验后消费。",
+    "点击顶栏『撤销调度』，再点击『重做调度』。"
+  ],
+  "commit": {
+    "ok": true,
+    "hint": "W8 事务完成：ripple +0s，walk=2 条，新建 4 / 跳过 0 / 失败 0；可用顶栏“撤销调度”整组回退。",
+    "comboButton": "✓ 新建4 跳过0",
+    "undoButtonEnabled": true,
+    "redoButtonEnabled": true,
+    "macroObservations": {
+      "cutCount": 4,
+      "groupCount": 1,
+      "walkLines": [
+        "2.375: walk path=-4,16,0;-1.25,16,0 speed=2 dur=1.375 face_end=1.5708",
+        "2.375: walk path=4,16,0;1.25,16,0 speed=2 dur=1.375 face_end=-1.5708"
+      ],
+      "otsCutLines": [
+        "4: cut shot=OTS_CLOSE subject=A over=B dist=4.75 dur=4 anchor=head lane=1 recipe=reverse_close",
+        "5: cut shot=OTS_CLOSE subject=B over=A dist=4.75 dur=3 anchor=head lane=2 recipe=reverse_close"
+      ]
+    }
+  },
+  "undo": {
+    "ok": true,
+    "macroObservations": {
+      "walkPresent": false,
+      "cutCount": 0,
+      "groupCount": 1
+    },
+    "undoDisabled": true,
+    "redoDisabled": false,
+    "note": "扫描器先于 W8 事务创建的 group 节点按既有边界保留；W8 事务内的 walks 与 4 个配方相机副本被整组回滚。"
+  },
+  "redo": {
+    "ok": true,
+    "macroObservations": {
+      "walkPresent": true,
+      "cutCount": 4,
+      "groupCount": 1
+    },
+    "undoDisabled": false,
+    "redoDisabled": true
+  },
+  "console": {
+    "errors": [],
+    "warnings": []
+  },
+  "nodeIds": {
+    "faceA": "nmxts7rjy_0abxs",
+    "reactionB": "nmxts7rjy_1qwi0",
+    "walkA": "nmxts87od6j7v",
+    "walkB": "nmxts87od8iqc",
+    "convergeId": "c1797646355872ygju"
+  },
+  "notCovered": [
+    "need-ripple 弹窗与非零 delta 的浏览器点击矩阵未在本次证据中执行；该路径由 Node 判据和此前 W8-9a1 浏览器证据覆盖。",
+    "sequence 多时间窗组合事务仍未实现。",
+    "刷新/重开后的 sidecar 恢复浏览器矩阵仍属于 W8-9c/W8-12b。"
+  ]
+}
