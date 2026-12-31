@@ -131,7 +131,7 @@ DEPLOY_RUN_PORT=5010 node server.mjs
 - `盒子剪辑台/` and `蓝图资产库/` **must stay siblings with these exact names** (the code hard-codes the Chinese directory names).
 - `node server.mjs 5010` does not work — the port comes from the `DEPLOY_RUN_PORT` environment variable.
 - Static fallback only covers `/` and trailing-slash paths: `/studio/` works, `/studio` is 404.
-- **Display**: the workbench is laid out for a wide, full-screen window. The cut player's top toolbar is a single row of ~20 controls and needs roughly 2800 px of width — at 1920 px some of it is clipped. Use a full-screen window (the screenshots above are 2880×1620) or zoom the page out (Ctrl/⌘ −). The home page and mini-map work fine from 1440 px up.
+- **Display**: the cut player's top toolbar holds ~20 controls. On a wide window (≥ ~2800 px, as in the 2880×1620 screenshots) it stays on one row; on 1920 / 1600 / 1280 px windows it wraps onto 2–3 rows automatically, and the viewport, timeline and minimap overlay resize to fit.
 
 Self-test (starts its own server, does not occupy port 5010):
 
