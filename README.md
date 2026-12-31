@@ -187,6 +187,7 @@ The UI ships with a Chinese/English toggle (English screenshots are used in this
 Issues and pull requests are welcome — bug reports, shot-language ideas, docs/translation fixes and small features.
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) for the dev setup, self-test command and PR checklist.
+- Questions, ideas and show-and-tell: use [Discussions](https://github.com/coolbart-cloud/coolbart-style-cutscene-player/discussions).
 - Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 - Report security problems privately via [SECURITY.md](SECURITY.md) (Security tab → Report a vulnerability), not in a public issue.
 - Issue templates: `.github/ISSUE_TEMPLATE/` (bug report, feature request).

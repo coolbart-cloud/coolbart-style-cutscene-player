@@ -188,6 +188,7 @@ Coolbart-style Cutscene Player/
 欢迎提 Issue 和 PR —— 缺陷报告、镜头语言建议、文档/翻译修正、小功能都可以。
 
 - 开发环境、自检命令和 PR 清单见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- 提问、想法和交流：[Discussions](https://github.com/coolbart-cloud/coolbart-style-cutscene-player/discussions)。
 - 请遵守 [行为准则](CODE_OF_CONDUCT.md)。
 - 安全问题请按 [SECURITY.md](SECURITY.md) 私下报告（Security 标签页 → Report a vulnerability），不要发公开 Issue。
 - Issue 模板在 `.github/ISSUE_TEMPLATE/`（缺陷报告、功能建议）。
