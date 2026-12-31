@@ -182,6 +182,15 @@ The UI ships with a Chinese/English toggle (English screenshots are used in this
 - **Near-term**: fill in README screenshots, publish the English documentation index, and continue the human-in-the-loop shot design workflow (film-reference → executable shot list, pose-based motion entry, coverage tools).
 - **Not included**: the DWPose ONNX weights, large sample assets and local scratch folders are kept out of Git (see `.gitignore`).
 
+## Contributing
+
+Issues and pull requests are welcome — bug reports, shot-language ideas, docs/translation fixes and small features.
+
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) for the dev setup, self-test command and PR checklist.
+- Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+- Report security problems privately via [SECURITY.md](SECURITY.md) (Security tab → Report a vulnerability), not in a public issue.
+- Issue templates: `.github/ISSUE_TEMPLATE/` (bug report, feature request).
+
 ## License & credits
 
 - Code and documentation: **MIT** (see [LICENSE](LICENSE)).

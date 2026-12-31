@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest a shot-language feature, workflow or improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation you are in — e.g. a shot you cannot express in the macro language yet.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should it look like / how should it behave?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Macro language / converters
+        - Cut player (3D view, timeline, minimap)
+        - Shot grammar (shot size / camera rigs / anchors)
+        - Pose studio (DWPose input)
+        - Studio (voxel sets)
+        - Docs / UI text
+        - Other

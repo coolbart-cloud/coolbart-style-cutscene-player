@@ -183,6 +183,15 @@ Coolbart-style Cutscene Player/
 - **近期**：补上 README 截图、整理英文文档入口、继续推进人机协同的镜头设计工作流（电影参考 → 可执行镜头表、姿态动作入口、镜头覆盖工具）。
 - **未包含**：DWPose 权重、大体积样片素材与本地过程文件不入库（见 `.gitignore`）。
 
+## 参与贡献
+
+欢迎提 Issue 和 PR —— 缺陷报告、镜头语言建议、文档/翻译修正、小功能都可以。
+
+- 开发环境、自检命令和 PR 清单见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- 请遵守 [行为准则](CODE_OF_CONDUCT.md)。
+- 安全问题请按 [SECURITY.md](SECURITY.md) 私下报告（Security 标签页 → Report a vulnerability），不要发公开 Issue。
+- Issue 模板在 `.github/ISSUE_TEMPLATE/`（缺陷报告、功能建议）。
+
 ## 许可与致谢
 
 - 代码与文档：**MIT**（见 [LICENSE](LICENSE)）。
