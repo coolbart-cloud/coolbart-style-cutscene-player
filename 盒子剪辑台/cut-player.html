@@ -44,14 +44,17 @@
   }
 
   /* ===== 顶栏 ===== */
+  /* 自适应：宽屏（≥ ~2800px）保持一行 48px；1920/1600/1280 等窄屏自动换行，
+     不再被 overflow 裁掉（--topbar-h 由 JS syncTopbarHeight() 实测回写）。 */
   .topbar {
-    height: var(--topbar-h);
+    min-height: var(--topbar-h);
     background: linear-gradient(135deg, #1e293b, #0f172a);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
-    padding: 0 16px;
-    gap: 10px;
+    flex-wrap: wrap;
+    padding: 5px 16px;
+    gap: 6px 10px;
     flex-shrink: 0;
   }
   .topbar .logo {
@@ -14323,11 +14326,20 @@ window.__cpPreview = (function initCpPreview() {
 
 
 // ===== 窗口 resize =====
+function syncTopbarHeight() {
+  const tb = document.querySelector('.topbar');
+  if (!tb) return;
+  // 顶栏换行后实际高度会变化：回写 --topbar-h，让小地图浮层等依赖该变量的元素贴着顶栏下缘
+  const h = Math.round(tb.getBoundingClientRect().height);
+  if (h > 0) document.documentElement.style.setProperty('--topbar-h', h + 'px');
+}
 window.addEventListener('resize', () => {
+  syncTopbarHeight();
   player.resize(viewport.clientWidth, viewport.clientHeight);
 });
 // 初始 resize（等布局完成）
 setTimeout(() => {
+  syncTopbarHeight();
   player.resize(viewport.clientWidth, viewport.clientHeight);
 }, 100);
 
